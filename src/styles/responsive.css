@@ -1,0 +1,77 @@
+/* Shared composition and interaction rules across DecPro surfaces. */
+:root { --page-gutter: clamp(20px, 3vw, 48px); --section-gap: clamp(24px, 3vw, 40px); }
+main, section, article, fieldset { min-width: 0; }
+img, video { max-width: 100%; }
+fieldset { min-inline-size: 0; }
+button, a, summary { touch-action: manipulation; }
+button, input, select, textarea { max-width: 100%; }
+button { overflow-wrap: anywhere; }
+dialog { max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.ui-dialog { padding: clamp(20px, 3vw, 30px); }
+.dashboard-content { width: 100%; }
+.sidebar { position: sticky; top: 0; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+.topbar > span, .profile-copy, .sidebar-profile > div { min-width: 0; overflow-wrap: anywhere; }
+.sidebar-profile strong { overflow-wrap: anywhere; }
+.provider-preview { width: 100%; min-width: 0; }
+.provider-preview h2 { font: 400 clamp(28px, 3vw, 34px)/1.2 var(--font-display), serif; margin-bottom: 22px; }
+.provider-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.provider-preview-item { min-width: 0; display: grid; }
+.provider-preview-item > article { height: 100%; }
+.provider-preview-more { display: flex; justify-content: center; margin-top: 24px; }
+.provider-preview-more :is(a, button) { min-height: 48px; text-align: center; white-space: normal; }
+.provider-preview-empty { padding: 28px; line-height: 1.7; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--text-secondary); }
+.provider-photo { width: 100%; aspect-ratio: 3 / 2; position: relative; background: var(--surface-soft); }
+.provider-photo > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.provider-photo-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: linear-gradient(135deg, var(--surface-soft), var(--accent-soft)); }
+.provider-photo-placeholder .brand-image { width: 78px; height: auto; padding: 0; }
+.provider-photo-placeholder span { color: var(--accent-dark); font-size: 12px; letter-spacing: .03em; text-align: center; padding-inline: 20px; }
+@media (max-width: 900px) {
+  .dashboard-shell { display: block; }
+  .sidebar { width: 100%; height: auto; position: relative; padding: 14px 20px; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  .sidebar .brand { width: 86px; margin: 0; padding: 8px 12px; }
+  .sidebar .brand-image { width: 62px; height: auto; }
+  .brand-caption, .sidebar > nav, .sidebar-bottom { display: none; }
+  .sidebar-mobile-menu { display: block; }
+  .sidebar-mobile-menu > summary { display: flex; align-items: center; min-height: 48px; padding: 12px 18px; border: 1px solid #51483c; border-radius: var(--radius-sm); }
+  .sidebar-mobile-menu[open] { width: 100%; }
+  .sidebar-mobile-menu[open] > summary { width: fit-content; margin-left: auto; }
+  .sidebar-mobile-menu nav { margin-top: 16px; max-height: calc(100dvh - 150px); overflow-y: auto; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .sidebar-mobile-menu .navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .sidebar-mobile-menu .navigation li { min-width: 0; }
+  .sidebar-mobile-menu .nav-item { white-space: normal; min-height: 48px; }
+  .sidebar-mobile-menu .mobile-settings { display: block; }
+  .dashboard-content { padding: 30px var(--page-gutter); }
+  .topbar { padding-inline: var(--page-gutter); }
+  .field-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .provider-preview-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .provider-preview-more :is(a, button) { width: 100%; }
+  .profile-copy { display: none; }
+  .topbar { gap: 12px; height: auto; min-height: 74px; padding-block: 15px; }
+  .topbar > span { flex: 1; font-size: 12px; }
+  .record-form { padding: 22px 18px; }
+  .record-form .primary-button, .creation-panel > summary { width: 100%; }
+  .event-tabs { scroll-snap-type: x proximity; overscroll-behavior-inline: contain; }
+  .event-tabs a { scroll-snap-align: start; flex-shrink: 0; }
+  .ui-dialog { width: calc(100% - 24px); max-width: none; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+  input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea { font-size: 16px; }
+  input[type=checkbox], input[type=radio] { flex-shrink: 0; }
+  label:has(> input[type=checkbox]), label:has(> input[type=radio]) { min-height: 44px; }
+  .financial-summary { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .financial-summary > div { min-width: 0; }
+}
+@media (max-height: 600px) and (min-width: 901px) {
+  .sidebar { padding-top: 16px; }
+  .sidebar nav { margin-top: 20px; }
+}
+
+@media(max-width:768px){.auth-shell.editorial-auth:not(.admin-auth){grid-template-columns:minmax(0,1fr)}.editorial-auth:not(.admin-auth) .auth-story{display:flex;min-height:0;padding:24px var(--page-gutter);gap:22px;background-position:center 65%;color:var(--text-on-dark)}.auth-story-brand .brand-image{width:68px;height:auto}.auth-story>div{margin:0;padding:0}.auth-story h2{font-size:27px;margin:0;max-width:500px}.auth-story .eyebrow,.auth-story p:last-child,.auth-story>span{display:none}.editorial-auth:not(.admin-auth) .auth-status-content{min-height:0;padding:28px var(--page-gutter) 36px}.editorial-auth:not(.admin-auth) .auth-brand{display:none}.auth-card{padding:26px 22px}.auth-card h1{font-size:30px}.auth-form input{font-size:16px}}
+
+main.workspace-content:not(.dashboard-content){width:100%;padding:30px var(--page-gutter)}
+
+button,summary{min-height:44px}summary{padding-block:10px}
+
+/* Compact portal catalogs retain two columns; other previews keep their default layout. */
+.provider-preview-compact .provider-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width:700px) { .provider-preview-compact .provider-preview-grid { gap: 12px; } }

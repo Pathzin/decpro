@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { money,date } from "@/lib/marketplace/data";
+import type { Receivables } from "@/lib/contracts/types";
+import s from "@/components/commercial/commercial.module.css";
+export function ReceivablesSummary({data:d,compact=false}:{data:Receivables;compact?:boolean}){if(compact)return <p className="subtle-note"><Link href="/contratos">Contratos: {money(d.received_period)} recebidos no mês · {money(d.receivable)} a receber · {money(d.overdue)} vencidos · Próximo vencimento: {date(d.next_due)}{d.pending_confirmation?` · ${d.pending_confirmation} pagamentos para conferir`:""} →</Link></p>;return <section className={s.panel}><div className={s.toolbar}><h2>Recebimentos de contratos</h2><Link href="/contratos">Ver contratos →</Link></div><dl className="financial-summary">{[["Recebido neste mês",money(d.received_period)],["A receber",money(d.receivable)],["Vencido",money(d.overdue)],["Próximo vencimento",date(d.next_due)],["Para conferir",d.pending_confirmation]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>;}

@@ -1,0 +1,96 @@
+{
+  "scope": "Isolated native PostgreSQL, independent sessions, cluster stopped",
+  "passed": 15,
+  "cases": [
+    {
+      "name": "two-events",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "secondRejected": true
+    },
+    {
+      "name": "contract-versus-block",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "secondRejected": true
+    },
+    {
+      "name": "block-versus-event",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "secondRejected": true
+    },
+    {
+      "name": "block-versus-contract-activation",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "secondRejected": true
+    },
+    {
+      "name": "two-contract-confirmations",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "secondRejected": true
+    },
+    {
+      "name": "two-guests-one-table",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "secondRejected": true
+    },
+    {
+      "name": "two-guest-movements",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "secondRejected": true
+    },
+    {
+      "name": "table-capacity-versus-movement",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "secondRejected": true
+    },
+    {
+      "name": "last-inventory-unit",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "secondRejected": true
+    },
+    {
+      "name": "simultaneous-double-scan",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "bothCommittedSafely": true
+    },
+    {
+      "name": "simultaneous-public-rsvp",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "bothCommittedSafely": true
+    },
+    {
+      "name": "simultaneous-contract-creation",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "bothCommittedSafely": true
+    },
+    {
+      "name": "simultaneous-payment-balance",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "secondRejected": true
+    },
+    {
+      "name": "simultaneous-payment-confirmation",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "bothCommittedSafely": true
+    },
+    {
+      "name": "simultaneous-assist-quota",
+      "independentBackends": 2,
+      "secondBlocked": true,
+      "bothCommittedSafely": true
+    }
+  ]
+}

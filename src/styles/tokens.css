@@ -1,0 +1,13 @@
+:root {
+  --background: #F8F6F2; --surface: #FFFFFF; --text: #252525; --text-secondary: #73706B;
+  --accent: #A88455; --accent-dark: #8F6F46; --dark: #272522; --border: #E8E3DC;
+  --surface-soft: #F2EEE7; --accent-soft: #EEE6DA; --text-on-dark: #F5F0E7; --muted-on-dark: #C5BFB5;
+  --success: #48614C; --success-soft: #EEF3ED; --danger: #87473E; --danger-soft: #F8EEEB; --warning: #896526;
+  --radius-sm: 5px; --radius-md: 9px; --radius-lg: 14px;
+  --shadow-soft: 0 14px 40px rgba(39,37,34,.045); --shadow-card: 0 4px 20px rgba(39,37,34,.035);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --transition: 180ms ease; --control-height: 48px; --content-width: 1320px;
+  --button-text: #201A12;
+  /* Compatibility aliases let existing component contracts keep their styling. */
+  --card: var(--surface); --foreground: var(--text); --muted: var(--text-secondary); --champagne: var(--accent); --sidebar: var(--dark); --font-geist-sans: var(--font-interface);
+}

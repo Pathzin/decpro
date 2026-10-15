@@ -1,0 +1,131 @@
+{
+  "environment": "Local PGlite/PostgreSQL in memory; not remote Supabase or multi-backend concurrency",
+  "providers": 500,
+  "catalogRows": 12,
+  "referenceMs": 1218.917800000003,
+  "catalogMs": 533.3588000000018,
+  "samples": [
+    {
+      "referenceMs": 1218.917800000003,
+      "catalogMs": 533.3588000000018
+    },
+    {
+      "referenceMs": 1287.7315999999992,
+      "catalogMs": 485.3547000000035
+    },
+    {
+      "referenceMs": 1048.8840999999957,
+      "catalogMs": 583.8935000000056
+    }
+  ],
+  "method": "Median of 3 alternating samples after warming both paths; may share CPU with other local tests",
+  "reference": "Full trust for all eligible candidates; same dataset/engine/filter/order and returned DTO",
+  "partnershipPlan": [
+    {
+      "Plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 1.02,
+        "Total Cost": 1.03,
+        "Plan Rows": 1,
+        "Plan Width": 24,
+        "Actual Startup Time": 0.335,
+        "Actual Total Time": 0.371,
+        "Actual Rows": 0,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Shared Hit Blocks": 1,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 1.02,
+            "Total Cost": 1.03,
+            "Plan Rows": 1,
+            "Plan Width": 24,
+            "Actual Startup Time": 0.314,
+            "Actual Total Time": 0.324,
+            "Actual Rows": 0,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Sort Key": [
+              "updated_at DESC",
+              "id"
+            ],
+            "Sort Method": "quicksort",
+            "Sort Space Used": 17,
+            "Sort Space Type": "Memory",
+            "Shared Hit Blocks": 1,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "provider_partnerships",
+                "Alias": "provider_partnerships",
+                "Startup Cost": 0,
+                "Total Cost": 1.01,
+                "Plan Rows": 1,
+                "Plan Width": 24,
+                "Actual Startup Time": 0.189,
+                "Actual Total Time": 0.192,
+                "Actual Rows": 0,
+                "Actual Loops": 1,
+                "Disabled": false,
+                "Filter": "((partner_id = '88cd89dc-9d8d-4f19-b09c-cbc4414b6124'::uuid) AND (status = 'pending'::text))",
+                "Rows Removed by Filter": 1,
+                "Shared Hit Blocks": 1,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 6,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 1.232,
+      "Triggers": [],
+      "Execution Time": 0.635
+    }
+  ]
+}

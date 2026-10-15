@@ -1,0 +1,9 @@
+import { proposalPage } from "@/lib/commercial/data";
+import { proposalStates } from "@/lib/commercial/types";
+import { text,page,type Search } from "@/lib/marketplace/data";
+import { requireActiveWorkspace } from "@/lib/workspace/access";
+import { WorkspaceShell } from "@/components/workspace/shell";
+import { CommercialNav,CommercialPager } from "@/components/commercial/navigation";
+import { ProposalList } from "@/components/commercial/proposal-list";
+import s from "@/components/commercial/commercial.module.css";
+export default async function Page({searchParams}:{searchParams:Promise<Search>}){const search=await searchParams,[data,workspace]=await Promise.all([proposalPage(search),requireActiveWorkspace()]);return <WorkspaceShell workspace={workspace} title="Propostas" description="Apresentações comerciais com condições claras e histórico preservado."><CommercialNav active="propostas"/><form className={s.filters}><label>Buscar<input name="q" defaultValue={text(search,"q")} maxLength={100} placeholder="Cliente ou título"/></label><label>Status<select name="state" defaultValue={text(search,"state")}><option value="">Todos</option>{Object.entries(proposalStates).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><button className="outline-button">Filtrar</button></form><p className={s.muted}>Crie uma proposta a partir de um lead, cliente ou evento relacionado ao atendimento.</p><ProposalList rows={data.rows}/><CommercialPager total={data.total} page={page(search)} path="/comercial/propostas" search={search}/></WorkspaceShell>;}

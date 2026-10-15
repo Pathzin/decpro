@@ -1,0 +1,154 @@
+
+> decpro@0.1.0 build
+> next build
+
+▲ Next.js 16.3.8 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 60ms
+- Experiments (use with caution):
+  · serverActions
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.0s
+  Running TypeScript ...
+  Finished TypeScript in 4.4s ...
+  Collecting page data using 23 workers ...
+  Generating static pages using 23 workers (0/8) ...
+  Generating static pages using 23 workers (2/8)
+  Generating static pages using 23 workers (4/8)
+  Generating static pages using 23 workers (6/8)
+✓ Generating static pages using 23 workers (8/8) in 333ms
+npm.cmd : Turbopack build encountered 1 warning:
+No linha:2 caractere:33
++ ... ts/phase67-style.mjs; npm.cmd run build *> .phase67-build.log; exit $ ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Turbopack build encountered 1 warning::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+./
+Warning: Failed to find font override values for font `Google Sans Flex`
+Skipping generating a fallback font.
+
+
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /[category]/[region]
+├ ƒ /acervo
+├ ƒ /acervo/escanear
+├ ƒ /acervo/etiquetas
+├ ƒ /acervo/operacao
+├ ƒ /acesso-bloqueado
+├ ƒ /aguardando-liberacao
+├ ƒ /api/health
+├ ƒ /assistente
+├ ƒ /auth/callback
+├ ƒ /auth/convite
+├ ƒ /auth/definir-senha
+├ ƒ /cadastro
+├ ƒ /cadastro/cliente
+├ ƒ /cadastro/decoradora
+├ ƒ /calendario
+├ ƒ /cliente
+├ ƒ /cliente/[categoria]
+├ ƒ /cliente/assistente
+├ ƒ /cliente/comparar
+├ ƒ /cliente/configuracoes
+├ ƒ /cliente/conversas
+├ ƒ /cliente/conversas/[id]
+├ ƒ /cliente/favoritos
+├ ƒ /cliente/gastos
+├ ƒ /cliente/gastos/[id]
+├ ƒ /cliente/planejamento
+├ ƒ /cliente/planejamento/[id]
+├ ƒ /cliente/privacidade
+├ ƒ /cliente/profissionais/[id]
+├ ƒ /cliente/profissionais/[id]/solicitar-orcamento
+├ ƒ /cliente/propostas
+├ ƒ /cliente/propostas/[id]
+├ ƒ /cliente/sites
+├ ƒ /cliente/sites/[id]
+├ ƒ /cliente/sites/[id]/preview
+├ ƒ /clientes
+├ ƒ /clientes/[id]/vincular
+├ ƒ /comercial
+├ ƒ /comercial/followups
+├ ƒ /comercial/leads
+├ ƒ /comercial/leads/[id]
+├ ƒ /comercial/leads/novo
+├ ƒ /comercial/pipeline
+├ ƒ /comercial/propostas
+├ ƒ /comercial/propostas/[id]
+├ ƒ /configuracoes
+├ ƒ /conta/privacidade
+├ ƒ /conta/privacidade/exportar
+├ ƒ /contratos
+├ ƒ /contratos/[id]
+├ ƒ /contratos/novo
+├ ƒ /conversas
+├ ƒ /conversas/[id]
+├ ƒ /conversas/contratos/[id]
+├ ƒ /dashboard
+├ ƒ /e/[slug]
+├ ƒ /e/[slug]/imagem/[asset]
+├ ƒ /entrar
+├ ƒ /eventos
+├ ƒ /eventos/[id]
+├ ƒ /eventos/[id]/operacao
+├ ƒ /eventos/[id]/planejamento
+├ ƒ /eventos/[id]/recomendacoes
+├ ƒ /eventos/[id]/site
+├ ƒ /eventos/[id]/site/preview
+├ ƒ /eventos/novo
+├ ƒ /financeiro
+├ ƒ /fornecedores
+├ ƒ /fornecedores/[id]
+├ ○ /manifest.webmanifest
+├ ƒ /notificacoes
+├ ƒ /onboarding
+├ ƒ /orcamentos
+├ ƒ /orcamentos/[id]
+├ ƒ /orcamentos/[id]/apresentacao
+├ ƒ /orcamentos/[id]/imprimir
+├ ƒ /p/[slug]
+├ ƒ /p/[slug]/imagem/[asset]
+├ ƒ /perfil-publico
+├ ƒ /planos
+├ ƒ /privacidade
+├ ƒ /profissional
+├ ƒ /profissional/contratos/[id]
+├ ƒ /profissional/conversas/[id]
+├ ƒ /profissional/perfil
+├ ƒ /profissional/planejamento
+├ ƒ /profissional/planejamento/[id]
+├ ○ /robots.txt
+├ ƒ /sitedoamor
+├ ƒ /sitedoamor/avaliacoes
+├ ƒ /sitedoamor/categorias
+├ ƒ /sitedoamor/clientes
+├ ƒ /sitedoamor/conta
+├ ƒ /sitedoamor/demanda
+├ ƒ /sitedoamor/empresas
+├ ƒ /sitedoamor/empresas/[id]
+├ ƒ /sitedoamor/entrar
+├ ƒ /sitedoamor/financeiro
+├ ƒ /sitedoamor/liberacoes
+├ ƒ /sitedoamor/marketplace
+├ ƒ /sitedoamor/planejamento
+├ ƒ /sitedoamor/privacidade
+├ ƒ /sitedoamor/providers
+├ ƒ /sitedoamor/providers/[id]
+├ ƒ /sitedoamor/relatorios
+├ ƒ /sitedoamor/usuarios
+├ ƒ /sitedoamor/verificacao
+├ ƒ /sitedoamor/verificacoes
+├ ƒ /sitemap.xml
+└ ƒ /termos
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "two-events",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "secondRejected": true
+  },
+  {
+    "name": "contract-versus-block",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "secondRejected": true
+  },
+  {
+    "name": "block-versus-event",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "secondRejected": true
+  },
+  {
+    "name": "block-versus-contract-activation",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "secondRejected": true
+  },
+  {
+    "name": "two-contract-confirmations",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "secondRejected": true
+  },
+  {
+    "name": "two-guests-one-table",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "secondRejected": true
+  },
+  {
+    "name": "two-guest-movements",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "secondRejected": true
+  },
+  {
+    "name": "table-capacity-versus-movement",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "secondRejected": true
+  },
+  {
+    "name": "last-inventory-unit",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "secondRejected": true
+  },
+  {
+    "name": "simultaneous-double-scan",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "bothCommittedSafely": true
+  },
+  {
+    "name": "simultaneous-public-rsvp",
+    "independentBackends": 2,
+    "secondBlocked": true,
+    "bothCommittedSafely": true
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "tests": { "command": "npm run test", "exitCode": 0, "passed": 400, "failed": 0 },
+  "navigationTests": { "command": "node --test tests/portal-navigation.test.mjs", "exitCode": 0, "passed": 4 },
+  "browser": { "command": "node scripts/audit-portal-hydration.mjs", "exitCode": 0, "checks": 62, "routeStates": 19, "hydrationWarnings": 0, "negativeControlReproduced": true, "authenticatedSession": false },
+  "lint": { "command": "npm run lint", "exitCode": 0, "errors": 0, "warnings": 0 },
+  "build": { "command": "npm run build", "exitCode": 0, "warnings": ["Existing Google Sans Flex fallback font metrics warning"] },
+  "databaseChanges": false,
+  "migrationEdits": false,
+  "deployed": false
+}

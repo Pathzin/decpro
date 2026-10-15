@@ -1,0 +1,253 @@
+{
+  "phase": "smoke",
+  "mode": "production",
+  "environment": "Actual Next.js/App Router/local build, Chrome 390px; Supabase transport replaced by synthetic DTOs with 120ms delay per server request. Auth/RLS remote latency and production capacity are not measured.",
+  "measurements": [
+    {
+      "route": "/dashboard",
+      "path": "/dashboard",
+      "title": "Bom dia, João-Pedro.",
+      "text": "Carregando seu espaço…\n\nInstalar DecPro",
+      "shell": 1878.3999999761581,
+      "content": 1878.3999999761581,
+      "loading": 1018.1000000238419,
+      "mutations": 30,
+      "hydration": [],
+      "commit": 0,
+      "navigation": [
+        {
+          "ttfb": 1001.5,
+          "shellEnd": 2002,
+          "load": 2002.3000000715256
+        }
+      ],
+      "js": [
+        {
+          "bytes": 2029,
+          "ms": 64
+        },
+        {
+          "bytes": 9030,
+          "ms": 66.89999997615814
+        },
+        {
+          "bytes": 71576,
+          "ms": 80.69999992847443
+        },
+        {
+          "bytes": 34719,
+          "ms": 74.59999990463257
+        },
+        {
+          "bytes": 4317,
+          "ms": 74.30000007152557
+        },
+        {
+          "bytes": 9570,
+          "ms": 73.40000009536743
+        },
+        {
+          "bytes": 4139,
+          "ms": 82.5
+        },
+        {
+          "bytes": 6215,
+          "ms": 83.20000004768372
+        },
+        {
+          "bytes": 8554,
+          "ms": 163.70000004768372
+        },
+        {
+          "bytes": 224,
+          "ms": 96.69999992847443
+        },
+        {
+          "bytes": 9108,
+          "ms": 165.09999990463257
+        },
+        {
+          "bytes": 3309,
+          "ms": 120.90000009536743
+        },
+        {
+          "bytes": 67726,
+          "ms": 123.70000004768372
+        },
+        {
+          "bytes": 5740,
+          "ms": 167
+        },
+        {
+          "bytes": 10990,
+          "ms": 166.89999997615814
+        }
+      ],
+      "overflow": false,
+      "totalMs": 2269.3244000000004,
+      "supabaseCalls": 16,
+      "calls": [
+        {
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 353.32089999999994,
+          "ms": 131.22159999999985
+        },
+        {
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 993.4597000000001,
+          "ms": 120.20329999999967
+        },
+        {
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1132.2422,
+          "ms": 126.02010000000018
+        },
+        {
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1227.4459,
+          "ms": 125.83289999999988
+        },
+        {
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1228.0404999999998,
+          "ms": 125.87810000000036
+        },
+        {
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1264.3468,
+          "ms": 121.17590000000018
+        },
+        {
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1264.7643,
+          "ms": 121.33799999999974
+        },
+        {
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 1391.2180999999998,
+          "ms": 120.32349999999997
+        },
+        {
+          "path": "/rest/v1/events",
+          "query": "?select=id&organization_id=eq.10000000-0000-4000-8000-000000000001&is_draft=eq.false&status=not.in.%28concluido%2Ccancelado%29",
+          "method": "HEAD",
+          "accept": null,
+          "shape": "array",
+          "at": 1553.2587999999998,
+          "ms": 132.91679999999997
+        },
+        {
+          "path": "/rest/v1/transactions",
+          "query": "?select=id&organization_id=eq.10000000-0000-4000-8000-000000000001&status=in.%28pendente%2Catrasado%29",
+          "method": "HEAD",
+          "accept": null,
+          "shape": "array",
+          "at": 1553.6344000000001,
+          "ms": 132.95429999999988
+        },
+        {
+          "path": "/rest/v1/supplier_requests",
+          "query": "?select=id&organization_id=eq.10000000-0000-4000-8000-000000000001&status=eq.pendente",
+          "method": "HEAD",
+          "accept": null,
+          "shape": "array",
+          "at": 1553.8335,
+          "ms": 133.06510000000026
+        },
+        {
+          "path": "/rest/v1/events",
+          "query": "?select=id%2Cname%2Cprincipal_name%2Cevent_date%2Cvenue%2Cevent_type%2Ccover_path&organization_id=eq.10000000-0000-4000-8000-000000000001&is_draft=eq.false&status=not.in.%28concluido%2Ccancelado%29&event_date=gte.2026-10-13&order=event_date.asc%2Cid.asc&limit=3",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1554.0176,
+          "ms": 133.10649999999987
+        },
+        {
+          "path": "/rest/v1/rpc/decpro_commercial_metrics",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1554.2222,
+          "ms": 133.33179999999993
+        },
+        {
+          "path": "/rest/v1/rpc/decpro_receivables_summary",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1691.6422,
+          "ms": 134.5241000000001
+        },
+        {
+          "path": "/rest/v1/rpc/decpro_planning_dashboard",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1878.9093999999998,
+          "ms": 120.29850000000033
+        },
+        {
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 2021.2574000000002,
+          "ms": 134.93589999999995
+        }
+      ],
+      "browserRequests": 25,
+      "jsBytes": 247246
+    }
+  ],
+  "transitions": [],
+  "throttled": {
+    "shell": 1557.6999999284744,
+    "content": 1609.5999999046326,
+    "loading": 753.1999999284744,
+    "mutations": 34,
+    "hydration": [],
+    "commit": 0,
+    "route": "/dashboard",
+    "load": 2990.2999999523163,
+    "overflow": false
+  },
+  "issues": []
+}

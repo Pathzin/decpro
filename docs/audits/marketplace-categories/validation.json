@@ -1,0 +1,28 @@
+{
+  "fullSuite": {
+    "tests": 396,
+    "passed": 396,
+    "failed": 0
+  },
+  "finalTargetedChecks": {
+    "tests": 24,
+    "failed": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 0,
+    "output": "> decpro@0.1.0 lint\r\n> eslint"
+  },
+  "build": {
+    "compiled": true,
+    "typecheck": true,
+    "exploreRoute": true,
+    "exitCode": 0,
+    "warnings": [
+      "Next/Turbopack: Google Sans Flex fallback font metrics unavailable; primary font verified in browser."
+    ]
+  },
+  "responsive": "responsive.json",
+  "remoteMigrationApplied": false,
+  "deployed": false
+}

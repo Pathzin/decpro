@@ -1,0 +1,298 @@
+{
+  "environment": "Actual React/editor and production CSS/fonts; local synthetic actions/records, no remote mutations",
+  "views": [
+    {
+      "empty": false,
+      "width": 1440,
+      "scroll": 1425,
+      "errors": [],
+      "invalid": false,
+      "media": true,
+      "photos": 7,
+      "selected": 1,
+      "style": [
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 61.4375,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        }
+      ],
+      "tipStyle": {
+        "height": 66,
+        "font": "10px"
+      }
+    },
+    {
+      "empty": false,
+      "width": 390,
+      "scroll": 390,
+      "errors": [],
+      "invalid": false,
+      "media": true,
+      "photos": 7,
+      "selected": 1,
+      "style": [
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 81.28125,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.6875,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.6875,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        }
+      ],
+      "tipStyle": {
+        "height": 84.796875,
+        "font": "11px"
+      }
+    },
+    {
+      "empty": true,
+      "width": 1440,
+      "scroll": 1425,
+      "errors": [],
+      "invalid": false,
+      "media": true,
+      "photos": 0,
+      "selected": 1,
+      "style": [
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 61.4375,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        },
+        {
+          "height": 45.75,
+          "margin": "0px",
+          "gap": "4px",
+          "font": "11px"
+        }
+      ],
+      "tipStyle": {
+        "height": 66,
+        "font": "10px"
+      }
+    },
+    {
+      "empty": true,
+      "width": 390,
+      "scroll": 390,
+      "errors": [],
+      "invalid": false,
+      "media": true,
+      "photos": 0,
+      "selected": 1,
+      "style": [
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 81.28125,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.6875,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.59375,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        },
+        {
+          "height": 64.6875,
+          "margin": "0px",
+          "gap": "5px",
+          "font": "12px"
+        }
+      ],
+      "tipStyle": {
+        "height": 84.796875,
+        "font": "11px"
+      }
+    }
+  ],
+  "interactions": [
+    "1440px: existing structured region retained through save/refresh",
+    "1440px: empty city/UF rejected, invalid UF unavailable",
+    "1440px: multiple regions, normalized duplicate rejected, save/refresh persisted",
+    "1440px: removal persisted without deleting other regions",
+    "1440px: no additional region required, base city retained",
+    "390px: existing structured region retained through save/refresh",
+    "390px: empty city/UF rejected, invalid UF unavailable",
+    "390px: multiple regions, normalized duplicate rejected, save/refresh persisted",
+    "390px: removal persisted without deleting other regions",
+    "390px: no additional region required, base city retained"
+  ],
+  "issues": []
+}

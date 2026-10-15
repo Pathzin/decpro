@@ -1,0 +1,665 @@
+{
+  "environment": "Actual local Next/Chrome, two separate cookie stores and a fresh incognito context; real Server Actions/Sharp/PostgreSQL RLS. Synthetic authentication transport; no remote Supabase verification or writes.",
+  "checks": [
+    "normal session: real profile form saves published photographer",
+    "normal session: avatar and portfolio through real upload/Sharp/Storage/RPC",
+    "incognito: Explore shows one actual published photographer",
+    "App Router category navigation retains the published card",
+    "/cliente/explorar/fotografos",
+    "/cliente/fotografos",
+    "/cliente/fotografos?city=Candido%20Mota&state=SP",
+    "search uses the same public source",
+    "/cliente/explorar?q=MissingProfessional",
+    "/cliente/filmmakers",
+    "/cliente/fotografos?city=Palmital&state=SP",
+    "service-area match after profile update",
+    "visibility OFF removes published card",
+    "visibility ON restores card",
+    "F5 retains card",
+    "new isolated incognito context retains card",
+    "client reads persisted avatar and portfolio through authorized signed images"
+  ],
+  "errors": [],
+  "calls": [
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_save_provider",
+      "args": {
+        "p_data": {
+          "owner_user_id": "",
+          "professional_name": "Mariana Silva",
+          "company_name": "Fotografia Publicada",
+          "category_id": "photographer",
+          "description": "",
+          "experience_years": "",
+          "phone": "",
+          "whatsapp": "",
+          "city": "Cândido Mota",
+          "state": "SP",
+          "opening_hours": "",
+          "starting_price": "2500",
+          "availability": "",
+          "active": true,
+          "event_types": [],
+          "areas": []
+        },
+        "p_organization": "10000000-0000-4000-8000-000000000001",
+        "p_id": null
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_contact",
+      "args": {
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_presentation",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_edit": true
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_trust",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_take_provider_upload",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_save_provider_image",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_path": "d44c7684-c27d-413c-8067-cc73183741e9/915799cd-9660-4a03-9709-3d7f164e810c.optimized.webp",
+        "p_kind": "avatar",
+        "p_caption": ""
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_contact",
+      "args": {
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_presentation",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_edit": true
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_trust",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_take_provider_upload",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_save_provider_image",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_path": "d44c7684-c27d-413c-8067-cc73183741e9/4d593349-e649-4159-89bc-82a288fb5dc1.optimized.webp",
+        "p_kind": "portfolio",
+        "p_caption": ""
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_contact",
+      "args": {
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_presentation",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_edit": true
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_trust",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_contact",
+      "args": {
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_presentation",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_edit": true
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_trust",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_preview",
+      "args": {
+        "p_category": "",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "photographer",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "photographer",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "photographer",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "photographer",
+        "p_city": "Candido Mota",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_preview",
+      "args": {
+        "p_category": "",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "Fotografia",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_preview",
+      "args": {
+        "p_category": "",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "MissingProfessional",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "filmmaker",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "photographer",
+        "p_city": "Palmital",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_save_provider",
+      "args": {
+        "p_data": {
+          "owner_user_id": "",
+          "professional_name": "Mariana Silva",
+          "company_name": "Fotografia Publicada",
+          "category_id": "photographer",
+          "description": "",
+          "experience_years": "",
+          "phone": "",
+          "whatsapp": "",
+          "city": "Cândido Mota",
+          "state": "SP",
+          "opening_hours": "",
+          "starting_price": "2500",
+          "availability": "",
+          "active": true,
+          "event_types": [],
+          "areas": [
+            {
+              "city": "Palmital",
+              "state": "SP"
+            }
+          ]
+        },
+        "p_organization": "10000000-0000-4000-8000-000000000001",
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_contact",
+      "args": {
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_presentation",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_edit": true
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_trust",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "photographer",
+        "p_city": "Palmital",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_save_provider",
+      "args": {
+        "p_data": {
+          "owner_user_id": "",
+          "professional_name": "Mariana Silva",
+          "company_name": "Fotografia Publicada",
+          "category_id": "photographer",
+          "description": "",
+          "experience_years": "",
+          "phone": "",
+          "whatsapp": "",
+          "city": "Cândido Mota",
+          "state": "SP",
+          "opening_hours": "",
+          "starting_price": "2500",
+          "availability": "",
+          "active": false,
+          "event_types": [],
+          "areas": [
+            {
+              "city": "Palmital",
+              "state": "SP"
+            }
+          ]
+        },
+        "p_organization": "10000000-0000-4000-8000-000000000001",
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_contact",
+      "args": {
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_presentation",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_edit": true
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_trust",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "photographer",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_save_provider",
+      "args": {
+        "p_data": {
+          "owner_user_id": "",
+          "professional_name": "Mariana Silva",
+          "company_name": "Fotografia Publicada",
+          "category_id": "photographer",
+          "description": "",
+          "experience_years": "",
+          "phone": "",
+          "whatsapp": "",
+          "city": "Cândido Mota",
+          "state": "SP",
+          "opening_hours": "",
+          "starting_price": "2500",
+          "availability": "",
+          "active": true,
+          "event_types": [],
+          "areas": [
+            {
+              "city": "Palmital",
+              "state": "SP"
+            }
+          ]
+        },
+        "p_organization": "10000000-0000-4000-8000-000000000001",
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_contact",
+      "args": {
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_presentation",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_edit": true
+      }
+    },
+    {
+      "actor": "20000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_trust",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "photographer",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "photographer",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_discover_catalog_providers",
+      "args": {
+        "p_category": "photographer",
+        "p_city": "Cândido Mota",
+        "p_state": "SP",
+        "p_search": "",
+        "p_budget": false,
+        "p_min": null,
+        "p_max": null,
+        "p_event_type": "",
+        "p_date": null,
+        "p_only_available": false,
+        "p_sort": "recommended",
+        "p_page": 1,
+        "p_favorites": false,
+        "p_rating": null,
+        "p_verified": false
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_contact",
+      "args": {
+        "p_id": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_trust",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_date": "2035-11-15T00:00:00.000Z"
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_reviews_page",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_page": 1
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_provider_presentation",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9"
+      }
+    },
+    {
+      "actor": "30000000-0000-4000-8000-000000000001",
+      "rpc": "decpro_partnerships_page",
+      "args": {
+        "p_provider": "d44c7684-c27d-413c-8067-cc73183741e9",
+        "p_bucket": "accepted",
+        "p_page": 1
+      }
+    }
+  ]
+}

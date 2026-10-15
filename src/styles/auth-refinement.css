@@ -1,0 +1,16 @@
+.auth-shell.editorial-auth { display: grid; grid-template-columns: 44% 56%; padding: 0; align-items: stretch; }
+.auth-story { background: linear-gradient(to bottom,rgba(248,246,242,.6),rgba(248,246,242,.2) 55%,rgba(24,20,15,.4)),url('/images/login-wedding.webp') center/cover; padding: 40px clamp(28px,5vw,72px); display: flex; flex-direction: column; gap: 48px; min-height: 100dvh; }
+.auth-story > div { margin-block: auto; max-width: 345px; }
+.auth-story h2 { font-size: clamp(30px,3vw,44px); margin-block: 22px; }
+.auth-story p:last-child { line-height: 1.85; font-size: 14px; }
+.auth-story > span { color: #fff; font-size: 9px; letter-spacing: .18em; }
+.auth-status-content { padding: 40px clamp(28px,5vw,72px); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.auth-card { max-width: 540px; padding: 38px; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
+.auth-card h1 { font-size: 32px; line-height: 1.25; font-weight: 400; margin-block: 18px; }
+.auth-description { font-size: 13px; line-height: 1.9; }
+.auth-form input { min-height: 49px; font-size: 14px; }
+.auth-form label { font-size: 12px; }
+.auth-footer { font-size: 14px; }
+.admin-auth .auth-story { display: none; }
+.auth-shell.admin-auth { display: flex; background: var(--background); }
+.admin-auth .auth-status-content { width: 100%; min-height: 100dvh; }

@@ -1,0 +1,4964 @@
+{
+  "phase": "final",
+  "mode": "production",
+  "environment": "Actual Next.js/App Router/local build, Chrome 390px; Supabase transport replaced by synthetic DTOs with 120ms delay per server request. Auth/RLS remote latency and production capacity are not measured.",
+  "measurements": [
+    {
+      "route": "/entrar",
+      "path": "/entrar",
+      "title": "Organização para eventos extraordinários.",
+      "text": "Organização para eventos extraordinários.\nAinda não tem uma conta?\nCriar conta gratuita\nBem-vinda!\n\nFaça seu login para acessar sua conta.\n\nE-mail\nSenha\nLembrar",
+      "cls": 0,
+      "longTasks": 1,
+      "shell": 2181.2999999523163,
+      "content": 1711,
+      "loading": null,
+      "mutations": 18,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 74.89999997615814
+        },
+        {
+          "bytes": 12936,
+          "ms": 78.80000007152557
+        },
+        {
+          "bytes": 50912,
+          "ms": 79.10000002384186
+        },
+        {
+          "bytes": 24748,
+          "ms": 125.79999995231628
+        },
+        {
+          "bytes": 38832,
+          "ms": 15.899999976158142
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 1676.1000000238419,
+          "shellEnd": 2051.100000023842,
+          "load": 2074.2999999523163
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 103.60000002384186
+        },
+        {
+          "bytes": 8461,
+          "ms": 117.19999992847443
+        },
+        {
+          "bytes": 34719,
+          "ms": 134.10000002384186
+        },
+        {
+          "bytes": 71576,
+          "ms": 158.10000002384186
+        },
+        {
+          "bytes": 8504,
+          "ms": 132.29999995231628
+        },
+        {
+          "bytes": 4319,
+          "ms": 125.5
+        },
+        {
+          "bytes": 4139,
+          "ms": 152.79999995231628
+        },
+        {
+          "bytes": 6215,
+          "ms": 162.09999990463257
+        },
+        {
+          "bytes": 1255,
+          "ms": 164
+        },
+        {
+          "bytes": 67726,
+          "ms": 197.89999997615814
+        },
+        {
+          "bytes": 9623,
+          "ms": 172.79999995231628
+        }
+      ],
+      "overflow": false,
+      "totalMs": 2444.6162999999997,
+      "supabaseCalls": 0,
+      "supabaseCallsIncludingPrefetch": 0,
+      "calls": [],
+      "browserRequests": 26,
+      "jsBytes": 220151
+    },
+    {
+      "route": "/cadastro",
+      "path": "/cadastro",
+      "title": "Como você pretende usar o DecPro?",
+      "text": "Grandes eventos nascem de grandes parcerias.\n\nGESTÃO COM DELICADEZA\n\nComo você pretende usar o DecPro?\n\nEscolha a experiência que combina com seu momento.\n\nTipo",
+      "cls": 0,
+      "longTasks": 1,
+      "shell": 94,
+      "content": 94,
+      "loading": null,
+      "mutations": 16,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 82.5
+        },
+        {
+          "bytes": 12936,
+          "ms": 84
+        },
+        {
+          "bytes": 50912,
+          "ms": 89.79999995231628
+        },
+        {
+          "bytes": 24748,
+          "ms": 25.899999976158142
+        },
+        {
+          "bytes": 38832,
+          "ms": 12.600000023841858
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 68.79999995231628,
+          "shellEnd": 258.7999999523163,
+          "load": 362.60000002384186
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 104.79999995231628
+        },
+        {
+          "bytes": 8461,
+          "ms": 105.19999992847443
+        },
+        {
+          "bytes": 34719,
+          "ms": 110.80000007152557
+        },
+        {
+          "bytes": 71576,
+          "ms": 121.10000002384186
+        },
+        {
+          "bytes": 8504,
+          "ms": 109.5
+        },
+        {
+          "bytes": 4319,
+          "ms": 113.89999997615814
+        },
+        {
+          "bytes": 4139,
+          "ms": 118
+        },
+        {
+          "bytes": 6215,
+          "ms": 118.30000007152557
+        },
+        {
+          "bytes": 9001,
+          "ms": 123.70000004768372
+        }
+      ],
+      "overflow": false,
+      "totalMs": 700.1203000000005,
+      "supabaseCalls": 0,
+      "supabaseCallsIncludingPrefetch": 0,
+      "calls": [],
+      "browserRequests": 31,
+      "jsBytes": 150548
+    },
+    {
+      "route": "/dashboard",
+      "path": "/dashboard",
+      "title": "Bom dia, João-Pedro.",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\nResumo\nDecPro Assist\nConversas\nNotificações\n\nSEU ESPAÇO DE TRABALHO\n\nBom dia, João-Pedro.\n\nUm olhar tranquilo para os seus próxi",
+      "cls": 0.08414926113087515,
+      "longTasks": 1,
+      "shell": 912.2000000476837,
+      "content": 1224.2000000476837,
+      "loading": 304.10000002384186,
+      "mutations": 32,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 31
+        },
+        {
+          "bytes": 12936,
+          "ms": 35.10000002384186
+        },
+        {
+          "bytes": 50912,
+          "ms": 38.39999997615814
+        },
+        {
+          "bytes": 24748,
+          "ms": 38.199999928474426
+        },
+        {
+          "bytes": 38832,
+          "ms": 24.299999952316284
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 285.39999997615814,
+          "shellEnd": 1056.3000000715256,
+          "load": 1056.7000000476837
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 54.89999997615814
+        },
+        {
+          "bytes": 8461,
+          "ms": 60.199999928474426
+        },
+        {
+          "bytes": 34719,
+          "ms": 67.60000002384186
+        },
+        {
+          "bytes": 71576,
+          "ms": 76.39999997615814
+        },
+        {
+          "bytes": 8504,
+          "ms": 65.29999995231628
+        },
+        {
+          "bytes": 4319,
+          "ms": 65.5
+        },
+        {
+          "bytes": 4139,
+          "ms": 72.5
+        },
+        {
+          "bytes": 6215,
+          "ms": 75.30000007152557
+        },
+        {
+          "bytes": 4154,
+          "ms": 80.39999997615814
+        },
+        {
+          "bytes": 67726,
+          "ms": 89.29999995231628
+        },
+        {
+          "bytes": 9269,
+          "ms": 80.89999997615814
+        },
+        {
+          "bytes": 1974,
+          "ms": 6.799999952316284
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1488.0041999999994,
+      "supabaseCalls": 13,
+      "supabaseCallsIncludingPrefetch": 17,
+      "calls": [
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 71.61249999999927,
+          "ms": 123.07700000000114
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 289.51950000000033,
+          "ms": 124.53589999999895
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 431.2412000000004,
+          "ms": 123.53490000000056
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 564.4099000000006,
+          "ms": 132.24179999999978
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 565.0485000000008,
+          "ms": 132.52989999999954
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 703.8945000000003,
+          "ms": 135.3641000000007
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/events",
+          "query": "?select=id&organization_id=eq.10000000-0000-4000-8000-000000000001&is_draft=eq.false&status=not.in.%28concluido%2Ccancelado%29",
+          "method": "HEAD",
+          "accept": null,
+          "shape": "array",
+          "at": 896.9709000000003,
+          "ms": 131.5134999999991
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/transactions",
+          "query": "?select=id&organization_id=eq.10000000-0000-4000-8000-000000000001&status=in.%28pendente%2Catrasado%29",
+          "method": "HEAD",
+          "accept": null,
+          "shape": "array",
+          "at": 897.461800000001,
+          "ms": 131.8737000000001
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/supplier_requests",
+          "query": "?select=id&organization_id=eq.10000000-0000-4000-8000-000000000001&status=eq.pendente",
+          "method": "HEAD",
+          "accept": null,
+          "shape": "array",
+          "at": 897.9048999999995,
+          "ms": 131.89860000000044
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/events",
+          "query": "?select=id%2Cname%2Cprincipal_name%2Cevent_date%2Cvenue%2Cevent_type%2Ccover_path&organization_id=eq.10000000-0000-4000-8000-000000000001&is_draft=eq.false&status=not.in.%28concluido%2Ccancelado%29&event_date=gte.2026-10-14&order=event_date.asc%2Cid.asc&limit=3",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 898.4560000000001,
+          "ms": 131.85319999999956
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_commercial_metrics",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 898.7541999999994,
+          "ms": 132.5676000000003
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_receivables_summary",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 899.062100000001,
+          "ms": 132.5722999999998
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_planning_dashboard",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 899.349400000001,
+          "ms": 132.65569999999934
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1092.190200000001,
+          "ms": 123.89579999999842
+        },
+        {
+          "route": "/eventos/novo?_rsc=j79Vj4yH5aoiafxS",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1308.0967,
+          "ms": 127.14969999999994
+        },
+        {
+          "route": "/comercial?_rsc=j79Vj4yH5aoiafxS",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1308.4356000000007,
+          "ms": 127.37259999999878
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001?_rsc=j79Vj4yH5aoiafxS",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1308.7217,
+          "ms": 127.35039999999935
+        }
+      ],
+      "browserRequests": 31,
+      "jsBytes": 224670
+    },
+    {
+      "route": "/eventos",
+      "path": "/eventos",
+      "title": "Eventos",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\n\nSEU ESPAÇO DE TRABALHO\n\nEventos\n\nCada detalhe começa com um bom planejamento.\n\n+ Novo Evento\nPesquisar\nStatus\nTodos\nPlanejament",
+      "cls": 0,
+      "longTasks": 1,
+      "shell": 725.3999999761581,
+      "content": 1028.1999999284744,
+      "loading": 190.5,
+      "mutations": 38,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 26.299999952316284
+        },
+        {
+          "bytes": 12936,
+          "ms": 24.700000047683716
+        },
+        {
+          "bytes": 50912,
+          "ms": 27.399999976158142
+        },
+        {
+          "bytes": 24748,
+          "ms": 6.100000023841858
+        },
+        {
+          "bytes": 38832,
+          "ms": 6.600000023841858
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 172.79999995231628,
+          "shellEnd": 1012.3999999761581,
+          "load": 1014.8999999761581
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 26.800000071525574
+        },
+        {
+          "bytes": 8461,
+          "ms": 35.60000002384186
+        },
+        {
+          "bytes": 34719,
+          "ms": 44.39999997615814
+        },
+        {
+          "bytes": 71576,
+          "ms": 51.90000009536743
+        },
+        {
+          "bytes": 8504,
+          "ms": 39.300000071525574
+        },
+        {
+          "bytes": 4319,
+          "ms": 39
+        },
+        {
+          "bytes": 4139,
+          "ms": 46.199999928474426
+        },
+        {
+          "bytes": 6215,
+          "ms": 48.10000002384186
+        },
+        {
+          "bytes": 4154,
+          "ms": 48.59999990463257
+        },
+        {
+          "bytes": 67726,
+          "ms": 62.10000002384186
+        },
+        {
+          "bytes": 9269,
+          "ms": 56
+        },
+        {
+          "bytes": 5251,
+          "ms": 5.599999904632568
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1295.817000000001,
+      "supabaseCalls": 9,
+      "supabaseCallsIncludingPrefetch": 11,
+      "calls": [
+        {
+          "route": "/eventos",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 38.619300000000294,
+          "ms": 122.28930000000037
+        },
+        {
+          "route": "/entrar?_rsc=aucUwMFavmr4YYr2",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 131.6280000000006,
+          "ms": 120.09490000000005
+        },
+        {
+          "route": "/eventos",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 178.50660000000062,
+          "ms": 125.27829999999994
+        },
+        {
+          "route": "/eventos",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 320.4202000000005,
+          "ms": 124.44930000000022
+        },
+        {
+          "route": "/eventos",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 448.15450000000055,
+          "ms": 120.8044000000009
+        },
+        {
+          "route": "/eventos",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 448.3591000000015,
+          "ms": 120.9971999999998
+        },
+        {
+          "route": "/eventos",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 586.0581000000002,
+          "ms": 123.69980000000032
+        },
+        {
+          "route": "/eventos",
+          "prefetch": false,
+          "path": "/rest/v1/events",
+          "query": "?select=id%2Corganization_id%2Ccreated_at%2Cupdated_at%2Cclient_id%2Cname%2Cprincipal_name%2Cevent_type%2Cevent_date%2Cevent_time%2Cvenue%2Caddress%2Cguest_count%2Cexpected_budget%2Ctheme%2Cstatus%2Ccover_path%2Cnotes%2Cis_draft%2Ccity%2Cstate%2Cclient_source%2Ccommercial_stage&organization_id=eq.10000000-0000-4000-8000-000000000001&order=created_at.desc%2Cid.asc&offset=0&limit=24",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 729.7764000000006,
+          "ms": 123.29000000000087
+        },
+        {
+          "route": "/eventos",
+          "prefetch": false,
+          "path": "/rest/v1/clients",
+          "query": "?select=id%2Corganization_id%2Cfull_name&organization_id=eq.10000000-0000-4000-8000-000000000001&order=full_name.asc&limit=30",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 869.0012999999999,
+          "ms": 125.10910000000149
+        },
+        {
+          "route": "/eventos",
+          "prefetch": false,
+          "path": "/rest/v1/clients",
+          "query": "?select=id%2Corganization_id%2Cfull_name&organization_id=eq.10000000-0000-4000-8000-000000000001&id=in.%2830000000-0000-4000-8000-000000000001%29&order=full_name.asc&limit=30",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 869.3847000000005,
+          "ms": 125.47960000000057
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1057.8084,
+          "ms": 124.9309000000012
+        }
+      ],
+      "browserRequests": 28,
+      "jsBytes": 227947
+    },
+    {
+      "route": "/eventos/novo",
+      "path": "/eventos/novo",
+      "title": "Novo evento",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\n\nSEU ESPAÇO DE TRABALHO\n\nNovo evento\n\nUm passo de cada vez, do primeiro contato aos detalhes da celebração.\n\n← Todos os eventos\n",
+      "cls": 0,
+      "longTasks": 1,
+      "shell": 706.5,
+      "content": 1006.8999999761581,
+      "loading": 170.89999997615814,
+      "mutations": 34,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 17.899999976158142
+        },
+        {
+          "bytes": 12936,
+          "ms": 25.699999928474426
+        },
+        {
+          "bytes": 50912,
+          "ms": 29.399999976158142
+        },
+        {
+          "bytes": 24748,
+          "ms": 14
+        },
+        {
+          "bytes": 38832,
+          "ms": 7.5
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 155.79999995231628,
+          "shellEnd": 845.1000000238419,
+          "load": 846.7999999523163
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 29.700000047683716
+        },
+        {
+          "bytes": 8461,
+          "ms": 32.699999928474426
+        },
+        {
+          "bytes": 34719,
+          "ms": 37.5
+        },
+        {
+          "bytes": 71576,
+          "ms": 48.59999990463257
+        },
+        {
+          "bytes": 8504,
+          "ms": 40.60000002384186
+        },
+        {
+          "bytes": 4319,
+          "ms": 40.10000002384186
+        },
+        {
+          "bytes": 4139,
+          "ms": 44.300000071525574
+        },
+        {
+          "bytes": 6215,
+          "ms": 44.700000047683716
+        },
+        {
+          "bytes": 4154,
+          "ms": 46.200000047683716
+        },
+        {
+          "bytes": 9269,
+          "ms": 50
+        },
+        {
+          "bytes": 67726,
+          "ms": 57.699999928474426
+        },
+        {
+          "bytes": 8507,
+          "ms": 4.800000071525574
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1293.297199999999,
+      "supabaseCalls": 8,
+      "supabaseCallsIncludingPrefetch": 11,
+      "calls": [
+        {
+          "route": "/eventos/novo",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 20.080299999999625,
+          "ms": 126.73849999999948
+        },
+        {
+          "route": "/eventos/novo",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 158.36299999999937,
+          "ms": 121.60959999999977
+        },
+        {
+          "route": "/eventos/novo",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 288.266599999999,
+          "ms": 126.48270000000048
+        },
+        {
+          "route": "/eventos/novo",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 431.2597999999998,
+          "ms": 124.64949999999953
+        },
+        {
+          "route": "/eventos/novo",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 431.4481999999989,
+          "ms": 124.77349999999933
+        },
+        {
+          "route": "/eventos/novo",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 572.3811999999998,
+          "ms": 124.37539999999899
+        },
+        {
+          "route": "/eventos/novo",
+          "prefetch": false,
+          "path": "/rest/v1/provider_categories",
+          "query": "?select=id%2Cname%2Cdisplay_name%2Cslug%2Cseo_slug%2Caliases%2Cicon%2Csort_order%2Cactive%2Cis_featured%2Cdescription&order=sort_order.asc%2Cid.asc&active=eq.true&offset=0&limit=200",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 704.4271999999983,
+          "ms": 133.34670000000006
+        },
+        {
+          "route": "/eventos/novo",
+          "prefetch": false,
+          "path": "/rest/v1/event_intake_options",
+          "query": "?select=kind%2Cid%2Clabel&order=position.asc",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 704.6172999999999,
+          "ms": 133.45699999999852
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 870.2810999999983,
+          "ms": 124.61000000000058
+        },
+        {
+          "route": "/eventos?_rsc=enYHy5xjqQYfT9Ex",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1057.128499999999,
+          "ms": 124.5630000000001
+        },
+        {
+          "route": "/eventos?_rsc=7Fc9tz9Fgkpp4etn",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1198.2266,
+          "ms": null
+        }
+      ],
+      "browserRequests": 28,
+      "jsBytes": 231203
+    },
+    {
+      "route": "/eventos/40000000-0000-4000-8000-000000000001",
+      "path": "/eventos/40000000-0000-4000-8000-000000000001",
+      "title": "Casamento de Ana e João",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\n\nSEU ESPAÇO DE TRABALHO\n\nCasamento de Ana e João\n\n15/11/2035 · Jardim das Histórias\n\n← Todos os eventosVer contratos do evento →",
+      "cls": 0,
+      "longTasks": 1,
+      "shell": 720.5,
+      "content": 1323.3999999761581,
+      "loading": 171.69999992847443,
+      "mutations": 41,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 17.300000071525574
+        },
+        {
+          "bytes": 12936,
+          "ms": 19.299999952316284
+        },
+        {
+          "bytes": 50912,
+          "ms": 23.399999976158142
+        },
+        {
+          "bytes": 24748,
+          "ms": 15.899999976158142
+        },
+        {
+          "bytes": 38832,
+          "ms": 15.700000047683716
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 158.10000002384186,
+          "shellEnd": 1101.2999999523163,
+          "load": 1118
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 25.200000047683716
+        },
+        {
+          "bytes": 8461,
+          "ms": 25.800000071525574
+        },
+        {
+          "bytes": 34719,
+          "ms": 30.300000071525574
+        },
+        {
+          "bytes": 71576,
+          "ms": 37.89999997615814
+        },
+        {
+          "bytes": 8504,
+          "ms": 31.5
+        },
+        {
+          "bytes": 4319,
+          "ms": 32.39999997615814
+        },
+        {
+          "bytes": 4139,
+          "ms": 33.59999990463257
+        },
+        {
+          "bytes": 6215,
+          "ms": 35.59999990463257
+        },
+        {
+          "bytes": 4154,
+          "ms": 37.200000047683716
+        },
+        {
+          "bytes": 67726,
+          "ms": 44.5
+        },
+        {
+          "bytes": 9269,
+          "ms": 40.299999952316284
+        },
+        {
+          "bytes": 5251,
+          "ms": 3.399999976158142
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1409.5864000000001,
+      "supabaseCalls": 12,
+      "supabaseCallsIncludingPrefetch": 21,
+      "calls": [
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 19.927300000001196,
+          "ms": 127.6315999999988
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 160.485200000001,
+          "ms": 128.96049999999923
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 305.9330000000009,
+          "ms": 126.52859999999964
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 448.9916000000012,
+          "ms": 124.5114999999987
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 449.20600000000013,
+          "ms": 124.65639999999985
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 589.8814000000002,
+          "ms": 125.65810000000056
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/events",
+          "query": "?select=id%2Corganization_id%2Ccreated_at%2Cupdated_at%2Cclient_id%2Cname%2Cprincipal_name%2Cevent_type%2Cevent_date%2Cevent_time%2Cvenue%2Caddress%2Cguest_count%2Cexpected_budget%2Ctheme%2Cstatus%2Ccover_path%2Cnotes%2Cis_draft%2Ccity%2Cstate%2Cclient_source%2Ccommercial_stage&organization_id=eq.10000000-0000-4000-8000-000000000001&id=eq.40000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 718.9506000000001,
+          "ms": 120.60950000000048
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/clients",
+          "query": "?select=id%2Corganization_id%2Cfull_name&organization_id=eq.10000000-0000-4000-8000-000000000001&order=full_name.asc&limit=30",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 844.7538000000004,
+          "ms": 121.77080000000024
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/clients",
+          "query": "?select=id%2Corganization_id%2Cfull_name&organization_id=eq.10000000-0000-4000-8000-000000000001&id=in.%2830000000-0000-4000-8000-000000000001%29&order=full_name.asc&limit=30",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 844.9463000000014,
+          "ms": 121.86199999999917
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_planning_summary",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 845.2547000000013,
+          "ms": 121.71140000000014
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/commercial_leads",
+          "query": "?select=id&organization_id=eq.10000000-0000-4000-8000-000000000001&event_id=eq.40000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 845.6213000000007,
+          "ms": 121.52610000000095
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_event_intake_summary",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 974.1481999999996,
+          "ms": 120.6275999999998
+        },
+        {
+          "route": "/eventos?_rsc=MSRHO6zM1hxT0S1f",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1100.1391000000003,
+          "ms": 134.26290000000154
+        },
+        {
+          "route": "/contratos?event_id=40000000-0000-4000-8000-000000000001&_rsc=MSRHO6zM1hxT0S1f",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1100.384399999999,
+          "ms": 134.26490000000194
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao?_rsc=MSRHO6zM1hxT0S1f",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1100.5390000000007,
+          "ms": 134.23559999999998
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/site?_rsc=MSRHO6zM1hxT0S1f",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1102.8942000000025,
+          "ms": 132.0037999999986
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1155.1055000000015,
+          "ms": 119.92859999999928
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento?_rsc=MSRHO6zM1hxT0S1f",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1275.4674000000014,
+          "ms": 132.0031999999992
+        },
+        {
+          "route": "/eventos?_rsc=PC0kCPK4t6l7Lyvx",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1279.9750999999997,
+          "ms": 127.73979999999938
+        },
+        {
+          "route": "/contratos?event_id=40000000-0000-4000-8000-000000000001&_rsc=PC0kCPK4t6l7Lyvx",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1280.1425999999992,
+          "ms": 127.69850000000224
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao?_rsc=PC0kCPK4t6l7Lyvx",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1281.5607000000018,
+          "ms": 126.40369999999893
+        }
+      ],
+      "browserRequests": 35,
+      "jsBytes": 227947
+    },
+    {
+      "route": "/clientes",
+      "path": "/clientes",
+      "title": "Clientes",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\nLeads e pipeline\nPipeline\nClientes\nPropostas\nFollow-ups\nContratos\nOrçamentos\n\nSEU ESPAÇO DE TRABALHO\n\nClientes\n\nPessoas e histór",
+      "cls": 0.13459322701862386,
+      "longTasks": 1,
+      "shell": 718,
+      "content": 1024,
+      "loading": 171.89999997615814,
+      "mutations": 39,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 18.09999990463257
+        },
+        {
+          "bytes": 12936,
+          "ms": 18.800000071525574
+        },
+        {
+          "bytes": 50912,
+          "ms": 20
+        },
+        {
+          "bytes": 24748,
+          "ms": 5.100000023841858
+        },
+        {
+          "bytes": 38832,
+          "ms": 4.399999976158142
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 158.70000004768372,
+          "shellEnd": 844,
+          "load": 845.2999999523163
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 19.5
+        },
+        {
+          "bytes": 8461,
+          "ms": 25.399999976158142
+        },
+        {
+          "bytes": 34719,
+          "ms": 33.200000047683716
+        },
+        {
+          "bytes": 4319,
+          "ms": 29.100000023841858
+        },
+        {
+          "bytes": 8504,
+          "ms": 30.700000047683716
+        },
+        {
+          "bytes": 71576,
+          "ms": 42
+        },
+        {
+          "bytes": 4139,
+          "ms": 33.5
+        },
+        {
+          "bytes": 6215,
+          "ms": 37
+        },
+        {
+          "bytes": 4154,
+          "ms": 42.10000002384186
+        },
+        {
+          "bytes": 9269,
+          "ms": 44.5
+        },
+        {
+          "bytes": 67726,
+          "ms": 48.699999928474426
+        },
+        {
+          "bytes": 5251,
+          "ms": 3.299999952316284
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1309.9236999999994,
+      "supabaseCalls": 7,
+      "supabaseCallsIncludingPrefetch": 8,
+      "calls": [
+        {
+          "route": "/clientes",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 22.990300000001298,
+          "ms": 124.48270000000048
+        },
+        {
+          "route": "/clientes",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 161.4929000000011,
+          "ms": 125.20130000000063
+        },
+        {
+          "route": "/clientes",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 303.15759999999864,
+          "ms": 125.47360000000117
+        },
+        {
+          "route": "/clientes",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 444.1284000000014,
+          "ms": 126.49959999999919
+        },
+        {
+          "route": "/clientes",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 444.3064000000013,
+          "ms": 126.72889999999825
+        },
+        {
+          "route": "/clientes",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 587.2085000000006,
+          "ms": 125.28529999999955
+        },
+        {
+          "route": "/clientes",
+          "prefetch": false,
+          "path": "/rest/v1/clients",
+          "query": "?select=id%2Corganization_id%2Ccreated_at%2Cupdated_at%2Cfull_name%2Cphone%2Cwhatsapp%2Ccity%2Cstate%2Caddress%2Cemail%2Cdocument_number%2Cnotes%2Cis_draft%2Clinked_user_id&organization_id=eq.10000000-0000-4000-8000-000000000001&order=created_at.desc%2Cid.asc&offset=0&limit=24",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 718.8594000000012,
+          "ms": 119.66109999999753
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 869.964100000001,
+          "ms": 125.50339999999778
+        }
+      ],
+      "browserRequests": 25,
+      "jsBytes": 227947
+    },
+    {
+      "route": "/comercial",
+      "path": "/comercial",
+      "title": "Comercial",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\nLeads e pipeline\nPipeline\nClientes\nPropostas\nFollow-ups\nContratos\nOrçamentos\n\nSEU ESPAÇO DE TRABALHO\n\nComercial\n\nDo primeiro con",
+      "cls": 0.13459322701862386,
+      "longTasks": 1,
+      "shell": 705.3999999761581,
+      "content": 1009.6999999284744,
+      "loading": 177.60000002384186,
+      "mutations": 29,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 21.5
+        },
+        {
+          "bytes": 12936,
+          "ms": 22.5
+        },
+        {
+          "bytes": 50912,
+          "ms": 24.699999928474426
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 159.89999997615814,
+          "shellEnd": 830.3999999761581,
+          "load": 831.2999999523163
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 27.899999976158142
+        },
+        {
+          "bytes": 8461,
+          "ms": 33.699999928474426
+        },
+        {
+          "bytes": 34719,
+          "ms": 38.199999928474426
+        },
+        {
+          "bytes": 71576,
+          "ms": 42.300000071525574
+        },
+        {
+          "bytes": 4319,
+          "ms": 41
+        },
+        {
+          "bytes": 8504,
+          "ms": 43.89999997615814
+        },
+        {
+          "bytes": 4139,
+          "ms": 45.700000047683716
+        },
+        {
+          "bytes": 6215,
+          "ms": 49.199999928474426
+        },
+        {
+          "bytes": 4154,
+          "ms": 52.59999990463257
+        },
+        {
+          "bytes": 67726,
+          "ms": 58.89999997615814
+        },
+        {
+          "bytes": 9269,
+          "ms": 58.60000002384186
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1300.8682000000008,
+      "supabaseCalls": 7,
+      "supabaseCallsIncludingPrefetch": 16,
+      "calls": [
+        {
+          "route": "/comercial",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 25.148799999999028,
+          "ms": 126.43869999999879
+        },
+        {
+          "route": "/comercial",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 162.83139999999912,
+          "ms": 124.67020000000048
+        },
+        {
+          "route": "/comercial",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 289.73479999999836,
+          "ms": 129.86349999999948
+        },
+        {
+          "route": "/comercial",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 434.97669999999925,
+          "ms": 125.49759999999878
+        },
+        {
+          "route": "/comercial",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 435.16219999999885,
+          "ms": 125.56810000000041
+        },
+        {
+          "route": "/comercial",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 576.1594000000005,
+          "ms": 125.35589999999866
+        },
+        {
+          "route": "/comercial",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_commercial_metrics",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 705.1028000000006,
+          "ms": 121.32259999999951
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 846.6296999999977,
+          "ms": 121.96070000000327
+        },
+        {
+          "route": "/comercial/leads?_rsc=tgvKRnmJC4BeT380",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1081.9894999999997,
+          "ms": 122.44959999999992
+        },
+        {
+          "route": "/comercial/pipeline?_rsc=tgvKRnmJC4BeT380",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1082.1697999999997,
+          "ms": 122.53159999999843
+        },
+        {
+          "route": "/comercial/propostas?_rsc=tgvKRnmJC4BeT380",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1084.6048999999985,
+          "ms": 120.22100000000137
+        },
+        {
+          "route": "/comercial/followups?_rsc=tgvKRnmJC4BeT380",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1084.7746999999981,
+          "ms": 120.17079999999987
+        },
+        {
+          "route": "/comercial/leads/novo?_rsc=tgvKRnmJC4BeT380",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1283.8171000000002,
+          "ms": null
+        },
+        {
+          "route": "/comercial?_rsc=2kBYUizOcVMwrjaZ",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1288.8394000000008,
+          "ms": null
+        },
+        {
+          "route": "/comercial/leads?_rsc=2kBYUizOcVMwrjaZ",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1289.0027999999984,
+          "ms": null
+        },
+        {
+          "route": "/comercial/pipeline?_rsc=2kBYUizOcVMwrjaZ",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1295.5181999999986,
+          "ms": null
+        }
+      ],
+      "browserRequests": 31,
+      "jsBytes": 222696
+    },
+    {
+      "route": "/perfil-publico",
+      "path": "/perfil-publico",
+      "title": "Perfil público",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\n\nSEU ESPAÇO DE TRABALHO\n\nPerfil público\n\nSua apresentação no marketplace, sob seu controle.\n\nEstas são as informações que client",
+      "cls": 0,
+      "longTasks": 0,
+      "shell": 734.8000000715256,
+      "content": 1345.7000000476837,
+      "loading": 184,
+      "mutations": 54,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 30
+        },
+        {
+          "bytes": 12936,
+          "ms": 30.799999952316284
+        },
+        {
+          "bytes": 50912,
+          "ms": 31.899999976158142
+        },
+        {
+          "bytes": 24748,
+          "ms": 406.3000000715256
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 170.60000002384186,
+          "shellEnd": 1294.4000000953674,
+          "load": 1296.6000000238419
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 47.40000009536743
+        },
+        {
+          "bytes": 8461,
+          "ms": 55.200000047683716
+        },
+        {
+          "bytes": 34719,
+          "ms": 64.70000004768372
+        },
+        {
+          "bytes": 8504,
+          "ms": 64
+        },
+        {
+          "bytes": 71576,
+          "ms": 90.39999997615814
+        },
+        {
+          "bytes": 4319,
+          "ms": 63.5
+        },
+        {
+          "bytes": 4139,
+          "ms": 90
+        },
+        {
+          "bytes": 6215,
+          "ms": 97.39999997615814
+        },
+        {
+          "bytes": 4154,
+          "ms": 97.70000004768372
+        },
+        {
+          "bytes": 9269,
+          "ms": 109
+        },
+        {
+          "bytes": 67726,
+          "ms": 113.5
+        },
+        {
+          "bytes": 6106,
+          "ms": 8.400000095367432
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1855.795000000002,
+      "supabaseCalls": 17,
+      "supabaseCallsIncludingPrefetch": 21,
+      "calls": [
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 12.172200000000885,
+          "ms": 124.14809999999852
+        },
+        {
+          "route": "/comercial/propostas?_rsc=2kBYUizOcVMwrjaZ",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 100.05810000000201,
+          "ms": 120.29769999999917
+        },
+        {
+          "route": "/comercial/followups?_rsc=2kBYUizOcVMwrjaZ",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 100.23419999999896,
+          "ms": 120.32630000000063
+        },
+        {
+          "route": "/comercial/leads/novo?_rsc=2kBYUizOcVMwrjaZ",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 105.5560000000005,
+          "ms": 124.15299999999843
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 173.1323999999986,
+          "ms": 121.15280000000348
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 310.9210000000021,
+          "ms": 124.41449999999895
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 450.8284999999996,
+          "ms": 126.46299999999974
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 451.0046000000002,
+          "ms": 126.54500000000189
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 593.784599999999,
+          "ms": 124.57440000000133
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_profiles",
+          "query": "?select=id%2Corganization_id%2Cprofessional_name%2Ccompany_name%2Ccategory_id%2Cdescription%2Ccity%2Cstate%2Cstarting_price%2Cavailability%2Cavatar_path%2Ccover_path%2Cexperience_years%2Copening_hours%2Cevent_types%2Cactive&organization_id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 735.9998000000014,
+          "ms": 124.5601999999999
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_provider_contact",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 876.7953999999991,
+          "ms": 125.59389999999985
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_categories",
+          "query": "?select=id%2Cname%2Cdisplay_name%2Cslug%2Cseo_slug%2Caliases%2Cicon%2Csort_order%2Cactive%2Cis_featured%2Cdescription&order=sort_order.asc%2Cid.asc&offset=0&limit=200",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1018.8797999999988,
+          "ms": 125.41589999999997
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_service_areas",
+          "query": "?select=city%2Cstate&provider_id=eq.50000000-0000-4000-8000-000000000001&limit=100",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1019.0659999999989,
+          "ms": 125.48340000000098
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_portfolio",
+          "query": "?select=id%2Cimage_path%2Ccaption&provider_id=eq.50000000-0000-4000-8000-000000000001&order=position.asc%2Cid.asc&offset=0&limit=12",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1019.2596999999987,
+          "ms": 125.43910000000324
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_provider_presentation",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1155.0492999999988,
+          "ms": 131.23689999999988
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_profiles",
+          "query": "?select=public_slug%2Cpublic_discovery%2Cpublic_phone%2Cpublic_whatsapp&id=eq.50000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 1155.2181999999993,
+          "ms": 131.41960000000108
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_provider_trust",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1155.3608000000022,
+          "ms": 131.45709999999963
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_profiles",
+          "query": "?select=schedule_enabled%2Cdaily_capacity%2Cminimum_notice_days%2Coff_weekdays%2Corganization_id&id=eq.50000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 1155.4953999999998,
+          "ms": 131.4903000000013
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_verification_requests",
+          "query": "?select=id%2Cstatus%2Cdocument_path%2Ccreated_at%2Creview_note&provider_id=eq.50000000-0000-4000-8000-000000000001&order=created_at.desc%2Cid.desc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1155.6229999999996,
+          "ms": 131.5395000000026
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_reviews",
+          "query": "?select=id%2Crating%2Ccomment%2Creply%2Creply_hidden%2Ccreated_at%2Cstatus&provider_id=eq.50000000-0000-4000-8000-000000000001&order=created_at.desc%2Cid.asc&offset=0&limit=12",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1155.9989999999998,
+          "ms": 131.3166999999994
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1318.8421999999991,
+          "ms": 120.46110000000044
+        }
+      ],
+      "browserRequests": 29,
+      "jsBytes": 228802
+    },
+    {
+      "route": "/profissional/navegar",
+      "path": "/profissional/navegar",
+      "title": "Rede profissional",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\n\nSEU ESPAÇO DE TRABALHO\n\nRede profissional\n\nSeu perfil e conexões no DecPro.\n\nNavegar profissionais\n\nEncontre parceiros por cida",
+      "cls": 0,
+      "longTasks": 0,
+      "shell": 747.5,
+      "content": 1050.2000000476837,
+      "loading": 188.20000004768372,
+      "mutations": 35,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 20.100000023841858
+        },
+        {
+          "bytes": 12936,
+          "ms": 31.299999952316284
+        },
+        {
+          "bytes": 50912,
+          "ms": 31.299999952316284
+        },
+        {
+          "bytes": 24748,
+          "ms": 21.700000047683716
+        },
+        {
+          "bytes": 38832,
+          "ms": 9.300000071525574
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 174.10000002384186,
+          "shellEnd": 1047.5,
+          "load": 1048.1000000238419
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 31
+        },
+        {
+          "bytes": 8461,
+          "ms": 59.200000047683716
+        },
+        {
+          "bytes": 34719,
+          "ms": 79.60000002384186
+        },
+        {
+          "bytes": 8504,
+          "ms": 65.79999995231628
+        },
+        {
+          "bytes": 4319,
+          "ms": 79
+        },
+        {
+          "bytes": 71576,
+          "ms": 82.5
+        },
+        {
+          "bytes": 4139,
+          "ms": 87.09999990463257
+        },
+        {
+          "bytes": 6215,
+          "ms": 87.29999995231628
+        },
+        {
+          "bytes": 4154,
+          "ms": 96.30000007152557
+        },
+        {
+          "bytes": 67726,
+          "ms": 106.40000009536743
+        },
+        {
+          "bytes": 9269,
+          "ms": 96.5
+        },
+        {
+          "bytes": 1209,
+          "ms": 0
+        },
+        {
+          "bytes": 3815,
+          "ms": 13.800000071525574
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1366.0357000000004,
+      "supabaseCalls": 9,
+      "supabaseCallsIncludingPrefetch": 11,
+      "calls": [
+        {
+          "route": "/profissional/navegar",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 25.4900000000016,
+          "ms": 125.6169000000009
+        },
+        {
+          "route": "/profissional/navegar",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 176.52830000000176,
+          "ms": 132.52750000000015
+        },
+        {
+          "route": "/profissional/navegar",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 325.4968000000008,
+          "ms": 125.57570000000123
+        },
+        {
+          "route": "/profissional/navegar",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 467.4341999999997,
+          "ms": 125.6642000000029
+        },
+        {
+          "route": "/profissional/navegar",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 467.59860000000117,
+          "ms": 125.75309999999808
+        },
+        {
+          "route": "/profissional/navegar",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 609.4928,
+          "ms": 124.6694000000025
+        },
+        {
+          "route": "/profissional/navegar",
+          "prefetch": false,
+          "path": "/rest/v1/provider_profiles",
+          "query": "?select=id%2Cprofessional_name%2Ccompany_name%2Ccity%2Cstate%2Cpublic_slug%2Cpublic_discovery&organization_id=eq.10000000-0000-4000-8000-000000000001&order=id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 744.8790000000008,
+          "ms": 132.21779999999853
+        },
+        {
+          "route": "/profissional/navegar",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_browse_providers",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 893.5280000000021,
+          "ms": 125.80409999999756
+        },
+        {
+          "route": "/profissional/navegar",
+          "prefetch": false,
+          "path": "/rest/v1/provider_categories",
+          "query": "?select=id%2Cname%2Cdisplay_name%2Cslug%2Cseo_slug%2Caliases%2Cicon%2Csort_order%2Cactive%2Cis_featured%2Cdescription&order=sort_order.asc%2Cid.asc&active=eq.true&offset=0&limit=200",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 893.7446999999993,
+          "ms": 125.9936000000016
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1082.6140000000014,
+          "ms": 125.58280000000013
+        },
+        {
+          "route": "/profissional/navegar?city=&state=&_rsc=pxBhgvb44IoErxq4",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1146.494200000001,
+          "ms": 124.66560000000027
+        }
+      ],
+      "browserRequests": 28,
+      "jsBytes": 227720
+    },
+    {
+      "route": "/profissional/parcerias",
+      "path": "/profissional/parcerias",
+      "title": "Rede profissional",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\n\nSEU ESPAÇO DE TRABALHO\n\nRede profissional\n\nSeu perfil e conexões no DecPro.\n\nParcerias\n\nSolicite conexões e publique parceiros ",
+      "cls": 0,
+      "longTasks": 1,
+      "shell": 697.5,
+      "content": 1004.6000000238419,
+      "loading": 160.90000009536743,
+      "mutations": 33,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 17.899999976158142
+        },
+        {
+          "bytes": 12936,
+          "ms": 30.200000047683716
+        },
+        {
+          "bytes": 50912,
+          "ms": 30.200000047683716
+        },
+        {
+          "bytes": 24748,
+          "ms": 6
+        },
+        {
+          "bytes": 38832,
+          "ms": 4.700000047683716
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 148.90000009536743,
+          "shellEnd": 967.1000000238419,
+          "load": 967.2000000476837
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 29.899999976158142
+        },
+        {
+          "bytes": 8461,
+          "ms": 40.60000002384186
+        },
+        {
+          "bytes": 34719,
+          "ms": 49.5
+        },
+        {
+          "bytes": 71576,
+          "ms": 50
+        },
+        {
+          "bytes": 8504,
+          "ms": 48.200000047683716
+        },
+        {
+          "bytes": 4319,
+          "ms": 54.10000002384186
+        },
+        {
+          "bytes": 4139,
+          "ms": 54.40000009536743
+        },
+        {
+          "bytes": 6215,
+          "ms": 64
+        },
+        {
+          "bytes": 4154,
+          "ms": 64.20000004768372
+        },
+        {
+          "bytes": 67726,
+          "ms": 76.30000007152557
+        },
+        {
+          "bytes": 9269,
+          "ms": 71.70000004768372
+        },
+        {
+          "bytes": 1209,
+          "ms": 3.899999976158142
+        },
+        {
+          "bytes": 4073,
+          "ms": 19.700000047683716
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1278.3035000000018,
+      "supabaseCalls": 8,
+      "supabaseCallsIncludingPrefetch": 9,
+      "calls": [
+        {
+          "route": "/profissional/parcerias",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 10.727500000000873,
+          "ms": 129.79040000000168
+        },
+        {
+          "route": "/profissional/parcerias",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 151.6681000000026,
+          "ms": 121.73630000000048
+        },
+        {
+          "route": "/profissional/parcerias",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 283.7885000000024,
+          "ms": 124.67089999999735
+        },
+        {
+          "route": "/profissional/parcerias",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 424.84080000000176,
+          "ms": 126.58529999999882
+        },
+        {
+          "route": "/profissional/parcerias",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 424.9947000000029,
+          "ms": 126.73719999999958
+        },
+        {
+          "route": "/profissional/parcerias",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 566.8371000000006,
+          "ms": 125.68410000000222
+        },
+        {
+          "route": "/profissional/parcerias",
+          "prefetch": false,
+          "path": "/rest/v1/provider_profiles",
+          "query": "?select=id%2Cprofessional_name%2Ccompany_name%2Ccity%2Cstate%2Cpublic_slug%2Cpublic_discovery&organization_id=eq.10000000-0000-4000-8000-000000000001&order=id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 698.4671000000017,
+          "ms": 121.05579999999827
+        },
+        {
+          "route": "/profissional/parcerias",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_partnerships_page",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 835.9487000000008,
+          "ms": 124.54520000000048
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 992.9150000000009,
+          "ms": 126.62320000000182
+        }
+      ],
+      "browserRequests": 27,
+      "jsBytes": 227978
+    },
+    {
+      "route": "/acervo",
+      "path": "/acervo",
+      "title": "Meu acervo",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\nAcervo\nSeparação, cargas e equipe por evento\nFornecedores internos\nAcervo avançado · QR · Danos · Etiquetas →\n\nSEU ESPAÇO DE TRA",
+      "cls": 0.08414926113087515,
+      "longTasks": 0,
+      "shell": 715.7000000476837,
+      "content": 1019.6000000238419,
+      "loading": 175,
+      "mutations": 33,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 15.799999952316284
+        },
+        {
+          "bytes": 12936,
+          "ms": 23.899999976158142
+        },
+        {
+          "bytes": 50912,
+          "ms": 24.299999952316284
+        },
+        {
+          "bytes": 24748,
+          "ms": 12.199999928474426
+        },
+        {
+          "bytes": 38832,
+          "ms": 5.200000047683716
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 163,
+          "shellEnd": 984.2000000476837,
+          "load": 985.4000000953674
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 24
+        },
+        {
+          "bytes": 8461,
+          "ms": 24.59999990463257
+        },
+        {
+          "bytes": 34719,
+          "ms": 60.39999997615814
+        },
+        {
+          "bytes": 8504,
+          "ms": 58.800000071525574
+        },
+        {
+          "bytes": 71576,
+          "ms": 61.800000071525574
+        },
+        {
+          "bytes": 4319,
+          "ms": 73.40000009536743
+        },
+        {
+          "bytes": 6215,
+          "ms": 73.70000004768372
+        },
+        {
+          "bytes": 4139,
+          "ms": 73.39999997615814
+        },
+        {
+          "bytes": 4154,
+          "ms": 82.10000002384186
+        },
+        {
+          "bytes": 67726,
+          "ms": 84.60000002384186
+        },
+        {
+          "bytes": 9269,
+          "ms": 84.29999995231628
+        },
+        {
+          "bytes": 5251,
+          "ms": 97.19999992847443
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1315.5063999999984,
+      "supabaseCalls": 8,
+      "supabaseCallsIncludingPrefetch": 11,
+      "calls": [
+        {
+          "route": "/acervo",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 18.431899999999587,
+          "ms": 126.49229999999807
+        },
+        {
+          "route": "/acervo",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 165.80869999999777,
+          "ms": 120.09140000000116
+        },
+        {
+          "route": "/acervo",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 302.33599999999933,
+          "ms": 126.59590000000026
+        },
+        {
+          "route": "/acervo",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 445.36209999999846,
+          "ms": 125.70000000000073
+        },
+        {
+          "route": "/acervo",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 445.561099999999,
+          "ms": 125.76740000000063
+        },
+        {
+          "route": "/acervo",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 587.2711999999992,
+          "ms": 125.7528999999995
+        },
+        {
+          "route": "/acervo",
+          "prefetch": false,
+          "path": "/rest/v1/inventory_items",
+          "query": "?select=id%2Corganization_id%2Ccreated_at%2Cupdated_at%2Cname%2Ccategory%2Cdescription%2Ctotal_quantity%2Crental_price%2Cstatus%2Cimage_path&organization_id=eq.10000000-0000-4000-8000-000000000001&order=created_at.desc%2Cid.asc&offset=0&limit=24",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 718.0810999999994,
+          "ms": 120.89870000000155
+        },
+        {
+          "route": "/acervo",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_inventory_categories",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "array",
+          "at": 855.3169999999991,
+          "ms": 126.68570000000182
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1014.6218999999983,
+          "ms": 125.29839999999967
+        },
+        {
+          "route": "/acervo/operacao?_rsc=Ijzgo--XC0TNAERA",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1073.5836999999992,
+          "ms": 129.36209999999846
+        },
+        {
+          "route": "/acervo/operacao?_rsc=3trUIH1xaQdnzWU0",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1235.500899999999,
+          "ms": null
+        }
+      ],
+      "browserRequests": 29,
+      "jsBytes": 227947
+    },
+    {
+      "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao",
+      "path": "/eventos/40000000-0000-4000-8000-000000000001/operacao",
+      "title": "Operação do evento",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\n\nSEU ESPAÇO DE TRABALHO\n\nOperação do evento\n\nDo estoque à conferência do retorno, com movimentações parciais.\n\n← Evento\nResumo /",
+      "cls": 0,
+      "longTasks": 1,
+      "shell": 733.6999999284744,
+      "content": 1047.1999999284744,
+      "loading": 167,
+      "mutations": 32,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 17.100000023841858
+        },
+        {
+          "bytes": 12936,
+          "ms": 17.799999952316284
+        },
+        {
+          "bytes": 50912,
+          "ms": 21
+        },
+        {
+          "bytes": 24748,
+          "ms": 7.200000047683716
+        },
+        {
+          "bytes": 38832,
+          "ms": 8.900000095367432
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 155.60000002384186,
+          "shellEnd": 850.5,
+          "load": 850.7999999523163
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 21.899999976158142
+        },
+        {
+          "bytes": 8461,
+          "ms": 29.700000047683716
+        },
+        {
+          "bytes": 34719,
+          "ms": 44.300000071525574
+        },
+        {
+          "bytes": 71576,
+          "ms": 45.89999997615814
+        },
+        {
+          "bytes": 8504,
+          "ms": 29.799999952316284
+        },
+        {
+          "bytes": 4319,
+          "ms": 29.899999976158142
+        },
+        {
+          "bytes": 4139,
+          "ms": 46.09999990463257
+        },
+        {
+          "bytes": 4154,
+          "ms": 46.40000009536743
+        },
+        {
+          "bytes": 6215,
+          "ms": 46.200000047683716
+        },
+        {
+          "bytes": 67726,
+          "ms": 67.10000002384186
+        },
+        {
+          "bytes": 9269,
+          "ms": 75.90000009536743
+        },
+        {
+          "bytes": 2423,
+          "ms": 13
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1306.1065000000017,
+      "supabaseCalls": 7,
+      "supabaseCallsIncludingPrefetch": 16,
+      "calls": [
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 24.14559999999983,
+          "ms": 125.39549999999872
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 158.5609000000004,
+          "ms": 132.990600000001
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 308.03789999999935,
+          "ms": 126.52630000000136
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 451.21340000000055,
+          "ms": 126.45539999999892
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 451.4304000000011,
+          "ms": 126.5769999999975
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 594.1052999999993,
+          "ms": 127.53160000000207
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_operations_page",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 727.0142000000014,
+          "ms": 120.62339999999676
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 879.3711000000003,
+          "ms": 125.19830000000002
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001?_rsc=KzZIo0s_w-8OrOnt",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1101.8571999999986,
+          "ms": 124.81100000000151
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento?tab=day&_rsc=KzZIo0s_w-8OrOnt",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1102.0465000000004,
+          "ms": 124.85069999999905
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento?tab=checklist&_rsc=KzZIo0s_w-8OrOnt",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1102.650099999999,
+          "ms": 124.38720000000103
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao?tab=reservations&_rsc=h1Vqron5BvBtMXCx",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1102.8247999999985,
+          "ms": 124.33130000000165
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001?_rsc=h1Vqron5BvBtMXCx",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1252.0440999999992,
+          "ms": null
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao?tab=inventory&_rsc=h1Vqron5BvBtMXCx",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1252.2072999999982,
+          "ms": null
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/operacao?tab=loads&_rsc=h1Vqron5BvBtMXCx",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1254.5780999999988,
+          "ms": null
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento?tab=day&_rsc=h1Vqron5BvBtMXCx",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1259.0623000000014,
+          "ms": null
+        }
+      ],
+      "browserRequests": 34,
+      "jsBytes": 225119
+    },
+    {
+      "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+      "path": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+      "title": "Planejamento do evento",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\n\nSEU ESPAÇO DE TRABALHO\n\nPlanejamento do evento\n\nPrazos, pessoas e detalhes em um só lugar.\n\n← Voltar ao evento\n\nCasamento · 15/",
+      "cls": 0,
+      "longTasks": 0,
+      "shell": 711.3999999761581,
+      "content": 1268.2999999523163,
+      "loading": 154.60000002384186,
+      "mutations": 36,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 17.899999976158142
+        },
+        {
+          "bytes": 12936,
+          "ms": 18.5
+        },
+        {
+          "bytes": 50912,
+          "ms": 19.300000071525574
+        },
+        {
+          "bytes": 24748,
+          "ms": 45.5
+        },
+        {
+          "bytes": 38832,
+          "ms": 8.100000023841858
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 143,
+          "shellEnd": 1265.3999999761581,
+          "load": 1266.2999999523163
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 23.600000023841858
+        },
+        {
+          "bytes": 8461,
+          "ms": 34.5
+        },
+        {
+          "bytes": 34719,
+          "ms": 36.39999997615814
+        },
+        {
+          "bytes": 71576,
+          "ms": 45.700000047683716
+        },
+        {
+          "bytes": 4319,
+          "ms": 47.200000047683716
+        },
+        {
+          "bytes": 8504,
+          "ms": 47.60000002384186
+        },
+        {
+          "bytes": 4139,
+          "ms": 60.199999928474426
+        },
+        {
+          "bytes": 6215,
+          "ms": 67.69999992847443
+        },
+        {
+          "bytes": 4154,
+          "ms": 68.10000002384186
+        },
+        {
+          "bytes": 67726,
+          "ms": 84.20000004768372
+        },
+        {
+          "bytes": 9269,
+          "ms": 72.30000007152557
+        },
+        {
+          "bytes": 1974,
+          "ms": 3.100000023841858
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1578.4040999999997,
+      "supabaseCalls": 10,
+      "supabaseCallsIncludingPrefetch": 18,
+      "calls": [
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 11.540200000003097,
+          "ms": 125.26179999999658
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento?tab=checklist&_rsc=h1Vqron5BvBtMXCx",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 82.70460000000094,
+          "ms": 119.9339
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento?_rsc=KzZIo0s_w-8OrOnt",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 89.02470000000176,
+          "ms": 120.85180000000037
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 145.94130000000223,
+          "ms": 132.77579999999944
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 294.1619000000028,
+          "ms": 126.54989999999816
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 437.08190000000104,
+          "ms": 126.66370000000097
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 437.27030000000013,
+          "ms": 126.74270000000251
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 580.2376000000004,
+          "ms": 127.48990000000049
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/events",
+          "query": "?select=id%2Corganization_id%2Ccreated_at%2Cupdated_at%2Cclient_id%2Cname%2Cprincipal_name%2Cevent_type%2Cevent_date%2Cevent_time%2Cvenue%2Caddress%2Cguest_count%2Cexpected_budget%2Ctheme%2Cstatus%2Ccover_path%2Cnotes%2Cis_draft%2Ccity%2Cstate%2Cclient_source%2Ccommercial_stage&organization_id=eq.10000000-0000-4000-8000-000000000001&id=eq.40000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 710.5562000000027,
+          "ms": 125.24009999999907
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_planning_page",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 852.2181000000019,
+          "ms": 123.64400000000023
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_planning_summary",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 992.2389000000003,
+          "ms": 126.48880000000281
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_planning_options",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1135.174600000002,
+          "ms": 125.65229999999792
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001?_rsc=jsFDfqSWfX-ou4TO",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1338.6522000000004,
+          "ms": 129.14329999999973
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento?tab=overview&_rsc=AM8KvxubGo2Vs1pT",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1338.8172000000013,
+          "ms": 129.23890000000029
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento?tab=checklist&_rsc=AM8KvxubGo2Vs1pT",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1338.9985000000015,
+          "ms": 129.1735000000008
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento?tab=day&_rsc=AM8KvxubGo2Vs1pT",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1339.1519000000008,
+          "ms": 129.1270000000004
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1339.2702000000027,
+          "ms": 129.15559999999823
+        },
+        {
+          "route": "/eventos/40000000-0000-4000-8000-000000000001?_rsc=AM8KvxubGo2Vs1pT",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1499.2737000000016,
+          "ms": null
+        }
+      ],
+      "browserRequests": 33,
+      "jsBytes": 224670
+    },
+    {
+      "route": "/cliente",
+      "path": "/cliente",
+      "title": "Seu próximo capítulo, Ana",
+      "text": "☰ Menu\nPesquisar região\nA\nSair\nInício\nExplorar\nPlanejamento\nConversas\nSeu próximo capítulo, Ana\n\nEscolhas tranquilas para um evento inesquecível.\n\nExplorar forn",
+      "cls": 0,
+      "longTasks": 0,
+      "shell": 634.3999999761581,
+      "content": 1095.7000000476837,
+      "loading": 180.79999995231628,
+      "mutations": 42,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 16.5
+        },
+        {
+          "bytes": 12936,
+          "ms": 15.300000071525574
+        },
+        {
+          "bytes": 50912,
+          "ms": 18.700000047683716
+        },
+        {
+          "bytes": 24748,
+          "ms": 19.5
+        },
+        {
+          "bytes": 38832,
+          "ms": 12.100000023841858
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 169.29999995231628,
+          "shellEnd": 924.8999999761581,
+          "load": 925.5
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 21
+        },
+        {
+          "bytes": 8461,
+          "ms": 28.399999976158142
+        },
+        {
+          "bytes": 34719,
+          "ms": 35.199999928474426
+        },
+        {
+          "bytes": 71576,
+          "ms": 38.59999990463257
+        },
+        {
+          "bytes": 4319,
+          "ms": 45.300000071525574
+        },
+        {
+          "bytes": 8504,
+          "ms": 45.60000002384186
+        },
+        {
+          "bytes": 4139,
+          "ms": 45.800000071525574
+        },
+        {
+          "bytes": 6215,
+          "ms": 55.299999952316284
+        },
+        {
+          "bytes": 6435,
+          "ms": 64.39999997615814
+        },
+        {
+          "bytes": 67726,
+          "ms": 66.89999997615814
+        },
+        {
+          "bytes": 9050,
+          "ms": 75.89999997615814
+        },
+        {
+          "bytes": 678,
+          "ms": 4.600000023841858
+        },
+        {
+          "bytes": 3602,
+          "ms": 14
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1204.6241999999984,
+      "supabaseCalls": 8,
+      "supabaseCallsIncludingPrefetch": 13,
+      "calls": [
+        {
+          "route": "/cliente",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 22.67069999999876,
+          "ms": 126.4364999999998
+        },
+        {
+          "route": "/cliente",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 172.08770000000004,
+          "ms": 133.0773999999983
+        },
+        {
+          "route": "/cliente",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 307.45200000000114,
+          "ms": 123.73449999999866
+        },
+        {
+          "route": "/cliente",
+          "prefetch": false,
+          "path": "/rest/v1/client_profiles",
+          "query": "?select=user_id%2Cfull_name%2Cphone%2Ccity%2Cstate%2Cbudget%2Cevent_date%2Cevent_type%2Cguests&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 447.6123000000007,
+          "ms": 125.77490000000034
+        },
+        {
+          "route": "/cliente",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_client_summary",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 629.5191000000013,
+          "ms": 132.6363999999994
+        },
+        {
+          "route": "/cliente",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_planning_dashboard",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 792.602899999998,
+          "ms": 127.55010000000038
+        },
+        {
+          "route": "/cliente",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_conversation_list",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 792.7770999999993,
+          "ms": 127.71919999999955
+        },
+        {
+          "route": "/cliente",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_upcoming_client_payments",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "array",
+          "at": 792.9108000000015,
+          "ms": 127.7548999999999
+        },
+        {
+          "route": "/cliente/explorar?_rsc=AaXvTBB1UJDhAPY6",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 835.5025999999998,
+          "ms": 131.51380000000063
+        },
+        {
+          "route": "/cliente/configuracoes?_rsc=AaXvTBB1UJDhAPY6",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 841.3332999999984,
+          "ms": 125.89050000000134
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 951.5060999999987,
+          "ms": 124.6740000000027
+        },
+        {
+          "route": "/cliente/explorar?_rsc=ydm8ADARHgtMNO5B",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1021.1035999999986,
+          "ms": 134.0632000000005
+        },
+        {
+          "route": "/cliente/configuracoes?_rsc=juRdY01WeFDwc6J4",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1030.6510000000017,
+          "ms": 124.8224999999984
+        }
+      ],
+      "browserRequests": 31,
+      "jsBytes": 229038
+    },
+    {
+      "route": "/cliente/explorar",
+      "path": "/cliente/explorar",
+      "title": "Encontre tudo para o seu evento",
+      "text": "☰ Menu\nPesquisar região\nA\nSair\nInício\nExplorar\nPlanejamento\nConversas\n\nEXPLORE PROFISSIONAIS\n\nEncontre tudo para o seu evento\n\nProfissionais, serviços e fornece",
+      "cls": 0,
+      "longTasks": 1,
+      "shell": 551.7000000476837,
+      "content": 832.7000000476837,
+      "loading": 169.60000002384186,
+      "mutations": 38,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 18.800000071525574
+        },
+        {
+          "bytes": 12936,
+          "ms": 18.5
+        },
+        {
+          "bytes": 50912,
+          "ms": 18.799999952316284
+        },
+        {
+          "bytes": 24748,
+          "ms": 27.200000047683716
+        },
+        {
+          "bytes": 38832,
+          "ms": 45.799999952316284
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 158,
+          "shellEnd": 876.5,
+          "load": 894.4000000953674
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 65.5
+        },
+        {
+          "bytes": 8461,
+          "ms": 71.5
+        },
+        {
+          "bytes": 34719,
+          "ms": 90.40000009536743
+        },
+        {
+          "bytes": 71576,
+          "ms": 123.70000004768372
+        },
+        {
+          "bytes": 4319,
+          "ms": 72.70000004768372
+        },
+        {
+          "bytes": 8504,
+          "ms": 71.60000002384186
+        },
+        {
+          "bytes": 4139,
+          "ms": 123.19999992847443
+        },
+        {
+          "bytes": 6215,
+          "ms": 124
+        },
+        {
+          "bytes": 6435,
+          "ms": 124.09999990463257
+        },
+        {
+          "bytes": 67726,
+          "ms": 157.39999997615814
+        },
+        {
+          "bytes": 9050,
+          "ms": 157.80000007152557
+        },
+        {
+          "bytes": 678,
+          "ms": 3.299999952316284
+        },
+        {
+          "bytes": 1845,
+          "ms": 15.799999952316284
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1192.8077999999987,
+      "supabaseCalls": 6,
+      "supabaseCallsIncludingPrefetch": 7,
+      "calls": [
+        {
+          "route": "/cliente/explorar",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 25.875199999998586,
+          "ms": 124.41150000000198
+        },
+        {
+          "route": "/cliente/explorar",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 160.79989999999816,
+          "ms": 126.39250000000175
+        },
+        {
+          "route": "/cliente/explorar",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 289.66249999999854,
+          "ms": 130.6188000000002
+        },
+        {
+          "route": "/cliente/explorar",
+          "prefetch": false,
+          "path": "/rest/v1/client_profiles",
+          "query": "?select=user_id%2Cfull_name%2Cphone%2Ccity%2Cstate%2Cbudget%2Cevent_date%2Cevent_type%2Cguests&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 422.5793999999987,
+          "ms": 123.72269999999844
+        },
+        {
+          "route": "/cliente/explorar",
+          "prefetch": false,
+          "path": "/rest/v1/provider_categories",
+          "query": "?select=id%2Cname%2Cdisplay_name%2Cslug%2Cseo_slug%2Caliases%2Cicon%2Csort_order%2Cactive%2Cis_featured%2Cdescription&order=sort_order.asc%2Cid.asc&active=eq.true&offset=0&limit=200",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 552.2139999999999,
+          "ms": 120.14509999999791
+        },
+        {
+          "route": "/cliente/explorar",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_discover_catalog_preview",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 683.2863999999972,
+          "ms": 131.00820000000022
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 923.720699999998,
+          "ms": 125.59189999999944
+        }
+      ],
+      "browserRequests": 27,
+      "jsBytes": 227281
+    },
+    {
+      "route": "/cliente/explorar/fotografos",
+      "path": "/cliente/explorar/fotografos",
+      "title": "Fotógrafos na sua região",
+      "text": "☰ Menu\nPesquisar região\nA\nSair\nInício\nExplorar\nPlanejamento\nConversas\nFotógrafos na sua região\n\nEncontre profissionais para cuidar de cada detalhe do seu evento",
+      "cls": 0,
+      "longTasks": 0,
+      "shell": 600.5,
+      "content": 917,
+      "loading": 214.60000002384186,
+      "mutations": 34,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 15.5
+        },
+        {
+          "bytes": 12936,
+          "ms": 31.899999976158142
+        },
+        {
+          "bytes": 50912,
+          "ms": 31.899999976158142
+        },
+        {
+          "bytes": 24748,
+          "ms": 39.299999952316284
+        },
+        {
+          "bytes": 38832,
+          "ms": 20.40000009536743
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 202.70000004768372,
+          "shellEnd": 895.7000000476837,
+          "load": 896.7999999523163
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 56
+        },
+        {
+          "bytes": 8461,
+          "ms": 83.10000002384186
+        },
+        {
+          "bytes": 34719,
+          "ms": 86.70000004768372
+        },
+        {
+          "bytes": 8504,
+          "ms": 85.89999997615814
+        },
+        {
+          "bytes": 71576,
+          "ms": 102.20000004768372
+        },
+        {
+          "bytes": 4319,
+          "ms": 85.39999997615814
+        },
+        {
+          "bytes": 4139,
+          "ms": 111.89999997615814
+        },
+        {
+          "bytes": 6215,
+          "ms": 112.5
+        },
+        {
+          "bytes": 6435,
+          "ms": 129.5
+        },
+        {
+          "bytes": 9050,
+          "ms": 135.09999990463257
+        },
+        {
+          "bytes": 67726,
+          "ms": 135.5
+        },
+        {
+          "bytes": 678,
+          "ms": 3.299999952316284
+        },
+        {
+          "bytes": 1845,
+          "ms": 24.300000071525574
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1176.5715999999993,
+      "supabaseCalls": 6,
+      "supabaseCallsIncludingPrefetch": 7,
+      "calls": [
+        {
+          "route": "/cliente/explorar/fotografos",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 27.255600000000413,
+          "ms": 126.51780000000144
+        },
+        {
+          "route": "/cliente/explorar/fotografos",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 205.6820000000007,
+          "ms": 120.02830000000176
+        },
+        {
+          "route": "/cliente/explorar/fotografos",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 328.38940000000366,
+          "ms": 123.3955999999962
+        },
+        {
+          "route": "/cliente/explorar/fotografos",
+          "prefetch": false,
+          "path": "/rest/v1/client_profiles",
+          "query": "?select=user_id%2Cfull_name%2Cphone%2Ccity%2Cstate%2Cbudget%2Cevent_date%2Cevent_type%2Cguests&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 468.21500000000015,
+          "ms": 127.5940000000046
+        },
+        {
+          "route": "/cliente/explorar/fotografos",
+          "prefetch": false,
+          "path": "/rest/v1/provider_categories",
+          "query": "?select=id%2Cname%2Cdisplay_name%2Cslug%2Cseo_slug%2Caliases%2Cicon%2Csort_order%2Cactive%2Cis_featured%2Cdescription&order=sort_order.asc%2Cid.asc&active=eq.true&offset=0&limit=200",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 601.1778000000013,
+          "ms": 134.55449999999837
+        },
+        {
+          "route": "/cliente/explorar/fotografos",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_discover_catalog_providers",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 752.2440000000024,
+          "ms": 124.56549999999697
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 940.3269000000037,
+          "ms": 125.41809999999532
+        }
+      ],
+      "browserRequests": 27,
+      "jsBytes": 227281
+    },
+    {
+      "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+      "path": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+      "title": "Maria D’Ávila",
+      "text": "☰ Menu\nPesquisar região\nA\nSair\nInício\nExplorar\nPlanejamento\nConversas\n← Descobrir profissionais\nParceiros\n\nNenhum parceiro publicado.\n\nM\nMaria D’Ávila\n\nEstúdio ",
+      "cls": 0,
+      "longTasks": 1,
+      "shell": 590.8999999761581,
+      "content": 875.8999999761581,
+      "loading": 190.89999997615814,
+      "mutations": 37,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 17.40000009536743
+        },
+        {
+          "bytes": 12936,
+          "ms": 19.399999976158142
+        },
+        {
+          "bytes": 50912,
+          "ms": 19.399999976158142
+        },
+        {
+          "bytes": 24748,
+          "ms": 34
+        },
+        {
+          "bytes": 38832,
+          "ms": 33.39999997615814
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 176.29999995231628,
+          "shellEnd": 877,
+          "load": 921.5999999046326
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 31.299999952316284
+        },
+        {
+          "bytes": 8461,
+          "ms": 34.700000047683716
+        },
+        {
+          "bytes": 34719,
+          "ms": 36.5
+        },
+        {
+          "bytes": 71576,
+          "ms": 64.70000004768372
+        },
+        {
+          "bytes": 8504,
+          "ms": 46.5
+        },
+        {
+          "bytes": 4319,
+          "ms": 47.200000047683716
+        },
+        {
+          "bytes": 4139,
+          "ms": 47.299999952316284
+        },
+        {
+          "bytes": 6215,
+          "ms": 65.19999992847443
+        },
+        {
+          "bytes": 6435,
+          "ms": 95.79999995231628
+        },
+        {
+          "bytes": 67726,
+          "ms": 121.5
+        },
+        {
+          "bytes": 9050,
+          "ms": 110
+        },
+        {
+          "bytes": 678,
+          "ms": 3.200000047683716
+        },
+        {
+          "bytes": 2324,
+          "ms": 13.900000095367432
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1218.8938999999955,
+      "supabaseCalls": 14,
+      "supabaseCallsIncludingPrefetch": 19,
+      "calls": [
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 22.89050000000134,
+          "ms": 125.5060999999987
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 179.1466999999975,
+          "ms": 125.31549999999697
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 320.9614999999976,
+          "ms": 123.4771000000037
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/client_profiles",
+          "query": "?select=user_id%2Cfull_name%2Cphone%2Ccity%2Cstate%2Cbudget%2Cevent_date%2Cevent_type%2Cguests&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 460.90750000000116,
+          "ms": 124.5847999999969
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/provider_profiles",
+          "query": "?select=id%2Corganization_id%2Cprofessional_name%2Ccompany_name%2Ccategory_id%2Cdescription%2Ccity%2Cstate%2Cstarting_price%2Cavailability%2Cavatar_path%2Ccover_path%2Cexperience_years%2Cpublic_phone%2Cpublic_whatsapp%2Copening_hours&id=eq.50000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 591.3819999999978,
+          "ms": 121.10869999999704
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_provider_contact",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 727.8316999999952,
+          "ms": 126.69660000000295
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_provider_trust",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 729.0706999999966,
+          "ms": 125.73990000000049
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_provider_reviews_page",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 729.273000000001,
+          "ms": 125.70559999999386
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_provider_presentation",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 729.5875999999989,
+          "ms": 125.51339999999618
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_partnerships_page",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 729.8970999999947,
+          "ms": 125.34240000000136
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/provider_portfolio",
+          "query": "?select=id%2Cimage_path%2Ccaption&provider_id=eq.50000000-0000-4000-8000-000000000001&order=position.asc%2Cid.asc&offset=0&limit=12",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 730.1270999999979,
+          "ms": 125.25239999999758
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/provider_service_areas",
+          "query": "?select=city%2Cstate&provider_id=eq.50000000-0000-4000-8000-000000000001&limit=100",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 730.398199999996,
+          "ms": 125.10030000000552
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/provider_categories",
+          "query": "?select=name%2Cdisplay_name&id=eq.photographer",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 730.7116999999998,
+          "ms": 124.92209999999614
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+          "prefetch": false,
+          "path": "/rest/v1/client_favorites",
+          "query": "?select=provider_id&client_id=eq.30000000-0000-4000-8000-000000000001&provider_id=eq.50000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 730.9432000000015,
+          "ms": 124.87609999999404
+        },
+        {
+          "route": "/cliente/explorar?event_date=2035-11-15&_rsc=D7ZK-DKq2MYtns-b",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 916.4467999999979,
+          "ms": 127.91399999999703
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001/solicitar-orcamento?_rsc=D7ZK-DKq2MYtns-b",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 916.8745999999956,
+          "ms": 127.71429999999964
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 949.8217000000004,
+          "ms": 125.64879999999539
+        },
+        {
+          "route": "/cliente/explorar?event_date=2035-11-15&_rsc=_vKhS6Z30qLDhk3l",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1102.1748000000007,
+          "ms": null
+        },
+        {
+          "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001/solicitar-orcamento?_rsc=qc6LBpUjRySprWeT",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "at": 1106.726999999999,
+          "ms": null
+        }
+      ],
+      "browserRequests": 32,
+      "jsBytes": 227760
+    },
+    {
+      "route": "/cliente/conversas",
+      "path": "/cliente/conversas",
+      "title": "Suas conversas",
+      "text": "☰ Menu\nPesquisar região\nA\nSair\nInício\nExplorar\nPlanejamento\nConversas\nSuas conversas\n\nCombine os detalhes diretamente com cada profissional.\n\nEstúdio de Históri",
+      "cls": 0,
+      "longTasks": 1,
+      "shell": 578.2000000476837,
+      "content": 716.3000000715256,
+      "loading": 178,
+      "mutations": 33,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 15.600000023841858
+        },
+        {
+          "bytes": 12936,
+          "ms": 17.600000023841858
+        },
+        {
+          "bytes": 50912,
+          "ms": 17.800000071525574
+        },
+        {
+          "bytes": 24748,
+          "ms": 23.299999952316284
+        },
+        {
+          "bytes": 38832,
+          "ms": 5.299999952316284
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 166.20000004768372,
+          "shellEnd": 716.8999999761581,
+          "load": 738.6000000238419
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 27.399999976158142
+        },
+        {
+          "bytes": 8461,
+          "ms": 31.199999928474426
+        },
+        {
+          "bytes": 34719,
+          "ms": 42
+        },
+        {
+          "bytes": 71576,
+          "ms": 57.89999997615814
+        },
+        {
+          "bytes": 8504,
+          "ms": 46.5
+        },
+        {
+          "bytes": 4319,
+          "ms": 45.800000071525574
+        },
+        {
+          "bytes": 4139,
+          "ms": 46.700000047683716
+        },
+        {
+          "bytes": 6215,
+          "ms": 58.200000047683716
+        },
+        {
+          "bytes": 6435,
+          "ms": 74.89999997615814
+        },
+        {
+          "bytes": 9050,
+          "ms": 79.5
+        },
+        {
+          "bytes": 67726,
+          "ms": 95.39999997615814
+        },
+        {
+          "bytes": 678,
+          "ms": 3.1999999284744263
+        },
+        {
+          "bytes": 1845,
+          "ms": 13.899999976158142
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1015.1610999999975,
+      "supabaseCalls": 5,
+      "supabaseCallsIncludingPrefetch": 6,
+      "calls": [
+        {
+          "route": "/cliente/conversas",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 18.239399999998568,
+          "ms": 126.41310000000522
+        },
+        {
+          "route": "/cliente/conversas",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 169.5466000000015,
+          "ms": 121.25830000000133
+        },
+        {
+          "route": "/cliente/conversas",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 303.54009999999835,
+          "ms": 126.24250000000029
+        },
+        {
+          "route": "/cliente/conversas",
+          "prefetch": false,
+          "path": "/rest/v1/client_profiles",
+          "query": "?select=user_id%2Cfull_name%2Cphone%2Ccity%2Cstate%2Cbudget%2Cevent_date%2Cevent_type%2Cguests&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 445.1915999999983,
+          "ms": 125.58860000000277
+        },
+        {
+          "route": "/cliente/conversas",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_conversation_list",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 579.017700000004,
+          "ms": 134.67639999999665
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 776.0411999999997,
+          "ms": 127.68450000000303
+        }
+      ],
+      "browserRequests": 27,
+      "jsBytes": 227281
+    },
+    {
+      "route": "/cliente/planejamento",
+      "path": "/cliente/planejamento",
+      "title": "Planejamento",
+      "text": "☰ Menu\nPesquisar região\nA\nSair\nInício\nExplorar\nPlanejamento\nConversas\nPlanejamento\n\nCada etapa, no seu tempo. Abra um evento para acompanhar as tarefas comparti",
+      "cls": 0,
+      "longTasks": 0,
+      "shell": 573.9000000953674,
+      "content": 718.3000000715256,
+      "loading": 186.5,
+      "mutations": 36,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 17.5
+        },
+        {
+          "bytes": 12936,
+          "ms": 20.899999976158142
+        },
+        {
+          "bytes": 50912,
+          "ms": 21.200000047683716
+        },
+        {
+          "bytes": 24748,
+          "ms": 28.699999928474426
+        },
+        {
+          "bytes": 38832,
+          "ms": 14.100000023841858
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 175,
+          "shellEnd": 713.6000000238419,
+          "load": 714.1000000238419
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 36
+        },
+        {
+          "bytes": 8461,
+          "ms": 47.199999928474426
+        },
+        {
+          "bytes": 34719,
+          "ms": 51.699999928474426
+        },
+        {
+          "bytes": 8504,
+          "ms": 50.90000009536743
+        },
+        {
+          "bytes": 71576,
+          "ms": 59.60000002384186
+        },
+        {
+          "bytes": 4319,
+          "ms": 51.300000071525574
+        },
+        {
+          "bytes": 4139,
+          "ms": 64.89999997615814
+        },
+        {
+          "bytes": 6215,
+          "ms": 66.70000004768372
+        },
+        {
+          "bytes": 6435,
+          "ms": 70
+        },
+        {
+          "bytes": 9050,
+          "ms": 76.89999997615814
+        },
+        {
+          "bytes": 67726,
+          "ms": 77.29999995231628
+        },
+        {
+          "bytes": 678,
+          "ms": 4.399999976158142
+        },
+        {
+          "bytes": 2190,
+          "ms": 11.5
+        }
+      ],
+      "overflow": false,
+      "totalMs": 991.9963999999964,
+      "supabaseCalls": 6,
+      "supabaseCallsIncludingPrefetch": 7,
+      "calls": [
+        {
+          "route": "/cliente/planejamento",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 14.338700000000244,
+          "ms": 126.60280000000057
+        },
+        {
+          "route": "/cliente/planejamento",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 178.15299999999843,
+          "ms": 119.69860000000335
+        },
+        {
+          "route": "/cliente/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 314.4459999999963,
+          "ms": 125.52660000000469
+        },
+        {
+          "route": "/cliente/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/client_profiles",
+          "query": "?select=user_id%2Cfull_name%2Cphone%2Ccity%2Cstate%2Cbudget%2Cevent_date%2Cevent_type%2Cguests&user_id=eq.30000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 442.2566999999981,
+          "ms": 124.76849999999831
+        },
+        {
+          "route": "/cliente/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_planning_events_page",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 573.6621999999988,
+          "ms": 133.3205999999991
+        },
+        {
+          "route": "/cliente/planejamento",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_planning_reminders_page",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 573.8280000000013,
+          "ms": 133.48489999999583
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 732.2102999999988,
+          "ms": 133.77019999999902
+        }
+      ],
+      "browserRequests": 27,
+      "jsBytes": 227626
+    },
+    {
+      "route": "/sitedoamor",
+      "path": "/sitedoamor/empresas",
+      "title": "Empresas",
+      "text": "☰\n1\nJ\n⌄\n\nADMINISTRAÇÃO\n\nEmpresas\n\nGerencie empresas, pagamentos e liberações de acesso ao DecPro.\n\n＋ Nova empresa\nEmpresas cadastradas\n\nVisualize e gerencie as ",
+      "cls": 0,
+      "longTasks": 2,
+      "shell": 729.1999999284744,
+      "content": 733.2999999523163,
+      "loading": 179.89999997615814,
+      "mutations": 29,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 0
+        },
+        {
+          "bytes": 12936,
+          "ms": 0
+        },
+        {
+          "bytes": 50912,
+          "ms": 0
+        },
+        {
+          "bytes": 24748,
+          "ms": 129
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 167.29999995231628,
+          "shellEnd": 731.0999999046326,
+          "load": 901.5999999046326
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 0
+        },
+        {
+          "bytes": 8461,
+          "ms": 0
+        },
+        {
+          "bytes": 34719,
+          "ms": 0
+        },
+        {
+          "bytes": 71576,
+          "ms": 0
+        },
+        {
+          "bytes": 8504,
+          "ms": 0
+        },
+        {
+          "bytes": 4319,
+          "ms": 0
+        },
+        {
+          "bytes": 4139,
+          "ms": 0
+        },
+        {
+          "bytes": 6215,
+          "ms": 0
+        },
+        {
+          "bytes": 2038,
+          "ms": 40.299999952316284
+        },
+        {
+          "bytes": 67726,
+          "ms": 36.199999928474426
+        },
+        {
+          "bytes": 11063,
+          "ms": 40.60000002384186
+        },
+        {
+          "bytes": 968,
+          "ms": 5.199999928474426
+        },
+        {
+          "bytes": 517,
+          "ms": 4.700000047683716
+        }
+      ],
+      "overflow": false,
+      "totalMs": 1779.3303000000014,
+      "supabaseCalls": 4,
+      "supabaseCallsIncludingPrefetch": 15,
+      "calls": [
+        {
+          "route": "/sitedoamor",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 25.41580000000249,
+          "ms": 125.45709999999963
+        },
+        {
+          "route": "/sitedoamor",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 165.03919999999925,
+          "ms": 127.86070000000473
+        },
+        {
+          "route": "/sitedoamor",
+          "prefetch": false,
+          "path": "/rest/v1/platform_admins",
+          "query": "?select=user_id%2Cis_admin&user_id=eq.20000000-0000-4000-8000-000000000001&is_admin=eq.true",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 310.5650000000023,
+          "ms": 125.3611000000019
+        },
+        {
+          "route": "/sitedoamor",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "boolean",
+          "at": 452.4074000000037,
+          "ms": 125.54589999999735
+        },
+        {
+          "route": "/sitedoamor/empresas",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 614.1255000000019,
+          "ms": 122.97000000000116
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 626.2839000000022,
+          "ms": 126.55000000000291
+        },
+        {
+          "route": "/sitedoamor/empresas",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 765.886900000005,
+          "ms": 129.99169999999867
+        },
+        {
+          "route": "/sitedoamor/empresas",
+          "prefetch": false,
+          "path": "/rest/v1/platform_admins",
+          "query": "?select=user_id%2Cis_admin&user_id=eq.20000000-0000-4000-8000-000000000001&is_admin=eq.true",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 911.5269000000044,
+          "ms": 126.36789999999746
+        },
+        {
+          "route": "/sitedoamor/empresas",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "boolean",
+          "at": 1053.4890000000014,
+          "ms": 126.43039999999746
+        },
+        {
+          "route": "/sitedoamor/empresas",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1184.509100000003,
+          "ms": 121.5850999999966
+        },
+        {
+          "route": "/sitedoamor/empresas",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_admin_companies",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1184.6659,
+          "ms": 121.60490000000573
+        },
+        {
+          "route": "/sitedoamor/empresas",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_admin_metrics",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1184.8925999999992,
+          "ms": 121.4974000000002
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1543.177800000005,
+          "ms": 123.69829999999638
+        },
+        {
+          "route": "/sitedoamor/empresas?page=1&_rsc=cdfMjM53SHYM1TWi",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1547.5287000000026,
+          "ms": 119.58380000000034
+        },
+        {
+          "route": "/sitedoamor/empresas?page=2&_rsc=cdfMjM53SHYM1TWi",
+          "prefetch": true,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1547.7462999999989,
+          "ms": 126.13120000000345
+        }
+      ],
+      "browserRequests": 42,
+      "jsBytes": 223859
+    }
+  ],
+  "transitions": [
+    {
+      "route": "/eventos",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 175.20000004768372,
+      "elapsed": 1131.3999999761581,
+      "hydration": [],
+      "supabaseCalls": 13,
+      "browserRequests": 9
+    },
+    {
+      "route": "/comercial",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 13.199999928474426,
+      "elapsed": 952.7999999523163,
+      "hydration": [],
+      "supabaseCalls": 12,
+      "browserRequests": 7
+    },
+    {
+      "route": "/clientes",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 2.5,
+      "elapsed": 935.1000000238419,
+      "hydration": [],
+      "supabaseCalls": 12,
+      "browserRequests": 7
+    },
+    {
+      "route": "/comercial",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 8.100000023841858,
+      "elapsed": 961.8999999761581,
+      "hydration": [],
+      "supabaseCalls": 9,
+      "browserRequests": 4
+    },
+    {
+      "route": "/profissional/navegar",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 153.79999995231628,
+      "elapsed": 1105.3999999761581,
+      "hydration": [],
+      "supabaseCalls": 12,
+      "browserRequests": 7
+    },
+    {
+      "route": "/profissional/parcerias",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 152.90000009536743,
+      "elapsed": 1076.5,
+      "hydration": [],
+      "supabaseCalls": 9,
+      "browserRequests": 4
+    },
+    {
+      "route": "/acervo",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 154.69999992847443,
+      "elapsed": 1091.1999999284744,
+      "hydration": [],
+      "supabaseCalls": 10,
+      "browserRequests": 5
+    },
+    {
+      "route": "/cliente/explorar",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 17.199999928474426,
+      "elapsed": 928.6999999284744,
+      "hydration": [],
+      "supabaseCalls": 7,
+      "browserRequests": 4
+    },
+    {
+      "route": "/cliente/fotografos",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 2.700000047683716,
+      "elapsed": 983.1000000238419,
+      "hydration": [],
+      "supabaseCalls": 7,
+      "browserRequests": 3
+    },
+    {
+      "route": "/cliente/profissionais/50000000-0000-4000-8000-000000000001",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 2.399999976158142,
+      "elapsed": 933.7999999523163,
+      "hydration": [],
+      "supabaseCalls": 16,
+      "browserRequests": 6
+    },
+    {
+      "route": "/cliente/conversas",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 155,
+      "elapsed": 791.8999999761581,
+      "hydration": [],
+      "supabaseCalls": 7,
+      "browserRequests": 4
+    },
+    {
+      "route": "/cliente/planejamento",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "feedbackMs": 155.39999997615814,
+      "elapsed": 818.1000000238419,
+      "hydration": [],
+      "supabaseCalls": 7,
+      "browserRequests": 4
+    }
+  ],
+  "interactions": [
+    {
+      "kind": "category-search",
+      "query": "?q=Foto&city=Assis&state=SP",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "scrollBefore": 120,
+      "scrollAfter": 120
+    },
+    {
+      "kind": "provider-filter",
+      "query": "?q=Studio&city=Assis&state=SP&event_date=2035-11-15&available=on&event_type=&min=&max=&rating=&sort=recommended&budget=on",
+      "shellPreserved": true,
+      "documentReloaded": false,
+      "fieldsBefore": 0,
+      "fieldsOpen": 14,
+      "fieldsAfter": 0
+    },
+    {
+      "kind": "filter-back",
+      "route": "/cliente/explorar/fotografos",
+      "query": "",
+      "documentReloaded": false
+    },
+    {
+      "kind": "lazy-scanner",
+      "scannerBefore": [],
+      "scannerAfter": [
+        "1ffc1iyzhrn3z.js"
+      ],
+      "manualAvailable": true,
+      "overflow": false
+    },
+    {
+      "kind": "label-print",
+      "mainLandmarks": 1,
+      "chromeHidden": true,
+      "labelsVisible": true
+    }
+  ],
+  "throttled": {
+    "cls": 0,
+    "longTasks": 3,
+    "shell": 674.1000000238419,
+    "content": 1071.3000000715256,
+    "loading": 234.30000007152557,
+    "mutations": 39,
+    "hydration": [],
+    "route": "/cliente/explorar",
+    "load": 2823.9000000953674,
+    "overflow": false
+  },
+  "issues": [],
+  "runtimeIssues": []
+}

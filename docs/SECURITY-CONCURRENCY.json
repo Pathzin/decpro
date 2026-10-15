@@ -1,0 +1,27 @@
+{
+  "database": "17.11",
+  "scope": "New temporary loopback-only cluster; actual migrations 001–009; READ COMMITTED",
+  "cases": [
+    {
+      "name": "reserve-vs-reserve",
+      "independentBackends": true,
+      "lockWaitObserved": true,
+      "winnerCommitted": true,
+      "loserRejected": true
+    },
+    {
+      "name": "reserve-vs-capacity",
+      "independentBackends": true,
+      "lockWaitObserved": true,
+      "winnerCommitted": true,
+      "loserRejected": true
+    },
+    {
+      "name": "capacity-vs-reserve",
+      "independentBackends": true,
+      "lockWaitObserved": true,
+      "winnerCommitted": true,
+      "loserRejected": true
+    }
+  ]
+}

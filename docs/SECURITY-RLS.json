@@ -1,0 +1,1637 @@
+{
+  "source": "Isolated PostgreSQL fixture, migrations 001–009; NOT production catalog",
+  "tables": [
+    {
+      "schema": "decpro_private",
+      "table": "admin_challenges",
+      "rls": true,
+      "select_grant": false,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": []
+    },
+    {
+      "schema": "decpro_private",
+      "table": "write_attempts",
+      "rls": true,
+      "select_grant": false,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "table": "appointments",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "client_contracts",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "contract_private",
+          "check": null,
+          "using": "decpro_contract_member(id)",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "client_favorites",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "favorite_self",
+          "check": null,
+          "using": "((client_id = auth.uid()) AND decpro_is_client())",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "client_profiles",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "client_self",
+          "check": null,
+          "using": "(user_id = auth.uid())",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "clients",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "contract_history",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "history_private",
+          "check": null,
+          "using": "decpro_contract_member(contract_id)",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "contract_installments",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "installment_private",
+          "check": null,
+          "using": "decpro_contract_member(contract_id)",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "contract_payments",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "payment_private",
+          "check": null,
+          "using": "decpro_contract_member(contract_id)",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "conversation_private",
+          "check": null,
+          "using": "decpro_conversation_member(id)",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "decpro_accounts",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "account_self",
+          "check": null,
+          "using": "(user_id = auth.uid())",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "decpro_admin_activity",
+      "rls": true,
+      "select_grant": false,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "table": "decpro_admin_challenge_attempts",
+      "rls": true,
+      "select_grant": false,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "table": "decpro_operation_attempts",
+      "rls": true,
+      "select_grant": false,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": []
+    },
+    {
+      "schema": "public",
+      "table": "event_colors",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "event_references",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "event_suppliers",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "event_tasks",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "events",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "inventory_reservations",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "messages",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "message_private",
+          "check": null,
+          "using": "decpro_conversation_member(conversation_id)",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "organization_members",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "decpro_security_read",
+          "check": null,
+          "using": "(user_id = auth.uid())",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "decpro_security_boundary",
+          "check": null,
+          "using": "(user_id = auth.uid())",
+          "command": "r",
+          "permissive": false
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "organizations",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "decpro_security_read",
+          "check": null,
+          "using": "decpro_member_of(id)",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "decpro_security_boundary",
+          "check": null,
+          "using": "decpro_member_of(id)",
+          "command": "r",
+          "permissive": false
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "platform_admins",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "fixture_admin_self",
+          "check": null,
+          "using": "(user_id = auth.uid())",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "decpro_security_read",
+          "check": null,
+          "using": "(user_id = auth.uid())",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "decpro_security_boundary",
+          "check": null,
+          "using": "(user_id = auth.uid())",
+          "command": "r",
+          "permissive": false
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "decpro_security_read",
+          "check": null,
+          "using": "(id = auth.uid())",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "decpro_security_boundary",
+          "check": null,
+          "using": "(id = auth.uid())",
+          "command": "r",
+          "permissive": false
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "provider_categories",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "category_read",
+          "check": null,
+          "using": "true",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "provider_partnerships",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "partnership_read",
+          "check": null,
+          "using": "(decpro_manage_provider(provider_id) OR (decpro_is_client() AND decpro_visible_provider(provider_id) AND decpro_visible_provider(partner_id)))",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "admin_partnership_read",
+          "check": null,
+          "using": "( SELECT decpro_marketplace_admin() AS decpro_marketplace_admin)",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "provider_portfolio",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "portfolio_read",
+          "check": null,
+          "using": "(decpro_manage_provider(provider_id) OR (decpro_is_client() AND decpro_visible_provider(provider_id)))",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "admin_portfolio_read",
+          "check": null,
+          "using": "( SELECT decpro_marketplace_admin() AS decpro_marketplace_admin)",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "provider_profiles",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "provider_read",
+          "check": null,
+          "using": "(decpro_manage_provider(id) OR (decpro_is_client() AND decpro_visible_provider(id)))",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "admin_provider_read",
+          "check": null,
+          "using": "( SELECT decpro_marketplace_admin() AS decpro_marketplace_admin)",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "provider_service_areas",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "areas_read",
+          "check": null,
+          "using": "(decpro_manage_provider(provider_id) OR (decpro_is_client() AND decpro_visible_provider(provider_id)))",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "admin_area_read",
+          "check": null,
+          "using": "( SELECT decpro_marketplace_admin() AS decpro_marketplace_admin)",
+          "command": "r",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "quote_items",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "quotes",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "subscriptions",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": false,
+      "update_grant": false,
+      "delete_grant": false,
+      "policies": [
+        {
+          "name": "decpro_security_read",
+          "check": null,
+          "using": "decpro_member_of(organization_id)",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "decpro_security_boundary",
+          "check": null,
+          "using": "decpro_member_of(organization_id)",
+          "command": "r",
+          "permissive": false
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "supplier_catalog_items",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "supplier_requests",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "suppliers",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "public",
+      "table": "transactions",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_tenant_access",
+          "check": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "using": "(organization_id IN ( SELECT decpro_active_organizations() AS decpro_active_organizations))",
+          "command": "*",
+          "permissive": true
+        }
+      ]
+    },
+    {
+      "schema": "storage",
+      "table": "objects",
+      "rls": true,
+      "select_grant": true,
+      "insert_grant": true,
+      "update_grant": true,
+      "delete_grant": true,
+      "policies": [
+        {
+          "name": "decpro_assets_read",
+          "check": null,
+          "using": "((bucket_id = 'decpro-assets'::text) AND decpro_asset_access(name))",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "decpro_assets_insert",
+          "check": "((bucket_id = 'decpro-assets'::text) AND decpro_asset_access(name))",
+          "using": null,
+          "command": "a",
+          "permissive": true
+        },
+        {
+          "name": "decpro_assets_delete",
+          "check": null,
+          "using": "((bucket_id = 'decpro-assets'::text) AND decpro_asset_access(name))",
+          "command": "d",
+          "permissive": true
+        },
+        {
+          "name": "decpro_assets_boundary",
+          "check": "((bucket_id <> 'decpro-assets'::text) OR ((auth.uid() IS NOT NULL) AND decpro_asset_access(name)))",
+          "using": "((bucket_id <> 'decpro-assets'::text) OR ((auth.uid() IS NOT NULL) AND decpro_asset_access(name)))",
+          "command": "*",
+          "permissive": false
+        },
+        {
+          "name": "provider_assets_read",
+          "check": null,
+          "using": "((bucket_id = 'decpro-providers'::text) AND decpro_provider_storage_access(name, false))",
+          "command": "r",
+          "permissive": true
+        },
+        {
+          "name": "provider_assets_insert",
+          "check": "((bucket_id = 'decpro-providers'::text) AND decpro_provider_storage_access(name, true))",
+          "using": null,
+          "command": "a",
+          "permissive": true
+        },
+        {
+          "name": "provider_assets_delete",
+          "check": null,
+          "using": "((bucket_id = 'decpro-providers'::text) AND decpro_provider_storage_access(name, true))",
+          "command": "d",
+          "permissive": true
+        },
+        {
+          "name": "decpro_provider_assets_read_boundary",
+          "check": null,
+          "using": "((bucket_id <> 'decpro-providers'::text) OR ((auth.uid() IS NOT NULL) AND decpro_provider_storage_access(name, false)))",
+          "command": "r",
+          "permissive": false
+        },
+        {
+          "name": "decpro_provider_assets_insert_boundary",
+          "check": "((bucket_id <> 'decpro-providers'::text) OR ((auth.uid() IS NOT NULL) AND decpro_provider_storage_access(name, true)))",
+          "using": null,
+          "command": "a",
+          "permissive": false
+        },
+        {
+          "name": "decpro_provider_assets_delete_boundary",
+          "check": null,
+          "using": "((bucket_id <> 'decpro-providers'::text) OR ((auth.uid() IS NOT NULL) AND decpro_provider_storage_access(name, true)))",
+          "command": "d",
+          "permissive": false
+        },
+        {
+          "name": "decpro_no_asset_overwrite",
+          "check": "(bucket_id <> ALL (ARRAY['decpro-assets'::text, 'decpro-providers'::text]))",
+          "using": "(bucket_id <> ALL (ARRAY['decpro-assets'::text, 'decpro-providers'::text]))",
+          "command": "w",
+          "permissive": false
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "schema": "decpro_private",
+      "name": "admin_confirm_payment",
+      "arguments": "p_organization_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "admin_list_organizations",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "admin_set_organization_status",
+      "arguments": "p_organization_id uuid, p_status text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "decpro_admin_category",
+      "arguments": "p_id text, p_name text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "decpro_admin_companies",
+      "arguments": "p_page integer, p_search text, p_status text, p_payment text, p_plan text, p_from date, p_until date, p_queue text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "decpro_admin_company_detail",
+      "arguments": "p_id uuid, p_page integer",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "decpro_admin_create_company",
+      "arguments": "p_user_id uuid, p_name text, p_full_name text, p_phone text, p_document_number text, p_office_address text, p_plan text, p_status text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "decpro_admin_invite_available",
+      "arguments": "p_email text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "decpro_admin_marketplace",
+      "arguments": "p_page integer, p_kind text, p_search text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "decpro_admin_metrics",
+      "arguments": "p_from date, p_until date",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "decpro_admin_payment_history",
+      "arguments": "p_page integer",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "decpro_private",
+      "name": "decpro_admin_people",
+      "arguments": "p_kind text, p_page integer, p_search text, p_status text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "admin_confirm_payment",
+      "arguments": "p_organization_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "admin_list_organizations",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "admin_set_organization_status",
+      "arguments": "p_organization_id uuid, p_status text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "create_organization",
+      "arguments": "p_name text, p_document_number text, p_phone text, p_office_address text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_accept_contract",
+      "arguments": "p_contract uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_active_organizations",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_add_installment",
+      "arguments": "p_contract uuid, p_amount numeric, p_due date",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_admin_category",
+      "arguments": "p_id text, p_name text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_admin_companies",
+      "arguments": "p_page integer, p_search text, p_status text, p_payment text, p_plan text, p_from date, p_until date, p_queue text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_admin_company_detail",
+      "arguments": "p_id uuid, p_page integer",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_admin_create_company",
+      "arguments": "p_user_id uuid, p_name text, p_full_name text, p_phone text, p_document_number text, p_office_address text, p_plan text, p_status text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_admin_invite_available",
+      "arguments": "p_email text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_admin_marketplace",
+      "arguments": "p_page integer, p_kind text, p_search text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_admin_metrics",
+      "arguments": "p_from date, p_until date",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_admin_organizations_page",
+      "arguments": "p_page integer",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_admin_payment_history",
+      "arguments": "p_page integer",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_admin_people",
+      "arguments": "p_kind text, p_page integer, p_search text, p_status text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_assert_platform_admin",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_can_operate",
+      "arguments": "p_organization_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_check_inventory_capacity",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_check_reservation",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_client_summary",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_confirm_contract_payment",
+      "arguments": "p_payment uuid, p_confirm boolean",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_contract_balance",
+      "arguments": "p_contract uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_contract_info",
+      "arguments": "p_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_contract_member",
+      "arguments": "p_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_contract_page",
+      "arguments": "p_page integer, p_conversation uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_conversation_detail",
+      "arguments": "p_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_conversation_list",
+      "arguments": "p_page integer",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_conversation_member",
+      "arguments": "p_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_create_contract",
+      "arguments": "p_conversation uuid, p_description text, p_total numeric, p_deposit_type text, p_deposit_value numeric, p_due date, p_event uuid, p_days_before integer",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_discover_providers",
+      "arguments": "p_category text, p_city text, p_state text, p_search text, p_budget boolean, p_min numeric, p_max numeric, p_event_type text, p_available text, p_sort text, p_page integer, p_favorites boolean",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_guard_commercial_write",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_has_admin_challenge",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_is_client",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_issue_admin_challenge",
+      "arguments": "p_user_id uuid, p_session_id uuid, p_ttl integer",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_limit_write",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_manage_provider",
+      "arguments": "p_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_marketplace_admin",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_member_account",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_member_of",
+      "arguments": "p_organization uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_next_contract_due",
+      "arguments": "p_contract uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_provider_owner_options",
+      "arguments": "p_search text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_provider_partner_options",
+      "arguments": "p_provider uuid, p_search text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_provider_storage_access",
+      "arguments": "p_path text, p_write boolean",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_quote_item_lock",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_quote_totals",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_read_messages",
+      "arguments": "p_conversation uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_record_admin_activity",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_refresh_quote",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_register_client_account",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_remove_provider_image",
+      "arguments": "p_image uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_report_payment",
+      "arguments": "p_contract uuid, p_amount numeric, p_date date",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_reservation_peak",
+      "arguments": "p_item uuid, p_except uuid, p_start date, p_end date",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": false
+    },
+    {
+      "schema": "public",
+      "name": "decpro_revoke_admin_challenge",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_save_client",
+      "arguments": "p_full_name text, p_phone text, p_city text, p_state text, p_budget numeric, p_event_date date, p_event_type text, p_guests integer",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_save_provider",
+      "arguments": "p_data jsonb, p_organization uuid, p_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_save_provider_image",
+      "arguments": "p_provider uuid, p_path text, p_kind text, p_caption text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_send_message",
+      "arguments": "p_conversation uuid, p_content text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_set_partner",
+      "arguments": "p_provider uuid, p_partner uuid, p_remove boolean",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_start_conversation",
+      "arguments": "p_provider uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_take_admin_attempt",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_take_operation_attempt",
+      "arguments": "p_action text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_take_provider_upload",
+      "arguments": "p_provider uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_toggle_favorite",
+      "arguments": "p_provider uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_upcoming_client_payments",
+      "arguments": "",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_update_settings",
+      "arguments": "p_organization_id uuid, p_name text, p_phone text, p_document_number text, p_office_address text, p_full_name text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "decpro_visible_provider",
+      "arguments": "p_id uuid",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    },
+    {
+      "schema": "public",
+      "name": "select_subscription_plan",
+      "arguments": "p_plan text",
+      "config": [
+        "search_path=\"\""
+      ],
+      "anon_execute": false,
+      "authenticated_execute": true
+    }
+  ]
+}

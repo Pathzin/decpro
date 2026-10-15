@@ -1,0 +1,894 @@
+{
+  "viewports": [
+    {
+      "width": 1440,
+      "kind": "overview",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1031,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "dashboard_client",
+      "scroll": 1440,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 616,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "dashboard_staff",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 632,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "checklist",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1347,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "timeline",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 942,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "day",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 832,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "guests",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1918,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "groups",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 621,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "tables",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 984,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "suppliers",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 672,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "templates",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 2361,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "history",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 630,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "client",
+      "scroll": 1440,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 844,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "provider",
+      "scroll": 1440,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 686,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "followups",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1199,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "admin",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 2753,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "expanded",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 2254,
+      "outside": []
+    },
+    {
+      "width": 1440,
+      "kind": "comments",
+      "scroll": 1425,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1304,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "overview",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1031,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "dashboard_client",
+      "scroll": 1280,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 616,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "dashboard_staff",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 632,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "checklist",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1347,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "timeline",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 942,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "day",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 832,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "guests",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1918,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "groups",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 621,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "tables",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 984,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "suppliers",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 672,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "templates",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 2361,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "history",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 630,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "client",
+      "scroll": 1280,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 844,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "provider",
+      "scroll": 1280,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 686,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "followups",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1199,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "admin",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 2753,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "expanded",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 2254,
+      "outside": []
+    },
+    {
+      "width": 1280,
+      "kind": "comments",
+      "scroll": 1265,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1304,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "overview",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1031,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "dashboard_client",
+      "scroll": 1024,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 474,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "dashboard_staff",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 632,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "checklist",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1347,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "timeline",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 942,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "day",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 832,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "guests",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1918,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "groups",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 621,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "tables",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 984,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "suppliers",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 672,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "templates",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 2361,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "history",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 630,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "client",
+      "scroll": 1024,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 702,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "provider",
+      "scroll": 1024,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 686,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "followups",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1199,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "admin",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 2458,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "expanded",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 2254,
+      "outside": []
+    },
+    {
+      "width": 1024,
+      "kind": "comments",
+      "scroll": 1009,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1304,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "overview",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1031,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "dashboard_client",
+      "scroll": 768,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 474,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "dashboard_staff",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 632,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "checklist",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1347,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "timeline",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 942,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "day",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 832,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "guests",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1918,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "groups",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 621,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "tables",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 984,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "suppliers",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 672,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "templates",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 2361,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "history",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 630,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "client",
+      "scroll": 768,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 702,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "provider",
+      "scroll": 768,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 686,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "followups",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1199,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "admin",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 2458,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "expanded",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 2254,
+      "outside": []
+    },
+    {
+      "width": 768,
+      "kind": "comments",
+      "scroll": 753,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1304,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "overview",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 775,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "dashboard_client",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 477,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "dashboard_staff",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 376,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "checklist",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1091,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "timeline",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 686,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "day",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 576,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "guests",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1662,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "groups",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 365,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "tables",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 728,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "suppliers",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 416,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "templates",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 2105,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "history",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 374,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "client",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 705,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "provider",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 686,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "followups",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 943,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "admin",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 2596,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "expanded",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1998,
+      "outside": []
+    },
+    {
+      "width": 390,
+      "kind": "comments",
+      "scroll": 390,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1048,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "overview",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 775,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "dashboard_client",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 477,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "dashboard_staff",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 376,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "checklist",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1091,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "timeline",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 686,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "day",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 576,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "guests",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1662,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "groups",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 365,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "tables",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 728,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "suppliers",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 416,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "templates",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 2105,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "history",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 374,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "client",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 705,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "provider",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 686,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "followups",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 943,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "admin",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", serif",
+      "body": 2596,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "expanded",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1998,
+      "outside": []
+    },
+    {
+      "width": 360,
+      "kind": "comments",
+      "scroll": 360,
+      "titleFont": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "body": 1048,
+      "outside": []
+    }
+  ],
+  "privateRoutes": [
+    {
+      "route": "/cliente/planejamento",
+      "status": 307
+    },
+    {
+      "route": "/cliente/planejamento/40000000-0000-4000-8000-000000000001",
+      "status": 307
+    },
+    {
+      "route": "/profissional/planejamento",
+      "status": 307
+    },
+    {
+      "route": "/eventos/40000000-0000-4000-8000-000000000001/planejamento",
+      "status": 307
+    },
+    {
+      "route": "/comercial/followups",
+      "status": 307
+    },
+    {
+      "route": "/sitedoamor/planejamento",
+      "status": 307
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+.auth-shell { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 44px 20px; }
+.auth-brand { font-family: var(--font-display), Georgia, serif; font-size: 42px; line-height: 1; letter-spacing: -1.8px; }
+.auth-brand > span { color: var(--champagne); }
+.auth-card { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 36px; margin-top: 28px; }
+.auth-card h1 { font-family: var(--font-display), Georgia, serif; font-size: 34px; line-height: 1.1; font-weight: 500; margin: 14px 0; }
+.auth-description { color: var(--muted); font-size: 12px; line-height: 1.7; margin-bottom: 26px; }
+.auth-form { display: grid; gap: 18px; }
+.auth-form label { display: grid; gap: 8px; font-size: 12px; line-height: 1.6; }
+.auth-form input { width: 100%; border: 1px solid var(--border); border-radius: 5px; background: var(--card); padding: 12px 13px; font: inherit; color: var(--foreground); }
+.auth-form input::placeholder { color: var(--muted); }
+.auth-form input:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+.primary-button { border: 0; border-radius: 5px; background: var(--champagne); color: #fff; padding: 13px 18px; font-size: 12px; font-weight: 500; text-align: center; }
+.primary-button:hover { background: #917047; }
+.primary-button:disabled { opacity: .6; cursor: wait; }
+.text-button { background: transparent; border: 0; padding: 5px 0; color: var(--muted); font-size: 11px; }
+.text-button:hover { color: var(--champagne); }
+.auth-switch { text-align: center; font-size: 11px; color: var(--muted); margin-top: 24px; line-height: 1.7; }
+.auth-link { color: #86673f; text-decoration: underline; text-underline-offset: 3px; }
+.auth-footer { color: var(--muted); font-family: var(--font-display), Georgia, serif; font-style: italic; margin-top: 26px; text-align: center; }
+.form-error, .form-success { font-size: 12px; line-height: 1.7; padding: 10px 12px; border-radius: 5px; overflow-wrap: anywhere; }
+.form-error { color: #87473e; background: #f8eeeb; }
+.form-success { color: #48614c; background: #eef3ed; }
+.workspace-name { margin: 0 0 24px; font-weight: 500; overflow-wrap: anywhere; }
+.status-refresh { display: block; }
+.sidebar-profile > div { min-width: 0; overflow-wrap: anywhere; }
+.topbar > span { overflow-wrap: anywhere; }
+.profile { text-align: right; }

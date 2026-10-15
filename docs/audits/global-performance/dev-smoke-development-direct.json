@@ -1,0 +1,292 @@
+{
+  "phase": "dev-smoke",
+  "mode": "development",
+  "measurements": [
+    {
+      "route": "/dashboard",
+      "path": "/dashboard",
+      "title": "Bom dia, João-Pedro.",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\n\nSEU ESPAÇO DE TRABALHO\n\nBom dia, João-Pedro.\n\nUm olhar tranquilo para os seus próximos dias.\n\n+ Novo Evento\n\nComercial: 2 novos",
+      "cls": 0,
+      "longTasks": 0,
+      "shell": 2804.399999976158,
+      "content": 3119.100000023842,
+      "loading": 1854.8999999761581,
+      "mutations": 35,
+      "hydration": [],
+      "commit": 0,
+      "reactCommits": 0,
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 33.800000071525574
+        },
+        {
+          "bytes": 12936,
+          "ms": 37.59999990463257
+        },
+        {
+          "bytes": 50912,
+          "ms": 45.5
+        },
+        {
+          "bytes": 24748,
+          "ms": 35.39999997615814
+        },
+        {
+          "bytes": 38832,
+          "ms": 16.700000047683716
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 1839.2999999523163,
+          "shellEnd": 3051.100000023842,
+          "load": 3051.399999976158
+        }
+      ],
+      "js": [
+        {
+          "bytes": 594,
+          "ms": 53.5
+        },
+        {
+          "bytes": 249968,
+          "ms": 207.20000004768372
+        },
+        {
+          "bytes": 184506,
+          "ms": 208
+        },
+        {
+          "bytes": 27006,
+          "ms": 164.09999990463257
+        },
+        {
+          "bytes": 32189,
+          "ms": 166.59999990463257
+        },
+        {
+          "bytes": 33210,
+          "ms": 182.60000002384186
+        },
+        {
+          "bytes": 194223,
+          "ms": 213.70000004768372
+        },
+        {
+          "bytes": 740,
+          "ms": 177.39999997615814
+        },
+        {
+          "bytes": 834,
+          "ms": 182.20000004768372
+        },
+        {
+          "bytes": 26069,
+          "ms": 194.89999997615814
+        },
+        {
+          "bytes": 643,
+          "ms": 192.69999992847443
+        },
+        {
+          "bytes": 18815,
+          "ms": 202.69999992847443
+        },
+        {
+          "bytes": 28572,
+          "ms": 209.39999997615814
+        },
+        {
+          "bytes": 1165,
+          "ms": 215.39999997615814
+        },
+        {
+          "bytes": 46149,
+          "ms": 223.80000007152557
+        },
+        {
+          "bytes": 81224,
+          "ms": 232.39999997615814
+        },
+        {
+          "bytes": 119801,
+          "ms": 239
+        },
+        {
+          "bytes": 10908,
+          "ms": 222
+        },
+        {
+          "bytes": 4321,
+          "ms": 6.100000023841858
+        }
+      ],
+      "overflow": false,
+      "totalMs": 3395.272500000001,
+      "supabaseCalls": 13,
+      "supabaseCallsIncludingPrefetch": 14,
+      "calls": [
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 69.27780000000075,
+          "ms": 132.08999999999924
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1833.062,
+          "ms": 123.50560000000041
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 2008.6409999999996,
+          "ms": 122.79020000000128
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 2155.7223000000013,
+          "ms": 131.65879999999925
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 2157.8927000000003,
+          "ms": 129.9282000000003
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 2322.0206,
+          "ms": 124.5565000000006
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/events",
+          "query": "?select=id&organization_id=eq.10000000-0000-4000-8000-000000000001&is_draft=eq.false&status=not.in.%28concluido%2Ccancelado%29",
+          "method": "HEAD",
+          "accept": null,
+          "shape": "array",
+          "at": 2723.836000000001,
+          "ms": 131.2552999999989
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/transactions",
+          "query": "?select=id&organization_id=eq.10000000-0000-4000-8000-000000000001&status=in.%28pendente%2Catrasado%29",
+          "method": "HEAD",
+          "accept": null,
+          "shape": "array",
+          "at": 2725.9979000000003,
+          "ms": 130.14470000000074
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/supplier_requests",
+          "query": "?select=id&organization_id=eq.10000000-0000-4000-8000-000000000001&status=eq.pendente",
+          "method": "HEAD",
+          "accept": null,
+          "shape": "array",
+          "at": 2727.7596000000012,
+          "ms": 128.7561999999998
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/events",
+          "query": "?select=id%2Cname%2Cprincipal_name%2Cevent_date%2Cvenue%2Cevent_type%2Ccover_path&organization_id=eq.10000000-0000-4000-8000-000000000001&is_draft=eq.false&status=not.in.%28concluido%2Ccancelado%29&event_date=gte.2026-10-14&order=event_date.asc%2Cid.asc&limit=3",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 2744.6263,
+          "ms": 126.36499999999978
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_commercial_metrics",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 2746.5108,
+          "ms": 125.02679999999964
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_receivables_summary",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 2748.5411000000004,
+          "ms": 123.21830000000045
+        },
+        {
+          "route": "/dashboard",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_planning_dashboard",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 2750.7199,
+          "ms": 121.32140000000072
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 3077.1913999999997,
+          "ms": 123.02320000000145
+        }
+      ],
+      "browserRequests": 31,
+      "jsBytes": 1060937
+    }
+  ],
+  "issues": []
+}

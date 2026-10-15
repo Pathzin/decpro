@@ -1,0 +1,10 @@
+import { adminRpc, adminDate, accessLabel, pageNumber, value, type AdminParams, type Person } from "@/lib/admin-data";
+import { AdminHeading, Pager, AccessBadge } from "./admin-collection";
+import s from "./admin.module.css";
+export async function AdminPeople({ kind, params }: {
+    kind: "users" | "clients";
+    params: AdminParams;
+}) { const data = await adminRpc<{
+    total: number;
+    rows: Person[];
+}>("decpro_admin_people", { p_kind: kind, p_page: pageNumber(params), p_search: value(params, "q"), p_status: value(params, "status") }); const users = kind === "users", path = users ? "/sitedoamor/usuarios" : "/sitedoamor/clientes"; const headings = users ? ["Nome", "E-mail", "Empresa", "Papel", "Data de cadastro", "Status da empresa"] : ["Cliente", "Empresa", "E-mail", "Telefone", "Data de cadastro"]; return <><AdminHeading title={users ? "Usuários" : "Clientes"} description={users ? "Contas reais e seus vínculos na plataforma." : "Visão global de suporte, somente para consulta."}/><section className={s.card}><form className={s.filters} action={path}><label>Pesquisar<input name="q" defaultValue={value(params, "q")} placeholder="Nome, empresa ou e-mail" maxLength={100}/></label><label>Status da empresa<select name="status" defaultValue={value(params, "status")}><option value="">Todos</option>{["active", "pending", "blocked"].map(v => <option key={v} value={v}>{accessLabel(v)}</option>)}</select></label><button type="submit">Pesquisar</button></form>{data.rows.length ? <div className={s.tableWrap}><table className={s.table}><thead><tr>{headings.map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>{data.rows.map((p, i) => <tr key={`${p.id}-${i}`}>{(users ? [p.name || "—", p.email || "—", p.company || "—", p.role || "Membro", adminDate(p.created_at), <AccessBadge key="status" status={p.status}/>] : [p.name || "—", p.company || "—", p.email || "—", p.phone || "—", adminDate(p.created_at)]).map((v, j) => <td key={j} data-label={headings[j]}>{v}</td>)}</tr>)}</tbody></table></div> : <p className={s.empty}>Nenhum registro encontrado.</p>}<Pager total={data.total} params={params} path={path}/></section></>; }

@@ -1,0 +1,268 @@
+{
+  "scope": "Unauthenticated local next start production build",
+  "routes": [
+    {
+      "path": "/assistente",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/conta/privacidade",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/conta/privacidade/exportar",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/cliente/assistente",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/cliente/privacidade",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/privacidade",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/dashboard",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/clientes",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/eventos",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/acervo",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/fornecedores",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/orcamentos",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/financeiro",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/calendario",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/configuracoes",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/cliente",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/cliente/gastos",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/cliente/favoritos",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/cliente/conversas",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/conversas",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/perfil-publico",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/profissional",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/planos",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/onboarding",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/aguardando-liberacao",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/acesso-bloqueado",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/empresas",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/usuarios",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/clientes",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/financeiro",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/liberacoes",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/relatorios",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/conta",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/providers",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/marketplace",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/categorias",
+      "status": 307,
+      "privateNoStore": true
+    },
+    {
+      "path": "/sitedoamor/verificacao",
+      "status": 307,
+      "privateNoStore": true
+    }
+  ],
+  "headers": {
+    "csp": true,
+    "uniqueNonce": true,
+    "allFrameworkScriptNonces": true,
+    "frameAncestorsNone": true,
+    "nosniff": true,
+    "referrerPolicy": true,
+    "permissionsPolicy": true,
+    "hsts": true
+  },
+  "configs": [
+    {
+      "path": "/.env",
+      "status": 404
+    },
+    {
+      "path": "/.env.local",
+      "status": 404
+    },
+    {
+      "path": "/.git/config",
+      "status": 404
+    },
+    {
+      "path": "/package-lock.json",
+      "status": 404
+    },
+    {
+      "path": "/supabase/migrations/202610070009_decpro_security.sql",
+      "status": 404
+    },
+    {
+      "path": "/backup.sql",
+      "status": 404
+    },
+    {
+      "path": "/debug.log",
+      "status": 404
+    }
+  ],
+  "csrf": {
+    "crossOriginRejected": true,
+    "status": 500,
+    "productionStackHidden": true
+  },
+  "browserChecks": [
+    {
+      "path": "/",
+      "contentRendered": true,
+      "scriptNonces": true
+    },
+    {
+      "path": "/entrar",
+      "contentRendered": true,
+      "scriptNonces": true
+    },
+    {
+      "path": "/cadastro",
+      "contentRendered": true,
+      "scriptNonces": true
+    },
+    {
+      "path": "/cadastro/cliente",
+      "contentRendered": true,
+      "scriptNonces": true
+    },
+    {
+      "path": "/sitedoamor/entrar",
+      "contentRendered": true,
+      "scriptNonces": true
+    }
+  ],
+  "cspViolations": 0
+}

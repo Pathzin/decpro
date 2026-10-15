@@ -1,0 +1,37 @@
+{
+  "scope": "Actual public Next production pages through a local uncompressed proxy; private React components use synthetic read-only fixtures, not an authenticated Supabase session. Unauthenticated /planos redirects to login; workspace_plans renders the actual plan selection with a pending-account adapter.",
+  "widths": [
+    1440,
+    1280,
+    1024,
+    768,
+    430,
+    390,
+    375,
+    360
+  ],
+  "viewChecks": 728,
+  "views": 91,
+  "browserInteractions": 64,
+  "browserIssues": 0,
+  "screenshots": 138,
+  "hydrationRoutes": 19,
+  "hydrationChecks": 74,
+  "hydrationWarnings": 0,
+  "tests": {
+    "passed": 418,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  "lintExitCode": 0,
+  "buildExitCode": 0,
+  "buildWarning": "Existing Next font fallback metadata warning: Google Sans Flex",
+  "previewLimits": {
+    "landingDatabase": 2,
+    "rankedRpcDatabasePage": 12,
+    "rankedPreviewApplicationServer": 2
+  },
+  "databaseChanged": false,
+  "deployed": false
+}

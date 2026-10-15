@@ -1,0 +1,490 @@
+{
+  "runtime": "Chrome + installed React 19.2.8 development hydrateRoot",
+  "scope": "Actual PortalShell, CompareProvider, Brand, Icon and ChatWindow; Next routing/auth are test adapters. No authenticated Supabase session.",
+  "browserTimezone": "Asia/Tokyo",
+  "negativeControlReproduced": true,
+  "serverAndInitialClientActive": [],
+  "checkedRoutes": [
+    "/cliente",
+    "/cliente/explorar",
+    "/cliente/conversas",
+    "/cliente/planejamento",
+    "/cliente/gastos",
+    "/cliente/favoritos",
+    "/cliente/configuracoes",
+    "/cliente/explorar/fotografos",
+    "/cliente/fotografos",
+    "/cliente/categoria-futura",
+    "/cliente/profissionais/profissional",
+    "/cliente/comparar",
+    "/cliente/conversas/conversa",
+    "/cliente/planejamento/evento",
+    "/cliente/gastos/contrato",
+    "/cliente/assistente",
+    "/cliente/sites/evento/preview",
+    "/cliente/propostas/proposta",
+    "/cliente/privacidade"
+  ],
+  "checks": [
+    {
+      "path": "/cliente",
+      "mode": "direct",
+      "active": "Início",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente",
+      "mode": "refresh",
+      "active": "Início",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/explorar",
+      "mode": "direct",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/explorar",
+      "mode": "refresh",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/conversas",
+      "mode": "direct",
+      "active": "Conversas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/conversas",
+      "mode": "refresh",
+      "active": "Conversas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/planejamento",
+      "mode": "direct",
+      "active": "Planejamento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/planejamento",
+      "mode": "refresh",
+      "active": "Planejamento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/gastos",
+      "mode": "direct",
+      "active": "Gastos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/gastos",
+      "mode": "refresh",
+      "active": "Gastos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/favoritos",
+      "mode": "direct",
+      "active": "Favoritos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/favoritos",
+      "mode": "refresh",
+      "active": "Favoritos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/configuracoes",
+      "mode": "direct",
+      "active": "Configurações",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/configuracoes",
+      "mode": "refresh",
+      "active": "Configurações",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/explorar/fotografos",
+      "mode": "direct",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/explorar/fotografos",
+      "mode": "refresh",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/fotografos",
+      "mode": "direct",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/fotografos",
+      "mode": "refresh",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/categoria-futura",
+      "mode": "direct",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/categoria-futura",
+      "mode": "refresh",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/profissionais/profissional",
+      "mode": "direct",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/profissionais/profissional",
+      "mode": "refresh",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/comparar",
+      "mode": "direct",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/comparar",
+      "mode": "refresh",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "direct",
+      "active": "Conversas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "refresh",
+      "active": "Conversas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/planejamento/evento",
+      "mode": "direct",
+      "active": "Planejamento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/planejamento/evento",
+      "mode": "refresh",
+      "active": "Planejamento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/gastos/contrato",
+      "mode": "direct",
+      "active": "Gastos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/gastos/contrato",
+      "mode": "refresh",
+      "active": "Gastos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/assistente",
+      "mode": "direct",
+      "active": "DecPro Assist",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/assistente",
+      "mode": "refresh",
+      "active": "DecPro Assist",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/sites/evento/preview",
+      "mode": "direct",
+      "active": "Site do evento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/sites/evento/preview",
+      "mode": "refresh",
+      "active": "Site do evento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/propostas/proposta",
+      "mode": "direct",
+      "active": "Propostas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/propostas/proposta",
+      "mode": "refresh",
+      "active": "Propostas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/privacidade",
+      "mode": "direct",
+      "active": "Seus dados",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/privacidade",
+      "mode": "refresh",
+      "active": "Seus dados",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente",
+      "mode": "menu-click",
+      "active": "Início",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/explorar",
+      "mode": "menu-click",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/conversas",
+      "mode": "menu-click",
+      "active": "Conversas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/planejamento",
+      "mode": "menu-click",
+      "active": "Planejamento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/gastos",
+      "mode": "menu-click",
+      "active": "Gastos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/favoritos",
+      "mode": "menu-click",
+      "active": "Favoritos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/configuracoes",
+      "mode": "menu-click",
+      "active": "Configurações",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/assistente",
+      "mode": "menu-click",
+      "active": "DecPro Assist",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/privacidade",
+      "mode": "menu-click",
+      "active": "Seus dados",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente",
+      "mode": "mobile-menu-click",
+      "active": "Início",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/explorar",
+      "mode": "mobile-menu-click",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/conversas",
+      "mode": "mobile-menu-click",
+      "active": "Conversas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/planejamento",
+      "mode": "mobile-menu-click",
+      "active": "Planejamento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/gastos",
+      "mode": "mobile-menu-click",
+      "active": "Gastos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/favoritos",
+      "mode": "mobile-menu-click",
+      "active": "Favoritos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/configuracoes",
+      "mode": "mobile-menu-click",
+      "active": "Configurações",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente",
+      "mode": "quick-navigation",
+      "active": "Início",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/explorar",
+      "mode": "quick-navigation",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/conversas",
+      "mode": "quick-navigation",
+      "active": "Conversas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/planejamento",
+      "mode": "quick-navigation",
+      "active": "Planejamento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/explorar/fotografos",
+      "mode": "internal-navigation",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/profissionais/profissional",
+      "mode": "internal-navigation",
+      "active": "Explorar",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "internal-navigation",
+      "active": "Conversas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/planejamento/evento",
+      "mode": "internal-navigation",
+      "active": "Planejamento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/gastos/contrato",
+      "mode": "internal-navigation",
+      "active": "Gastos",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/sites/evento/preview",
+      "mode": "internal-navigation",
+      "active": "Site do evento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/propostas/proposta",
+      "mode": "internal-navigation",
+      "active": "Propostas",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/sites/evento/preview",
+      "mode": "browser-back",
+      "active": "Site do evento",
+      "hydrationWarnings": 0
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "mobile-chat-viewport",
+      "width": 430,
+      "height": 800,
+      "hydrationWarnings": 0,
+      "composerBottom": 800
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "mobile-chat-viewport",
+      "width": 430,
+      "height": 420,
+      "hydrationWarnings": 0,
+      "composerBottom": 420
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "mobile-chat-viewport",
+      "width": 390,
+      "height": 800,
+      "hydrationWarnings": 0,
+      "composerBottom": 800
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "mobile-chat-viewport",
+      "width": 390,
+      "height": 420,
+      "hydrationWarnings": 0,
+      "composerBottom": 420
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "mobile-chat-viewport",
+      "width": 375,
+      "height": 800,
+      "hydrationWarnings": 0,
+      "composerBottom": 800
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "mobile-chat-viewport",
+      "width": 375,
+      "height": 420,
+      "hydrationWarnings": 0,
+      "composerBottom": 420
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "mobile-chat-viewport",
+      "width": 360,
+      "height": 800,
+      "hydrationWarnings": 0,
+      "composerBottom": 800
+    },
+    {
+      "path": "/cliente/conversas/conversa",
+      "mode": "mobile-chat-viewport",
+      "width": 360,
+      "height": 420,
+      "hydrationWarnings": 0,
+      "composerBottom": 420
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+"use client";
+import Form from "next/form";
+
+import {IntentLink as Link} from "@/components/ui/intent-link";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useSyncExternalStore, type ReactNode } from "react";
+import { CompareProvider } from "@/components/growth/compare-selection";
+import { Brand } from "@/components/brand";
+import { Icon } from "@/components/icon";
+import { logout } from "@/app/auth/actions";
+import { isActivePortalRoute, portalMenu } from "@/lib/marketplace/portal-navigation";
+import s from "./portal.module.css";
+
+const subscribe = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+
+function usePortalLocation() {
+  const pathname = usePathname();
+  const query = useSearchParams();
+  // React uses serverSnapshot for SSR AND the first hydration render. Only
+  // after hydration may URL-dependent attributes use the browser router state.
+  const hydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
+  return { pathname: hydrated ? pathname : null, query: hydrated ? query : null };
+}
+
+export function LocationSelector({ city, state }: { city: string; state: string }) {
+  const { pathname, query } = usePortalLocation();
+  const selectedCity = query?.get("city") || city;
+  const selectedState = query?.get("state") || state;
+  return <Form action={pathname||""} prefetch={false} scroll={false} className={s.location}>
+    <input name="city" key={`city:${selectedCity}`} defaultValue={selectedCity} maxLength={100} required aria-label="Cidade para pesquisar"/>
+    <input name="state" key={`state:${selectedState}`} defaultValue={selectedState} pattern="[A-Za-z]{2}" maxLength={2} required aria-label="UF para pesquisar"/>
+    <button type="submit">Pesquisar região</button>
+  </Form>;
+}
+
+export function PortalShell({ name, city, state, children }: { name: string; city: string; state: string; children: ReactNode }) {
+  const { pathname, query } = usePortalLocation();
+  const regionCity = query?.get("city");
+  const region = regionCity ? `?${new URLSearchParams({ city: regionCity, state: query?.get("state") || state })}` : "";
+  const nav = <nav className={s.nav} aria-label="Portal da cliente">
+    {portalMenu.map(([href, label, icon]) => <Link title={label} key={href} href={`${href}${region}`} aria-current={isActivePortalRoute(pathname, href) ? "page" : undefined}>
+      <Icon name={icon}/><span>{label}</span>
+    </Link>)}
+  </nav>;
+  return <CompareProvider><div className={s.shell} data-chat={pathname && /^\/cliente\/conversas\/[^/]+$/.test(pathname) ? true : undefined}>
+    <aside className={s.sidebar}><Link className={s.brand} href="/cliente"><Brand size="sidebar" priority/></Link>{nav}</aside>
+    <main className={s.main}>
+      <header className={s.top}>
+        <details className={s.mobile}><summary>☰ Menu</summary>{nav}</details>
+        <Link className={s.mobileBrand} href="/cliente" aria-label="DecPro"><Brand size="compact"/></Link>
+        <Link className={s.notifications} href="/notificacoes" aria-label="Notificações"><Icon name="bell"/><span>Notificações</span></Link>
+        <LocationSelector city={city} state={state}/>
+        <div className={s.profile}><span className={s.avatar}>{name[0]?.toUpperCase()}</span><strong title={name}>{name}</strong><form action={logout}><button className={s.logout}>Sair</button></form></div>
+      </header>
+      <nav className={s.primaryNav} aria-label="Acesso rápido">{["/cliente","/cliente/explorar","/cliente/planejamento","/cliente/conversas"].map(href=>{const item=portalMenu.find(([path])=>path===href)!;return <Link key={href} title={item[1]} href={`${href}${region}`} aria-current={isActivePortalRoute(pathname,href)?"page":undefined}><Icon name={item[2]}/><span>{item[1]}</span></Link>;})}</nav>
+      {children}
+    </main>
+  </div></CompareProvider>;
+}

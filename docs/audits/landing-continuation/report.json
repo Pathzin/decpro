@@ -1,0 +1,3053 @@
+{
+  "environment": "Actual local Next/Chrome build. Supabase transport intercepted; real local public RPCs/RLS and synthetic auth. No remote writes or deployment.",
+  "views": [
+    {
+      "width": 1440,
+      "scroll": 1425,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 1425,
+        "height": 537.328125
+      },
+      "title": {
+        "x": 72,
+        "y": 129,
+        "width": 620,
+        "height": 151.828125
+      },
+      "photo": {
+        "x": 541.5,
+        "y": 0,
+        "width": 883.5,
+        "height": 537.328125
+      },
+      "font": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "categories": [
+        {
+          "x": 57.59375,
+          "y": 607.328125,
+          "width": 207.453125,
+          "height": 113.359375
+        },
+        {
+          "x": 278.046875,
+          "y": 607.328125,
+          "width": 207.46875,
+          "height": 113.359375
+        },
+        {
+          "x": 498.515625,
+          "y": 607.328125,
+          "width": 207.46875,
+          "height": 113.359375
+        },
+        {
+          "x": 718.984375,
+          "y": 607.328125,
+          "width": 207.46875,
+          "height": 113.359375
+        },
+        {
+          "x": 939.453125,
+          "y": 607.328125,
+          "width": 207.46875,
+          "height": 113.359375
+        },
+        {
+          "x": 1159.921875,
+          "y": 607.328125,
+          "width": 207.453125,
+          "height": 113.359375
+        }
+      ],
+      "quick": [
+        {
+          "x": 72,
+          "y": 443.734375,
+          "width": 103.328125,
+          "height": 75.59375
+        },
+        {
+          "x": 183.328125,
+          "y": 443.734375,
+          "width": 103.328125,
+          "height": 75.59375
+        },
+        {
+          "x": 294.65625,
+          "y": 443.734375,
+          "width": 103.34375,
+          "height": 75.59375
+        },
+        {
+          "x": 406,
+          "y": 443.734375,
+          "width": 103.328125,
+          "height": 75.59375
+        },
+        {
+          "x": 517.328125,
+          "y": 443.734375,
+          "width": 103.328125,
+          "height": 75.59375
+        },
+        {
+          "x": 628.65625,
+          "y": 443.734375,
+          "width": 103.34375,
+          "height": 75.59375
+        }
+      ],
+      "invalid": 0,
+      "unresolvedAnchors": [],
+      "externalImages": 0,
+      "inputs": [
+        {
+          "x": 127,
+          "y": 354.234375,
+          "width": 272.25,
+          "height": 48
+        },
+        {
+          "x": 469.25,
+          "y": 354.234375,
+          "width": 240.25,
+          "height": 48
+        }
+      ],
+      "cls": 0.000583317943982764,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=256&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=256&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=256&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=256&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=256&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=256&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75"
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "scroll": 1265,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 1265,
+        "height": 515.171875
+      },
+      "title": {
+        "x": 64,
+        "y": 129,
+        "width": 619.09375,
+        "height": 134.953125
+      },
+      "photo": {
+        "x": 480.6875,
+        "y": 0,
+        "width": 784.3125,
+        "height": 515.171875
+      },
+      "font": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "categories": [
+        {
+          "x": 51.203125,
+          "y": 585.171875,
+          "width": 201.296875,
+          "height": 110
+        },
+        {
+          "x": 247.125,
+          "y": 585.171875,
+          "width": 201.296875,
+          "height": 110
+        },
+        {
+          "x": 443.0625,
+          "y": 585.171875,
+          "width": 201.296875,
+          "height": 110
+        },
+        {
+          "x": 639,
+          "y": 585.171875,
+          "width": 201.296875,
+          "height": 110
+        },
+        {
+          "x": 834.921875,
+          "y": 585.171875,
+          "width": 201.296875,
+          "height": 110
+        },
+        {
+          "x": 1030.859375,
+          "y": 585.171875,
+          "width": 201.296875,
+          "height": 110
+        }
+      ],
+      "quick": [
+        {
+          "x": 64,
+          "y": 421.578125,
+          "width": 96.515625,
+          "height": 75.59375
+        },
+        {
+          "x": 168.515625,
+          "y": 421.578125,
+          "width": 96.515625,
+          "height": 75.59375
+        },
+        {
+          "x": 273.03125,
+          "y": 421.578125,
+          "width": 96.515625,
+          "height": 75.59375
+        },
+        {
+          "x": 377.546875,
+          "y": 421.578125,
+          "width": 96.515625,
+          "height": 75.59375
+        },
+        {
+          "x": 482.0625,
+          "y": 421.578125,
+          "width": 96.515625,
+          "height": 75.59375
+        },
+        {
+          "x": 586.578125,
+          "y": 421.578125,
+          "width": 96.515625,
+          "height": 75.59375
+        }
+      ],
+      "invalid": 0,
+      "unresolvedAnchors": [],
+      "externalImages": 0,
+      "inputs": [
+        {
+          "x": 119,
+          "y": 332.078125,
+          "width": 231.1875,
+          "height": 48
+        },
+        {
+          "x": 420.1875,
+          "y": 332.078125,
+          "width": 202.90625,
+          "height": 48
+        }
+      ],
+      "cls": 0,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=256&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=384&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "scroll": 1009,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 1009,
+        "height": 531.890625
+      },
+      "title": {
+        "x": 40,
+        "y": 129,
+        "width": 575.484375,
+        "height": 153.890625
+      },
+      "photo": {
+        "x": 403.59375,
+        "y": 0,
+        "width": 605.40625,
+        "height": 531.890625
+      },
+      "font": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "categories": [
+        {
+          "x": 40.953125,
+          "y": 601.890625,
+          "width": 299.6875,
+          "height": 142.703125
+        },
+        {
+          "x": 354.640625,
+          "y": 601.890625,
+          "width": 299.6875,
+          "height": 142.703125
+        },
+        {
+          "x": 668.328125,
+          "y": 601.890625,
+          "width": 299.703125,
+          "height": 142.703125
+        },
+        {
+          "x": 40.953125,
+          "y": 758.59375,
+          "width": 299.6875,
+          "height": 142.703125
+        },
+        {
+          "x": 354.640625,
+          "y": 758.59375,
+          "width": 299.6875,
+          "height": 142.703125
+        },
+        {
+          "x": 668.328125,
+          "y": 758.59375,
+          "width": 299.703125,
+          "height": 142.703125
+        }
+      ],
+      "quick": [
+        {
+          "x": 40,
+          "y": 438.890625,
+          "width": 89.234375,
+          "height": 75
+        },
+        {
+          "x": 137.234375,
+          "y": 438.890625,
+          "width": 89.25,
+          "height": 75
+        },
+        {
+          "x": 234.484375,
+          "y": 438.890625,
+          "width": 89.25,
+          "height": 75
+        },
+        {
+          "x": 331.734375,
+          "y": 438.890625,
+          "width": 89.25,
+          "height": 75
+        },
+        {
+          "x": 428.984375,
+          "y": 438.890625,
+          "width": 89.25,
+          "height": 75
+        },
+        {
+          "x": 526.234375,
+          "y": 438.890625,
+          "width": 89.25,
+          "height": 75
+        }
+      ],
+      "invalid": 0,
+      "unresolvedAnchors": [],
+      "externalImages": 0,
+      "inputs": [
+        {
+          "x": 88,
+          "y": 349.390625,
+          "width": 212.015625,
+          "height": 48
+        },
+        {
+          "x": 359.015625,
+          "y": 349.390625,
+          "width": 186.46875,
+          "height": 48
+        }
+      ],
+      "cls": 0,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "scroll": 753,
+      "hero": {
+        "x": 0,
+        "y": 0,
+        "width": 753,
+        "height": 530
+      },
+      "title": {
+        "x": 30,
+        "y": 133.140625,
+        "width": 482.03125,
+        "height": 145.3125
+      },
+      "photo": {
+        "x": 271.078125,
+        "y": 0,
+        "width": 481.921875,
+        "height": 530
+      },
+      "font": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "categories": [
+        {
+          "x": 24,
+          "y": 600,
+          "width": 231,
+          "height": 110
+        },
+        {
+          "x": 263.65625,
+          "y": 600,
+          "width": 231,
+          "height": 110
+        },
+        {
+          "x": 503.328125,
+          "y": 600,
+          "width": 231,
+          "height": 110
+        },
+        {
+          "x": 24,
+          "y": 724,
+          "width": 231,
+          "height": 110
+        },
+        {
+          "x": 263.65625,
+          "y": 724,
+          "width": 231,
+          "height": 110
+        },
+        {
+          "x": 503.328125,
+          "y": 724,
+          "width": 231,
+          "height": 110
+        }
+      ],
+      "quick": [
+        {
+          "x": 30,
+          "y": 434.453125,
+          "width": 76.65625,
+          "height": 73.390625
+        },
+        {
+          "x": 110.65625,
+          "y": 434.453125,
+          "width": 76.671875,
+          "height": 73.390625
+        },
+        {
+          "x": 191.328125,
+          "y": 434.453125,
+          "width": 76.65625,
+          "height": 73.390625
+        },
+        {
+          "x": 271.984375,
+          "y": 434.453125,
+          "width": 76.671875,
+          "height": 73.390625
+        },
+        {
+          "x": 352.65625,
+          "y": 434.453125,
+          "width": 76.671875,
+          "height": 73.390625
+        },
+        {
+          "x": 433.328125,
+          "y": 434.453125,
+          "width": 76.65625,
+          "height": 73.390625
+        }
+      ],
+      "invalid": 0,
+      "unresolvedAnchors": [],
+      "externalImages": 0,
+      "inputs": [
+        {
+          "x": 73,
+          "y": 344.953125,
+          "width": 170.0625,
+          "height": 48
+        },
+        {
+          "x": 295.0625,
+          "y": 344.953125,
+          "width": 148.96875,
+          "height": 48
+        }
+      ],
+      "cls": 0,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75"
+        },
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75"
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "scroll": 430,
+      "hero": {
+        "x": 0,
+        "y": 74,
+        "width": 430,
+        "height": 897.3125
+      },
+      "title": {
+        "x": 20,
+        "y": 366.296875,
+        "width": 390,
+        "height": 114.328125
+      },
+      "photo": {
+        "x": 0,
+        "y": 74,
+        "width": 430,
+        "height": 295
+      },
+      "font": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "categories": [
+        {
+          "x": 18,
+          "y": 1079.3125,
+          "width": 191,
+          "height": 141.46875
+        },
+        {
+          "x": 221,
+          "y": 1079.3125,
+          "width": 191,
+          "height": 141.46875
+        },
+        {
+          "x": 18,
+          "y": 1232.78125,
+          "width": 191,
+          "height": 141.46875
+        },
+        {
+          "x": 221,
+          "y": 1232.78125,
+          "width": 191,
+          "height": 141.46875
+        },
+        {
+          "x": 18,
+          "y": 1386.25,
+          "width": 191,
+          "height": 141.46875
+        },
+        {
+          "x": 221,
+          "y": 1386.25,
+          "width": 191,
+          "height": 141.46875
+        }
+      ],
+      "quick": [
+        {
+          "x": 20,
+          "y": 772.125,
+          "width": 126.65625,
+          "height": 80.59375
+        },
+        {
+          "x": 151.65625,
+          "y": 772.125,
+          "width": 126.671875,
+          "height": 80.59375
+        },
+        {
+          "x": 283.328125,
+          "y": 772.125,
+          "width": 126.65625,
+          "height": 80.59375
+        },
+        {
+          "x": 20,
+          "y": 866.71875,
+          "width": 126.65625,
+          "height": 80.59375
+        },
+        {
+          "x": 151.65625,
+          "y": 866.71875,
+          "width": 126.671875,
+          "height": 80.59375
+        },
+        {
+          "x": 283.328125,
+          "y": 866.71875,
+          "width": 126.65625,
+          "height": 80.59375
+        }
+      ],
+      "invalid": 0,
+      "unresolvedAnchors": [],
+      "externalImages": 0,
+      "inputs": [
+        {
+          "x": 74,
+          "y": 566.125,
+          "width": 316,
+          "height": 48
+        },
+        {
+          "x": 74,
+          "y": 615.625,
+          "width": 316,
+          "height": 48
+        }
+      ],
+      "cls": 0,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "scroll": 390,
+      "hero": {
+        "x": 0,
+        "y": 74,
+        "width": 390,
+        "height": 913.8125
+      },
+      "title": {
+        "x": 20,
+        "y": 366.296875,
+        "width": 350,
+        "height": 114.328125
+      },
+      "photo": {
+        "x": 0,
+        "y": 74,
+        "width": 390,
+        "height": 295
+      },
+      "font": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "categories": [
+        {
+          "x": 18,
+          "y": 1095.8125,
+          "width": 171,
+          "height": 126.65625
+        },
+        {
+          "x": 201,
+          "y": 1095.8125,
+          "width": 171,
+          "height": 126.65625
+        },
+        {
+          "x": 18,
+          "y": 1234.46875,
+          "width": 171,
+          "height": 126.65625
+        },
+        {
+          "x": 201,
+          "y": 1234.46875,
+          "width": 171,
+          "height": 126.65625
+        },
+        {
+          "x": 18,
+          "y": 1373.125,
+          "width": 171,
+          "height": 126.65625
+        },
+        {
+          "x": 201,
+          "y": 1373.125,
+          "width": 171,
+          "height": 126.65625
+        }
+      ],
+      "quick": [
+        {
+          "x": 20,
+          "y": 788.625,
+          "width": 113.328125,
+          "height": 80.59375
+        },
+        {
+          "x": 138.328125,
+          "y": 788.625,
+          "width": 113.328125,
+          "height": 80.59375
+        },
+        {
+          "x": 256.65625,
+          "y": 788.625,
+          "width": 113.34375,
+          "height": 80.59375
+        },
+        {
+          "x": 20,
+          "y": 883.21875,
+          "width": 113.328125,
+          "height": 80.59375
+        },
+        {
+          "x": 138.328125,
+          "y": 883.21875,
+          "width": 113.328125,
+          "height": 80.59375
+        },
+        {
+          "x": 256.65625,
+          "y": 883.21875,
+          "width": 113.34375,
+          "height": 80.59375
+        }
+      ],
+      "invalid": 0,
+      "unresolvedAnchors": [],
+      "externalImages": 0,
+      "inputs": [
+        {
+          "x": 74,
+          "y": 566.125,
+          "width": 276,
+          "height": 48
+        },
+        {
+          "x": 74,
+          "y": 615.625,
+          "width": 276,
+          "height": 48
+        }
+      ],
+      "cls": 0,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75"
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "scroll": 375,
+      "hero": {
+        "x": 0,
+        "y": 74,
+        "width": 375,
+        "height": 893.859375
+      },
+      "title": {
+        "x": 18,
+        "y": 346.296875,
+        "width": 339,
+        "height": 117.375
+      },
+      "photo": {
+        "x": 0,
+        "y": 74,
+        "width": 375,
+        "height": 275
+      },
+      "font": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "categories": [
+        {
+          "x": 18,
+          "y": 1071.234375,
+          "width": 163.5,
+          "height": 121.109375
+        },
+        {
+          "x": 193.5,
+          "y": 1071.234375,
+          "width": 163.5,
+          "height": 121.109375
+        },
+        {
+          "x": 18,
+          "y": 1204.34375,
+          "width": 163.5,
+          "height": 121.109375
+        },
+        {
+          "x": 193.5,
+          "y": 1204.34375,
+          "width": 163.5,
+          "height": 121.109375
+        },
+        {
+          "x": 18,
+          "y": 1337.453125,
+          "width": 163.5,
+          "height": 121.109375
+        },
+        {
+          "x": 193.5,
+          "y": 1337.453125,
+          "width": 163.5,
+          "height": 121.109375
+        }
+      ],
+      "quick": [
+        {
+          "x": 18,
+          "y": 768.671875,
+          "width": 109.65625,
+          "height": 80.59375
+        },
+        {
+          "x": 132.65625,
+          "y": 768.671875,
+          "width": 109.671875,
+          "height": 80.59375
+        },
+        {
+          "x": 247.328125,
+          "y": 768.671875,
+          "width": 109.65625,
+          "height": 80.59375
+        },
+        {
+          "x": 18,
+          "y": 863.265625,
+          "width": 109.65625,
+          "height": 80.59375
+        },
+        {
+          "x": 132.65625,
+          "y": 863.265625,
+          "width": 109.671875,
+          "height": 80.59375
+        },
+        {
+          "x": 247.328125,
+          "y": 863.265625,
+          "width": 109.65625,
+          "height": 80.59375
+        }
+      ],
+      "invalid": 0,
+      "unresolvedAnchors": [],
+      "externalImages": 0,
+      "inputs": [
+        {
+          "x": 72,
+          "y": 546.171875,
+          "width": 265,
+          "height": 48
+        },
+        {
+          "x": 72,
+          "y": 595.671875,
+          "width": 265,
+          "height": 48
+        }
+      ],
+      "cls": 0,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75"
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "scroll": 360,
+      "hero": {
+        "x": 0,
+        "y": 74,
+        "width": 360,
+        "height": 893.859375
+      },
+      "title": {
+        "x": 18,
+        "y": 346.296875,
+        "width": 324,
+        "height": 117.375
+      },
+      "photo": {
+        "x": 0,
+        "y": 74,
+        "width": 360,
+        "height": 275
+      },
+      "font": "Rufina, \"Rufina Fallback\", Georgia, serif",
+      "categories": [
+        {
+          "x": 18,
+          "y": 1071.234375,
+          "width": 159.296875,
+          "height": 118
+        },
+        {
+          "x": 186,
+          "y": 1071.234375,
+          "width": 159.296875,
+          "height": 118
+        },
+        {
+          "x": 18,
+          "y": 1201.234375,
+          "width": 159.296875,
+          "height": 118
+        },
+        {
+          "x": 186,
+          "y": 1201.234375,
+          "width": 159.296875,
+          "height": 118
+        },
+        {
+          "x": 18,
+          "y": 1331.234375,
+          "width": 159.296875,
+          "height": 118
+        },
+        {
+          "x": 186,
+          "y": 1331.234375,
+          "width": 159.296875,
+          "height": 118
+        }
+      ],
+      "quick": [
+        {
+          "x": 18,
+          "y": 768.671875,
+          "width": 104.65625,
+          "height": 80.59375
+        },
+        {
+          "x": 127.65625,
+          "y": 768.671875,
+          "width": 104.671875,
+          "height": 80.59375
+        },
+        {
+          "x": 237.328125,
+          "y": 768.671875,
+          "width": 104.65625,
+          "height": 80.59375
+        },
+        {
+          "x": 18,
+          "y": 863.265625,
+          "width": 104.65625,
+          "height": 80.59375
+        },
+        {
+          "x": 127.65625,
+          "y": 863.265625,
+          "width": 104.671875,
+          "height": 80.59375
+        },
+        {
+          "x": 237.328125,
+          "y": 863.265625,
+          "width": 104.65625,
+          "height": 80.59375
+        }
+      ],
+      "invalid": 0,
+      "unresolvedAnchors": [],
+      "externalImages": 0,
+      "inputs": [
+        {
+          "x": 72,
+          "y": 546.171875,
+          "width": 250,
+          "height": 48
+        },
+        {
+          "x": 72,
+          "y": 595.671875,
+          "width": 250,
+          "height": 48
+        }
+      ],
+      "cls": 0,
+      "images": [
+        {
+          "loaded": true,
+          "src": "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "logo → /",
+    "navbar → #categorias",
+    "navbar → #como-funciona",
+    "navbar → #inspiracao",
+    "header → /entrar",
+    "header → /cadastro",
+    "keyboard navigation has visible focus",
+    "service + unique city → real public regional RPC and provider",
+    "grouped categories → same public source; marketplace-only profile excluded",
+    "real provider card → public profile",
+    "service only → clear city requirement, no false search",
+    "city only → regional category destinations",
+    "ambiguous city → UF required",
+    "unknown service → visible error",
+    "quick category preselects real service",
+    "empty public results → honest empty state",
+    "public RPC failure → visible retry state",
+    "verified card → real verified-filter destination with login gate",
+    "Ver todas → existing login gate",
+    "Ver todas with client session → existing marketplace",
+    "mobile 430: menu, anchor, touch and Escape",
+    "mobile 390: menu, anchor, touch and Escape",
+    "mobile 375: menu, anchor, touch and Escape",
+    "mobile 360: menu, anchor, touch and Escape",
+    "How it works CTA → existing registration",
+    "final client CTA ? existing client registration",
+    "professional CTA → existing registration",
+    "visitor resource: Explorar profissionais ? login with retained intention",
+    "visitor resource: Busca por cidade e região ? login with retained intention",
+    "visitor resource: Categorias de fornecedores ? login with retained intention",
+    "visitor resource: Favoritos ? login with retained intention",
+    "visitor resource: Comparação de profissionais ? login with retained intention",
+    "visitor resource: Portfólio dos profissionais ? login with retained intention",
+    "visitor resource: Conversas ? login with retained intention",
+    "visitor resource: Solicitação e acompanhamento de propostas ? login with retained intention",
+    "visitor resource: Contratos ? login with retained intention",
+    "visitor resource: Controle de gastos ? login with retained intention",
+    "visitor resource: Planejamento ? login with retained intention",
+    "visitor resource: Checklist ? login with retained intention",
+    "visitor resource: Convidados ? login with retained intention",
+    "visitor resource: Mesas ? login with retained intention",
+    "visitor resource: Site do evento ? login with retained intention",
+    "visitor resource: RSVP ? login with retained intention",
+    "visitor resource: DecPro Assist IA ? login with retained intention",
+    "visitor resource: Ver todas as tarefas → ? login with retained intention",
+    "visitor resource: Portfólio Inspire suas escolhas ? login with retained intention",
+    "visitor resource: Convidados Lista e confirmações ? login with retained intention",
+    "visitor resource: Mesas Organize seu evento ? login with retained intention",
+    "visitor resource: Site do evento Seu evento online ? login with retained intention",
+    "visitor resource: Controle de gastos Tudo sob controle ? login with retained intention",
+    "visitor resource: DecPro Assist Seu assistente de IA ? login with retained intention",
+    "resource search ? login retains actual category, city and UF",
+    "resource real provider card ? public profile",
+    "signed-in client ? actual filtered marketplace and real provider",
+    "signed-in resource -> /cliente/explorar",
+    "signed-in resource -> /cliente/favoritos",
+    "signed-in resource -> /cliente/comparar",
+    "signed-in resource -> /cliente/conversas",
+    "signed-in resource -> /cliente/propostas",
+    "signed-in resource -> /cliente/gastos",
+    "signed-in resource -> /cliente/planejamento",
+    "signed-in resource -> /cliente/sites",
+    "signed-in resource -> /cliente/assistente"
+  ],
+  "errors": [],
+  "requests": [
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/favicon.ico?favicon.2vob68tjqpejf.ico",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=96&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=828&q=75",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=828&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/?_rsc=PdTFi1HFQJyJ80Mk",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/entrar?_rsc=jLliOl27LJNIh6bG",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=AKrE7O25OcyZrjw6",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flogin-wedding.webp&w=384&q=75",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=128&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/data/landing-cities.json",
+    "http://127.0.0.1:3116/fotografos/assis-sp?_rsc=3lrl6gc-SHGqFzQJ",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cadastro/cliente?_rsc=eqPfctv9QwWw2zN4",
+    "http://127.0.0.1:3116/p/fotografia-publicada?_rsc=eqPfctv9QwWw2zN4",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/cadastro/cliente?_rsc=7LuJBkA0inpjvjok",
+    "http://127.0.0.1:3116/p/fotografia-publicada?_rsc=7LuJBkA0inpjvjok",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/data/landing-cities.json",
+    "http://127.0.0.1:3116/?city=Assis&state=SP&service=Foto+e+V%C3%ADdeo&_rsc=PdTFi1HFQJyJ80Mk",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/p/fotografia-publicada?_rsc=3lrl6gc-SHGqFzQJ",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/data/landing-cities.json",
+    "http://127.0.0.1:3116/?city=Assis&state=SP&_rsc=PdTFi1HFQJyJ80Mk",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/buffet/assis-sp?_rsc=3lrl6gc-SHGqFzQJ",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/data/landing-cities.json",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/?service=Decora%C3%A7%C3%A3o&_rsc=PdTFi1HFQJyJ80Mk",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?service=Foto+e+V%C3%ADdeo&city=Palmital&state=SP",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/?service=Foto+e+V%C3%ADdeo&city=Assis&state=SP",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/cliente/explorar?verified=on&_rsc=3lrl6gc-SHGqFzQJ",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=3lrl6gc-SHGqFzQJ",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=jLliOl27LJNIh6bG",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/entrar?_rsc=jLliOl27LJNIh6bG",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=3lrl6gc-SHGqFzQJ",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=BHX9h0Z1ZSZjFH8K",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/cadastro?_rsc=AKrE7O25OcyZrjw6",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flogin-wedding.webp&w=384&q=75",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/cadastro/cliente?_rsc=3lrl6gc-SHGqFzQJ",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4=",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/cadastro/decoradora?_rsc=3lrl6gc-SHGqFzQJ",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fexplorar",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fexplorar",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fexplorar",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Ffavoritos",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fcomparar",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fexplorar",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fconversas",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fpropostas",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fgastos",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fgastos",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fplanejamento",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fplanejamento",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fplanejamento",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fplanejamento",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fsites",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fsites",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fassistente",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fplanejamento",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fexplorar",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fplanejamento",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fplanejamento",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fsites",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fgastos",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fassistente",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/cadastro?_rsc=mbK-3XpfORtRqqG1",
+    "http://127.0.0.1:3116/?_rsc=yaWOHky2wTJYb28-",
+    "http://127.0.0.1:3116/cadastro?_rsc=y72hN1GmHI7l0ByS",
+    "http://127.0.0.1:3116/",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fexplorar%2Ffotografos%3Fcity%3DAssis%26state%3DSP&_rsc=jLliOl27LJNIh6bG",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/images/login-wedding.webp",
+    "http://127.0.0.1:3116/?service=Foto+e+V%C3%ADdeo&city=Assis&state=SP",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=1080&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+    "http://127.0.0.1:3116/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=1920&q=75",
+    "http://127.0.0.1:3116/images/landing/line-flourish.svg",
+    "http://127.0.0.1:3116/branding/profile-botanicals.svg",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cadastro?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/cliente/explorar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/entrar",
+    "http://127.0.0.1:3116/entrar?_rsc=5CB68i4pnAekjehf",
+    "http://127.0.0.1:3116/entrar?_rsc=tXyZJ52UQVBCVsD3",
+    "http://127.0.0.1:3116/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+    "http://127.0.0.1:3116/p/fotografia-publicada?_rsc=3lrl6gc-SHGqFzQJ",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fexplorar%2Ffotografos%3Fcity%3DAssis%26state%3DSP",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cliente/explorar/fotografos?city=Assis&state=SP",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4=",
+    "http://127.0.0.1:3116/cliente/fotografos?_rsc=T4ZNVzeTv44DbXFa",
+    "http://127.0.0.1:3116/cliente/fotografos?_rsc=8-GXyusmn7UGP4y9",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fexplorar",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cliente/explorar",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Ffavoritos",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cliente/favoritos",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4=",
+    "http://127.0.0.1:3116/cliente/favoritos?_rsc=_5Inumd8ZHajMCbw",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fcomparar",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cliente/comparar",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fconversas",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cliente/conversas",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fpropostas",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cliente/propostas",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fgastos",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cliente/gastos",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fplanejamento",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cliente/planejamento",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fsites",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cliente/sites",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/cliente/sites/b962066a-b73e-48c9-883b-bd4537408436?_rsc=wkjXe60XJulZybQP",
+    "http://127.0.0.1:3116/cliente/sites/b962066a-b73e-48c9-883b-bd4537408436?_rsc=puOdemvJvotS-v8-",
+    "http://127.0.0.1:3116/entrar?next=%2Fcliente%2Fassistente",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/cliente/assistente",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+    "http://127.0.0.1:3116/manifest.webmanifest",
+    "http://127.0.0.1:3116/pwa/icon-192.png",
+    "http://127.0.0.1:3116/cliente?_rsc=ikzFqiEJeLHL5MMn"
+  ],
+  "calls": [
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_discover_catalog_preview",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_discover_catalog_providers",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_discover_catalog_preview",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_discover_catalog_providers",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_conversation_list",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_proposals_page",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_client_summary",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_contract_page",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_planning_events_page",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_planning_reminders_page",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_planning_events_page",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_assist_identity",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_planning_events_page",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    }
+  ]
+}

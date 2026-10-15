@@ -1,0 +1,5 @@
+{
+  "error": "Error: TypeError: Cannot read properties of null (reading 'scrollWidth')\n    at <anonymous>:1:136",
+  "issues": [],
+  "runtimeIssues": []
+}

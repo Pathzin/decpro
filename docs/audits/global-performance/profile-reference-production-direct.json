@@ -1,0 +1,340 @@
+{
+  "phase": "profile-reference",
+  "mode": "production",
+  "measurements": [
+    {
+      "route": "/perfil-publico",
+      "path": "/perfil-publico",
+      "title": "Perfil público",
+      "text": "Menu\nAteliê de Histórias\nJ\nSair\n\nSEU ESPAÇO DE TRABALHO\n\nPerfil público\n\nSua apresentação no marketplace, sob seu controle.\n\nDica DecPro\n\nUm perfil completo ger",
+      "cls": 0,
+      "longTasks": 2,
+      "shell": 1374.8999999761581,
+      "content": 1980.8999999761581,
+      "loading": 781.5999999046326,
+      "mutations": 55,
+      "hydration": [],
+      "fonts": [
+        {
+          "bytes": 12836,
+          "ms": 32.299999952316284
+        },
+        {
+          "bytes": 12936,
+          "ms": 35.60000002384186
+        },
+        {
+          "bytes": 50912,
+          "ms": 34.10000002384186
+        },
+        {
+          "bytes": 24748,
+          "ms": 4.300000071525574
+        },
+        {
+          "bytes": 38832,
+          "ms": 3.899999976158142
+        }
+      ],
+      "navigation": [
+        {
+          "ttfb": 768.1999999284744,
+          "shellEnd": 1972.2999999523163,
+          "load": 1975.5999999046326
+        }
+      ],
+      "js": [
+        {
+          "bytes": 3614,
+          "ms": 51.799999952316284
+        },
+        {
+          "bytes": 8461,
+          "ms": 53.699999928474426
+        },
+        {
+          "bytes": 34719,
+          "ms": 63.39999997615814
+        },
+        {
+          "bytes": 8504,
+          "ms": 60.59999990463257
+        },
+        {
+          "bytes": 71576,
+          "ms": 72.59999990463257
+        },
+        {
+          "bytes": 4319,
+          "ms": 61.300000071525574
+        },
+        {
+          "bytes": 4139,
+          "ms": 61.39999997615814
+        },
+        {
+          "bytes": 6215,
+          "ms": 69.29999995231628
+        },
+        {
+          "bytes": 4183,
+          "ms": 72.70000004768372
+        },
+        {
+          "bytes": 9269,
+          "ms": 74.69999992847443
+        },
+        {
+          "bytes": 67726,
+          "ms": 81.10000002384186
+        },
+        {
+          "bytes": 5847,
+          "ms": 5.200000047683716
+        },
+        {
+          "bytes": 7663,
+          "ms": 11.299999952316284
+        },
+        {
+          "bytes": 5847,
+          "ms": 10.600000023841858
+        },
+        {
+          "bytes": 7663,
+          "ms": 11.200000047683716
+        }
+      ],
+      "overflow": false,
+      "totalMs": 2368.3485,
+      "supabaseCalls": 17,
+      "supabaseCallsIncludingPrefetch": 20,
+      "calls": [
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 378.9305999999999,
+          "ms": 122.83830000000012
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 760.8053,
+          "ms": 119.83089999999993
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/decpro_accounts",
+          "query": "?select=account_type&user_id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 897.5180999999998,
+          "ms": 125.09630000000016
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 971.9123999999997,
+          "ms": 129.62210000000005
+        },
+        {
+          "route": "/pwa/icon-512.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 972.6324,
+          "ms": 129.48379999999997
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/organization_members",
+          "query": "?select=organization_id&user_id=eq.20000000-0000-4000-8000-000000000001&order=organization_id.asc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1028.536,
+          "ms": 121.22389999999996
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/profiles",
+          "query": "?select=full_name&id=eq.20000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1028.9173999999998,
+          "ms": 121.54530000000022
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/organizations",
+          "query": "?select=id%2Cname%2Cstatus&id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "status": "active",
+          "at": 1166.9089,
+          "ms": 124.70649999999978
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_profiles",
+          "query": "?select=id%2Corganization_id%2Cprofessional_name%2Ccompany_name%2Ccategory_id%2Cdescription%2Ccity%2Cstate%2Cstarting_price%2Cavailability%2Cavatar_path%2Ccover_path%2Cexperience_years%2Copening_hours%2Cevent_types%2Cactive&organization_id=eq.10000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1374.3134,
+          "ms": 121.25659999999971
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_provider_contact",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1501.2561,
+          "ms": 120.71239999999989
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_categories",
+          "query": "?select=id%2Cname%2Cdisplay_name%2Cslug%2Cseo_slug%2Caliases%2Cicon%2Csort_order%2Cactive%2Cis_featured%2Cdescription&order=sort_order.asc%2Cid.asc&offset=0&limit=200",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1638.2525,
+          "ms": 127.59220000000005
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_service_areas",
+          "query": "?select=city%2Cstate&provider_id=eq.50000000-0000-4000-8000-000000000001&limit=100",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1638.4986,
+          "ms": 127.75570000000016
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_portfolio",
+          "query": "?select=id%2Cimage_path%2Ccaption&provider_id=eq.50000000-0000-4000-8000-000000000001&order=position.asc%2Cid.asc&offset=0&limit=12",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1638.6947,
+          "ms": 127.79709999999977
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_provider_presentation",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1821.5901,
+          "ms": 132.1314000000002
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_profiles",
+          "query": "?select=public_slug%2Cpublic_discovery%2Cpublic_phone%2Cpublic_whatsapp&id=eq.50000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 1821.8195,
+          "ms": 132.31929999999966
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/rpc/decpro_provider_trust",
+          "query": "",
+          "method": "POST",
+          "accept": null,
+          "shape": "object",
+          "at": 1821.9863999999998,
+          "ms": 132.35650000000032
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_profiles",
+          "query": "?select=schedule_enabled%2Cdaily_capacity%2Cminimum_notice_days%2Coff_weekdays%2Corganization_id&id=eq.50000000-0000-4000-8000-000000000001",
+          "method": "GET",
+          "accept": "application/vnd.pgrst.object+json",
+          "shape": "object",
+          "at": 1822.2651,
+          "ms": 132.26749999999993
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_verification_requests",
+          "query": "?select=id%2Cstatus%2Cdocument_path%2Ccreated_at%2Creview_note&provider_id=eq.50000000-0000-4000-8000-000000000001&order=created_at.desc%2Cid.desc&limit=1",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1822.4303,
+          "ms": 132.29050000000007
+        },
+        {
+          "route": "/perfil-publico",
+          "prefetch": false,
+          "path": "/rest/v1/provider_reviews",
+          "query": "?select=id%2Crating%2Ccomment%2Creply%2Creply_hidden%2Ccreated_at%2Cstatus&provider_id=eq.50000000-0000-4000-8000-000000000001&order=created_at.desc%2Cid.asc&offset=0&limit=12",
+          "method": "GET",
+          "accept": null,
+          "shape": "array",
+          "at": 1822.8959999999997,
+          "ms": 131.98390000000018
+        },
+        {
+          "route": "/pwa/icon-192.png",
+          "prefetch": false,
+          "path": "/auth/v1/user",
+          "query": "",
+          "method": "GET",
+          "accept": null,
+          "shape": "object",
+          "at": 1998.3746999999998,
+          "ms": 130.54989999999998
+        }
+      ],
+      "browserRequests": 31,
+      "jsBytes": 249745
+    }
+  ],
+  "issues": []
+}

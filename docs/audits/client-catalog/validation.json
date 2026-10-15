@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-12",
+  "lint": {
+    "command": "npm run lint",
+    "exitCode": 0
+  },
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0
+  },
+  "tests": {
+    "command": "npm test",
+    "passed": 420,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "relatedTests": {
+    "passed": 28,
+    "failed": 0
+  },
+  "browser": {
+    "widths": [
+      360,
+      375,
+      390,
+      412,
+      768,
+      1024,
+      1280,
+      1440
+    ],
+    "views": 15,
+    "checks": 120,
+    "interactions": 62,
+    "issues": 0,
+    "screenshots": 66,
+    "scope": "Real React page/components and compiled production CSS/font assets, with synthetic read-only data instead of an authenticated Supabase session."
+  },
+  "hydration": {
+    "routes": 19,
+    "checks": 74,
+    "warnings": 0,
+    "exitCode": 0
+  },
+  "limitations": [
+    "Private pages use synthetic read-only data adapters with actual React components and production CSS/fonts; this is not an authenticated Supabase end-to-end test."
+  ],
+  "buildWarnings": [
+    "Existing Next.js warning: Failed to find font override values for font Google Sans Flex."
+  ]
+}

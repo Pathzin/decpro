@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-11",
+  "environment": "local isolated fixtures and disposable PostgreSQL",
+  "remoteMigrationsApplied": false,
+  "deployed": false,
+  "externalNotificationsSent": false,
+  "tests": { "total": 352, "passed": 352, "failed": 0, "skipped": 0 },
+  "concurrency": { "scenarios": 11, "passed": 11, "independentPostgresBackends": true },
+  "visual": {
+    "newChecks": 114,
+    "planningRegressionChecks": 108,
+    "viewports": [1440, 1280, 1024, 768, 390, 360],
+    "horizontalOverflow": 0,
+    "privateRoutesRedirected": 15,
+    "usesRealProductionSession": false
+  },
+  "lint": { "passed": true },
+  "build": { "passed": true, "warning": "Pre-existing Next/Turbopack Google Sans Flex fallback-table warning" },
+  "diffWhitespaceCheck": { "passed": true },
+  "manualChecksRemaining": ["Apply the five migrations in order", "Auth/Storage with real independent accounts", "Camera on actual devices", "Printed QR labels", "PWA installation over HTTPS"]
+}

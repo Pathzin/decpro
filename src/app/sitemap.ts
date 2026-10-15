@@ -1,0 +1,3 @@
+import type {MetadataRoute} from 'next';import {anonymousClient,siteOrigin} from '@/lib/public-data';
+export const dynamic='force-dynamic';
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{const origin=siteOrigin(),rows:MetadataRoute.Sitemap=[{url:origin,priority:1}];let total=1;for(let p=1;(p-1)*500<total;p++){const{data,error}=await anonymousClient().rpc('decpro_public_index_page',{p_page:p});if(error)throw Error('Sitemap indisponível.');total=data.total;if(total>49999)throw Error('Configure partições de sitemap para mais de 50.000 URLs.');for(const path of data.rows)rows.push({url:origin+path,changeFrequency:'weekly'});}return rows;}

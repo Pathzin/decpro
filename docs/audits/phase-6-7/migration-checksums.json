@@ -1,0 +1,22 @@
+[
+  {
+    "name": "202610120001_decpro_assist.sql",
+    "sha256": "93e26acf8cc6a9fe54638584ea5b12147c181ce39272ee242a3dff8c00ee48c8"
+  },
+  {
+    "name": "202610120002_decpro_privacy_hardening.sql",
+    "sha256": "a0ea556fa0737de5c2a5269d11675ff39e09d69d361ae46da76a57640bcf05fd"
+  },
+  {
+    "name": "202610120003_decpro_bounded_jobs.sql",
+    "sha256": "10224ce0eea87a086f1fa47f3dfcaf1dc91218aea4b1ee03b92d86eced20fc1d"
+  },
+  {
+    "name": "202610120004_decpro_read_performance.sql",
+    "sha256": "6f62b727ed19866c592b381aca89231fec2798170549472c0899574d8451b1df"
+  },
+  {
+    "name": "202610120005_decpro_rpc_hardening.sql",
+    "sha256": "bedc2fa0b9f538f11d13961a0f17ae3370575ba5cfee2c138c02fb6f95bef644"
+  }
+]

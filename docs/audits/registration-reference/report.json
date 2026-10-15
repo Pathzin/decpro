@@ -1,0 +1,789 @@
+{
+  "environment": "Actual local Next/Chrome. No remote mutations.",
+  "views": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "main": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "bottom": 900
+      },
+      "photo": {
+        "x": 0,
+        "y": 0,
+        "width": 720,
+        "height": 900,
+        "bottom": 900
+      },
+      "card": {
+        "x": 810,
+        "y": 188.3125,
+        "width": 540,
+        "height": 676.234375,
+        "bottom": 864.546875
+      },
+      "heading": {
+        "x": 851,
+        "y": 264.3125,
+        "width": 458,
+        "height": 89.84375,
+        "bottom": 354.15625
+      },
+      "radios": [
+        {
+          "x": 870,
+          "y": 511.546875,
+          "width": 24,
+          "height": 24,
+          "bottom": 535.546875,
+          "checked": true,
+          "appearance": "none"
+        },
+        {
+          "x": 870,
+          "y": 667.546875,
+          "width": 24,
+          "height": 24,
+          "bottom": 691.546875,
+          "checked": false,
+          "appearance": "none"
+        }
+      ],
+      "links": [
+        {
+          "x": 1221.3125,
+          "y": 534.546875,
+          "width": 68.6875,
+          "height": 44,
+          "bottom": 578.546875,
+          "href": "/cadastro/decoradora"
+        },
+        {
+          "x": 1221.3125,
+          "y": 690.546875,
+          "width": 68.6875,
+          "height": 44,
+          "bottom": 734.546875,
+          "href": "/cadastro/cliente"
+        },
+        {
+          "x": 1026.25,
+          "y": 779.546875,
+          "width": 107.484375,
+          "height": 44,
+          "bottom": 823.546875,
+          "href": "/entrar"
+        }
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "fit": "cover"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "invalid": false,
+      "photoTitleVisible": true,
+      "mainCount": 1
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "scrollHeight": 800,
+      "main": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 800,
+        "bottom": 800
+      },
+      "photo": {
+        "x": 0,
+        "y": 0,
+        "width": 640,
+        "height": 800,
+        "bottom": 800
+      },
+      "card": {
+        "x": 690,
+        "y": 165.15625,
+        "width": 540,
+        "height": 589.171875,
+        "bottom": 754.328125
+      },
+      "heading": {
+        "x": 725,
+        "y": 227.15625,
+        "width": 470,
+        "height": 76.78125,
+        "bottom": 303.9375
+      },
+      "radios": [
+        {
+          "x": 740,
+          "y": 448.125,
+          "width": 22,
+          "height": 22,
+          "bottom": 470.125,
+          "checked": true,
+          "appearance": "none"
+        },
+        {
+          "x": 740,
+          "y": 587.921875,
+          "width": 22,
+          "height": 22,
+          "bottom": 609.921875,
+          "checked": false,
+          "appearance": "none"
+        }
+      ],
+      "links": [
+        {
+          "x": 1111.3125,
+          "y": 469.53125,
+          "width": 68.6875,
+          "height": 44,
+          "bottom": 513.53125,
+          "href": "/cadastro/decoradora"
+        },
+        {
+          "x": 1111.3125,
+          "y": 600.328125,
+          "width": 68.6875,
+          "height": 44,
+          "bottom": 644.328125,
+          "href": "/cadastro/cliente"
+        },
+        {
+          "x": 906.25,
+          "y": 679.328125,
+          "width": 107.484375,
+          "height": 44,
+          "bottom": 723.328125,
+          "href": "/entrar"
+        }
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "fit": "cover"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "invalid": false,
+      "photoTitleVisible": true,
+      "mainCount": 1
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "scrollHeight": 768,
+      "main": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 768,
+        "bottom": 768
+      },
+      "photo": {
+        "x": 0,
+        "y": 0,
+        "width": 512,
+        "height": 768,
+        "bottom": 768
+      },
+      "card": {
+        "x": 536,
+        "y": 144.046875,
+        "width": 464,
+        "height": 599.390625,
+        "bottom": 743.4375
+      },
+      "heading": {
+        "x": 565,
+        "y": 206.046875,
+        "width": 406,
+        "height": 72,
+        "bottom": 278.046875
+      },
+      "radios": [
+        {
+          "x": 580,
+          "y": 419.234375,
+          "width": 22,
+          "height": 22,
+          "bottom": 441.234375,
+          "checked": true,
+          "appearance": "none"
+        },
+        {
+          "x": 580,
+          "y": 568.03125,
+          "width": 22,
+          "height": 22,
+          "bottom": 590.03125,
+          "checked": false,
+          "appearance": "none"
+        }
+      ],
+      "links": [
+        {
+          "x": 887.3125,
+          "y": 440.640625,
+          "width": 68.6875,
+          "height": 44,
+          "bottom": 484.640625,
+          "href": "/cadastro/decoradora"
+        },
+        {
+          "x": 887.3125,
+          "y": 589.4375,
+          "width": 68.6875,
+          "height": 44,
+          "bottom": 633.4375,
+          "href": "/cadastro/cliente"
+        },
+        {
+          "x": 714.25,
+          "y": 668.4375,
+          "width": 107.484375,
+          "height": 44,
+          "bottom": 712.4375,
+          "href": "/entrar"
+        }
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "fit": "cover"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "invalid": false,
+      "photoTitleVisible": true,
+      "mainCount": 1
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1103,
+      "main": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1102.796875,
+        "bottom": 1102.796875
+      },
+      "photo": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 340,
+        "bottom": 340
+      },
+      "card": {
+        "x": 114,
+        "y": 461.9375,
+        "width": 540,
+        "height": 610.859375,
+        "bottom": 1072.796875
+      },
+      "heading": {
+        "x": 143,
+        "y": 521.9375,
+        "width": 482,
+        "height": 81.59375,
+        "bottom": 603.53125
+      },
+      "radios": [
+        {
+          "x": 158,
+          "y": 755.015625,
+          "width": 22,
+          "height": 22,
+          "bottom": 777.015625,
+          "checked": true,
+          "appearance": "none"
+        },
+        {
+          "x": 158,
+          "y": 903.203125,
+          "width": 22,
+          "height": 22,
+          "bottom": 925.203125,
+          "checked": false,
+          "appearance": "none"
+        }
+      ],
+      "links": [
+        {
+          "x": 535.59375,
+          "y": 777.609375,
+          "width": 74.40625,
+          "height": 44,
+          "bottom": 821.609375,
+          "href": "/cadastro/decoradora"
+        },
+        {
+          "x": 535.59375,
+          "y": 916.796875,
+          "width": 74.40625,
+          "height": 44,
+          "bottom": 960.796875,
+          "href": "/cadastro/cliente"
+        },
+        {
+          "x": 330.25,
+          "y": 999.796875,
+          "width": 107.484375,
+          "height": 44,
+          "bottom": 1043.796875,
+          "href": "/entrar"
+        }
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "fit": "cover"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "invalid": false,
+      "photoTitleVisible": true,
+      "mainCount": 1
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430,
+      "scrollHeight": 1039,
+      "main": {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 1039.484375,
+        "bottom": 1039.484375
+      },
+      "photo": {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 320,
+        "bottom": 320
+      },
+      "card": {
+        "x": 12,
+        "y": 421.25,
+        "width": 406,
+        "height": 588.234375,
+        "bottom": 1009.484375
+      },
+      "heading": {
+        "x": 35,
+        "y": 475.75,
+        "width": 360,
+        "height": 69.59375,
+        "bottom": 545.34375
+      },
+      "radios": [
+        {
+          "x": 48,
+          "y": 688.46875,
+          "width": 20,
+          "height": 20,
+          "bottom": 708.46875,
+          "checked": true,
+          "appearance": "none"
+        },
+        {
+          "x": 48,
+          "y": 839.140625,
+          "width": 20,
+          "height": 20,
+          "bottom": 859.140625,
+          "checked": false,
+          "appearance": "none"
+        }
+      ],
+      "links": [
+        {
+          "x": 307.59375,
+          "y": 706.8125,
+          "width": 74.40625,
+          "height": 44,
+          "bottom": 750.8125,
+          "href": "/cadastro/decoradora"
+        },
+        {
+          "x": 307.59375,
+          "y": 857.484375,
+          "width": 74.40625,
+          "height": 44,
+          "bottom": 901.484375,
+          "href": "/cadastro/cliente"
+        },
+        {
+          "x": 161.25,
+          "y": 940.484375,
+          "width": 107.484375,
+          "height": 44,
+          "bottom": 984.484375,
+          "href": "/entrar"
+        }
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "fit": "cover"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "invalid": false,
+      "photoTitleVisible": true,
+      "mainCount": 1
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 1035,
+      "main": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1035.390625,
+        "bottom": 1035.390625
+      },
+      "photo": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 320,
+        "bottom": 320
+      },
+      "card": {
+        "x": 12,
+        "y": 421.25,
+        "width": 366,
+        "height": 584.140625,
+        "bottom": 1005.390625
+      },
+      "heading": {
+        "x": 35,
+        "y": 475.75,
+        "width": 320,
+        "height": 65.5,
+        "bottom": 541.25
+      },
+      "radios": [
+        {
+          "x": 48,
+          "y": 684.375,
+          "width": 20,
+          "height": 20,
+          "bottom": 704.375,
+          "checked": true,
+          "appearance": "none"
+        },
+        {
+          "x": 48,
+          "y": 835.046875,
+          "width": 20,
+          "height": 20,
+          "bottom": 855.046875,
+          "checked": false,
+          "appearance": "none"
+        }
+      ],
+      "links": [
+        {
+          "x": 267.59375,
+          "y": 702.71875,
+          "width": 74.40625,
+          "height": 44,
+          "bottom": 746.71875,
+          "href": "/cadastro/decoradora"
+        },
+        {
+          "x": 267.59375,
+          "y": 853.390625,
+          "width": 74.40625,
+          "height": 44,
+          "bottom": 897.390625,
+          "href": "/cadastro/cliente"
+        },
+        {
+          "x": 141.25,
+          "y": 936.390625,
+          "width": 107.484375,
+          "height": 44,
+          "bottom": 980.390625,
+          "href": "/entrar"
+        }
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "fit": "cover"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "invalid": false,
+      "photoTitleVisible": true,
+      "mainCount": 1
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "scrollWidth": 375,
+      "scrollHeight": 1033,
+      "main": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1032.890625,
+        "bottom": 1032.890625
+      },
+      "photo": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 320,
+        "bottom": 320
+      },
+      "card": {
+        "x": 12,
+        "y": 421.25,
+        "width": 351,
+        "height": 581.640625,
+        "bottom": 1002.890625
+      },
+      "heading": {
+        "x": 35,
+        "y": 475.75,
+        "width": 305,
+        "height": 63,
+        "bottom": 538.75
+      },
+      "radios": [
+        {
+          "x": 48,
+          "y": 681.875,
+          "width": 20,
+          "height": 20,
+          "bottom": 701.875,
+          "checked": true,
+          "appearance": "none"
+        },
+        {
+          "x": 48,
+          "y": 832.546875,
+          "width": 20,
+          "height": 20,
+          "bottom": 852.546875,
+          "checked": false,
+          "appearance": "none"
+        }
+      ],
+      "links": [
+        {
+          "x": 252.59375,
+          "y": 700.21875,
+          "width": 74.40625,
+          "height": 44,
+          "bottom": 744.21875,
+          "href": "/cadastro/decoradora"
+        },
+        {
+          "x": 252.59375,
+          "y": 850.890625,
+          "width": 74.40625,
+          "height": 44,
+          "bottom": 894.890625,
+          "href": "/cadastro/cliente"
+        },
+        {
+          "x": 133.75,
+          "y": 933.890625,
+          "width": 107.484375,
+          "height": 44,
+          "bottom": 977.890625,
+          "href": "/entrar"
+        }
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "fit": "cover"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "invalid": false,
+      "photoTitleVisible": true,
+      "mainCount": 1
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "scrollWidth": 360,
+      "scrollHeight": 1046,
+      "main": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 1045.796875,
+        "bottom": 1045.796875
+      },
+      "photo": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 310,
+        "bottom": 310
+      },
+      "card": {
+        "x": 12,
+        "y": 411.25,
+        "width": 336,
+        "height": 604.546875,
+        "bottom": 1015.796875
+      },
+      "heading": {
+        "x": 35,
+        "y": 465.75,
+        "width": 290,
+        "height": 62.375,
+        "bottom": 528.125
+      },
+      "radios": [
+        {
+          "x": 46,
+          "y": 694.625,
+          "width": 20,
+          "height": 20,
+          "bottom": 714.625,
+          "checked": true,
+          "appearance": "none"
+        },
+        {
+          "x": 46,
+          "y": 848.0625,
+          "width": 20,
+          "height": 20,
+          "bottom": 868.0625,
+          "checked": false,
+          "appearance": "none"
+        }
+      ],
+      "links": [
+        {
+          "x": 245.3125,
+          "y": 720.328125,
+          "width": 68.6875,
+          "height": 44,
+          "bottom": 764.328125,
+          "href": "/cadastro/decoradora"
+        },
+        {
+          "x": 245.3125,
+          "y": 865.796875,
+          "width": 68.6875,
+          "height": 44,
+          "bottom": 909.796875,
+          "href": "/cadastro/cliente"
+        },
+        {
+          "x": 126.25,
+          "y": 946.796875,
+          "width": 107.484375,
+          "height": 44,
+          "bottom": 990.796875,
+          "href": "/entrar"
+        }
+      ],
+      "images": [
+        {
+          "loaded": true,
+          "fit": "cover"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        },
+        {
+          "loaded": true,
+          "fit": "contain"
+        }
+      ],
+      "invalid": false,
+      "photoTitleVisible": true,
+      "mainCount": 1
+    }
+  ],
+  "interactions": [
+    "client radio: exclusive selection",
+    "keyboard arrow selection",
+    "existing link: /cadastro/decoradora",
+    "existing link: /cadastro/cliente",
+    "existing link: /entrar"
+  ],
+  "errors": []
+}

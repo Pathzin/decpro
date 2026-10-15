@@ -1,0 +1,25 @@
+{
+  "scannedFiles": 591,
+  "leaks": [],
+  "publicSecrets": [],
+  "embeddedCredentials": [],
+  "trackedEnvironmentFiles": [],
+  "gitHasCommits": false,
+  "environmentPresent": [
+    {
+      "variable": "SUPABASE_SERVICE_ROLE_KEY",
+      "present": true
+    },
+    {
+      "variable": "ADMIN_SECURITY_ANSWER_HASH",
+      "present": true
+    },
+    {
+      "variable": "ADMIN_CHALLENGE_SECRET",
+      "present": true
+    }
+  ],
+  "exampleHasOnlyEmptyValues": true,
+  "publicConfigurationFiles": [],
+  "remote": []
+}

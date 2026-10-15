@@ -1,0 +1,1193 @@
+{
+  "views": [
+    {
+      "kind": "choice",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [],
+      "cards": 0
+    },
+    {
+      "kind": "choice",
+      "width": 375,
+      "scroll": 375,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [],
+      "cards": 0
+    },
+    {
+      "kind": "choice",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [],
+      "cards": 0
+    },
+    {
+      "kind": "choice",
+      "width": 412,
+      "scroll": 412,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [],
+      "cards": 0
+    },
+    {
+      "kind": "choice",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [],
+      "cards": 0
+    },
+    {
+      "kind": "choice",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [],
+      "cards": 0
+    },
+    {
+      "kind": "choice",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [],
+      "cards": 0
+    },
+    {
+      "kind": "choice",
+      "width": 1280,
+      "scroll": 1280,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [],
+      "cards": 0
+    },
+    {
+      "kind": "choice",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [],
+      "cards": 0
+    },
+    {
+      "kind": "professional-signup",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "professional-signup",
+      "width": 375,
+      "scroll": 375,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "professional-signup",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "professional-signup",
+      "width": 412,
+      "scroll": 412,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "professional-signup",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "professional-signup",
+      "width": 768,
+      "scroll": 753,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "professional-signup",
+      "width": 1024,
+      "scroll": 1009,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "professional-signup",
+      "width": 1280,
+      "scroll": 1265,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "professional-signup",
+      "width": 1440,
+      "scroll": 1425,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "client-signup",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "client-signup",
+      "width": 375,
+      "scroll": 375,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "client-signup",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "client-signup",
+      "width": 412,
+      "scroll": 412,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "client-signup",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "client-signup",
+      "width": 768,
+      "scroll": 753,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "client-signup",
+      "width": 1024,
+      "scroll": 1009,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "client-signup",
+      "width": 1280,
+      "scroll": 1265,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "client-signup",
+      "width": 1440,
+      "scroll": 1425,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Criar minha conta"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "profile-editor",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Salvar perfil",
+        "Salvar equipe e contatos",
+        "Salvar permissões públicas",
+        "Solicitar verificação",
+        "Salvar disponibilidade",
+        "Consultar datas",
+        "Bloquear data",
+        "Salvar imagem",
+        "Remover imagem",
+        "Publicar imagem"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "profile-editor",
+      "width": 375,
+      "scroll": 375,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Salvar perfil",
+        "Salvar equipe e contatos",
+        "Salvar permissões públicas",
+        "Solicitar verificação",
+        "Salvar disponibilidade",
+        "Consultar datas",
+        "Bloquear data",
+        "Salvar imagem",
+        "Remover imagem",
+        "Publicar imagem"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "profile-editor",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Salvar perfil",
+        "Salvar equipe e contatos",
+        "Salvar permissões públicas",
+        "Solicitar verificação",
+        "Salvar disponibilidade",
+        "Consultar datas",
+        "Bloquear data",
+        "Salvar imagem",
+        "Remover imagem",
+        "Publicar imagem"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "profile-editor",
+      "width": 412,
+      "scroll": 412,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Salvar perfil",
+        "Salvar equipe e contatos",
+        "Salvar permissões públicas",
+        "Solicitar verificação",
+        "Salvar disponibilidade",
+        "Consultar datas",
+        "Bloquear data",
+        "Salvar imagem",
+        "Remover imagem",
+        "Publicar imagem"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "profile-editor",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Salvar perfil",
+        "Salvar equipe e contatos",
+        "Salvar permissões públicas",
+        "Solicitar verificação",
+        "Salvar disponibilidade",
+        "Consultar datas",
+        "Bloquear data",
+        "Salvar imagem",
+        "Remover imagem",
+        "Publicar imagem"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "profile-editor",
+      "width": 768,
+      "scroll": 753,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Salvar perfil",
+        "Salvar equipe e contatos",
+        "Salvar permissões públicas",
+        "Solicitar verificação",
+        "Salvar disponibilidade",
+        "Consultar datas",
+        "Bloquear data",
+        "Salvar imagem",
+        "Remover imagem",
+        "Publicar imagem"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "profile-editor",
+      "width": 1024,
+      "scroll": 1009,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Salvar perfil",
+        "Salvar equipe e contatos",
+        "Salvar permissões públicas",
+        "Solicitar verificação",
+        "Salvar disponibilidade",
+        "Consultar datas",
+        "Bloquear data",
+        "Salvar imagem",
+        "Remover imagem",
+        "Publicar imagem"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "profile-editor",
+      "width": 1280,
+      "scroll": 1265,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Salvar perfil",
+        "Salvar equipe e contatos",
+        "Salvar permissões públicas",
+        "Solicitar verificação",
+        "Salvar disponibilidade",
+        "Consultar datas",
+        "Bloquear data",
+        "Salvar imagem",
+        "Remover imagem",
+        "Publicar imagem"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "profile-editor",
+      "width": 1440,
+      "scroll": 1425,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Salvar perfil",
+        "Salvar equipe e contatos",
+        "Salvar permissões públicas",
+        "Solicitar verificação",
+        "Salvar disponibilidade",
+        "Consultar datas",
+        "Bloquear data",
+        "Salvar imagem",
+        "Remover imagem",
+        "Publicar imagem"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "browse",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Pesquisar profissionais"
+      ],
+      "cards": 12
+    },
+    {
+      "kind": "browse",
+      "width": 375,
+      "scroll": 375,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Pesquisar profissionais"
+      ],
+      "cards": 12
+    },
+    {
+      "kind": "browse",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Pesquisar profissionais"
+      ],
+      "cards": 12
+    },
+    {
+      "kind": "browse",
+      "width": 412,
+      "scroll": 412,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Pesquisar profissionais"
+      ],
+      "cards": 12
+    },
+    {
+      "kind": "browse",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Pesquisar profissionais"
+      ],
+      "cards": 12
+    },
+    {
+      "kind": "browse",
+      "width": 768,
+      "scroll": 753,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Pesquisar profissionais"
+      ],
+      "cards": 12
+    },
+    {
+      "kind": "browse",
+      "width": 1024,
+      "scroll": 1009,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Pesquisar profissionais"
+      ],
+      "cards": 12
+    },
+    {
+      "kind": "browse",
+      "width": 1280,
+      "scroll": 1265,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Pesquisar profissionais"
+      ],
+      "cards": 12
+    },
+    {
+      "kind": "browse",
+      "width": 1440,
+      "scroll": 1425,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Pesquisar profissionais"
+      ],
+      "cards": 12
+    },
+    {
+      "kind": "provider-profile",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Consultar disponibilidade",
+        "Chamar para parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "provider-profile",
+      "width": 375,
+      "scroll": 375,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Consultar disponibilidade",
+        "Chamar para parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "provider-profile",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Consultar disponibilidade",
+        "Chamar para parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "provider-profile",
+      "width": 412,
+      "scroll": 412,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Consultar disponibilidade",
+        "Chamar para parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "provider-profile",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Consultar disponibilidade",
+        "Chamar para parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "provider-profile",
+      "width": 768,
+      "scroll": 753,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Consultar disponibilidade",
+        "Chamar para parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "provider-profile",
+      "width": 1024,
+      "scroll": 1009,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Consultar disponibilidade",
+        "Chamar para parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "provider-profile",
+      "width": 1280,
+      "scroll": 1265,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Consultar disponibilidade",
+        "Chamar para parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "provider-profile",
+      "width": 1440,
+      "scroll": 1425,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Consultar disponibilidade",
+        "Chamar para parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "received",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Aceitar",
+        "Recusar"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "received",
+      "width": 375,
+      "scroll": 375,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Aceitar",
+        "Recusar"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "received",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Aceitar",
+        "Recusar"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "received",
+      "width": 412,
+      "scroll": 412,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Aceitar",
+        "Recusar"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "received",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Aceitar",
+        "Recusar"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "received",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Aceitar",
+        "Recusar"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "received",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Aceitar",
+        "Recusar"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "received",
+      "width": 1280,
+      "scroll": 1280,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Aceitar",
+        "Recusar"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "received",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Aceitar",
+        "Recusar"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "sent",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Cancelar solicitação"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "sent",
+      "width": 375,
+      "scroll": 375,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Cancelar solicitação"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "sent",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Cancelar solicitação"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "sent",
+      "width": 412,
+      "scroll": 412,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Cancelar solicitação"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "sent",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Cancelar solicitação"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "sent",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Cancelar solicitação"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "sent",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Cancelar solicitação"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "sent",
+      "width": 1280,
+      "scroll": 1280,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Cancelar solicitação"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "sent",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Cancelar solicitação"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "accepted",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Encerrar parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "accepted",
+      "width": 375,
+      "scroll": 375,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Encerrar parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "accepted",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Encerrar parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "accepted",
+      "width": 412,
+      "scroll": 412,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Encerrar parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "accepted",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Encerrar parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "accepted",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Encerrar parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "accepted",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Encerrar parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "accepted",
+      "width": 1280,
+      "scroll": 1280,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Encerrar parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "accepted",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair",
+        "Encerrar parceria"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "empty",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "empty",
+      "width": 375,
+      "scroll": 375,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "empty",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "empty",
+      "width": 412,
+      "scroll": 412,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "empty",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "empty",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "empty",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "empty",
+      "width": 1280,
+      "scroll": 1280,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair"
+      ],
+      "cards": 0
+    },
+    {
+      "kind": "empty",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0,
+      "beyond": [],
+      "partnershipButtons": [
+        "Sair da conta →",
+        "Sair"
+      ],
+      "cards": 0
+    }
+  ],
+  "issues": []
+}

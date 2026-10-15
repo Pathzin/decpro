@@ -1,0 +1,2 @@
+import {clientIdentity,type Search} from '@/lib/marketplace/data';import {SiteManager} from '@/components/event-sites/manager';
+export default async function Page({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<Search>}){const w=await clientIdentity(),{id}=await params;return <SiteManager supabase={w.supabase} event={id} base={`/cliente/sites/${id}`} search={await searchParams} client/>;}

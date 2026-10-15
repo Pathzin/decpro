@@ -1,0 +1,5503 @@
+{
+  "scope": "Local complete migration catalog; not remote schema attestation",
+  "functions": [
+    {
+      "signature": "admin_confirm_payment(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "admin_confirm_payment"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "admin_list_organizations()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "admin_list_organizations"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "admin_set_organization_status(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "admin_set_organization_status"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "create_organization(text,text,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_accept_contract(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_contract_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_active_organizations()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_add_commercial_activity(uuid,uuid,text,text,timestamp with time zone,uuid,timestamp with time zone,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_add_installment(uuid,numeric,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_manager",
+        "decpro_contract_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_category(text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_admin_category"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_companies(integer,text,text,text,text,date,date,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_admin_companies"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_company_detail(uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_admin_company_detail"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_create_company(uuid,text,text,text,text,text,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_admin_create_company"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_invite_available(text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_admin_invite_available"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_job_health()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_marketplace(integer,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_admin_marketplace"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_marketplace_demand(integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_metrics(date,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_admin_metrics"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_moderate_review(uuid,text,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_organizations_page(integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_admin_organizations_page"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_payment_history(integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_admin_payment_history"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_people(text,integer,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_admin_people"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_resolve_privacy_request(uuid,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_review_verification(uuid,text,boolean,boolean,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_provider_identity_snapshot"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_admin_trust_page(text,integer,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_apply_planning_template(uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_staff",
+        "decpro_apply_planning_template_internal"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_apply_planning_template_internal(uuid,uuid,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assert_platform_admin()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_has_admin_challenge"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assert_provider_capacity(uuid,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_provider_occupied"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_asset_access(text)",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_asset_reference()",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_assign_load_item(uuid,uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_context(text,uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_identity",
+        "decpro_planning_client",
+        "decpro_planning_staff",
+        "decpro_planning_event_access",
+        "decpro_planning_summary",
+        "decpro_planning_task_access",
+        "decpro_client_summary",
+        "decpro_proposal_status",
+        "decpro_contract_member",
+        "decpro_contract_manager",
+        "decpro_inventory_unavailable",
+        "decpro_reservation_peak",
+        "decpro_notifications_page",
+        "decpro_rank_providers"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_get_budget_summary(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_get_contract_summary(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_get_event_summary(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_get_guest_summary(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_get_inventory_conflicts(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_get_notification_summary(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_get_operation_summary(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_get_pending_followups(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_get_pending_tasks(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_get_upcoming_events(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_identity()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_can_operate",
+        "decpro_manage_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_assist_search_available_providers(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_context"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_attach_contract_image(uuid,uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_manager",
+        "decpro_contract_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_attach_incident_image(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_attach_planning_image(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_asset_access",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_attach_site_image(uuid,text,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_site_asset_write"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_availability_check()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_provider_capacity"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_availability_lock()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_is_client",
+        "decpro_manage_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_calendar_page(uuid,date,date,integer)",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_can_operate(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_cancel_proposal(uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_commercial_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_change_contract_due(uuid,uuid,date,integer,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_manager",
+        "decpro_contract_schedule",
+        "decpro_contract_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_check_inventory_capacity()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_inventory_unavailable",
+        "decpro_reservation_peak"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_check_reservation()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_inventory_unavailable",
+        "decpro_reservation_peak"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_client_provider_partner(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_planning_client"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_client_summary()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_comment_planning_task(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_task_access",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_activity_touch()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_audit(uuid,text,text,jsonb,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_followups(uuid,text,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_lead_detail(uuid,uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_proposal_status"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_lead_guard()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_lead_history()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_commercial_audit"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_leads_page(uuid,jsonb,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_members(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_metrics(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_proposal_status"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_quote_guard()",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_commercial_quote_reader(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_is_client"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_commercial_request_guard()",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_compare_providers(uuid[],date,boolean,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_client_summary",
+        "decpro_provider_trust_internal",
+        "decpro_provider_availability_internal",
+        "decpro_client_provider_partner",
+        "decpro_visible_provider",
+        "decpro_recommendation_reasons"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_complete_commercial_task(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_commercial_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_complete_contract_service(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_manager",
+        "decpro_contract_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_confirm_contract_payment(uuid,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_manager",
+        "decpro_contract_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_asset_read(text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_member"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_audit(uuid,text,text,jsonb)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_balance(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_member",
+        "decpro_contract_schedule"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_event_date()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_schedule",
+        "decpro_contract_audit",
+        "decpro_refresh_contract"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_info(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_member",
+        "decpro_contract_manager",
+        "decpro_contract_balance"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_installments_page(uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_member",
+        "decpro_contract_schedule"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_manager(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_manage_provider",
+        "decpro_is_client"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_member(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_can_operate",
+        "decpro_manage_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_page(integer,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_member",
+        "decpro_contract_balance"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_schedule(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_contract_transition(uuid,text,timestamp with time zone,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_manager",
+        "decpro_contract_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_conversation_detail(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_conversation_member"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_conversation_list(integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_conversation_member"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_conversation_member(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_manage_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_create_contract(uuid,text,numeric,text,numeric,date,uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_create_guest_invitation(uuid,integer,boolean,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_create_managed_contract(uuid,jsonb,uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_contract_audit",
+        "decpro_save_contract_plan"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_create_proposal(uuid,uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_commercial_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_discover_providers(text,text,text,text,boolean,numeric,numeric,text,text,text,integer,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_client_summary",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_discover_trusted_providers(text,text,text,text,boolean,numeric,numeric,text,date,boolean,text,integer,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_client_summary",
+        "decpro_rank_providers",
+        "decpro_record_marketplace_search"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_dismiss_planning_reminder(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_notice_access",
+        "decpro_read_notification"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_event_commercial_lead()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_event_intake_summary(uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_event_recommendations(uuid,text,text,text,numeric,integer,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_event_site_dto(text,text,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_public_attempt",
+        "decpro_site_access",
+        "decpro_planning_event_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_event_trusted_recommendations(uuid,text,text,text,numeric,integer,text,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_rank_providers"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_existing_contract_finance()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_existing_contract_guard()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_financial_summary(uuid,uuid)",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_growth_provider_guard()",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_guard_commercial_write()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_has_admin_challenge",
+        "decpro_member_of"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_guest_invitation_dto(text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_public_attempt",
+        "decpro_site_access",
+        "decpro_site_invited"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_has_admin_challenge()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_intake_client_guard()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_normalize_cpf"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_inventory_categories(uuid)",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_inventory_incident(uuid,integer,text,text,uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_inventory_unavailable"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_inventory_reserved(uuid,uuid[],date)",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_inventory_scan(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_inventory_unavailable(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_is_client()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_issue_admin_challenge(uuid,uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": true
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_limit_write()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_link_external_client(uuid,uuid,text,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_linked_transaction_guard()",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_manage_provider(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_managed_contract_page(uuid,integer,text,text,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_contract_balance"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_marketplace_admin()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_has_admin_challenge"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_member_account()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_accounts"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_member_of(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_move_event_guest(uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_move_inventory(uuid,text,integer,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_move_lead(uuid,uuid,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_next_contract_due(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_member",
+        "decpro_contract_balance"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_normalize_cpf(text)",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_notice_access(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_planning_client",
+        "decpro_planning_task_access",
+        "decpro_conversation_member",
+        "decpro_is_client",
+        "decpro_contract_member",
+        "decpro_planning_event_access",
+        "decpro_manage_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_notification_preferences()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_notification_trigger()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_notify",
+        "decpro_notify_provider"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_notifications_page(integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_notification_preferences",
+        "decpro_notice_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_notify(uuid,uuid,text,text,text,text,uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_notify_provider(uuid,uuid,text,text,text,text,uuid,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_notify"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_operation_identity_guard()",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_operation_save(uuid,uuid,text,jsonb,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_operations_page(uuid,uuid,text,integer,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_inventory_unavailable",
+        "decpro_reservation_peak"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_action_automation()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_rule",
+        "decpro_commercial_audit",
+        "decpro_planning_remind"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_asset_access(text,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_task_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_assignment(uuid,uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_related"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_audit(uuid,text,uuid,jsonb)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_client(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_dashboard(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_is_client",
+        "decpro_planning_client",
+        "decpro_planning_task_access",
+        "decpro_planning_summary",
+        "decpro_planning_day_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_day_access(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_staff",
+        "decpro_planning_client",
+        "decpro_manage_provider",
+        "decpro_planning_related"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_event_access(uuid,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_staff",
+        "decpro_planning_client",
+        "decpro_planning_task_access",
+        "decpro_planning_day_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_event_trigger()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_apply_planning_template_internal"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_events_page(integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_planning_summary"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_job_batch(integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_run_all_planning_automations"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_options(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_planning_staff",
+        "decpro_planning_related"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_page(uuid,text,integer,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_planning_staff",
+        "decpro_planning_client",
+        "decpro_planning_task_access",
+        "decpro_planning_day_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_private_history()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_related(uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_remind(uuid,text,text,timestamp with time zone,uuid,uuid,uuid,uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_reminders_page(uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_is_client",
+        "decpro_planning_client",
+        "decpro_planning_task_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_rule(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_seating_check()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_seating_guard()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_staff(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_summary(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_planning_staff",
+        "decpro_planning_client",
+        "decpro_planning_task_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_task_access(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_staff",
+        "decpro_planning_client",
+        "decpro_manage_provider",
+        "decpro_planning_related"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_task_guard()",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_staff",
+        "decpro_planning_assignment"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_planning_task_history()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_planning_task_thread(uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_task_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_privacy_export(text,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_notification_preferences",
+        "decpro_conversation_member",
+        "decpro_contract_member"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_proposal_detail(uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_is_client",
+        "decpro_proposal_snapshot",
+        "decpro_proposal_status"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_proposal_snapshot(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_proposal_status(text,date)",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_proposals_page(uuid,text,integer,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_is_client",
+        "decpro_proposal_status"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_availability_internal(uuid,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_provider_occupied"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_contact(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_has_admin_challenge",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_identity_snapshot(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_occupied(uuid,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_owner_options(text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_partner_options(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_marketplace_admin",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_reviews_page(uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_visible_provider",
+        "decpro_manage_provider",
+        "decpro_has_admin_challenge",
+        "decpro_review_valid"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_schedule_page(uuid,date,date,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_provider_occupied",
+        "decpro_provider_availability_internal"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_storage_access(text,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_marketplace_admin",
+        "decpro_is_client",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_trust(uuid,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_visible_provider",
+        "decpro_manage_provider",
+        "decpro_has_admin_challenge",
+        "decpro_provider_trust_internal",
+        "decpro_provider_availability_internal"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_provider_trust_internal(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_review_valid",
+        "decpro_provider_identity_snapshot"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_public_attempt(text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_public_index_page(integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_region_slug",
+        "decpro_visible_provider",
+        "decpro_site_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_public_local_page(text,text,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_public_attempt",
+        "decpro_visible_provider",
+        "decpro_region_slug",
+        "decpro_public_provider_dto"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_public_profile(text,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_public_attempt",
+        "decpro_visible_provider",
+        "decpro_public_provider_dto",
+        "decpro_review_valid"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_public_provider_asset(text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_public_provider_dto(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_region_slug",
+        "decpro_public_trust",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_public_rsvp(text,text,text,integer,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_public_attempt",
+        "decpro_site_access",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_public_trust(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_provider_trust_internal"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_publish_event_site(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_quote_item_lock()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_quote_totals()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_is_client"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_rank_providers(text,text,text,text,date,numeric,boolean,uuid,numeric,numeric,text,text,integer,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_provider_trust_internal",
+        "decpro_provider_availability_internal",
+        "decpro_client_provider_partner",
+        "decpro_visible_provider",
+        "decpro_recommendation_reasons"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_read_commercial_lead(uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_read_messages(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_conversation_member"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_read_notification(uuid,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_notice_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_receipt_guard()",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_receipt_refresh_trigger()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_refresh_contract"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_receivables_summary(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_contract_schedule"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_recommendation_reasons(text,date,numeric,numeric,text,jsonb,boolean)",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_record_admin_activity()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_admin_activity"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_record_contract_payment(uuid,numeric,date,text,text,uuid,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_manager",
+        "decpro_is_client",
+        "decpro_contract_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_record_marketplace_search(text,text,text,date,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_refresh_contract(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_audit",
+        "decpro_contract_schedule",
+        "decpro_planning_rule"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_refresh_quote()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_region_slug(text,text)",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_register_client_account()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_accounts"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_remove_planning_record(uuid,text,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_planning_staff"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_remove_provider_image(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_marketplace_admin"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_remove_site_image(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_reply_provider_review(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_report_payment(uuid,numeric,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_record_contract_payment"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_report_provider_review(uuid,text,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_visible_provider",
+        "decpro_is_client",
+        "decpro_manage_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_request_commercial_quote(uuid,jsonb,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_visible_provider",
+        "decpro_start_conversation",
+        "decpro_commercial_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_request_privacy(text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_request_provider_verification(uuid,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_verification_asset_access",
+        "decpro_provider_identity_snapshot"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_reservation_peak(uuid,uuid,date,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_resolve_inventory_incident(uuid,text,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_respond_proposal(uuid,integer,text,text,text,boolean,timestamp with time zone)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_is_client",
+        "decpro_proposal_status",
+        "decpro_commercial_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_review_eligibility(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_review_relation"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_review_relation(uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_review_valid(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_review_relation"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_revise_proposal(uuid,uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_commercial_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_revoke_admin_challenge()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_run_all_planning_automations(integer,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_run_planning_internal"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_run_planning_automations(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_run_planning_internal"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_run_planning_internal(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_rule",
+        "decpro_planning_audit",
+        "decpro_contract_schedule"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_client(text,text,text,text,numeric,date,text,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_accounts"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_commercial_event(uuid,uuid,jsonb,boolean,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_save_event_intake"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_contract_plan(uuid,text,jsonb,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_manager",
+        "decpro_contract_audit",
+        "decpro_refresh_contract"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_event_guest(uuid,jsonb,uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_event_intake(uuid,uuid,jsonb,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_normalize_cpf",
+        "decpro_link_external_client",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_event_schedule(uuid,jsonb,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_staff",
+        "decpro_planning_assignment",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_event_seating(uuid,text,text,integer,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_event_site(uuid,jsonb)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_lead(uuid,jsonb,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_normalize_cpf",
+        "decpro_link_external_client",
+        "decpro_commercial_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_notification_preferences(jsonb)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_planning_rule(uuid,text,boolean,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_planning_task(uuid,jsonb,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_staff"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_planning_template(uuid,jsonb,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assert_platform_admin",
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_proposal(uuid,uuid,integer,jsonb)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_commercial_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_provider(jsonb,uuid,uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_accounts"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_provider_image(uuid,text,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_marketplace_admin"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_provider_review(uuid,integer,text,jsonb)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_review_relation"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_save_provider_schedule(uuid,boolean,integer,integer,integer[])",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_provider_occupied"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_send_message(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_conversation_member"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_send_proposal(uuid,uuid,integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate",
+        "decpro_proposal_snapshot",
+        "decpro_commercial_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_service_checklist_state()",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_set_contract_service_date(uuid,date)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_contract_manager",
+        "decpro_contract_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_set_event_schedule_status(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_day_access",
+        "decpro_planning_staff",
+        "decpro_planning_client",
+        "decpro_manage_provider",
+        "decpro_planning_related",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_set_partner(uuid,uuid,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_marketplace_admin",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_set_planning_task_status(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_task_access",
+        "decpro_planning_staff",
+        "decpro_planning_client",
+        "decpro_manage_provider",
+        "decpro_planning_related"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_set_provider_block(uuid,date,text,text,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_provider_occupied"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_set_public_provider(uuid,text,boolean,boolean,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_set_public_schedule(uuid,uuid,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access",
+        "decpro_planning_audit"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_site_access(text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_site_invited"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_site_asset_read(text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_site_asset_write",
+        "decpro_site_access"
+      ],
+      "explicitIdentityOrDelegation": false,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_site_asset_write(text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_site_image_path(text,text,text,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_site_access",
+        "decpro_planning_event_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_site_invited(uuid,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_start_conversation(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_take_admin_attempt()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_take_assist_turn()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_assist_identity"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_take_operation_attempt(text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_take_planning_upload(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_task_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_take_provider_upload(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_marketplace_admin"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_take_site_upload(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_planning_event_access"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_technical_retention(integer)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_toggle_favorite(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_visible_provider"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_touch_updated_at()",
+      "security": "INVOKER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": false,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Internal/SQL owner only",
+      "privilegeEscalationRisk": "Invoker privileges and RLS"
+    },
+    {
+      "signature": "decpro_upcoming_client_payments()",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_is_client",
+        "decpro_next_contract_due"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_update_settings(uuid,text,text,text,text,text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_can_operate"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_verification_asset_access(text,boolean)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": true,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [
+        "decpro_manage_provider",
+        "decpro_has_admin_challenge"
+      ],
+      "explicitIdentityOrDelegation": true,
+      "review": "Anonymous narrow DTO/boolean/quota; manual family review",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "decpro_visible_provider(uuid)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": false,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    },
+    {
+      "signature": "select_subscription_plan(text)",
+      "security": "DEFINER",
+      "search_path": [
+        "search_path=\"\""
+      ],
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": false
+      },
+      "validations": [],
+      "explicitIdentityOrDelegation": true,
+      "review": "Authenticated; relationship guards and RLS reviewed by family tests",
+      "privilegeEscalationRisk": "Owner privileges; authorization/delegation must remain explicit"
+    }
+  ],
+  "tables": [
+    {
+      "schema": "decpro_private",
+      "table": "admin_challenges",
+      "rls": true,
+      "policies": 0
+    },
+    {
+      "schema": "decpro_private",
+      "table": "assist_usage",
+      "rls": true,
+      "policies": 0
+    },
+    {
+      "schema": "decpro_private",
+      "table": "planning_job_state",
+      "rls": true,
+      "policies": 0
+    },
+    {
+      "schema": "decpro_private",
+      "table": "public_access_attempts",
+      "rls": true,
+      "policies": 0
+    },
+    {
+      "schema": "decpro_private",
+      "table": "write_attempts",
+      "rls": true,
+      "policies": 0
+    },
+    {
+      "schema": "public",
+      "table": "appointments",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "client_contracts",
+      "rls": true,
+      "policies": 4
+    },
+    {
+      "schema": "public",
+      "table": "client_favorites",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "client_profiles",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "clients",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "commercial_activities",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "commercial_leads",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "contract_history",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "contract_installments",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "contract_payments",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "conversations",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "decpro_accounts",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "decpro_admin_activity",
+      "rls": true,
+      "policies": 0
+    },
+    {
+      "schema": "public",
+      "table": "decpro_admin_challenge_attempts",
+      "rls": true,
+      "policies": 0
+    },
+    {
+      "schema": "public",
+      "table": "decpro_operation_attempts",
+      "rls": true,
+      "policies": 0
+    },
+    {
+      "schema": "public",
+      "table": "event_colors",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_crew",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_day_schedule",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_guest_groups",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_guests",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_intake_options",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_load_items",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_loads",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_references",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_sites",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_suppliers",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_tables",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_task_attachments",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_task_comments",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "event_tasks",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "events",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "inventory_incidents",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "inventory_movements",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "inventory_reservations",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "marketplace_search_daily",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "messages",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "notification_preferences",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "notification_receipts",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "operation_vehicles",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "organization_members",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "organizations",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "planning_automation_rules",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "planning_history",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "planning_reminders",
+      "rls": true,
+      "policies": 3
+    },
+    {
+      "schema": "public",
+      "table": "planning_templates",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "platform_admins",
+      "rls": true,
+      "policies": 3
+    },
+    {
+      "schema": "public",
+      "table": "privacy_requests",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "profiles",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "provider_categories",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "provider_day_blocks",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "provider_partnerships",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "provider_portfolio",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "provider_profiles",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "provider_review_reports",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "provider_reviews",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "provider_service_areas",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "provider_trust_audit",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "provider_verification_requests",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "quote_items",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "quote_versions",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "quotes",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "subscriptions",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "supplier_catalog_items",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "supplier_requests",
+      "rls": true,
+      "policies": 2
+    },
+    {
+      "schema": "public",
+      "table": "suppliers",
+      "rls": true,
+      "policies": 1
+    },
+    {
+      "schema": "public",
+      "table": "transactions",
+      "rls": true,
+      "policies": 1
+    }
+  ]
+}

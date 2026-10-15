@@ -1,0 +1,80 @@
+.loginPage { display: grid; grid-template-columns: 57fr 43fr; min-height: 100dvh; background: var(--background); }
+.photoPanel { display: flex; flex-direction: column; min-height: 100dvh; padding: 48px clamp(40px, 5.5vw, 88px) 78px; background-image: linear-gradient(to bottom, rgba(24, 20, 15, .03), rgba(24, 20, 15, .08) 50%, rgba(24, 20, 15, .55)), url("/images/login-wedding.webp"); background-size: cover; background-position: center; }
+.photoBrand, .formBrand { font-family: var(--font-display), Georgia, serif; font-weight: 500; line-height: 1; letter-spacing: -1.8px; width: fit-content; }
+.photoBrand { font-size: 48px; color: #30291f; }
+.photoBrand span, .formBrand span { color: var(--champagne); }
+.story { margin-block: auto; color: #30291f; }
+.story h1 { font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: clamp(35px, 3.4vw, 49px); letter-spacing: -1.1px; line-height: 1.2; }
+.story p { max-width: 375px; margin-top: 25px; }
+.benefits { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 22px; border-top: 1px solid rgba(255, 255, 255, .65); padding-top: 27px; color: #fff; }
+.benefits li { display: flex; align-items: center; gap: 13px; line-height: 1.65; }
+.benefits svg { width: 31px; height: 31px; flex-shrink: 0; stroke-width: 1.2; }
+.formPanel { display: flex; flex-direction: column; min-width: 0; padding: 36px clamp(30px, 3vw, 48px) 40px; }
+.signupPrompt { display: flex; justify-content: flex-end; align-items: center; gap: 18px; color: var(--muted); }
+.signupPrompt a { display: inline-flex; justify-content: center; align-items: center; min-height: 41px; border: 1px solid #ccb99e; border-radius: 5px; padding: 10px 20px; color: #89673e; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.signupPrompt a:hover { background: #f0ece5; }
+.formPosition { flex: 1; display: flex; align-items: center; justify-content: center; padding: 65px 0 90px; }
+.formContent { width: 100%; max-width: 450px; }
+.formBrand { display: block; margin-bottom: 32px; }
+.welcome h2 { font-family: var(--font-display), Georgia, serif; font-size: 34px; font-weight: 400; line-height: 1.25; letter-spacing: -.6px; }
+.welcome p { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+.form { display: grid; gap: 21px; margin-top: 34px; }
+.field > label { display: block; font-size: 13px; margin-bottom: 9px; }
+.inputWrap { position: relative; display: flex; align-items: center; }
+.inputWrap input { width: 100%; min-width: 0; height: 54px; border: 1px solid var(--border); border-radius: 6px; padding: 0 46px 0 51px; background: rgba(255, 255, 255, .65); color: var(--foreground); font: inherit; font-size: 13px; transition: border-color .15s; }
+.inputWrap input::placeholder { color: #8c8882; }
+.inputWrap input:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+.fieldIcon { position: absolute; left: 16px; color: #8b8780; display: flex; pointer-events: none; }
+.passwordToggle { position: absolute; right: 7px; display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 4px; background: transparent; color: #8b8780; }
+.passwordToggle:hover { color: var(--champagne); }
+.options { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.remember { display: flex; align-items: center; gap: 10px; min-height: 24px; white-space: nowrap; cursor: pointer; }
+.remember input { width: 18px; height: 18px; margin: 0; accent-color: var(--champagne); cursor: pointer; }
+.remember input:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+.recovery { max-width: 240px; text-align: right; }
+.recovery summary { list-style: none; cursor: pointer; color: #89673e; text-decoration: underline; text-underline-offset: 3px; padding-block: 4px; }
+.recovery summary::-webkit-details-marker { display: none; }
+.recovery summary:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+.recovery p { color: var(--muted); line-height: 1.7; font-size: 11px; margin-top: 8px; }
+.form > :global(.primary-button) { height: 54px; margin-top: 6px; border-radius: 6px; background: var(--champagne); font-size: 13px; font-weight: 500; }
+.form > :global(.primary-button)::after { content: "→"; margin-left: 20px; font-size: 18px; font-weight: 400; vertical-align: -1px; }
+.form > :global(.primary-button):hover { background: #957346; }
+.form > :global(.primary-button):disabled::after { content: none; }
+.form > :global(.form-error), .form > :global(.form-success) { margin: 0; }
+
+@media (min-width: 1600px) { .photoPanel { padding-top: 60px; padding-bottom: 88px; } .formPanel { padding-top: 45px; } }
+@media (max-width: 1200px) { .loginPage { grid-template-columns: 52fr 48fr; } .photoPanel { padding-inline: 40px; padding-bottom: 50px; } .story h1 { font-size: 49px; } .story p { max-width: 335px; font-size: 13px; } .benefits { gap: 16px; } .benefits li { flex-direction: column; align-items: flex-start; gap: 9px; font-size: 10px; } .benefits svg { width: 26px; height: 26px; } .formBrand { font-size: 55px; } .signupPrompt { gap: 12px; font-size: 10px; } .signupPrompt a { padding-inline: 14px; } }
+@media (max-width: 960px) { .loginPage { grid-template-columns: 44fr 56fr; } .photoPanel { padding: 38px 30px 40px; } .photoBrand { font-size: 39px; } .story { padding-block: 65px; } .story h1 { font-size: 40px; } .story p { font-size: 12px; line-height: 1.8; } .benefits { grid-template-columns: 1fr; gap: 16px; padding-top: 23px; } .benefits li { flex-direction: row; align-items: center; font-size: 10px; } .benefits br { display: none; } .formPanel { padding: 28px 30px; } .formPosition { padding-block: 65px; } .formBrand { margin-bottom: 42px; } }
+@media (max-width: 700px) { .loginPage { grid-template-columns: 1fr; } .photoPanel { display: none; } .formPanel { min-height: 100dvh; padding: 26px 28px 36px; } .signupPrompt { justify-content: center; font-size: 11px; gap: 14px; flex-wrap: wrap; } .signupPrompt a { padding-inline: 16px; } .formPosition { padding: 60px 0 70px; } .formContent { max-width: 420px; } .formBrand { font-size: 56px; margin: 0 auto 42px; } .welcome { text-align: center; } .welcome h2 { font-size: 41px; } .welcome p { font-size: 12px; } .form { margin-top: 30px; gap: 21px; } }
+@media (max-width: 360px) { .formPanel { padding-inline: 20px; } .signupPrompt { font-size: 10px; gap: 10px; } .signupPrompt a { padding-inline: 12px; } .options { gap: 10px; font-size: 10px; } .remember { gap: 7px; } }
+@media (prefers-reduced-motion: reduce) { .inputWrap input { transition: none; } }
+
+.photoBrand { background: rgba(248,246,242,.92); padding: 14px 18px; border-radius: var(--radius-sm); }
+.formBrand :global(.brand-image) { width: 128px; }
+.formPosition { padding-block: 32px 60px; }
+.story { padding-block: 40px 70px; }
+.story p { font-size: 14px; line-height: 1.9; }
+.signupPrompt { font-size: 12px; }
+.benefits li { font-size: 12px; }
+.options { font-size: 12px; }
+@media(max-width:1200px) { .story h1 { font-size: 39px; } }
+@media(max-width:960px) { .story h1 { font-size: 32px; } }
+@media(max-width:700px) { .formBrand { display: flex; justify-content: center; margin-bottom: 32px; } .formPosition { padding-block: 42px; } .welcome h2 { font-size: 32px; } }
+
+.passwordToggle { width: 44px; height: 44px; }
+.remember { min-height: 44px; }
+
+
+@media(max-width:700px){
+ .photoPanel{display:flex;min-height:0;height:clamp(190px,32svh,250px);padding:20px var(--page-gutter);background-position:center 62%;background-image:linear-gradient(180deg,rgba(39,37,34,.12),rgba(39,37,34,.55)),url('/images/login-wedding.webp');justify-content:space-between;gap:18px}
+ .photoBrand{padding:7px 12px}.photoBrand :global(.brand-image){width:66px;height:auto}
+ .story{margin:0;padding:0;color:var(--text-on-dark)}.story h1{font-size:clamp(27px,6.5vw,33px);line-height:1.16;letter-spacing:-.6px}.story h1 br{display:none}.story p{display:none}
+ .benefits{display:none}.formPanel{min-height:0;padding:22px var(--page-gutter) max(32px,env(safe-area-inset-bottom))}
+ .formPosition{padding:26px 0 12px}.formBrand{display:none}.welcome{text-align:left}.welcome h2{font-size:34px}.welcome p{font-size:14px}
+ .signupPrompt{justify-content:space-between;font-size:12px;gap:8px}.signupPrompt a{min-height:44px;padding:10px 12px}
+ .inputWrap input{font-size:16px}.recovery summary{min-height:44px;display:flex;align-items:center;justify-content:flex-end}.options{gap:12px;font-size:12px}.remember{white-space:normal}
+}
+@media(max-width:700px) and (max-height:600px){.photoPanel{height:170px}.formPosition{padding-top:18px}.form{margin-top:22px;gap:16px}}
+
+
+@media(max-width:700px){.loginPage{grid-template-rows:min-content min-content;align-content:start}.formPosition{flex:initial;align-items:flex-start;padding:8px 0 0}.signupPrompt{order:1;margin-top:20px;justify-content:center}}

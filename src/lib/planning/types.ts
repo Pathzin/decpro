@@ -1,0 +1,17 @@
+export type Option = { id: string; name: string };
+export type PlanningOptions = { members: Option[]; providers: Option[]; groups: Option[]; tables: (Option & {capacity:number})[]; categories: Option[]; contracts: Option[] };
+export type PlanningEvent = { id:string; name:string; event_type:string; event_date:string; venue:string|null; organization_id?:string; can_manage:boolean; private_allowed:boolean };
+export type Task = { id:string; event_id:string; organization_id?:string; title:string; description:string; task_detail:string|null; status:string; due_date:string|null; due_days_before:number|null; priority:string; visibility:string; origin:string; assigned_user_id:string|null; provider_id:string|null; contract_id:string|null; category_id:string|null; responsible:string|null };
+export type DayItem = { id:string; activity:string; start_time:string; day_offset:number; status:string; responsible:string|null; venue:string|null; notes:string|null; visibility:string; assigned_user_id:string|null; provider_id:string|null };
+export type Guest = { id:string; full_name:string; phone:string|null; email:string|null; group_id:string|null; group_name:string|null; table_id:string|null; table_name:string|null; rsvp:string; companions:number; age_group:string|null; dietary:string|null; notes:string|null };
+export type Seating = {id:string;name:string;capacity:number;occupied:number};
+export type GuestMetrics = { registered:number; confirmed:number; pending:number; declined:number; maybe:number; companions:number; children:number; seats:number };
+export type PlanningSummary = {total:number;completed:number;pending:number;overdue:number;skipped:number;progress:number;days_to_event:number|null;guests:GuestMetrics|null};
+export type TemplateItem = {title:string;detail?:string;days_before?:number;time?:string;day_offset?:number;visibility?:string;priority?:string;category_id?:string};
+export type Template = {id:string;organization_id:string|null;name:string;kind:string;event_type:string;items:TemplateItem[];active:boolean;auto_apply:boolean};
+export type Reminder = {id:string;title:string;due_at:string;event_id:string|null;task_id:string|null;lead_id:string|null;quote_id:string|null};
+export type PlanningDashboard = {overdue_tasks:number;events_pending:number;upcoming:Task[];next_event:(PlanningEvent & {summary:PlanningSummary})|null;appointments:{id:string;title:string;appointment_date:string;appointment_time:string|null;event_id:string}[];followups:{today:number;overdue:number;upcoming:number}|null};
+export type PlanningPage<T> = {event:PlanningEvent;total:number;rows:T[]};
+export const taskLabels:Record<string,string>={pendente:"Pendente",em_andamento:"Em andamento",concluido:"Concluída",ignorado:"Ignorada"};
+export const rsvpLabels:Record<string,string>={pending:"Pendente",confirmed:"Confirmado",declined:"Recusado",maybe:"Talvez"};
+export const ruleLabels:Record<string,string>={lead_followup:"Novo lead: próximo contato",proposal_expiry:"Proposta: lembrete antes do vencimento",accepted_contract_task:"Proposta aceita: gerar contrato",contract_checklist:"Contrato ativo: concluir serviço no checklist",event_30:"Evento próximo: confirmação final",event_7:"Evento próximo: revisão operacional"};
