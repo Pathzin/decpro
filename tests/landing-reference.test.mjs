@@ -4,8 +4,6 @@ import { readFileSync, statSync } from 'node:fs';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp';
-import vm from 'node:vm';
-import ts from 'typescript';
 import { fixture, ub } from './macrophase-fixture.mjs';
 import { categoryLoader } from '../scripts/category-preview.mjs';
 
@@ -26,9 +24,11 @@ before(async () => {
 });
 after(() => db?.close());
 
-test('anonymous navigation snapshot matches the actual existing migration catalog, including canonical public slugs', async () => {
+test('historical metadata snapshot preserves canonical catalog IDs/slugs while live aliases may be enriched', async () => {
   const { rows } = await db.query('select id,name,display_name,slug,seo_slug,aliases,icon,sort_order,active,is_featured,description from provider_categories order by sort_order,id');
-  assert.deepEqual(snapshot, rows);
+  const withoutAliases = row => Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'aliases'));
+  assert.deepEqual(snapshot.map(withoutAliases), rows.map(withoutAliases));
+  for (const category of snapshot) for (const alias of category.aliases) assert.ok(rows.find(c=>c.id===category.id).aliases.includes(alias));
   for (const key of ['decoration', 'buffet', 'photography', 'venues', 'music', 'ceremonial']) assert.ok(catalog.findLandingCategories(key, snapshot).length);
   assert.equal(catalog.findLandingCategories('Fotógrafos', snapshot)[0].id, 'photographer');
   assert.deepEqual(catalog.findLandingCategories('Foto e Vídeo', snapshot).map(c => c.id), ['photographer', 'filmmaker']);
@@ -47,7 +47,7 @@ test('municipality resolution handles accents, unique cities and ambiguous names
 });
 
 test('category shortcuts resolve existing public regional routes and preserve grouped services', () => {
-  assert.equal(catalog.landingCategoryHref('venues', snapshot, { city: 'Assis', state: 'SP' }), '/espacos/assis-sp');
+  assert.equal(catalog.landingCategoryHref('venues', snapshot, { city: 'Assis', state: 'SP' }), '/chacaras-saloes/assis-sp');
   assert.equal(catalog.landingCategoryHref('buffet', snapshot, { city: 'Cândido Mota', state: 'SP' }), '/buffet/candido-mota-sp');
   assert.match(catalog.landingCategoryHref('photography', snapshot, { city: 'Assis', state: 'SP' }), /^\/\?service=Foto\+e\+V%C3%ADdeo&city=Assis&state=SP#resultados$/);
   assert.match(catalog.landingCategoryHref('music', snapshot), /^\/\?service=M%C3%BAsica#busca$/);
@@ -108,22 +108,19 @@ test('category presentation respects the live active catalog instead of renderin
   assert.match(empty, /role="status"/); assert.doesNotMatch(empty, /class="market_categoryCard"/);
 });
 
-test('live catalog loader keeps denied anonymous table access restricted and falls back only to navigation metadata', async () => {
-  for (const error of [true, false]) {
-    const query = { select() { return this; }, eq() { return this; }, order() { return this; }, limit(value) { assert.equal(value, 200); return this; }, abortSignal: async () => ({ data: error ? null : [snapshot[0]], error }) };
-    const exports = {};
-    vm.runInNewContext(ts.transpileModule(readFileSync('src/components/landing/catalog-data.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, {
-      exports, AbortSignal, require(name) { return name === 'next/headers' ? { cookies: async () => ({ getAll: () => [{ name: 'sb-fixture-auth-token' }] }) } : name === './catalog' ? { landingCatalog: snapshot } : name === '@/lib/supabase/server' ? { createClient: async () => ({ from(table) { assert.equal(table, 'provider_categories'); return query; } }) } : {}; },
-    });
-    const { loadLandingCatalog } = exports;
-    const found = await loadLandingCatalog(); assert.equal(found.length, error ? 21 : 1);
+test('live landing catalog preserves denied table access and surfaces unavailable public metadata without stale fallback', async () => {
+  for (const failed of [true,false]) {
+    const client={};
+    const catalogModule=categoryLoader({'@/lib/public-data':{anonymousClient:()=>client},'@/lib/marketplace/categories':{loadPublicCategories:async value=>{assert.equal(value,client);if(failed)throw Error('Catalog unavailable');return [{id:'future_skill',active:true}];}}})('src/components/landing/catalog-data.ts');
+    if(failed)await assert.rejects(catalogModule.loadLandingCatalog(),/Catalog unavailable/);
+    else assert.equal((await catalogModule.loadLandingCatalog())[0].id,'future_skill');
   }
 });
 
-test('anonymous landing does not issue Supabase requests for restricted category metadata', async () => {
-  const exports = {};
-  vm.runInNewContext(ts.transpileModule(readFileSync('src/components/landing/catalog-data.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, {
-    exports, AbortSignal, require(name) { return name === 'next/headers' ? { cookies: async () => ({ getAll: () => [] }) } : name === './catalog' ? { landingCatalog: snapshot } : name === '@/lib/supabase/server' ? { createClient: () => { throw Error('Anonymous connection must not be created'); } } : {}; },
-  });
-  assert.deepEqual(await exports.loadLandingCatalog(), snapshot);
+test('anonymous landing reads only live public catalog RPC metadata, with no table SELECT or snapshot fallback', async () => {
+  const calls=[];
+  const client={from(){throw Error('Private table access forbidden');},rpc:async(name,args)=>{calls.push({name,args});return {data:{total:1,rows:[{id:'new_category',active:true}]},error:null};}};
+  const catalogModule=categoryLoader({'@/lib/public-data':{anonymousClient:()=>client}})('src/components/landing/catalog-data.ts');
+  assert.equal((await catalogModule.loadLandingCatalog())[0].id,'new_category');
+  assert.deepEqual(calls.map(c=>c.name),['decpro_public_category_page']);
 });

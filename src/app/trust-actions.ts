@@ -1,4 +1,5 @@
 "use server";
+import { demoMutationError } from "@/lib/marketplace/demo";
 
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
@@ -17,24 +18,24 @@ async function execute(supabase: SupabaseClient, name: string, args: Record<stri
   if (error) return { error: error.message.includes("capacity exceeded") || error.message.includes("Schedule conflicts") ? "Esta data ou capacidade conflita com a agenda. Revise os eventos, contratos e bloqueios antes de confirmar." : "Não foi possível concluir. Confira os dados e a permissão desta operação." };
   updated(); return { success };
 }
-export async function saveSchedule(_: FormState, f: FormData) {
+export async function saveSchedule(_: FormState, f: FormData) {const demoError=demoMutationError(f);if(demoError)return demoError;
   const w = await providerIdentity();
   return execute(w.supabase, "decpro_save_provider_schedule", { p_provider: value(f, "provider_id"), p_enabled: f.get("enabled") === "on", p_capacity: Number(f.get("capacity")), p_notice: Number(f.get("notice")), p_off: f.getAll("off").map(Number) }, "Agenda atualizada.");
 }
-export async function setDateBlock(_: FormState, f: FormData) {
+export async function setDateBlock(_: FormState, f: FormData) {const demoError=demoMutationError(f);if(demoError)return demoError;
   const w = await providerIdentity();
   return execute(w.supabase, "decpro_set_provider_block", { p_provider: value(f, "provider_id"), p_date: value(f, "date"), p_reason: value(f, "reason") || "other", p_note: value(f, "note"), p_remove: f.get("remove") === "yes" }, f.get("remove") === "yes" ? "Data desbloqueada." : "Data bloqueada.");
 }
-export async function submitReview(_: FormState, f: FormData) {
+export async function submitReview(_: FormState, f: FormData) {const demoError=demoMutationError(f);if(demoError)return demoError;
   const w = await clientIdentity(); const scores: Record<string, number> = {};
   for (const key of ["service", "quality", "punctuality", "value"]) if (value(f, key)) scores[key] = Number(f.get(key));
   return execute(w.supabase, "decpro_save_provider_review", { p_contract: value(f, "contract_id"), p_rating: Number(f.get("rating")), p_comment: value(f, "comment"), p_scores: scores }, "Avaliação verificada publicada.");
 }
-export async function replyReview(_: FormState, f: FormData) {
+export async function replyReview(_: FormState, f: FormData) {const demoError=demoMutationError(f);if(demoError)return demoError;
   const w = await providerIdentity();
   return execute(w.supabase, "decpro_reply_provider_review", { p_review: value(f, "review_id"), p_reply: value(f, "reply") }, "Resposta publicada.");
 }
-export async function reportReview(_: FormState, f: FormData) {
+export async function reportReview(_: FormState, f: FormData) {const demoError=demoMutationError(f);if(demoError)return demoError;
   const w = await requireIdentity();
   return execute(w.supabase, "decpro_report_provider_review", { p_review: value(f, "review_id"), p_target: value(f, "target"), p_reason: value(f, "reason"), p_note: value(f, "note") }, "Denúncia recebida para análise.");
 }
@@ -64,11 +65,11 @@ export async function moderateReview(_: FormState, f: FormData) {
   const w = await requireAdmin();
   return execute(w.supabase, "decpro_admin_moderate_review", { p_review: value(f, "review_id"), p_action: value(f, "decision"), p_target: value(f, "target"), p_note: value(f, "note") }, "Moderação registrada.");
 }
-export async function setContractDate(_: FormState, f: FormData) {
+export async function setContractDate(_: FormState, f: FormData) {const demoError=demoMutationError(f);if(demoError)return demoError;
   const w = await providerIdentity();
   return execute(w.supabase, "decpro_set_contract_service_date", { p_contract: value(f, "contract_id"), p_date: value(f, "date") }, "Data do serviço atualizada.");
 }
-export async function completeService(_: FormState, f: FormData) {
+export async function completeService(_: FormState, f: FormData) {const demoError=demoMutationError(f);if(demoError)return demoError;
   const w = await providerIdentity();
   if (f.get("confirm") !== "yes") return { error: "Confirme que este serviço foi realizado." };
   return execute(w.supabase, "decpro_complete_contract_service", { p_contract: value(f, "contract_id") }, "Realização registrada no histórico do contrato.");

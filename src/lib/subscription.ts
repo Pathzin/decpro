@@ -3,10 +3,12 @@ import { redirect } from "next/navigation";
 import { getWorkspace, workspacePath } from "@/lib/auth";
 import { isPlanId, whatsappUrl, type PlanId } from "@/lib/plans";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { registrationAccess } from '@/lib/registration-access';
 
 export async function requirePendingWorkspace() {
   const workspace = await getWorkspace();
   if (workspace.organization?.status !== "pending") redirect(workspacePath(workspace.organization));
+  if (await registrationAccess(workspace.supabase, workspace.organization.id) === 'manual') redirect('/aguardando-liberacao');
   return { ...workspace, organization: workspace.organization };
 }
 

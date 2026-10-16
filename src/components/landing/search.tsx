@@ -37,7 +37,7 @@ export function LandingSearch({ categories, initialService = "", initialLocation
       const region = resolveLandingRegion(location, rows);
       if (!region) { setError("Selecione uma cidade com UF na lista, por exemplo: Assis - SP."); busy.current = false; setPreparing(false); form.current?.querySelector<HTMLInputElement>("[name=location]")?.focus(); return; }
       let href: string;
-      if (matches.length === 1) href = `/${matches[0].seo_slug}/${publicRegionSlug(region)}`;
+      if (matches.length === 1) href = `/${matches[0].slug}/${publicRegionSlug(region)}`;
       else { const query = new URLSearchParams({ city: region.city, state: region.state }); if (service.trim()) query.set("service", service.trim()); href = `/?${query}#${matches.length ? "resultados" : "categorias"}`; }
       start(async () => { router.push(href); });
       setPreparing(false); busy.current = false;

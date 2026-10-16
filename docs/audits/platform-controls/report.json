@@ -1,0 +1,4550 @@
+{
+  "environment": "Local production Next, four isolated Chrome profiles, real local PostgreSQL/RLS/RPCs and Server Actions. Supabase transport intercepted; no remote operations.",
+  "checks": [
+    "default OFF: public list contains only the real published professional",
+    "actual admin action enables five demos; independent public browser shows real provider first",
+    "authenticated client category: five labeled demo cards use safe public profile links",
+    "demo public profile: local image, visible label, explanatory commercial action, no real action form",
+    "demo profile at 390px: no horizontal overflow",
+    "admin OFF: fresh public request removes demos and preserves the real provider",
+    "manual pending professional: direct /planos and /dashboard redirect to waiting without billing",
+    "actual admin release action: account active, payment unchanged, professional editor accessible",
+    "manual mode OFF after release: existing manual access retained"
+  ],
+  "browsers": [
+    {
+      "label": "administrator",
+      "errors": [],
+      "failed": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1aw94ltyu6gx9.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/41m1m6jos2aha.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/185fxa3td7z7q.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3gdv6p3hx3dra.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/favicon.ico?favicon.2vob68tjqpejf.ico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1aw94ltyu6gx9.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/185fxa3td7z7q.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/41m1m6jos2aha.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3gdv6p3hx3dra.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1aw94ltyu6gx9.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/185fxa3td7z7q.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/41m1m6jos2aha.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3gdv6p3hx3dra.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1aw94ltyu6gx9.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/185fxa3td7z7q.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/41m1m6jos2aha.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3gdv6p3hx3dra.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=awaiting_plan&_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=awaiting_payment&_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=ready&_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=AgkrYV2Re5lJe8Wi",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=awaiting_plan&_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=awaiting_payment&_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=ready&_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=blocked&_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=CS8gnrDqYm8MS1ne",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1aw94ltyu6gx9.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/185fxa3td7z7q.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/41m1m6jos2aha.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3gdv6p3hx3dra.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/configuracoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=H-2qP4ld3FEI5dcl",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?queue=manual&_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/empresas?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/usuarios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/liberacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/clientes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/financeiro?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/relatorios?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/providers?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/marketplace?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/categorias?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/verificacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/avaliacoes?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/sitedoamor/planejamento?_rsc=rtQiiWewbRag-KgU",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "label": "anonymous",
+      "errors": [],
+      "failed": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:3118/fotografos/assis-sp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36w7iqfdlb81i.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/favicon.ico?favicon.2vob68tjqpejf.ico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/cadastro/cliente?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=7LuJBkA0inpjvjok",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/cadastro/cliente?_rsc=-BpgdRj1jR7nN8j_",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/fotografos/assis-sp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36w7iqfdlb81i.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/images/landing/photography.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/cadastro/cliente?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/p/fotografia-publicada?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/p/demo-fotografos-1?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/p/demo-fotografos-4?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=7LuJBkA0inpjvjok",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/cadastro/cliente?_rsc=-BpgdRj1jR7nN8j_",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/p/fotografia-publicada?_rsc=7LuJBkA0inpjvjok",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/p/demo-fotografos-1?_rsc=7LuJBkA0inpjvjok",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/p/demo-fotografos-4?_rsc=7LuJBkA0inpjvjok",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/p/demo-fotografos-1",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36w7iqfdlb81i.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/images/landing/photography.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=lH998b212G7sQ2-j",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/entrar?_rsc=lH998b212G7sQ2-j",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=HJKhAbk6lMKSODJB",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/entrar?_rsc=HJKhAbk6lMKSODJB",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/fotografos/assis-sp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36w7iqfdlb81i.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/cadastro/cliente?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/p/fotografia-publicada?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=7LuJBkA0inpjvjok",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/cadastro/cliente?_rsc=-BpgdRj1jR7nN8j_",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/p/fotografia-publicada?_rsc=7LuJBkA0inpjvjok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "label": "manual-professional",
+      "errors": [],
+      "failed": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:3118/planos",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/2oz0426tq-cd-.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/2r93-tc01ui7m.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/2cpr53fg6binw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/favicon.ico?favicon.2vob68tjqpejf.ico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/aguardando-liberacao",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3t3_lynwfollf.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/images/login-wedding.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=JnWWxvq9-gTDlAtc",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/dashboard?_rsc=JnWWxvq9-gTDlAtc",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=fv4GMWqi2cCNgy3x",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/dashboard",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/24loukjzlhjdi.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3n9brjww-uyxe.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/2v8ezrraapb9h.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/aguardando-liberacao",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3t3_lynwfollf.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/images/login-wedding.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=JnWWxvq9-gTDlAtc",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/dashboard?_rsc=JnWWxvq9-gTDlAtc",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/?_rsc=fv4GMWqi2cCNgy3x",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/dashboard?_rsc=v11dX_u4OgLksrdZ",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3n9brjww-uyxe.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/2v8ezrraapb9h.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/perfil-publico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3n9brjww-uyxe.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/2v8ezrraapb9h.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0e96hwynx-wez.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/330xrxh6rwbxu.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/31twuwdwkillp.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/branding/profile-botanicals.svg",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/perfil-publico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3n9brjww-uyxe.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/2v8ezrraapb9h.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0e96hwynx-wez.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/330xrxh6rwbxu.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/31twuwdwkillp.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/branding/profile-botanicals.svg",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "label": "client",
+      "errors": [],
+      "failed": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:3118/cliente/explorar/fotografos",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/0aypw2_vt2xs0.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/43w0-4n-fiubk.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/01i6cs38kk0e0.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/chunks/1ixr-dzirlof5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/favicon.ico?favicon.2vob68tjqpejf.ico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJXaW5kb3dUZXh0IiBkPSJNMjAgM2gtMVYxaC0ydjJIN1YxSDV2Mkg0Yy0xLjEgMC0yIC45LTIgMnYxNmMwIDEuMS45IDIgMiAyaDE2YzEuMSAwIDItLjkgMi0yVjVjMC0xLjEtLjktMi0yLTJ6bTAgMThINFY4aDE2djEzeiIvPjxwYXRoIGZpbGw9Im5vbmUiIGQ9Ik0wIDBoMjR2MjRIMHoiLz48L3N2Zz4=",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/images/landing/photography.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/cliente/fotografos?_rsc=T4ZNVzeTv44DbXFa",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3118/cliente/fotografos?_rsc=8-GXyusmn7UGP4y9",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_platform_settings",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_set_platform_setting",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_platform_settings",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/client_profiles",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_discover_catalog_providers",
+      "method": "POST",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_platform_settings",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_set_platform_setting",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_platform_settings",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_platform_settings",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_set_platform_setting",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_platform_settings",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_registration_access",
+      "method": "POST",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_registration_access",
+      "method": "POST",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_registration_access",
+      "method": "POST",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_manual_registrations",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_set_workspace_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_manual_registrations",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_contact",
+      "method": "POST",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_service_areas",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_portfolio",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_presentation",
+      "method": "POST",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_trust",
+      "method": "POST",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_verification_requests",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_reviews",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_platform_settings",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_set_platform_setting",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_platform_settings",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_contact",
+      "method": "POST",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_service_areas",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_portfolio",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_presentation",
+      "method": "POST",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_trust",
+      "method": "POST",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_verification_requests",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/rest/v1/provider_reviews",
+      "method": "GET",
+      "actor": "2f16e4df-4956-4a96-b533-0de307b6a5c5"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    }
+  ]
+}

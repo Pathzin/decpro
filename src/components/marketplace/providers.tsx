@@ -14,23 +14,23 @@ import { thumbnailPath } from "@/lib/workspace/images";
 import s from "./portal.module.css";
 export function PortalHeading({title,description,level=1}:{title:string;description:string;level?:1|2}){const Heading=level===1?"h1":"h2";return <header className={s.heading}><Heading>{title}</Heading><p>{description}</p></header>;}
 export function ProviderCard({provider:p,urls,search={},profileBase="/cliente/profissionais",compare=true}:{provider:Provider;urls:Map<string,string>;search?:Search;profileBase?:string;compare?:boolean}){
- const cover=(p.cover_path?urls.get(thumbnailPath(p.cover_path)):null)||(p.avatar_path?urls.get(thumbnailPath(p.avatar_path)):null);
+ const cover=p.is_demo?p.demo_image:(p.cover_path?urls.get(thumbnailPath(p.cover_path)):null)||(p.avatar_path?urls.get(thumbnailPath(p.avatar_path)):null);
  const name=p.company_name||p.professional_name;
  const query=new URLSearchParams();
  for(const key of ['city','state','event_date','available','budget','min','max']){const value=key==='event_date'?p.search_date||text(search,key):text(search,key);if(value)query.set(key,value);}
  return <article className={s.providerCard}>
   <ProviderPhoto src={cover} name={name}/>
   <div className={s.cardBody}>
-   <div className={s.providerInfo}><h3 title={p.professional_name&&p.professional_name!==name?`${name} · ${p.professional_name}`:name}>{name}</h3><p title={p.category_name}>{p.category_name}</p><p title={[p.city,p.state].filter(Boolean).join(' / ')}>{[p.city,p.state].filter(Boolean).join(' / ')}</p>
+   <div className={s.providerInfo}>{p.is_demo&&<p>Perfil demonstrativo</p>}<h3 title={p.professional_name&&p.professional_name!==name?`${name} · ${p.professional_name}`:name}>{name}</h3><p title={p.category_name}>{p.category_name}</p><p title={[p.city,p.state].filter(Boolean).join(' / ')}>{[p.city,p.state].filter(Boolean).join(' / ')}</p>
     {p.trust&&<p className={s.cardRating}>{p.trust.review_count>0&&p.trust.rating!==null?<span aria-label={`${p.trust.rating} de 5 estrelas, ${p.trust.review_count} avaliações verificadas`}>★ {Number(p.trust.rating).toLocaleString('pt-BR',{maximumFractionDigits:1})} <span>({p.trust.review_count})</span></span>:'Sem avaliações'}</p>}
     <div className={s.cardBadges}>
      {p.trust?.verified&&<span aria-label="Perfil verificado">✓ Verificado</span>}
      {p.partner&&<span>Parceiro</span>}
-     {p.search_date&&<span data-availability={p.date_availability} aria-label={availabilityLabel(p.date_availability)} title={`${availabilityLabel(p.date_availability)} · ${p.search_date}`}>{p.date_availability==='available'?'Disponível':p.date_availability==='unavailable'?'Indisponível':'Confirmar data'}</span>}
+     {!p.is_demo&&p.search_date&&<span data-availability={p.date_availability} aria-label={availabilityLabel(p.date_availability)} title={`${availabilityLabel(p.date_availability)} · ${p.search_date}`}>{p.date_availability==='available'?'Disponível':p.date_availability==='unavailable'?'Indisponível':'Confirmar data'}</span>}
     </div>
    </div>
    <div className={s.price}>{p.starting_price!=null?<><small>A partir de</small><strong>{money(p.starting_price)}</strong></>:<small>Valor sob consulta</small>}</div>
-   <div className={s.cardActions}><Link className={s.profileLink} aria-label={`Ver perfil de ${name}`} href={profileBase+'/'+p.id+(query.size?'?'+query:'')}>Ver perfil <span aria-hidden="true">→</span></Link>{compare&&<details className={s.cardOptions}><summary aria-label={`Mais opções para ${name}`} title="Comparar e conhecer a recomendação">•••</summary><div className={s.cardSecondary}><CompareToggle id={p.id}/><RecommendationExplanation reasons={p.recommendation_reasons}/></div></details>}</div>
+   <div className={s.cardActions}><Link className={s.profileLink} aria-label={`Ver perfil de ${name}`} href={p.is_demo?'/p/'+p.public_slug:profileBase+'/'+p.id+(query.size?'?'+query:'')}>Ver perfil <span aria-hidden="true">→</span></Link>{compare&&!p.is_demo&&<details className={s.cardOptions}><summary aria-label={`Mais opções para ${name}`} title="Comparar e conhecer a recomendação">•••</summary><div className={s.cardSecondary}><CompareToggle id={p.id}/><RecommendationExplanation reasons={p.recommendation_reasons}/></div></details>}</div>
   </div>
  </article>;
 }

@@ -6,13 +6,15 @@ import { money, supplierWhatsappUrl } from "@/lib/workspace/catalog";
 import { availabilityLabel } from "@/lib/marketplace/trust-types";
 import type { Recommendation } from "@/lib/events/intake";
 import s from "./wizard.module.css";
+import Link from 'next/link';
+import { isDemoProfile, demoNotice } from '@/lib/marketplace/demo';
 export function Recommendations({ category, city, state, budget, eventDate = "", onSelect, preview = false }: { category: string; city: string; state: string; budget: string; eventDate?: string; onSelect?: (provider: Recommendation) => void; preview?: boolean }) {
   const [expanded, setExpanded] = useState(!preview);
   const [result, setResult] = useState<{ rows: Recommendation[]; total: number; error?: string }>({ rows: [], total: 0 });
   const [page, setPage] = useState(1), [search, setSearch] = useState(""), [term, setTerm] = useState("");
   const [pending, startTransition] = useTransition();
   useEffect(() => { let active = true; startTransition(async () => { const next = await intakeRecommendations(category, city, state, budget, page, term, eventDate, !expanded); if (active) setResult(next); }); return () => { active = false; }; }, [category, city, state, budget, page, term, eventDate, expanded]);
-  const renderCard = (provider: Recommendation) => { const contact = supplierWhatsappUrl(provider.whatsapp); return <article key={provider.id}>
+  const renderCard = (provider: Recommendation) => { if(isDemoProfile(provider)) return <article key={provider.id}><p>Perfil demonstrativo</p><h5>{provider.company_name}</h5><p>{provider.city}, {provider.state}</p><p>{demoNotice}</p><Link href={'/p/'+provider.public_slug}>Ver apresentação</Link></article>;const contact = supplierWhatsappUrl(provider.whatsapp); return <article key={provider.id}>
       <h5>{provider.company_name}</h5><p>{provider.professional_name} · {provider.city}, {provider.state}</p>{provider.partner && <p>Parceiro da sua empresa</p>}{eventDate && <p>{availabilityLabel(provider.date_availability)}</p>}
       {provider.trust && <p>{provider.trust.review_count > 0 ? `★ ${Number(provider.trust.rating).toLocaleString("pt-BR")} · ${provider.trust.review_count} avaliações verificadas` : "Ainda não possui avaliações"}{provider.trust.verified && " · Perfil verificado"}</p>}
       <p>{provider.description.slice(0,240)}</p>{provider.starting_price !== null && <p>A partir de {money(provider.starting_price)}</p>}

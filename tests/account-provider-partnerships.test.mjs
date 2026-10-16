@@ -126,7 +126,7 @@ test('new APIs revoke anonymous/internal access and retain RLS/write quotas',asy
 });
 test('local performance: bounded catalogue and indexed partnership lookup with EXPLAIN ANALYZE BUFFERS',async()=>{
  await db.exec("insert into provider_profiles(category_id,professional_name,company_name,city,state,active,owner_user_id) select 'photographer','Foto Teste','Studio '||n,'Assis','SP',true,'20000000-0000-4000-8000-000000000002'::uuid from generate_series(1,500) n;analyze provider_profiles;analyze provider_partnerships");
- const body=(await db.query("select prosrc from pg_proc where proname='decpro_rank_catalog_providers'")).rows[0].prosrc;
+ const body=(await db.query("select prosrc from pg_proc where proname='decpro_rank_real_catalog_providers'")).rows[0].prosrc;
  assert.match(body,/decpro_provider_rank_trust\(p.id\) as trust/);
  assert.match(body,/decpro_provider_trust_internal\(page.id\)/);
  // Same dataset, filters, authorization and engine: compare candidate-proof cost.

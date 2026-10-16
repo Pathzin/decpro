@@ -11,7 +11,7 @@ const navigation: [
     string,
     string,
     IconName
-][] = [["empresas", "Empresas", "suppliers"], ["usuarios", "Usuários", "clients"], ["liberacoes", "Liberações", "settings"], ["clientes", "Clientes", "clients"], ["financeiro", "Financeiro", "finance"], ["relatorios", "Relatórios", "dashboard"], ["providers", "Profissionais", "suppliers"], ["marketplace", "Clientes do portal", "clients"], ["categorias", "Categorias", "inventory"], ["verificacoes", "Verificações", "settings"], ["avaliacoes", "Avaliações", "clients"], ["planejamento", "Planejamento", "calendar"], ["demanda", "Demanda do marketplace", "dashboard"], ["privacidade", "Privacidade", "settings"]];
+][] = [["configuracoes", "Configurações da plataforma", "settings"], ["empresas", "Empresas", "suppliers"], ["usuarios", "Usuários", "clients"], ["liberacoes", "Liberações", "settings"], ["clientes", "Clientes", "clients"], ["financeiro", "Financeiro", "finance"], ["relatorios", "Relatórios", "dashboard"], ["providers", "Profissionais", "suppliers"], ["marketplace", "Clientes do portal", "clients"], ["categorias", "Categorias", "inventory"], ["verificacoes", "Verificações", "settings"], ["avaliacoes", "Avaliações", "clients"], ["planejamento", "Planejamento", "calendar"], ["demanda", "Demanda do marketplace", "dashboard"], ["privacidade", "Privacidade", "settings"]];
 export function AdminShell({ name, metrics, children }: {
     name: string;
     metrics: Metrics;

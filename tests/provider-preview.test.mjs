@@ -21,15 +21,14 @@ test('application server preview preserves ranked RPC order and bounds response 
  assert.deepEqual(result.rows.map(p=>p.id),['0','1']);assert.equal(result.total,100);assert.equal(calls.length,1);
  assert.equal(calls[0].name,'decpro_discover_catalog_preview');assert.equal(calls[0].args.p_page,1);assert.equal(calls[0].args.p_sort,'recommended');assert.equal(calls[0].args.p_category,'photographer');assert.equal(calls[0].args.p_date,'2035-11-15');assert.equal(calls[0].args.p_budget,true);
 });
-test('landing actually sends LIMIT 2 to PostgREST with deterministic ordering',async()=>{
- const calls=[];const query={select(){return this},eq(){return this},order(...args){calls.push(['order',...args]);return this},limit(value){calls.push(['limit',value]);return this},abortSignal:async()=>({data:providers.slice(0,2),error:null})};
- const {loadFeaturedProviders}=categoryLoader({'@supabase/supabase-js':{createClient:()=>({from:()=>query})},'@/lib/marketplace/data':{images:async()=>new Map()}})('src/components/landing/featured-providers.tsx');
- // Loader has isolated env by design; enable only synthetic configuration.
- const source=(await import('node:fs')).readFileSync('src/components/landing/featured-providers.tsx','utf8');
- const vm=await import('node:vm'),ts=await import('typescript');
- const exports={};vm.runInNewContext(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,{exports,Map,AbortSignal,process:{env:{NEXT_PUBLIC_SUPABASE_URL:'https://fixture.invalid',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'public-fixture'}},require:name=>name==='@supabase/supabase-js'?{createClient:()=>({from:()=>query})}:name==='@/lib/marketplace/data'?{images:async()=>new Map()}:{}});
- const result=await exports.loadFeaturedProviders();assert.equal(result.providers.length,2);assert.deepEqual(calls.filter(c=>c[0]==='limit'),[['limit',2]]);assert.equal(calls.filter(c=>c[0]==='order').length,2);assert.ok(loadFeaturedProviders);
+test('landing preview uses only the guarded public RPC and bounds real DTOs to two before rendering',async()=>{
+ const calls=[];
+ const {loadFeaturedProviders}=categoryLoader({'@/lib/growth/data':{localProviders:async(category,region)=>{calls.push([category,region]);return {rows:providers.slice(0,4)};}}})('src/components/landing/featured-providers.tsx');
+ const result=await loadFeaturedProviders('fotografos','assis-sp');assert.equal(result.providers.length,2);assert.deepEqual(calls,[['fotografos','assis-sp']]);
+ const empty=await loadFeaturedProviders();assert.equal(empty.providers.length,0);assert.equal(calls.length,1);
+ const source=(await import('node:fs')).readFileSync('src/components/landing/featured-providers.tsx','utf8');assert.doesNotMatch(source,/from\("provider_profiles"\)|service_role|SUPABASE_SERVICE/);
 });
+
 test('provider card uses real values and never invents price, review or availability',()=>{
  const {ProviderCard}=load('src/components/marketplace/providers.tsx'),{CompareProvider}=load('src/components/growth/compare-selection.tsx');
  const html=renderToStaticMarkup(React.createElement(CompareProvider,null,React.createElement(ProviderCard,{provider:providers[0],urls:new Map()})));

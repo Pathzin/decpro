@@ -1,11 +1,13 @@
 "use server";
+import { demoMutationError } from "@/lib/marketplace/demo";
 import { providerPreview } from "@/lib/marketplace/provider-preview";
 import { revalidatePath } from "next/cache";
 import { requireActiveWorkspace } from "@/lib/workspace/access";
 import { validateIntake, type ClientOption, type Recommendation } from "@/lib/events/intake";
 import { uuid } from "@/lib/workspace/validation";
 
-export async function saveEventIntake(input: unknown, eventId: string | null, finalize: boolean, leadId?: string) {
+export async function saveEventIntake(input: unknown, eventId: string | null, finalize: boolean, leadId?: string): Promise<{ id?: string; success?: string; error?: string }> {
+  if(input&&typeof input==='object'){const demoError=demoMutationError(input as Record<string,unknown>);if(demoError)return demoError;}
   const workspace = await requireActiveWorkspace();
   try {
     const data = validateIntake(input, finalize);

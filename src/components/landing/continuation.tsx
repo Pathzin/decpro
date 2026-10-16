@@ -1,3 +1,4 @@
+import { publicProviderImage } from '@/lib/marketplace/demo';
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -40,11 +41,11 @@ function ProviderPlaceholder({ message = "Escolha um serviço e uma cidade na bu
 export async function ResourceProvider({ category, region }: { category?: MarketplaceCategory; region?: LandingRegion | null }) {
   if (!category || !region) return <ProviderPlaceholder/>;
   let provider;
-  try { provider = (await localProviders(category.seo_slug, publicRegionSlug(region)))?.rows[0]; }
+  try { provider = (await localProviders(category.slug, publicRegionSlug(region)))?.rows[0]; }
   catch { return <ProviderPlaceholder message="Não foi possível consultar os perfis agora. Tente novamente na busca."/>; }
   if (!provider) return <ProviderPlaceholder message="Ainda não há perfis públicos nesta busca. Explore outras categorias ou regiões."/>;
   const photo = provider.cover || provider.avatar;
-  return <article className={s.professionalPreview} aria-label="Profissional publicado"><div className={s.previewPhoto}>{photo ? <Image src={`/p/${provider.slug}/imagem/${photo}`} alt={`Trabalho publicado por ${provider.company}`} fill unoptimized sizes="(max-width: 700px) 80vw, 21vw"/> : <Icon name="camera"/>}</div><div className={s.previewBody}><h3>{provider.company || provider.name}</h3><p>{provider.category}</p><p><Icon name="pin"/>{provider.city} · {provider.state}</p>{provider.trust.review_count > 0 && <p>{provider.trust.rating} / 5 · {provider.trust.review_count} avaliações</p>}{provider.trust.verified && <p className={s.verified}>Perfil verificado</p>}{provider.starting_price !== null && <p>A partir de {new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(provider.starting_price)}</p>}<Link href={`/p/${provider.slug}`} prefetch={false} className={s.smallButton}>Ver perfil <span aria-hidden="true">→</span></Link></div></article>;
+  return <article className={s.professionalPreview} aria-label="Profissional publicado"><div className={s.previewPhoto}>{photo ? <Image src={publicProviderImage(provider,photo)!} alt={`Trabalho publicado por ${provider.company}`} fill unoptimized sizes="(max-width: 700px) 80vw, 21vw"/> : <Icon name="camera"/>}</div><div className={s.previewBody}>{provider.is_demo&&<p>Perfil demonstrativo</p>}<h3>{provider.company || provider.name}</h3><p>{provider.category}</p><p><Icon name="pin"/>{provider.city} · {provider.state}</p>{provider.trust.review_count > 0 && <p>{provider.trust.rating} / 5 · {provider.trust.review_count} avaliações</p>}{provider.trust.verified && <p className={s.verified}>Perfil verificado</p>}{provider.starting_price !== null && <p>A partir de {new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(provider.starting_price)}</p>}<Link href={`/p/${provider.slug}`} prefetch={false} className={s.smallButton}>Ver perfil <span aria-hidden="true">→</span></Link></div></article>;
 }
 
 export function ClientResources({ categories, region, category }: { categories: MarketplaceCategory[]; region?: LandingRegion | null; category?: MarketplaceCategory }) {

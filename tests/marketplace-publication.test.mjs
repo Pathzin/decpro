@@ -160,11 +160,17 @@ test('preview full-list links preserve explicitly cleared city and UF instead of
   assert.doesNotMatch(html, /city=Assis/);
 });
 
-test('additive migration reruns without data changes, ACL expansion or changes to booking rules', async () => {
-  const before = (await db.query("select oid,prosrc,proacl from pg_proc where proname in ('decpro_assert_provider_capacity','decpro_provider_occupied','decpro_provider_availability_internal','decpro_rank_catalog_providers','decpro_visible_provider') order by oid")).rows;
-  const rows = (await db.query('select * from provider_profiles order by id')).rows;
-  await db.exec(readFileSync('supabase/migrations/202610140003_decpro_marketplace_publication.sql', 'utf8'));
-  assert.deepEqual((await db.query('select * from provider_profiles order by id')).rows, rows);
-  assert.deepEqual((await db.query("select oid,prosrc,proacl from pg_proc where proname in ('decpro_assert_provider_capacity','decpro_provider_occupied','decpro_provider_availability_internal','decpro_rank_catalog_providers','decpro_visible_provider') order by oid")).rows, before);
-  assert.equal((await discover()).total, 1);
+test('new additive registration migration preserves existing rows, ACLs and all booking/ranking rules', async () => {
+  const local = await fixture({through:'202610140003_decpro_marketplace_publication.sql'});
+  try {
+    const names="('decpro_assert_provider_capacity','decpro_provider_occupied','decpro_provider_availability_internal','decpro_rank_catalog_providers','decpro_visible_provider','decpro_set_public_provider')";
+    const before=(await local.db.query('select oid,proname,prosrc,proacl from pg_proc where proname in '+names+' order by oid')).rows;
+    const rows=(await local.db.query('select * from provider_profiles order by id')).rows;
+    await local.db.exec(readFileSync('supabase/migrations/202610150001_decpro_registration_publication.sql','utf8'));
+    assert.deepEqual((await local.db.query('select * from provider_profiles order by id')).rows,rows);
+    const after=(await local.db.query('select oid,proname,prosrc,proacl from pg_proc where proname in '+names+' order by oid')).rows;
+    assert.deepEqual(after.map(({oid,proacl})=>({oid,proacl})),before.map(({oid,proacl})=>({oid,proacl})));
+    assert.deepEqual(after.filter(r=>!['decpro_visible_provider','decpro_set_public_provider'].includes(r.proname)),before.filter(r=>!['decpro_visible_provider','decpro_set_public_provider'].includes(r.proname)));
+    assert.equal((await discover()).total,1);
+  } finally {await local.db.close();}
 });

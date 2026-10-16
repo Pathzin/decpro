@@ -10,7 +10,7 @@ import s from "@/app/landing.module.css";
 // No service-role key, client marketplace bypass or provider eligibility copy.
 export async function LandingSearchResults({ categories, region }: { categories: MarketplaceCategory[]; region: LandingRegion }) {
   let results: (LocalPage | null)[] | null = null;
-  try { results = await Promise.all(categories.slice(0, 2).map(category => localProviders(category.seo_slug, publicRegionSlug(region)))); } catch { /* Public RPC errors have a visible retry state. */ }
+  try { results = await Promise.all(categories.slice(0, 2).map(category => localProviders(category.slug, publicRegionSlug(region)))); } catch { /* Public RPC errors have a visible retry state. */ }
   if (!results) {
     return <section className={`${s.container} ${s.searchResults}`} id="resultados"><div className={s.resultsEmpty} role="alert"><h2>Não foi possível consultar os perfis agora.</h2><p>Tente novamente em instantes.</p><a className={s.secondaryCta} href="#busca">Voltar à busca →</a></div></section>;
   }

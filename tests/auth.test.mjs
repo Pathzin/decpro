@@ -23,6 +23,7 @@ function load(file, dependencies, env = {}) {
       if (name === "server-only") return {};
       if (name === "@/lib/registration-fields") return load("src/lib/registration-fields.ts", {});
       if (name === "@/lib/landing-destination") return load("src/lib/landing-destination.ts", {});
+      if (name === "@/lib/registration-access") return load("src/lib/registration-access.ts", {});
       if (name in dependencies) return dependencies[name];
       if (name === "@/lib/admin-challenge") return { registerAdminChallenge: async () => false };
       if (name === "@/lib/marketplace/account") return load("src/lib/marketplace/account.ts", dependencies, env);
@@ -318,7 +319,7 @@ function signupHarness({ mismatch = false, wrongEmail = false, noSession = false
       async signUp(input) { events.push(["signup", input]); return { data: { user, session: noSession ? null : { user } }, error: signupError }; },
       async getUser() { events.push(["getUser"]); return { data: { user: { id: mismatch ? "previous-admin" : user.id, email: wrongEmail ? "admin@example.invalid" : user.email } }, error: null }; },
     },
-    async rpc(name, params) { events.push(["rpc", name, params]); return { error: rpcError }; },
+    async rpc(name, params) { events.push(["rpc", name, params]); return name === "decpro_public_category_page" ? { data: { rows: [{ id: "photographer", active: true }], total: 1 }, error: null } : { data: name === 'decpro_registration_access' ? 'saas' : name === 'create_organization' ? '10000000-0000-4000-8000-000000000099' : null, error: rpcError }; },
   };
   const input = load("src/lib/organization-input.ts", {});
   const actions = load("src/app/auth/actions.ts", {
@@ -330,6 +331,7 @@ function signupHarness({ mismatch = false, wrongEmail = false, noSession = false
   });
   const form = new FormData();
   form.set("full_name", "Decoradora de Teste");
+  form.set("category_id", "photographer");
   form.set("email", user.email);
   const password = randomBytes(20).toString("hex");
   form.set("password", password);
@@ -364,7 +366,7 @@ test("signup never calls the organization RPC with a prior admin identity or wro
   for (const options of [{ mismatch: true }, { wrongEmail: true }, { noSession: true }]) {
     const { actions, form, events } = signupHarness(options);
     assert.match((await actions.signup({}, form)).error, /validar a sessão da nova conta/);
-    assert.equal(events.some(([event]) => event === "rpc"), false);
+    assert.equal(events.some(([event, name]) => event === "rpc" && name !== "decpro_public_category_page"), false);
     assert.equal(events.filter(([event]) => event === "signout").length, 2);
   }
 });
@@ -381,7 +383,7 @@ test("invalid signup inputs fail before modifying the previous session", async (
 test("signup errors never create an organization; RPC failures keep the new account for fallback", async () => {
   const rejected = signupHarness({ signupError: true });
   assert.ok((await rejected.actions.signup({}, rejected.form)).error);
-  assert.equal(rejected.events.some(([event]) => event === "rpc"), false);
+  assert.equal(rejected.events.some(([event, name]) => event === "rpc" && name !== "decpro_public_category_page"), false);
   const failedRpc = signupHarness({ rpcError: true });
   assert.match((await failedRpc.actions.signup({}, failedRpc.form)).error, /Sua conta foi criada/);
   assert.equal(failedRpc.events.filter(([event]) => event === "signout").length, 1);
@@ -394,15 +396,17 @@ test("onboarding uses the same four business parameters and keeps existing works
     "next/headers": {}, "next/navigation": { redirect }, "@/lib/admin": {}, "@/lib/supabase/server": {},
     "@/lib/organization-input": input,
     "@/lib/auth": {
-      requireWorkspacePage: async path => { assert.equal(path, "/onboarding"); return { supabase: { rpc: async (name, values) => { calls.push([name, values]); return { error: null }; } } }; },
-      getWorkspaceFresh: async () => ({ organization: { status: "pending" } }),
+      requireWorkspacePage: async path => { assert.equal(path, "/onboarding"); return { supabase: { rpc: async (name, values) => { calls.push([name, values]); return name === "decpro_public_category_page" ? { data: { rows: [{ id: "photographer", active: true }] }, error: null } : { data: name === 'decpro_registration_access' ? 'saas' : null, error: null }; } } }; },
+      getWorkspaceFresh: async () => ({ organization: { id: "10000000-0000-4000-8000-000000000099", status: "pending" } }),
       workspacePath: () => "/aguardando-liberacao",
     },
   });
   const { form } = signupHarness();
   await assert.rejects(actions.createOrganization({}, form), /REDIRECT:\/planos$/);
-  assert.equal(calls[0][0], "create_organization");
-  assert.deepEqual(Object.keys(calls[0][1]).sort(), ["p_document_number", "p_name", "p_office_address", "p_phone"]);
+  const creation = calls.find(([name]) => name === "create_organization");
+  assert.ok(creation);
+  assert.deepEqual(Object.keys(creation[1]).sort(), ["p_document_number", "p_name", "p_office_address", "p_phone"]);
+  assert.ok(calls.some(([name]) => name === "decpro_initialize_workspace_provider"));
 });
 
 test("administrative list includes the new business fields without changing owner email", () => {
@@ -441,12 +445,15 @@ test("real SSR signup replaces administrative cookies and uses the decorator tok
       return Response.json(decoratorSession);
     }
     if (url.pathname.endsWith("/user")) return Response.json(bearer === `Bearer ${decoratorSession.access_token}` ? decoratorSession.user : adminSession.user);
+    if (url.pathname.endsWith("/decpro_public_category_page")) return Response.json({ total: 1, rows: [{ id: "photographer", active: true }] });
+    if (url.pathname.endsWith('/decpro_registration_access')) return Response.json('saas');
+    if (url.pathname.endsWith("/decpro_initialize_workspace_provider")) { assert.equal(bearer, `Bearer ${decoratorSession.access_token}`); assert.equal(JSON.parse(init.body).p_category, "photographer"); return Response.json("fixture-profile"); }
     if (url.pathname.endsWith("/decpro_save_identity")) {assert.equal(bearer, `Bearer ${decoratorSession.access_token}`);assert.equal(JSON.parse(init.body).p_full_name,"Decoradora de Teste");return Response.json(null);}
     if (url.pathname.endsWith("/create_organization")) {
       assert.equal(bearer, `Bearer ${decoratorSession.access_token}`);
       assert.deepEqual(Object.keys(JSON.parse(init.body)).sort(), ["p_document_number", "p_name", "p_office_address", "p_phone"]);
       rpcCalled = true;
-      return Response.json({ status: "pending" });
+      return Response.json("10000000-0000-4000-8000-000000000099");
     }
     throw new Error("Unexpected SDK request");
   };

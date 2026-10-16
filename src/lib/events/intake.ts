@@ -2,7 +2,7 @@ import { uuid, validDate } from "@/lib/workspace/validation";
 export type Category = { id: string; name: string };
 export type IntakeOption = { kind: string; id: string; label: string };
 export type ClientOption = { id: string; full_name: string | null; phone: string | null; email: string | null; linked_user_id: string | null };
-export type Recommendation = { trust?: import("@/lib/marketplace/trust-types").Trust; date_availability?: string; search_date?: string|null; id: string; company_name: string; professional_name: string; category_id: string; city: string; state: string; description: string; starting_price: number | null; partner: boolean; whatsapp: string | null };
+export type Recommendation = { is_demo?:boolean; public_slug?:string; trust?: import("@/lib/marketplace/trust-types").Trust; date_availability?: string; search_date?: string|null; id: string; company_name: string; professional_name: string; category_id: string; city: string; state: string; description: string; starting_price: number | null; partner: boolean; whatsapp: string | null };
 export type ContractInput = { enabled: boolean; description: string; total: string; deposit: string; paid: string; contract_date: string; due_date: string; payment_date: string; notes: string };
 export type ServiceInput = { state: string; provider_id: string; name: string; company_name: string; phone: string; email: string; address: string; city: string; state_code: string; value: string; notes: string; contract: ContractInput };
 export type Intake = { request_id: string; client: Record<string, string | boolean>; event: Record<string, string>; services: Record<string, ServiceInput>; palette: { name: string; hex: string }[] };

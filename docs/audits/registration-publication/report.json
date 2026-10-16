@@ -1,0 +1,1584 @@
+{
+  "environment": "Local production Next and two isolated Chrome profiles; synthetic Auth transport, actual Server Actions/PostgreSQL/RLS/RPCs; no remote operations.",
+  "checks": [
+    "registration: required live category selector, including category created after build",
+    "editor: persisted registration category, private draft and visible missing fields",
+    "explicit Publish button: actual Server Action + atomic SQL persist both publication flags",
+    "mobile 390px: publication controls fit, no horizontal overflow",
+    "separate anonymous browser: fotografia + Assis/SP finds the actual newly published profile",
+    "public card opens real public profile; refresh preserves publication",
+    "visibility OFF removes the profile from an independent anonymous request",
+    "new category persists and is discoverable in its own category, excluded from the previous one"
+  ],
+  "browsers": [
+    {
+      "label": "professional",
+      "errors": [],
+      "failed": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:3117/perfil-publico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/0e96hwynx-wez.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3n9brjww-uyxe.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/2v8ezrraapb9h.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/330xrxh6rwbxu.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/31twuwdwkillp.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/favicon.ico?favicon.2vob68tjqpejf.ico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/branding/profile-botanicals.svg",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/perfil-publico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/profissional/navegar/e5c0ef04-0f2b-4e5e-8092-371768915284?_rsc=ms_7QkM0Eim7e61s",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/profissional/navegar/e5c0ef04-0f2b-4e5e-8092-371768915284?_rsc=PaumON8ETyAf3zdW",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3yxhoddgdrd3l.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/perfil-publico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/0e96hwynx-wez.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/branding/profile-botanicals.svg",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3n9brjww-uyxe.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/2v8ezrraapb9h.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/330xrxh6rwbxu.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/31twuwdwkillp.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/1-ieodg_chct5.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/perfil-publico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/perfil-publico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/pwa/icon-192.png",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "label": "anonymous",
+      "errors": [],
+      "failed": [],
+      "responses": [
+        {
+          "url": "http://127.0.0.1:3117/cadastro/decoradora",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3a5e1-arl4uex.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/2vpdrbpeyggqk.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/25jcir8qh0f5p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/favicon.ico?favicon.2vob68tjqpejf.ico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/images/login-wedding.webp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/?_rsc=bYFQVMIq7VULVEnw",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/entrar?_rsc=bYFQVMIq7VULVEnw",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/?_rsc=s4cLKXWBd71gVI0E",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/entrar?_rsc=s4cLKXWBd71gVI0E",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3qwsnt10l24yw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/1vloj8t2tpa_6.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fhero-bride.webp&w=828&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/images/landing/line-flourish.svg",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/branding/profile-botanicals.svg",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fbuffet.webp&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fdecoration.webp&w=640&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=640&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fcake.webp&w=640&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fceremony.webp&w=640&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fmusic.webp&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Flighting.webp&w=640&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fflowers.webp&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fimages%2Flanding%2Fphotography.webp&w=384&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/entrar?_rsc=5CB68i4pnAekjehf",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/cadastro?_rsc=5CB68i4pnAekjehf",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/?_rsc=tXyZJ52UQVBCVsD3",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/data/landing-cities.json",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/entrar?_rsc=5CB68i4pnAekjehf",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/entrar?_rsc=tXyZJ52UQVBCVsD3",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/cadastro?_rsc=mcXbeXKl0SmLYLIu",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/fotografos/assis-sp?_rsc=3lrl6gc-SHGqFzQJ",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36w7iqfdlb81i.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/cadastro/cliente?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/p/profissional-e5c0ef040f2b4e5e8092?_rsc=B4QT-qdJI5ZBj0Cc",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/cadastro/cliente?_rsc=7LuJBkA0inpjvjok",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/manifest.webmanifest",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/pwa/icon-192.png",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/p/profissional-e5c0ef040f2b4e5e8092",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36w7iqfdlb81i.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/favicon.ico?favicon.2vob68tjqpejf.ico",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/?_rsc=_9uTZoLh7XGiqYqR",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/entrar?_rsc=_9uTZoLh7XGiqYqR",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/?_rsc=4HVXGSvodlSUz3-c",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/entrar?_rsc=4HVXGSvodlSUz3-c",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/fotografos/assis-sp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36w7iqfdlb81i.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/cadastro/cliente?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/?_rsc=7LuJBkA0inpjvjok",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/cadastro/cliente?_rsc=-BpgdRj1jR7nN8j_",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/especialidade-futura/assis-sp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36w7iqfdlb81i.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/image?url=%2Fbranding%2Fdecpro-logo.png&w=256&q=75",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/?_rsc=yjpGJMbQxmFg-7JD",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/cadastro/cliente?_rsc=yjpGJMbQxmFg-7JD",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/?_rsc=qDgDf6HfjAyRX0Q2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/cadastro/cliente?_rsc=rmPxbp6HlKQB-qbo",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/fotografos/assis-sp",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/1bee532e5bf2fd31-s.p.3kw-c_v0fbj16.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/5586ccf4be9b21a8-s.p.3hp37abfjbcs7.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/9bf986576a67e941.p.3s_4z4byg0vu0.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3bbn4jthjyypn.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/198cxvg76fmu2.css",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3yfl9fgvivx3-.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/0fy4h0ngk1igg.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3vx8fb8ofyr4b.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3g4px251sg85e.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/11jq0c2_zavac.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/turbopack-1z2mylubcaz9p.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/3szzf54enm9rw.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36pz2i18xsqwv.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/chunks/36w7iqfdlb81i.js",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/368bc7bf1796ace0.1a6j-dklx81bz.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/_next/static/media/ee111935d005fff4.1k5lpa6hm0ktn.woff2",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:3117/cadastro/cliente?_rsc=eqPfctv9QwWw2zN4",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_contact",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_service_areas",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_portfolio",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_presentation",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_trust",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_verification_requests",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_reviews",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_save_publish_provider",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_contact",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_service_areas",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_portfolio",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_presentation",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_trust",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_verification_requests",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_reviews",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_profile",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_contact",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_service_areas",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_portfolio",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_presentation",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_trust",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_verification_requests",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_reviews",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_save_publish_provider",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_contact",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_service_areas",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_portfolio",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/provider_reviews",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_presentation",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_trust",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_verification_requests",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_save_publish_provider",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_contact",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/provider_categories",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_service_areas",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_portfolio",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_presentation",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_provider_trust",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_verification_requests",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/provider_reviews",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    }
+  ]
+}

@@ -9,8 +9,18 @@ import type { FormState } from "@/components/action-form";
 import { organizationInput } from "@/lib/organization-input";
 import { accountType } from "@/lib/marketplace/account";
 import { landingDestination } from "@/lib/landing-destination";
+import { registrationAccess } from "@/lib/registration-access";
 
 import { validPersonName, normalizeText } from "@/lib/registration-fields";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+async function selectedProfessionalCategory(supabase: SupabaseClient, data: FormData) {
+  const id = String(data.get("category_id") || "").trim();
+  if (!/^[a-z_]{2,40}$/.test(id)) return null;
+  const { data: catalog, error } = await supabase.rpc("decpro_public_category_page", { p_category: id });
+  if (error || !catalog?.rows?.some((category: { id: string; active: boolean }) => category.id === id && category.active)) return null;
+  return id;
+}
 
 function credentials(data: FormData) {
   const email = String(data.get("email") || "").trim();
@@ -41,12 +51,15 @@ export async function signup(_state: FormState, data: FormData): Promise<FormSta
   if (input.password !== String(data.get("confirm_password") || "")) return { error: "As senhas precisam ser iguais." };
   const business = organizationInput(data);
   if (!business.values) return { error: business.error };
-  (await cookies()).delete(ADMIN_COOKIE);
+  if (!String(data.get("category_id") || "").trim()) return { error: "Selecione sua área de atuação principal." };
   const supabase = await createClient({ requireCookieWrites: true });
+  const category = await selectedProfessionalCategory(supabase, data);
+  if (!category) return { error: "Selecione uma categoria ativa do catálogo. Se a lista não carregar, tente novamente." };
+  (await cookies()).delete(ADMIN_COOKIE);
   // End only this browser's previous session before creating the independent account.
   const { error: signOutError } = await supabase.auth.signOut({ scope: "local" });
   if (signOutError) return { error: "Não foi possível iniciar uma nova sessão de cadastro. Tente novamente." };
-  const { data: result, error } = await supabase.auth.signUp({ ...input, options: { data: { full_name: fullName } } });
+  const { data: result, error } = await supabase.auth.signUp({ ...input, options: { data: { full_name: fullName, provider_category_id: category } } });
   if (error) return { error: "Não foi possível concluir o cadastro. Confira os dados e tente novamente." };
   const { data: current, error: identityError } = await supabase.auth.getUser();
   const emailMatches = (email: string | undefined) => email?.toLowerCase() === input.email.toLowerCase();
@@ -56,23 +69,29 @@ export async function signup(_state: FormState, data: FormData): Promise<FormSta
     await supabase.auth.signOut({ scope: "local" });
     return { error: "Não foi possível validar a sessão da nova conta. Entre com o e-mail e senha que você cadastrou." };
   }
-  const { error: organizationError } = await supabase.rpc("create_organization", business.values);
+  const { data: organizationId, error: organizationError } = await supabase.rpc("create_organization", business.values);
   if (organizationError) return { error: "Sua conta foi criada, mas não foi possível cadastrar a empresa. Entre com seu e-mail e senha para concluir os dados empresariais." };
   const { error: nameError } = await supabase.rpc("decpro_save_identity", {p_full_name: fullName});
   if (nameError) return {error: "Sua conta foi criada, mas o nome não pôde ser salvo. Entre para concluir seu perfil."};
-  redirect("/planos");
+  const { error: profileError } = await supabase.rpc("decpro_initialize_workspace_provider", { p_category: category });
+  if (profileError) return { error: "Sua conta e empresa foram criadas, mas a categoria não pôde ser vinculada ao rascunho. Entre para concluir o Perfil público após a liberação da empresa. Nenhum perfil foi publicado." };
+  redirect(await registrationAccess(supabase, organizationId) === 'manual' ? '/aguardando-liberacao' : '/planos');
 }
 
 export async function createOrganization(_state: FormState, data: FormData): Promise<FormState> {
   const { supabase, user } = await requireWorkspacePage("/onboarding");
   const business = organizationInput(data);
   if (!business.values) return { error: business.error };
+  const category = await selectedProfessionalCategory(supabase, data);
+  if (!category) return { error: "Selecione uma área de atuação ativa para concluir sua empresa." };
   const { error } = await supabase.rpc("create_organization", business.values);
   if (error) return { error: "Não foi possível cadastrar sua empresa. Tente novamente." };
   const registeredName = String(user?.user_metadata?.full_name || "");
   if(validPersonName(registeredName)){const {error:nameError}=await supabase.rpc("decpro_save_identity",{p_full_name:registeredName});if(nameError)return {error:"A empresa foi cadastrada, mas não foi possível salvar seu nome."};}
+  const { error: profileError } = await supabase.rpc("decpro_initialize_workspace_provider", { p_category: category });
+  if (profileError) return { error: "A empresa foi cadastrada, mas o rascunho profissional não pôde ser preparado. Conclua o Perfil público após a liberação de acesso." };
   const workspace = await getWorkspaceFresh();
-  if (workspace.organization?.status === "pending") redirect("/planos");
+  if (workspace.organization?.status === "pending") redirect(await registrationAccess(supabase, workspace.organization.id) === 'manual' ? '/aguardando-liberacao' : '/planos');
   redirect(workspacePath(workspace.organization));
 }
 

@@ -58,9 +58,10 @@ export async function setOrganizationStatus(_state: FormState, data: FormData): 
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) || !["active", "blocked"].includes(status)) {
     return { error: "Solicitação inválida." };
   }
-  const { error } = await supabase.rpc("admin_set_organization_status", { p_organization_id: id, p_status: status });
+  const { error } = await supabase.rpc("decpro_admin_set_workspace_access", { p_organization_id: id, p_status: status });
   if (error) return { error: "Não foi possível atualizar o status da empresa." };
   revalidatePath("/sitedoamor", "layout");
+  revalidatePath("/aguardando-liberacao");
   return { success: "Status atualizado." };
 }
 

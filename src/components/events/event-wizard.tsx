@@ -1,4 +1,5 @@
 "use client";
+import { isDemoProfile, demoNotice } from "@/lib/marketplace/demo";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -21,7 +22,7 @@ export function EventWizard({ categories, options, initial, eventId, requestId, 
   const updateService = (category: string, name: string, value: string) => setData(current => ({ ...current, services: { ...current.services, [category]: { ...(current.services[category] || emptyService()), [name]: value, ...(name === "state" && value !== "defined" ? { provider_id: "", contract: { ...(current.services[category] || emptyService()).contract, enabled: false } } : {}) } } }));
   const value = (scope: "client" | "event", name: string) => String(data[scope][name] || "");
   const save = (finalize: boolean) => { setError(""); setMessage(""); startTransition(async () => { const result = await saveEventIntake(data, id, finalize, leadId); if (result.error) { setError(result.error); return; } if (result.id) { setId(result.id); if (finalize) router.push(`/eventos/${result.id}`); else { setMessage(result.success || "Rascunho salvo."); router.replace(`/eventos/novo?rascunho=${result.id}${leadId ? `&lead=${leadId}` : ""}`, { scroll: false }); } } }); };
-  const selectProvider = (category: string, provider: Recommendation) => setData(current => ({ ...current, services: { ...current.services, [category]: { ...(current.services[category] || emptyService()), provider_id: provider.id, name: provider.company_name, company_name: provider.company_name, city: provider.city, state_code: provider.state, state: "defined" } } }));
+  const selectProvider = (category: string, provider: Recommendation) => {if(isDemoProfile(provider)){setError(demoNotice);return;}setData(current => ({ ...current, services: { ...current.services, [category]: { ...(current.services[category] || emptyService()), provider_id: provider.id, name: provider.company_name, company_name: provider.company_name, city: provider.city, state_code: provider.state, state: "defined" } } }));};
   const active = service(activeCategory), contracted = Object.values(data.services).reduce((total, entry) => total + (entry.contract.enabled ? Number(entry.contract.total || 0) : 0), 0);
   const fields = (scope: "client" | "event", list: [string, string, string?][]) => list.map(([name, label, type]) => <Field key={name} name={name} label={label} value={value(scope, name)} update={update(scope)} type={type} />);
   const chooseOption = (kind: string, name: string, label: string) => <label>{label}<select value={value("event", name)} onChange={event => update("event")(name, event.target.value)}><option value="">Ainda não definido</option>{options.filter(option => option.kind === kind).map(option => <option key={option.id} value={option.id}>{option.label}</option>)}</select></label>;

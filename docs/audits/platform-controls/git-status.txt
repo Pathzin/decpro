@@ -1,0 +1,60 @@
+ M docs/audits/account-provider/performance.json
+ M scripts/landing-audit-fixture.mjs
+ M scripts/profile-reference-fixture.mjs
+ M src/app/(workspace)/perfil-publico/page.tsx
+ M src/app/(workspace)/profissional/perfil/page.tsx
+ M src/app/aguardando-liberacao/page.tsx
+ M src/app/auth/actions.ts
+ M src/app/cadastro/decoradora/page.tsx
+ M src/app/growth-actions.ts
+ M src/app/onboarding/page.tsx
+ M src/app/p/[slug]/page.tsx
+ M src/app/provider-actions.ts
+ M src/app/sitedoamor/(panel)/liberacoes/page.tsx
+ M src/app/sitedoamor/actions.ts
+ M src/components/admin/admin-shell.tsx
+ M src/components/growth/public-provider.tsx
+ M src/components/landing/catalog-data.ts
+ M src/components/landing/catalog.ts
+ M src/components/landing/continuation.tsx
+ M src/components/landing/featured-providers.tsx
+ M src/components/landing/search-results.tsx
+ M src/components/landing/search.tsx
+ M src/components/marketplace/profile-editor.module.css
+ M src/components/marketplace/profile-fields.tsx
+ M src/components/marketplace/providers.tsx
+ M src/lib/growth/types.ts
+ M src/lib/marketplace/categories.ts
+ M src/lib/marketplace/data.ts
+ M src/lib/subscription.ts
+ M tests/account-provider-partnerships.test.mjs
+ M tests/auth.test.mjs
+ M tests/landing-reference.test.mjs
+ M tests/macrophase-fixture.mjs
+ M tests/marketplace-publication.test.mjs
+ M tests/provider-preview.test.mjs
+?? docs/PLATFORM-CONTROLS.md
+?? docs/REGISTRATION-PUBLICATION.md
+?? docs/audits/platform-controls/admin-settings.png
+?? docs/audits/platform-controls/demo-desktop.png
+?? docs/audits/platform-controls/demo-mobile.png
+?? docs/audits/platform-controls/git-status.txt
+?? docs/audits/platform-controls/manual-waiting.png
+?? docs/audits/platform-controls/report.json
+?? docs/audits/registration-publication/profile-desktop.png
+?? docs/audits/registration-publication/profile-mobile.png
+?? docs/audits/registration-publication/report.json
+?? scripts/audit-platform-controls.mjs
+?? scripts/audit-registration-publication.mjs
+?? src/app/sitedoamor/(panel)/configuracoes/page.tsx
+?? src/app/sitedoamor/platform-actions.ts
+?? src/components/admin/manual-registrations.tsx
+?? src/components/growth/demo-profile.tsx
+?? src/components/professional-category-field.tsx
+?? src/lib/marketplace/demo.ts
+?? src/lib/marketplace/publication.ts
+?? src/lib/registration-access.ts
+?? supabase/migrations/202610150001_decpro_registration_publication.sql
+?? supabase/migrations/202610150002_decpro_platform_controls.sql
+?? tests/platform-controls.test.mjs
+?? tests/registration-publication.test.mjs

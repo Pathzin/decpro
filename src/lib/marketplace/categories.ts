@@ -18,3 +18,15 @@ export const loadCategories = cache(async function loadCategories(supabase: Supa
 export async function categoryOptions(supabase: SupabaseClient, includeInactive = false) {
   return (await loadCategories(supabase, includeInactive)).map(category => ({ ...category, name: categoryName(category) }));
 }
+
+// Same authoritative catalog, exposed through a metadata-only public RPC.
+export const loadPublicCategories = cache(async function loadPublicCategories(supabase: SupabaseClient) {
+  const rows: MarketplaceCategory[] = [];
+  for (let page = 1; ; page++) {
+    const { data, error } = await supabase.rpc("decpro_public_category_page", { p_page: page });
+    if (error || !data || !Array.isArray(data.rows) || !Number.isSafeInteger(data.total)) throw new Error("Não foi possível carregar as áreas de atuação. Tente novamente.");
+    rows.push(...data.rows);
+    if (rows.length >= data.total) return rows;
+    if (!data.rows.length) throw new Error("O catálogo não pôde ser carregado por completo.");
+  }
+});
