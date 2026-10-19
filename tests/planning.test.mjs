@@ -1,3 +1,4 @@
+import {signedLifecycle} from "../scripts/test-contract-lifecycle.mjs";
 import {readFileSync} from '../scripts/source-files.mjs';
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,9 +7,10 @@ import {PGlite} from '@electric-sql/pglite';
 import {pg_trgm} from '@electric-sql/pglite/contrib/pg_trgm';
 const db=new PGlite({extensions:{pg_trgm}});
 const a='10000000-0000-4000-8000-000000000001',b='10000000-0000-4000-8000-000000000002',ua='20000000-0000-4000-8000-000000000001',ub='20000000-0000-4000-8000-000000000002',customer='30000000-0000-4000-8000-000000000001',other='30000000-0000-4000-8000-000000000002';
+const rpc=signedLifecycle(rawRpc);
 let counter=0,p,q,client,external,e,off,relative,manual,shared,privateTask,table1,table2,group,guest,contractId,lead;
 const key=()=>`60000000-0000-4000-8000-${String(++counter).padStart(12,'0')}`;
-async function rpc(name,args=[]){return (await db.query(`select public.${name}(${args.map((_,i)=>'$'+(i+1)).join(',')}) as result`,args)).rows[0].result;}
+async function rawRpc(name,args=[]){return (await db.query(`select public.${name}(${args.map((_,i)=>'$'+(i+1)).join(',')}) as result`,args)).rows[0].result;}
 async function as(user,fn){await db.exec("update decpro_private.write_attempts set window_started_at=now()-interval '11 minutes';set role authenticated");await db.query("select set_config('request.jwt.claim.sub',$1,false)",[user]);try{return await fn();}finally{await db.exec("reset role;select set_config('request.jwt.claim.sub','',false)");}}
 const task=(event,data)=>as(ua,()=>rpc('decpro_save_planning_task',[event,{title:'Task fixture',...data}]));
 async function event(cid,date='2035-11-14',type='Casamento'){return as(ua,()=>rpc('decpro_save_event_intake',[a,null,{request_id:key(),client:{id:cid},event:{name:'Planning fixture',event_type:type,event_date:date,city:'Assis',state:'SP'},services:{}},true]));}

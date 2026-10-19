@@ -1,0 +1,10 @@
+"use server";
+import {revalidatePath} from "next/cache";
+import {redirect} from "next/navigation";
+import {requireIdentity} from "@/lib/auth";
+import {clientIdentity} from "@/lib/marketplace/data";
+import {uuid} from "@/lib/workspace/validation";
+import type {FormState} from "@/components/action-form";
+export async function readSiteSupport(id:string){const w=await requireIdentity();if(!uuid(id))return {error:"Atendimento inválido."};const {error}=await w.supabase.rpc("decpro_read_site_support",{p_thread:id});return error?{error:"Não foi possível marcar as mensagens como lidas."}:{};}
+export async function startSiteSupport(_state:FormState,form:FormData):Promise<FormState>{const w=await clientIdentity(),key=String(form.get("request_key")),event=String(form.get("event_id")||"");if(!uuid(key)||(event&&!uuid(event)))return {error:"Identificador inválido."};const data=Object.fromEntries(["event_type","date","city","hosts","style","domain","preferences"].map(key=>[key,String(form.get(key)||"").trim()]));if(Object.values(data).some(v=>v.length>1000))return {error:"Use até 1.000 caracteres por resposta."};const {data:id,error}=await w.supabase.rpc("decpro_start_site_support",{p_key:key,p_data:data,p_event:event||null});if(error)return {error:"Não foi possível iniciar o atendimento. Confira o tipo e os dados do evento."};revalidatePath("/cliente/sites");revalidatePath("/sitedoamor/sites");redirect(`/cliente/sites/atendimento/${id}`);}
+export async function sendSiteSupport(_state:FormState,form:FormData):Promise<FormState>{const w=await requireIdentity(),id=String(form.get("thread_id")),key=String(form.get("request_key")),body=String(form.get("body")||"").trim();if(!uuid(id)||!uuid(key)||!body||body.length>4000)return {error:"Escreva uma mensagem de até 4.000 caracteres."};const {error}=await w.supabase.rpc("decpro_send_site_support",{p_thread:id,p_body:body,p_key:key});if(error)return {error:"Não foi possível enviar. Confira seu acesso e tente novamente."};revalidatePath("/cliente/sites","layout");revalidatePath("/sitedoamor/sites","layout");revalidatePath("/notificacoes");return {success:"Mensagem enviada."};}

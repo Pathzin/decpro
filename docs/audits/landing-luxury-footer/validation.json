@@ -1,0 +1,146 @@
+{
+  "date": "2026-10-19",
+  "lint": {
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "tests": {
+    "relatedPassed": 22,
+    "failed": 0
+  },
+  "build": {
+    "exitCode": 0,
+    "warnings": [
+      "Existing Google Sans Flex fallback-font warning"
+    ]
+  },
+  "diffCheck": {
+    "exitCode": 0
+  },
+  "browser": {
+    "widths": [
+      1920,
+      1440,
+      1280,
+      1024,
+      768,
+      430,
+      390,
+      360
+    ],
+    "consoleErrors": 0,
+    "unchangedMainContentAndGeometry": true,
+    "unchangedFooterHrefsTargetsRelAndLabels": true,
+    "closingComparison": [
+      {
+        "width": 1440,
+        "closingPixelsIdentical": true
+      },
+      {
+        "width": 768,
+        "closingPixelsIdentical": true
+      },
+      {
+        "width": 390,
+        "closingPixelsIdentical": true
+      }
+    ],
+    "metrics": [
+      {
+        "width": 1920,
+        "footerHeight": 513.53125,
+        "logoWidth": 230,
+        "socialSize": 80,
+        "copyrightLines": 1
+      },
+      {
+        "width": 1440,
+        "footerHeight": 507.8125,
+        "logoWidth": 230,
+        "socialSize": 79.1875,
+        "copyrightLines": 1
+      },
+      {
+        "width": 1280,
+        "footerHeight": 489.609375,
+        "logoWidth": 217.59375,
+        "socialSize": 70.390625,
+        "copyrightLines": 1
+      },
+      {
+        "width": 1024,
+        "footerHeight": 480,
+        "logoWidth": 180,
+        "socialSize": 64,
+        "copyrightLines": 1
+      },
+      {
+        "width": 768,
+        "footerHeight": 516.09375,
+        "logoWidth": 190,
+        "socialSize": 66,
+        "copyrightLines": 1
+      },
+      {
+        "width": 430,
+        "footerHeight": 649.25,
+        "logoWidth": 132,
+        "socialSize": 58,
+        "copyrightLines": 1
+      },
+      {
+        "width": 390,
+        "footerHeight": 649.25,
+        "logoWidth": 132,
+        "socialSize": 58,
+        "copyrightLines": 1
+      },
+      {
+        "width": 360,
+        "footerHeight": 649.25,
+        "logoWidth": 132,
+        "socialSize": 58,
+        "copyrightLines": 1
+      }
+    ]
+  },
+  "unchangedSources": [
+    "src/app/page.tsx",
+    "src/app/landing.module.css",
+    "src/app/layout.tsx",
+    "src/components/landing/botanical-background.module.css",
+    "src/components/landing/botanical-background.tsx",
+    "src/components/landing/catalog-data.ts",
+    "src/components/landing/catalog.ts",
+    "src/components/landing/category-visuals.ts",
+    "src/components/landing/client-resources.module.css",
+    "src/components/landing/client-resources.tsx",
+    "src/components/landing/continuation.module.css",
+    "src/components/landing/continuation.tsx",
+    "src/components/landing/editorial.module.css",
+    "src/components/landing/editorial.tsx",
+    "src/components/landing/featured-providers.module.css",
+    "src/components/landing/featured-providers.tsx",
+    "src/components/landing/header.tsx",
+    "src/components/landing/location-category.tsx",
+    "src/components/landing/menu.tsx",
+    "src/components/landing/resource-search.tsx",
+    "src/components/landing/search-results.tsx",
+    "src/components/landing/search.tsx",
+    "src/components/landing/sections.tsx"
+  ],
+  "applicationFilesChanged": [
+    "src/components/landing/footer.tsx",
+    "src/components/landing/footer.module.css"
+  ],
+  "remoteOperations": false,
+  "commit": false,
+  "push": false,
+  "deploy": false,
+  "git": {
+    "modified": 102,
+    "deleted": 1,
+    "untracked": 511,
+    "staged": 0
+  }
+}

@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import { renderWizardPreview } from '../scripts/event-wizard-preview.mjs';
 const nativeRequire=createRequire(import.meta.url);
-function load(file){const exports={};const code=ts.transpileModule(readFileSync(new URL('../'+file,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;vm.runInNewContext(code,{exports,Date,require(name){if(name==='@/lib/workspace/validation')return load('src/lib/workspace/validation.ts');if(name==='./catalog')return load('src/lib/workspace/catalog.ts');return nativeRequire(name);}});return exports;}
+function load(file){const exports={};const code=ts.transpileModule(readFileSync(new URL('../'+file,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;vm.runInNewContext(code,{exports,Date,require(name){if(name==='@/lib/workspace/validation')return load('src/lib/workspace/validation.ts');if(name.startsWith('@/lib/formatters'))return load('src/lib/formatters.ts');if(name==='@/lib/registration-fields')return load('src/lib/registration-fields.ts');if(name==='./catalog')return load('src/lib/workspace/catalog.ts');return nativeRequire(name);}});return exports;}
 const {validateIntake,normalizeCpf}=load('src/lib/events/intake.ts');
 const draft=()=>({request_id:'40000000-0000-4000-8000-000000000001',client:{},event:{},services:{},palette:[]});
 test('six actual wizard screens render accessible steps and draft action without mandatory client account',()=>{

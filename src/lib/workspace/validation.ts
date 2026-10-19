@@ -1,4 +1,5 @@
 import { definitions, type Resource } from "./catalog";
+import {phoneE164,validDocument,validPersonName} from "@/lib/registration-fields";
 export const uuid = (value: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 export function validDate(value: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) return false;
@@ -21,6 +22,7 @@ export function validateRecord(resource: Resource, data: FormData) {
     if (field.type === "date" && !validDate(value)) throw new Error("Informe uma data válida.");
     if (field.type === "time" && !/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(value)) throw new Error("Informe um horário válido.");
     if (field.type === "number") {
+      if (!/^\d+(\.\d+)?$/.test(value)) throw new Error(`${field.label}: valor inválido. Informe somente números.`);
       const number = Number(value);
       if (!Number.isFinite(number) || number < (field.min ?? 0) || number > (field.max ?? 100000000) || (field.integer && !Number.isSafeInteger(number))) throw new Error(`${field.label}: valor inválido.`);
       result[field.name] = field.integer ? number : Math.round(number * 100) / 100;
@@ -28,7 +30,9 @@ export function validateRecord(resource: Resource, data: FormData) {
   }
   if (resource === "inventory_reservations" && String(result.end_date) < String(result.start_date)) throw new Error("O fim da reserva deve ser igual ou posterior ao início.");
   if (resource === "event_colors" && !/^#[a-f\d]{6}$/i.test(String(result.hex))) throw new Error("Use uma cor HEX com seis dígitos.");
-  if (resource === "clients" && result.document_number && !/^\d{11}$/.test(String(result.document_number).replace(/\D/g, ""))) throw new Error("Informe um CPF com 11 dígitos.");
+  if (resource === "clients" && result.document_number && (!/^\d{11}$/.test(String(result.document_number).replace(/\D/g, ""))||!validDocument(String(result.document_number)))) throw new Error("Informe um CPF válido com 11 dígitos.");
+  if(resource==="clients"&&result.full_name&&!validPersonName(String(result.full_name)))throw new Error("Informe um nome pessoal válido.");
+  for(const key of ["phone","whatsapp"]){if(result[key]){const phone=phoneE164(String(result[key]));if(!phone)throw new Error("Informe um telefone válido com DDD e somente números.");result[key]=phone;}}
   if (resource === "suppliers" && result.website && !/^https:\/\//i.test(String(result.website))) throw new Error("O site deve começar com https://.");
   if (resource === "suppliers" && result.whatsapp && !/^[+\d()\-\s]+$/.test(String(result.whatsapp))) throw new Error("Informe um WhatsApp válido.");
   if (resource === "suppliers" && result.whatsapp && (String(result.whatsapp).replace(/\D/g, "").length < 10 || String(result.whatsapp).replace(/\D/g, "").length > 15)) throw new Error("Informe o WhatsApp com DDD.");

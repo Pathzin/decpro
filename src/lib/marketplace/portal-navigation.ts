@@ -10,7 +10,8 @@ export const portalMenu: readonly [string, string, IconName][] = [
   ["/cliente/configuracoes", "Configurações", "settings"],
   ["/cliente/assistente", "DecPro Assist", "chat"],
   ["/cliente/sites", "Site do evento", "events"],
-  ["/cliente/propostas", "Propostas", "quotes"],
+  ["/cliente/propostas", "Orçamentos e propostas", "quotes"],
+  ["/notificacoes", "Notificações", "envelope"],
   ["/cliente/privacidade", "Seus dados", "settings"],
 ];
 

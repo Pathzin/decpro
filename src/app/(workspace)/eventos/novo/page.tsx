@@ -1,3 +1,6 @@
+import {resolveCategoryCapabilities} from "@/lib/category-access";
+import {hasCapability} from "@/lib/category-capabilities";
+import {ServiceWizard} from "@/components/events/service-wizard";
 import { categoryOptions } from "@/lib/marketplace/categories";
 import { randomUUID } from "node:crypto";
 import { notFound,redirect } from "next/navigation";
@@ -31,5 +34,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
     if (clientError) throw new Error("Não foi possível carregar a cliente deste atendimento.");
     initial.client.connected = !!client?.linked_user_id;
   }
-  return <WorkspaceShell workspace={workspace} title={rascunho ? "Continuar evento" : "Novo evento"} description="Um passo de cada vez, do primeiro contato aos detalhes da celebração."><EventWizard categories={(categories.data || []) as Category[]} options={(options.data || []) as IntakeOption[]} initial={initial} eventId={rascunho || null} requestId={initial?.request_id || randomUUID()} leadId={lead}/></WorkspaceShell>;
+  const config=await resolveCategoryCapabilities(workspace.supabase,workspace.organization.id);
+  return <WorkspaceShell workspace={workspace} title={rascunho ? "Continuar evento" : "Novo evento"} description="Um passo de cada vez, do primeiro contato aos detalhes da celebração.">{!hasCapability(config,"global_planning")?<ServiceWizard config={config} options={(options.data||[]) as IntakeOption[]} initial={initial} eventId={rascunho||null} requestId={initial?.request_id||randomUUID()} leadId={lead}/>:<EventWizard categories={(categories.data || []) as Category[]} options={(options.data || []) as IntakeOption[]} initial={initial} eventId={rascunho || null} requestId={initial?.request_id || randomUUID()} leadId={lead}/>}</WorkspaceShell>;
 }

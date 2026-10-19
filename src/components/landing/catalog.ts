@@ -11,8 +11,7 @@ export function findLandingCategories(service: string, categories: MarketplaceCa
   if (exact.length) return exact;
   const group = categoryVisuals.find(item => normalizeCategorySearch(item.label) === normalized || item.key === normalized);
   if (group) return active.filter(category => group.ids.includes(category.id));
-  // Category aliases only. Full professional/name search stays in the existing
-  // authenticated marketplace; no second provider search engine is introduced.
+  // Resolve category aliases here; names use the guarded public search RPC.
   return active.filter(category => normalized.length >= 3 && [categoryName(category), category.name, category.slug, ...category.aliases].some(value => normalizeCategorySearch(value).includes(normalized)));
 }
 

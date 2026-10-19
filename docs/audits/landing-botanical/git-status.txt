@@ -1,0 +1,574 @@
+ M .env.example
+ M scripts/commercial-preview.mjs
+ M scripts/contract-preview.mjs
+ M scripts/landing-audit-fixture.mjs
+ M scripts/planning-preview.mjs
+ M scripts/profile-reference-fixture.mjs
+ M scripts/trust-preview.mjs
+ M src/app/(workspace)/comercial/propostas/[id]/page.tsx
+ M src/app/(workspace)/comercial/propostas/page.tsx
+ M src/app/(workspace)/contratos/page.tsx
+ M src/app/(workspace)/conversas/[id]/page.tsx
+ M src/app/(workspace)/conversas/page.tsx
+ M src/app/(workspace)/eventos/[id]/page.tsx
+ M src/app/(workspace)/eventos/novo/page.tsx
+ M src/app/(workspace)/layout.tsx
+ M src/app/(workspace)/profissional/conversas/[id]/page.tsx
+ M src/app/(workspace)/profissional/conversas/page.tsx
+ M src/app/(workspace)/profissional/layout.tsx
+ M src/app/auth/actions.ts
+ M src/app/cadastro/cliente/actions.ts
+ M src/app/cliente/actions.ts
+ M src/app/cliente/conversas/page.tsx
+ M src/app/cliente/layout.tsx
+ M src/app/cliente/profissionais/[id]/solicitar-orcamento/page.tsx
+ M src/app/cliente/sites/page.tsx
+ M src/app/comercial/actions.ts
+ M src/app/contratos/actions.ts
+ M src/app/entrar/login.module.css
+ M src/app/eventos/novo/actions.ts
+ M src/app/globals.css
+ M src/app/landing.module.css
+ M src/app/layout.tsx
+ M src/app/page.tsx
+ M src/app/provider-actions.ts
+ M src/app/sitedoamor/(panel)/clientes/page.tsx
+ M src/app/sitedoamor/(panel)/layout.tsx
+ M src/app/sitedoamor/(panel)/privacidade/page.tsx
+ M src/app/trust-actions.ts
+ M src/components/admin/admin-shell.tsx
+ M src/components/admin/admin.module.css
+ M src/components/admin/new-company.tsx
+ M src/components/admin/trust-console.tsx
+ M src/components/commercial/navigation.tsx
+ M src/components/commercial/proposal-editor.tsx
+ M src/components/commercial/proposal-presentation.tsx
+ M src/components/contracts/contract-detail.tsx
+ M src/components/contracts/contract-editor.tsx
+ M src/components/events/client-intake.tsx
+ M src/components/landing/catalog.ts
+ M src/components/landing/continuation.module.css
+ M src/components/landing/continuation.tsx
+ D src/components/landing/dashboard-preview.tsx
+ M src/components/landing/featured-providers.tsx
+ M src/components/landing/resource-search.tsx
+ M src/components/landing/search.tsx
+ M src/components/landing/sections.tsx
+ M src/components/marketplace/chat-window.tsx
+ M src/components/marketplace/conversations.tsx
+ M src/components/marketplace/dashboard.module.css
+ M src/components/marketplace/portal-shell.tsx
+ M src/components/marketplace/portal.module.css
+ M src/components/marketplace/professional-navigation.tsx
+ M src/components/marketplace/profile-fields.tsx
+ M src/components/marketplace/provider-editor-legacy.tsx
+ M src/components/marketplace/provider-profile.tsx
+ M src/components/organization-fields.tsx
+ M src/components/planning/panels.tsx
+ M src/components/registration-input.tsx
+ M src/components/sidebar.tsx
+ M src/components/workspace/collection.tsx
+ M src/components/workspace/context-navigation.tsx
+ M src/components/workspace/frame.tsx
+ M src/components/workspace/record-form.tsx
+ M src/lib/admin-data.ts
+ M src/lib/auth.ts
+ M src/lib/commercial/types.ts
+ M src/lib/contracts/types.ts
+ M src/lib/events/intake.ts
+ M src/lib/marketplace/data.ts
+ M src/lib/marketplace/portal-navigation.ts
+ M src/lib/organization-input.ts
+ M src/lib/registration-fields.ts
+ M src/lib/workspace/validation.ts
+ M src/styles/tokens.css
+ M tests/auth.test.mjs
+ M tests/contract-receipts.test.mjs
+ M tests/event-wizard.test.mjs
+ M tests/final-workflows.test.mjs
+ M tests/global-performance.test.mjs
+ M tests/landing-continuation.test.mjs
+ M tests/landing-reference.test.mjs
+ M tests/marketplace-categories.test.mjs
+ M tests/marketplace.test.mjs
+ M tests/notifications.test.mjs
+ M tests/performance.test.mjs
+ M tests/planning.test.mjs
+ M tests/platform-controls.test.mjs
+ M tests/portal-navigation.test.mjs
+ M tests/provider-preview.test.mjs
+ M tests/registration-publication.test.mjs
+ M tests/trust-availability.test.mjs
+ M tests/ui.test.mjs
+ M tests/workspace.test.mjs
+?? docs/DISCOVERY-SUPPORT-HOTFIX.md
+?? docs/DISCOVERY-SUPPORT-MESSAGES.md
+?? docs/LANDING-BOTANICAL-BACKGROUND.md
+?? docs/LANDING-EDITORIAL.md
+?? docs/LANDING-FEATURED-REFINEMENT.md
+?? docs/LANDING-RESOURCES-FOOTER.md
+?? docs/MACRO-EVOLUTION.md
+?? docs/PENDING-MIGRATIONS-REVIEW.md
+?? docs/audits/discovery-support-hotfix/git-status.txt
+?? docs/audits/discovery-support-hotfix/messages-1280.png
+?? docs/audits/discovery-support-hotfix/professional-profile.png
+?? docs/audits/discovery-support-hotfix/report.json
+?? docs/audits/discovery-support-hotfix/restored-rpcs.json
+?? docs/audits/discovery-support-hotfix/sensitive-users-390.png
+?? docs/audits/discovery-support-hotfix/validation.json
+?? docs/audits/discovery-support-messages/git-status.txt
+?? docs/audits/discovery-support-messages/landing-1024.png
+?? docs/audits/discovery-support-messages/landing-1440.png
+?? docs/audits/discovery-support-messages/landing-360.png
+?? docs/audits/discovery-support-messages/landing-375.png
+?? docs/audits/discovery-support-messages/landing-390.png
+?? docs/audits/discovery-support-messages/landing-430.png
+?? docs/audits/discovery-support-messages/landing-768.png
+?? docs/audits/discovery-support-messages/messages-1280.png
+?? docs/audits/discovery-support-messages/report.json
+?? docs/audits/discovery-support-messages/sensitive-users-390.png
+?? docs/audits/landing-botanical/SCREENSHOTS.md
+?? docs/audits/landing-botanical/after/clients-1440.png
+?? docs/audits/landing-botanical/after/clients-1920.png
+?? docs/audits/landing-botanical/after/clients-360.png
+?? docs/audits/landing-botanical/after/clients-390.png
+?? docs/audits/landing-botanical/after/clients-768.png
+?? docs/audits/landing-botanical/after/closing-1440.png
+?? docs/audits/landing-botanical/after/closing-1920.png
+?? docs/audits/landing-botanical/after/closing-360.png
+?? docs/audits/landing-botanical/after/closing-390.png
+?? docs/audits/landing-botanical/after/closing-768.png
+?? docs/audits/landing-botanical/after/features-1440.png
+?? docs/audits/landing-botanical/after/features-1920.png
+?? docs/audits/landing-botanical/after/features-360.png
+?? docs/audits/landing-botanical/after/features-390.png
+?? docs/audits/landing-botanical/after/features-768.png
+?? docs/audits/landing-botanical/after/footer-1440.png
+?? docs/audits/landing-botanical/after/footer-1920.png
+?? docs/audits/landing-botanical/after/footer-360.png
+?? docs/audits/landing-botanical/after/footer-390.png
+?? docs/audits/landing-botanical/after/footer-768.png
+?? docs/audits/landing-botanical/after/full-1440.png
+?? docs/audits/landing-botanical/after/full-1920.png
+?? docs/audits/landing-botanical/after/full-360.png
+?? docs/audits/landing-botanical/after/full-390.png
+?? docs/audits/landing-botanical/after/full-768.png
+?? docs/audits/landing-botanical/after/hero-1440.png
+?? docs/audits/landing-botanical/after/hero-1920.png
+?? docs/audits/landing-botanical/after/hero-360.png
+?? docs/audits/landing-botanical/after/hero-390.png
+?? docs/audits/landing-botanical/after/hero-768.png
+?? docs/audits/landing-botanical/after/how-1440.png
+?? docs/audits/landing-botanical/after/how-1920.png
+?? docs/audits/landing-botanical/after/how-360.png
+?? docs/audits/landing-botanical/after/how-390.png
+?? docs/audits/landing-botanical/after/how-768.png
+?? docs/audits/landing-botanical/after/providers-1440.png
+?? docs/audits/landing-botanical/after/providers-1920.png
+?? docs/audits/landing-botanical/after/providers-360.png
+?? docs/audits/landing-botanical/after/providers-390.png
+?? docs/audits/landing-botanical/after/providers-768.png
+?? docs/audits/landing-botanical/after/providers-without-art-1440.png
+?? docs/audits/landing-botanical/after/providers-without-art-1920.png
+?? docs/audits/landing-botanical/after/providers-without-art-360.png
+?? docs/audits/landing-botanical/after/providers-without-art-390.png
+?? docs/audits/landing-botanical/after/providers-without-art-768.png
+?? docs/audits/landing-botanical/after/report.json
+?? docs/audits/landing-botanical/after/transition-1440.png
+?? docs/audits/landing-botanical/after/transition-390.png
+?? docs/audits/landing-botanical/after/transition-768.png
+?? docs/audits/landing-botanical/after/why-1440.png
+?? docs/audits/landing-botanical/after/why-1920.png
+?? docs/audits/landing-botanical/after/why-360.png
+?? docs/audits/landing-botanical/after/why-390.png
+?? docs/audits/landing-botanical/after/why-768.png
+?? docs/audits/landing-botanical/asset.json
+?? docs/audits/landing-botanical/before/clients-1440.png
+?? docs/audits/landing-botanical/before/clients-1920.png
+?? docs/audits/landing-botanical/before/clients-360.png
+?? docs/audits/landing-botanical/before/clients-390.png
+?? docs/audits/landing-botanical/before/clients-768.png
+?? docs/audits/landing-botanical/before/closing-1440.png
+?? docs/audits/landing-botanical/before/closing-1920.png
+?? docs/audits/landing-botanical/before/closing-360.png
+?? docs/audits/landing-botanical/before/closing-390.png
+?? docs/audits/landing-botanical/before/closing-768.png
+?? docs/audits/landing-botanical/before/features-1440.png
+?? docs/audits/landing-botanical/before/features-1920.png
+?? docs/audits/landing-botanical/before/features-360.png
+?? docs/audits/landing-botanical/before/features-390.png
+?? docs/audits/landing-botanical/before/features-768.png
+?? docs/audits/landing-botanical/before/footer-1440.png
+?? docs/audits/landing-botanical/before/footer-1920.png
+?? docs/audits/landing-botanical/before/footer-360.png
+?? docs/audits/landing-botanical/before/footer-390.png
+?? docs/audits/landing-botanical/before/footer-768.png
+?? docs/audits/landing-botanical/before/full-1440.png
+?? docs/audits/landing-botanical/before/full-1920.png
+?? docs/audits/landing-botanical/before/full-360.png
+?? docs/audits/landing-botanical/before/full-390.png
+?? docs/audits/landing-botanical/before/full-768.png
+?? docs/audits/landing-botanical/before/hero-1440.png
+?? docs/audits/landing-botanical/before/hero-1920.png
+?? docs/audits/landing-botanical/before/hero-360.png
+?? docs/audits/landing-botanical/before/hero-390.png
+?? docs/audits/landing-botanical/before/hero-768.png
+?? docs/audits/landing-botanical/before/how-1440.png
+?? docs/audits/landing-botanical/before/how-1920.png
+?? docs/audits/landing-botanical/before/how-360.png
+?? docs/audits/landing-botanical/before/how-390.png
+?? docs/audits/landing-botanical/before/how-768.png
+?? docs/audits/landing-botanical/before/providers-1440.png
+?? docs/audits/landing-botanical/before/providers-1920.png
+?? docs/audits/landing-botanical/before/providers-360.png
+?? docs/audits/landing-botanical/before/providers-390.png
+?? docs/audits/landing-botanical/before/providers-768.png
+?? docs/audits/landing-botanical/before/report.json
+?? docs/audits/landing-botanical/before/why-1440.png
+?? docs/audits/landing-botanical/before/why-1920.png
+?? docs/audits/landing-botanical/before/why-360.png
+?? docs/audits/landing-botanical/before/why-390.png
+?? docs/audits/landing-botanical/before/why-768.png
+?? docs/audits/landing-botanical/git-status.txt
+?? docs/audits/landing-botanical/unchanged-files.json
+?? docs/audits/landing-botanical/validation.json
+?? docs/audits/landing-editorial-git-status.txt
+?? docs/audits/landing-editorial/SCREENSHOTS.md
+?? docs/audits/landing-editorial/clients-1024.png
+?? docs/audits/landing-editorial/clients-1280.png
+?? docs/audits/landing-editorial/clients-1440.png
+?? docs/audits/landing-editorial/clients-1920.png
+?? docs/audits/landing-editorial/clients-360.png
+?? docs/audits/landing-editorial/clients-375.png
+?? docs/audits/landing-editorial/clients-390.png
+?? docs/audits/landing-editorial/clients-430.png
+?? docs/audits/landing-editorial/clients-768.png
+?? docs/audits/landing-editorial/closing-1024.png
+?? docs/audits/landing-editorial/closing-1280.png
+?? docs/audits/landing-editorial/closing-1440.png
+?? docs/audits/landing-editorial/closing-1920.png
+?? docs/audits/landing-editorial/closing-360.png
+?? docs/audits/landing-editorial/closing-375.png
+?? docs/audits/landing-editorial/closing-390.png
+?? docs/audits/landing-editorial/closing-430.png
+?? docs/audits/landing-editorial/closing-768.png
+?? docs/audits/landing-editorial/features-1024.png
+?? docs/audits/landing-editorial/features-1280.png
+?? docs/audits/landing-editorial/features-1440.png
+?? docs/audits/landing-editorial/features-1920.png
+?? docs/audits/landing-editorial/features-360.png
+?? docs/audits/landing-editorial/features-375.png
+?? docs/audits/landing-editorial/features-390.png
+?? docs/audits/landing-editorial/features-430.png
+?? docs/audits/landing-editorial/features-768.png
+?? docs/audits/landing-editorial/footer-1024.png
+?? docs/audits/landing-editorial/footer-1280.png
+?? docs/audits/landing-editorial/footer-1440.png
+?? docs/audits/landing-editorial/footer-1920.png
+?? docs/audits/landing-editorial/footer-360.png
+?? docs/audits/landing-editorial/footer-375.png
+?? docs/audits/landing-editorial/footer-390.png
+?? docs/audits/landing-editorial/footer-430.png
+?? docs/audits/landing-editorial/footer-768.png
+?? docs/audits/landing-editorial/full-1024.png
+?? docs/audits/landing-editorial/full-1280.png
+?? docs/audits/landing-editorial/full-1440.png
+?? docs/audits/landing-editorial/full-1920.png
+?? docs/audits/landing-editorial/full-360.png
+?? docs/audits/landing-editorial/full-375.png
+?? docs/audits/landing-editorial/full-390.png
+?? docs/audits/landing-editorial/full-430.png
+?? docs/audits/landing-editorial/full-768.png
+?? docs/audits/landing-editorial/hero-1024.png
+?? docs/audits/landing-editorial/hero-1280.png
+?? docs/audits/landing-editorial/hero-1440.png
+?? docs/audits/landing-editorial/hero-1920.png
+?? docs/audits/landing-editorial/hero-360.png
+?? docs/audits/landing-editorial/hero-375.png
+?? docs/audits/landing-editorial/hero-390.png
+?? docs/audits/landing-editorial/hero-430.png
+?? docs/audits/landing-editorial/hero-768.png
+?? docs/audits/landing-editorial/how-1024.png
+?? docs/audits/landing-editorial/how-1280.png
+?? docs/audits/landing-editorial/how-1440.png
+?? docs/audits/landing-editorial/how-1920.png
+?? docs/audits/landing-editorial/how-360.png
+?? docs/audits/landing-editorial/how-375.png
+?? docs/audits/landing-editorial/how-390.png
+?? docs/audits/landing-editorial/how-430.png
+?? docs/audits/landing-editorial/how-768.png
+?? docs/audits/landing-editorial/professionals-1024.png
+?? docs/audits/landing-editorial/professionals-1280.png
+?? docs/audits/landing-editorial/professionals-1440.png
+?? docs/audits/landing-editorial/professionals-1920.png
+?? docs/audits/landing-editorial/professionals-360.png
+?? docs/audits/landing-editorial/professionals-375.png
+?? docs/audits/landing-editorial/professionals-390.png
+?? docs/audits/landing-editorial/professionals-430.png
+?? docs/audits/landing-editorial/professionals-768.png
+?? docs/audits/landing-editorial/report.json
+?? docs/audits/landing-editorial/validation.json
+?? docs/audits/landing-editorial/why-1024.png
+?? docs/audits/landing-editorial/why-1280.png
+?? docs/audits/landing-editorial/why-1440.png
+?? docs/audits/landing-editorial/why-1920.png
+?? docs/audits/landing-editorial/why-360.png
+?? docs/audits/landing-editorial/why-375.png
+?? docs/audits/landing-editorial/why-390.png
+?? docs/audits/landing-editorial/why-430.png
+?? docs/audits/landing-editorial/why-768.png
+?? docs/audits/landing-featured/SCREENSHOTS.md
+?? docs/audits/landing-featured/clients-1024.png
+?? docs/audits/landing-featured/clients-1280.png
+?? docs/audits/landing-featured/clients-1440.png
+?? docs/audits/landing-featured/clients-1920.png
+?? docs/audits/landing-featured/clients-360.png
+?? docs/audits/landing-featured/clients-375.png
+?? docs/audits/landing-featured/clients-390.png
+?? docs/audits/landing-featured/clients-430.png
+?? docs/audits/landing-featured/clients-768.png
+?? docs/audits/landing-featured/closing-1024.png
+?? docs/audits/landing-featured/closing-1280.png
+?? docs/audits/landing-featured/closing-1440.png
+?? docs/audits/landing-featured/closing-1920.png
+?? docs/audits/landing-featured/closing-360.png
+?? docs/audits/landing-featured/closing-375.png
+?? docs/audits/landing-featured/closing-390.png
+?? docs/audits/landing-featured/closing-430.png
+?? docs/audits/landing-featured/closing-768.png
+?? docs/audits/landing-featured/empty-providers-1440.png
+?? docs/audits/landing-featured/features-1024.png
+?? docs/audits/landing-featured/features-1280.png
+?? docs/audits/landing-featured/features-1440.png
+?? docs/audits/landing-featured/features-1920.png
+?? docs/audits/landing-featured/features-360.png
+?? docs/audits/landing-featured/features-375.png
+?? docs/audits/landing-featured/features-390.png
+?? docs/audits/landing-featured/features-430.png
+?? docs/audits/landing-featured/features-768.png
+?? docs/audits/landing-featured/footer-1024.png
+?? docs/audits/landing-featured/footer-1280.png
+?? docs/audits/landing-featured/footer-1440.png
+?? docs/audits/landing-featured/footer-1920.png
+?? docs/audits/landing-featured/footer-360.png
+?? docs/audits/landing-featured/footer-375.png
+?? docs/audits/landing-featured/footer-390.png
+?? docs/audits/landing-featured/footer-430.png
+?? docs/audits/landing-featured/footer-768.png
+?? docs/audits/landing-featured/full-1024.png
+?? docs/audits/landing-featured/full-1280.png
+?? docs/audits/landing-featured/full-1440.png
+?? docs/audits/landing-featured/full-1920.png
+?? docs/audits/landing-featured/full-360.png
+?? docs/audits/landing-featured/full-375.png
+?? docs/audits/landing-featured/full-390.png
+?? docs/audits/landing-featured/full-430.png
+?? docs/audits/landing-featured/full-768.png
+?? docs/audits/landing-featured/git-status.txt
+?? docs/audits/landing-featured/hero-1024.png
+?? docs/audits/landing-featured/hero-1280.png
+?? docs/audits/landing-featured/hero-1440.png
+?? docs/audits/landing-featured/hero-1920.png
+?? docs/audits/landing-featured/hero-360.png
+?? docs/audits/landing-featured/hero-375.png
+?? docs/audits/landing-featured/hero-390.png
+?? docs/audits/landing-featured/hero-430.png
+?? docs/audits/landing-featured/hero-768.png
+?? docs/audits/landing-featured/how-1024.png
+?? docs/audits/landing-featured/how-1280.png
+?? docs/audits/landing-featured/how-1440.png
+?? docs/audits/landing-featured/how-1920.png
+?? docs/audits/landing-featured/how-360.png
+?? docs/audits/landing-featured/how-375.png
+?? docs/audits/landing-featured/how-390.png
+?? docs/audits/landing-featured/how-430.png
+?? docs/audits/landing-featured/how-768.png
+?? docs/audits/landing-featured/providers-1024.png
+?? docs/audits/landing-featured/providers-1280.png
+?? docs/audits/landing-featured/providers-1440.png
+?? docs/audits/landing-featured/providers-1920.png
+?? docs/audits/landing-featured/providers-360.png
+?? docs/audits/landing-featured/providers-375.png
+?? docs/audits/landing-featured/providers-390.png
+?? docs/audits/landing-featured/providers-430.png
+?? docs/audits/landing-featured/providers-768.png
+?? docs/audits/landing-featured/report.json
+?? docs/audits/landing-featured/single-provider-1440.png
+?? docs/audits/landing-featured/validation.json
+?? docs/audits/landing-featured/why-1024.png
+?? docs/audits/landing-featured/why-1280.png
+?? docs/audits/landing-featured/why-1440.png
+?? docs/audits/landing-featured/why-1920.png
+?? docs/audits/landing-featured/why-360.png
+?? docs/audits/landing-featured/why-375.png
+?? docs/audits/landing-featured/why-390.png
+?? docs/audits/landing-featured/why-430.png
+?? docs/audits/landing-featured/why-768.png
+?? docs/audits/landing-resources-footer/changed-files.json
+?? docs/audits/landing-resources-footer/footer-1024.png
+?? docs/audits/landing-resources-footer/footer-1280.png
+?? docs/audits/landing-resources-footer/footer-1440.png
+?? docs/audits/landing-resources-footer/footer-2048.png
+?? docs/audits/landing-resources-footer/footer-360.png
+?? docs/audits/landing-resources-footer/footer-375.png
+?? docs/audits/landing-resources-footer/footer-390.png
+?? docs/audits/landing-resources-footer/footer-430.png
+?? docs/audits/landing-resources-footer/footer-768.png
+?? docs/audits/landing-resources-footer/image-prompts.json
+?? docs/audits/landing-resources-footer/report.json
+?? docs/audits/landing-resources-footer/resources-1024.png
+?? docs/audits/landing-resources-footer/resources-1280.png
+?? docs/audits/landing-resources-footer/resources-1440.png
+?? docs/audits/landing-resources-footer/resources-2048.png
+?? docs/audits/landing-resources-footer/resources-360.png
+?? docs/audits/landing-resources-footer/resources-375.png
+?? docs/audits/landing-resources-footer/resources-390.png
+?? docs/audits/landing-resources-footer/resources-430.png
+?? docs/audits/landing-resources-footer/resources-768.png
+?? docs/audits/landing-resources-footer/validation.json
+?? docs/audits/macro-evolution/SCREENSHOTS.md
+?? docs/audits/macro-evolution/admin-1024.png
+?? docs/audits/macro-evolution/admin-1280.png
+?? docs/audits/macro-evolution/admin-1440.png
+?? docs/audits/macro-evolution/admin-1920.png
+?? docs/audits/macro-evolution/admin-360.png
+?? docs/audits/macro-evolution/admin-375.png
+?? docs/audits/macro-evolution/admin-390.png
+?? docs/audits/macro-evolution/admin-430.png
+?? docs/audits/macro-evolution/admin-768.png
+?? docs/audits/macro-evolution/admin-sites-390.png
+?? docs/audits/macro-evolution/category-buffet-390.png
+?? docs/audits/macro-evolution/category-ceremonial-390.png
+?? docs/audits/macro-evolution/category-florist-390.png
+?? docs/audits/macro-evolution/category-furniture_rental-390.png
+?? docs/audits/macro-evolution/category-photographer-390.png
+?? docs/audits/macro-evolution/chat-keyboard-390.png
+?? docs/audits/macro-evolution/client-1024.png
+?? docs/audits/macro-evolution/client-1280.png
+?? docs/audits/macro-evolution/client-1440.png
+?? docs/audits/macro-evolution/client-1920.png
+?? docs/audits/macro-evolution/client-360.png
+?? docs/audits/macro-evolution/client-375.png
+?? docs/audits/macro-evolution/client-390.png
+?? docs/audits/macro-evolution/client-430.png
+?? docs/audits/macro-evolution/client-768.png
+?? docs/audits/macro-evolution/client-internal-390.png
+?? docs/audits/macro-evolution/client-menu-390.png
+?? docs/audits/macro-evolution/contract-390.png
+?? docs/audits/macro-evolution/contract-print.pdf
+?? docs/audits/macro-evolution/files.txt
+?? docs/audits/macro-evolution/footer-1024.png
+?? docs/audits/macro-evolution/footer-1280.png
+?? docs/audits/macro-evolution/footer-1440.png
+?? docs/audits/macro-evolution/footer-1920.png
+?? docs/audits/macro-evolution/footer-360.png
+?? docs/audits/macro-evolution/footer-375.png
+?? docs/audits/macro-evolution/footer-390.png
+?? docs/audits/macro-evolution/footer-430.png
+?? docs/audits/macro-evolution/footer-768.png
+?? docs/audits/macro-evolution/git-status.txt
+?? docs/audits/macro-evolution/landing-1024.png
+?? docs/audits/macro-evolution/landing-1280.png
+?? docs/audits/macro-evolution/landing-1440.png
+?? docs/audits/macro-evolution/landing-1920.png
+?? docs/audits/macro-evolution/landing-360.png
+?? docs/audits/macro-evolution/landing-375.png
+?? docs/audits/macro-evolution/landing-390.png
+?? docs/audits/macro-evolution/landing-430.png
+?? docs/audits/macro-evolution/landing-768.png
+?? docs/audits/macro-evolution/landing-full-1440.png
+?? docs/audits/macro-evolution/login-1440.png
+?? docs/audits/macro-evolution/login-390.png
+?? docs/audits/macro-evolution/physical-signature-390.png
+?? docs/audits/macro-evolution/professional-1024.png
+?? docs/audits/macro-evolution/professional-1280.png
+?? docs/audits/macro-evolution/professional-1440.png
+?? docs/audits/macro-evolution/professional-1920.png
+?? docs/audits/macro-evolution/professional-360.png
+?? docs/audits/macro-evolution/professional-375.png
+?? docs/audits/macro-evolution/professional-390.png
+?? docs/audits/macro-evolution/professional-430.png
+?? docs/audits/macro-evolution/professional-768.png
+?? docs/audits/macro-evolution/professional-messages-390.png
+?? docs/audits/macro-evolution/professional-quotes-390.png
+?? docs/audits/macro-evolution/proposal-editor-390.png
+?? docs/audits/macro-evolution/registration-1440.png
+?? docs/audits/macro-evolution/registration-360.png
+?? docs/audits/macro-evolution/report.json
+?? docs/audits/macro-evolution/review-git-status.txt
+?? docs/audits/macro-evolution/review-validation.json
+?? docs/audits/macro-evolution/support-chat-390.png
+?? docs/audits/macro-evolution/support-inbox-390.png
+?? docs/audits/macro-evolution/support-types-360.png
+?? docs/audits/macro-evolution/validation.json
+?? docs/company-name-preflight.sql
+?? public/branding/landing-botanicals.svg
+?? public/branding/landing-golden-vine-transparent.webp
+?? public/branding/landing-golden-vine.webp
+?? public/images/landing/footer-reception.webp
+?? public/images/landing/garden-ceremony.webp
+?? scripts/audit-admin-env.mjs
+?? scripts/audit-discovery-support-hotfix.mjs
+?? scripts/audit-discovery-support-messages.mjs
+?? scripts/audit-landing-botanical.mjs
+?? scripts/audit-landing-editorial.mjs
+?? scripts/audit-landing-featured.mjs
+?? scripts/audit-landing-resources-footer.mjs
+?? scripts/audit-macro-evolution.mjs
+?? scripts/seed-category-capabilities.mjs
+?? scripts/test-contract-lifecycle.mjs
+?? src/app/api/company-name/route.ts
+?? src/app/api/location/route.ts
+?? src/app/buscar/page.tsx
+?? src/app/cliente/sites/atendimento/[id]/page.tsx
+?? src/app/contratos/[id]/imprimir/route.ts
+?? src/app/site-support-actions.ts
+?? src/app/sitedoamor/(panel)/clientes/documento/[id]/page.tsx
+?? src/app/sitedoamor/(panel)/clientes/verificacao/page.tsx
+?? src/app/sitedoamor/(panel)/sites/[id]/page.tsx
+?? src/app/sitedoamor/(panel)/sites/page.tsx
+?? src/app/sitedoamor/sensitive-actions.ts
+?? src/components/admin/sensitive-records.tsx
+?? src/components/commercial/category-request-fields.tsx
+?? src/components/commercial/quote-requests.tsx
+?? src/components/company-name-input.tsx
+?? src/components/contracts/signature-panel.tsx
+?? src/components/event-sites/support-read.tsx
+?? src/components/event-sites/support.tsx
+?? src/components/events/service-summary.tsx
+?? src/components/events/service-wizard.tsx
+?? src/components/landing/botanical-background.module.css
+?? src/components/landing/botanical-background.tsx
+?? src/components/landing/client-resources.module.css
+?? src/components/landing/client-resources.tsx
+?? src/components/landing/editorial.module.css
+?? src/components/landing/editorial.tsx
+?? src/components/landing/featured-providers.module.css
+?? src/components/landing/footer.module.css
+?? src/components/landing/footer.tsx
+?? src/components/landing/location-category.tsx
+?? src/components/marketplace/message-inbox-live.tsx
+?? src/components/ui/mobile-portal.tsx
+?? src/lib/admin-sensitive.ts
+?? src/lib/category-access.ts
+?? src/lib/category-capabilities.ts
+?? src/lib/commercial/proposal-input.ts
+?? src/lib/company-name.ts
+?? src/lib/formatters.ts
+?? src/lib/message-events.ts
+?? src/lib/portal-navigation.ts
+?? src/lib/reverse-location.ts
+?? src/styles/identity.css
+?? src/styles/mobile-portal.css
+?? supabase/migrations/202610160002_decpro_discovery_support_messages.sql
+?? supabase/migrations/202610160003_decpro_discovery_support_hotfix.sql
+?? supabase/migrations/202610170001_decpro_category_workflows.sql
+?? supabase/migrations/202610170002_decpro_contract_signatures.sql
+?? supabase/migrations/202610170003_decpro_portal_badges.sql
+?? supabase/migrations/202610170004_decpro_professional_conversations.sql
+?? supabase/migrations/202610170005_decpro_category_proposals.sql
+?? tests/discovery-support-hotfix.test.mjs
+?? tests/discovery-support-messages.test.mjs
+?? tests/landing-resources-footer.test.mjs
+?? tests/macro-evolution.test.mjs
+?? tests/pending-migrations-review.test.mjs

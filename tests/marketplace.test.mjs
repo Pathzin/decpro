@@ -38,7 +38,7 @@ function load(file, dependencies = {}, cache = new Map()) {
 
 function identityHarness(type, { profile = true, accountError = false } = {}) {
   const queried = [];
-  const supabase = { auth: { getUser: async () => ({ data: { user: { id: 'client-user', user_metadata: { account_type: 'decorator' } } }, error: null }) },
+  const supabase = { rpc:async()=>({data:true,error:null}), auth: { getUser: async () => ({ data: { user: { id: 'client-user', user_metadata: { account_type: 'decorator' } } }, error: null }) },
     from(table) {
       queried.push(table);
       const query = { select() { return this; }, eq() { return this; }, async maybeSingle() {

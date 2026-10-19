@@ -1,6 +1,6 @@
 "use server";
 import { demoMutationError } from "@/lib/marketplace/demo";
-import {moneyValue,validPersonName,validCity,normalizePhone,normalizeText} from "@/lib/registration-fields";
+import {moneyValue,validPersonName,validCity,phoneE164 as normalizePhone,normalizeText} from "@/lib/registration-fields";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { clientIdentity,rpc } from "@/lib/marketplace/data";

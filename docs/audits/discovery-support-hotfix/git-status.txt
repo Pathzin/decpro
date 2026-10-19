@@ -1,0 +1,64 @@
+ M .env.example
+ M scripts/planning-preview.mjs
+ M scripts/profile-reference-fixture.mjs
+ M scripts/trust-preview.mjs
+ M src/app/(workspace)/conversas/page.tsx
+ M src/app/(workspace)/profissional/conversas/page.tsx
+ M src/app/(workspace)/profissional/layout.tsx
+ M src/app/auth/actions.ts
+ M src/app/globals.css
+ M src/app/landing.module.css
+ M src/app/page.tsx
+ M src/app/provider-actions.ts
+ M src/app/sitedoamor/(panel)/clientes/page.tsx
+ M src/app/sitedoamor/(panel)/privacidade/page.tsx
+ M src/app/trust-actions.ts
+ M src/components/admin/admin.module.css
+ M src/components/admin/new-company.tsx
+ M src/components/admin/trust-console.tsx
+ M src/components/landing/catalog.ts
+ M src/components/landing/search.tsx
+ M src/components/landing/sections.tsx
+ M src/components/marketplace/conversations.tsx
+ M src/components/marketplace/portal.module.css
+ M src/components/marketplace/professional-navigation.tsx
+ M src/components/marketplace/profile-fields.tsx
+ M src/components/marketplace/provider-editor-legacy.tsx
+ M src/components/organization-fields.tsx
+ M src/components/sidebar.tsx
+ M src/components/workspace/context-navigation.tsx
+ M src/components/workspace/frame.tsx
+ M src/lib/admin-data.ts
+ M src/lib/auth.ts
+ M src/lib/marketplace/data.ts
+ M tests/landing-continuation.test.mjs
+ M tests/marketplace-categories.test.mjs
+ M tests/marketplace.test.mjs
+ M tests/platform-controls.test.mjs
+ M tests/registration-publication.test.mjs
+ M tests/trust-availability.test.mjs
+?? docs/DISCOVERY-SUPPORT-HOTFIX.md
+?? docs/DISCOVERY-SUPPORT-MESSAGES.md
+?? docs/audits/discovery-support-hotfix/
+?? docs/audits/discovery-support-messages/
+?? docs/company-name-preflight.sql
+?? scripts/audit-discovery-support-hotfix.mjs
+?? scripts/audit-discovery-support-messages.mjs
+?? src/app/api/company-name/
+?? src/app/api/location/
+?? src/app/buscar/
+?? src/app/sitedoamor/(panel)/clientes/documento/
+?? src/app/sitedoamor/(panel)/clientes/verificacao/
+?? src/app/sitedoamor/sensitive-actions.ts
+?? src/components/admin/sensitive-records.tsx
+?? src/components/company-name-input.tsx
+?? src/components/landing/location-category.tsx
+?? src/components/marketplace/message-inbox-live.tsx
+?? src/lib/admin-sensitive.ts
+?? src/lib/company-name.ts
+?? src/lib/message-events.ts
+?? src/lib/reverse-location.ts
+?? supabase/migrations/202610160002_decpro_discovery_support_messages.sql
+?? supabase/migrations/202610160003_decpro_discovery_support_hotfix.sql
+?? tests/discovery-support-hotfix.test.mjs
+?? tests/discovery-support-messages.test.mjs

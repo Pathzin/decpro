@@ -1,6 +1,7 @@
 import { ActionForm } from "@/components/action-form";
 import { decideVerification, moderateReview } from "@/app/trust-actions";
 import { requireAdmin } from "@/lib/admin";
+import { requireSensitiveAdmin } from "@/lib/admin-sensitive";
 import { adminRpc, pageNumber, value, type AdminParams } from "@/lib/admin-data";
 import { date } from "@/lib/marketplace/data";
 import { AdminHeading, Pager } from "./admin-collection";
@@ -10,6 +11,7 @@ type Verification = { id: string; professional_name: string; company_name: strin
 type Report = { id: string; review_id: string; rating: number; comment: string; reply: string | null; company_name: string; target: string; reason: string; note: string | null; created_at: string };
 export async function TrustConsole({ kind, params }: { kind: "verification" | "reviews"; params: AdminParams }) {
   const w = await requireAdmin(), path = kind === "verification" ? "/sitedoamor/verificacoes" : "/sitedoamor/avaliacoes";
+  if (kind === "verification") await requireSensitiveAdmin(`${path}?${new URLSearchParams({ status: value(params, "status"), page: String(pageNumber(params)), audit_page: String(pageNumber({ page: params.audit_page })) })}`);
   const data = await adminRpc<{ total: number; rows: (Verification | Report)[] }>("decpro_admin_trust_page", { p_kind: kind, p_page: pageNumber(params), p_status: value(params,"status") || "pending" });
   const paths = kind === "verification" ? (data.rows as Verification[]).flatMap(row => row.document_path ? [row.document_path] : []) : [];
   const urls = new Map<string,string>();
@@ -18,8 +20,14 @@ export async function TrustConsole({ kind, params }: { kind: "verification" | "r
     if (error) throw new Error("Não foi possível carregar documentos privados.");
     for (const image of images || []) if (image.path && image.signedUrl) urls.set(image.path,image.signedUrl);
   }
-  const { data: audit, error: ae } = await w.supabase.from("provider_trust_audit").select("id,action,actor_id,created_at,details", { count:"exact" }).order("created_at", { ascending:false }).order("id").range((pageNumber({page:params.audit_page})-1)*24,pageNumber({page:params.audit_page})*24-1);
-  if (ae) throw new Error("Não foi possível carregar a auditoria.");
+  type AuditRow = { id: string; action: string; actor_id: string; created_at: string; details?: { note?: string } };
+  const audit = kind === "reviews"
+    ? await adminRpc<AuditRow[]>("decpro_admin_moderation_audit", { p_page: pageNumber({ page: params.audit_page }) })
+    : await (async () => {
+      const { data, error } = await w.supabase.from("provider_trust_audit").select("id,action,actor_id,created_at,details").order("created_at", { ascending: false }).order("id").range((pageNumber({ page: params.audit_page }) - 1) * 24, pageNumber({ page: params.audit_page }) * 24 - 1);
+      if (error) throw new Error("Não foi possível carregar a auditoria.");
+      return data as AuditRow[];
+    })();
   return <><AdminHeading title={kind === "verification" ? "Verificações profissionais" : "Avaliações denunciadas"} description="Análise com autorização administrativa e histórico de decisões."/>
     <section className={s.card}>{kind === "verification" && <form className={s.filters}><label>Situação<select name="status" defaultValue={value(params,"status") || "pending"}><option value="pending">Pendentes</option><option value="verified">Aprovadas</option><option value="rejected">Rejeitadas</option><option value="unverified">Nova documentação solicitada</option></select></label><button>Consultar</button></form>}
       {data.rows.map(row => kind === "verification" ? <VerificationCard key={row.id} row={row as Verification} urls={urls}/> : <ReportCard key={row.id} row={row as Report}/>)}

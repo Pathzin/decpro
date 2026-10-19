@@ -1,5 +1,5 @@
-import { AdminPeople } from "@/components/admin/admin-people";
+import { SensitiveRecords } from "@/components/admin/sensitive-records";
 import type { AdminParams } from "@/lib/admin-data";
 export default async function ClientsPage({ searchParams }: {
     searchParams: Promise<AdminParams>;
-}) { return <AdminPeople kind="clients" params={await searchParams}/>; }
+}) { return <SensitiveRecords params={await searchParams}/>; }

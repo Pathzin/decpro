@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LandingHeader } from "@/components/landing/header";
 import { HeroSection, FeaturedCategories, Inspiration, LandingFooter } from "@/components/landing/sections";
-import { ClientResources, EventJourneys, Differentials, DarkFinalCTA } from "@/components/landing/continuation";
+import { ClientResources } from "@/components/landing/client-resources";
+import { LandingFeatureStrip, EventJourneys, Differentials, LandingClosing } from "@/components/landing/editorial";
+import { FeaturedProviders } from "@/components/landing/featured-providers";
 import { categoryVisuals } from "@/components/landing/category-visuals";
 import { LandingSearch } from "@/components/landing/search";
 import { LandingSearchResults } from "@/components/landing/search-results";
@@ -29,16 +31,19 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   return <div className={styles.landing}>
     <LandingHeader/>
     <main id="conteudo">
-      <HeroSection categoryKeys={categoryKeys} categoryHref={href} search={<LandingSearch key={`${service}:${region?.city}:${region?.state}`} categories={categories} initialService={service} initialLocation={region ? `${region.city} - ${region.state}` : ""}/>}/>
+      <HeroSection categories={categories} region={region} categoryKeys={categoryKeys} categoryHref={href} search={<LandingSearch key={`${service}:${region?.city}:${region?.state}`} categories={categories} initialService={service} initialLocation={region ? `${region.city} - ${region.state}` : value("location")}/>}/>
       {region && !service && <p className={`${styles.container} ${styles.regionSelection}`} role="status">Escolha uma categoria abaixo para encontrar profissionais que atendem {region.city} – {region.state}.</p>}
-      <FeaturedCategories categoryKeys={categoryKeys} categoryHref={href}/>
+      <LandingFeatureStrip>
+      <FeaturedCategories compact categories={categories} region={region} categoryKeys={categoryKeys} categoryHref={href}/>
       {region && matches.length > 0 && matches.length <= 2 && <Suspense fallback={<p className={`${styles.container} ${styles.resultsLoading}`} role="status">Consultando perfis públicos…</p>}><LandingSearchResults categories={matches} region={region}/></Suspense>}
       {region && matches.length > 2 && <p className={`${styles.container} ${styles.regionSelection}`} id="resultados" role="status">Escolha um serviço mais específico na busca para consultar os perfis públicos.</p>}
-      <Inspiration/>
-      <ClientResources categories={categories} region={region} category={matches[0]}/>
+      <Inspiration compact/>
+      </LandingFeatureStrip>
+      <FeaturedProviders/>
       <EventJourneys/>
       <Differentials/>
-      <DarkFinalCTA/>
+      <ClientResources showShortcuts={false} categories={categories} region={region} category={matches[0]}/>
+      <LandingClosing/>
     </main>
     <LandingFooter/>
   </div>;

@@ -1,3 +1,5 @@
+import {normalizePhone} from "@/lib/formatters";
+import {validPersonName} from "@/lib/registration-fields";
 import { uuid, validDate } from "@/lib/workspace/validation";
 export type Category = { id: string; name: string };
 export type IntakeOption = { kind: string; id: string; label: string };
@@ -5,7 +7,7 @@ export type ClientOption = { id: string; full_name: string | null; phone: string
 export type Recommendation = { is_demo?:boolean; public_slug?:string; trust?: import("@/lib/marketplace/trust-types").Trust; date_availability?: string; search_date?: string|null; id: string; company_name: string; professional_name: string; category_id: string; city: string; state: string; description: string; starting_price: number | null; partner: boolean; whatsapp: string | null };
 export type ContractInput = { enabled: boolean; description: string; total: string; deposit: string; paid: string; contract_date: string; due_date: string; payment_date: string; notes: string };
 export type ServiceInput = { state: string; provider_id: string; name: string; company_name: string; phone: string; email: string; address: string; city: string; state_code: string; value: string; notes: string; contract: ContractInput };
-export type Intake = { request_id: string; client: Record<string, string | boolean>; event: Record<string, string>; services: Record<string, ServiceInput>; palette: { name: string; hex: string }[] };
+export type Intake = { request_id: string; service_details?: Record<string,string>; client: Record<string, string | boolean>; event: Record<string, string>; services: Record<string, ServiceInput>; palette: { name: string; hex: string }[] };
 export const emptyContract = (): ContractInput => ({ enabled: false, description: "", total: "", deposit: "", paid: "", contract_date: "", due_date: "", payment_date: "", notes: "" });
 export const emptyService = (): ServiceInput => ({ state: "missing", provider_id: "", name: "", company_name: "", phone: "", email: "", address: "", city: "", state_code: "", value: "", notes: "", contract: emptyContract() });
 export function normalizeCpf(input: string) {
@@ -41,6 +43,8 @@ export function validateIntake(input: unknown, finalize: boolean): Intake {
   const client = fields(data.client, ["id", "full_name", "phone", "whatsapp", "email", "document_number", "city", "state", "address", "notes"]);
   if (client.id && !uuid(client.id)) throw new Error("Selecione um cliente válido.");
   client.document_number = normalizeCpf(client.document_number);
+  if(!client.id&&client.full_name&&!validPersonName(client.full_name))throw Error("Informe um nome pessoal válido, sem números.");
+  for(const key of ["phone","whatsapp"])client[key]=normalizePhone(client[key]);
   const event = fields(data.event, ["name", "event_type", "event_date", "event_time", "end_time", "city", "state", "venue", "address", "guest_count", "expected_budget", "theme", "client_source", "commercial_stage", "notes"], ["guest_count", "expected_budget"], ["event_date"], ["event_time", "end_time"]);
   if (event.guest_count && !Number.isSafeInteger(Number(event.guest_count))) throw new Error("Informe uma quantidade inteira de convidados.");
   if (event.end_time && event.event_time && event.end_time <= event.event_time) throw new Error("O horário final deve ser posterior ao inicial.");
@@ -61,5 +65,7 @@ export function validateIntake(input: unknown, finalize: boolean): Intake {
   }
   if (!Array.isArray(data.palette) || data.palette.length > 12) throw new Error("Use até doze cores na paleta.");
   const palette = data.palette.map(color => { const value = fields(color, ["name", "hex"]); if (!/^#[a-f\d]{6}$/i.test(value.hex)) throw new Error("Use cores HEX válidas."); return { name: value.name, hex: value.hex }; });
-  return { request_id: request, client: { ...client, link_account: (data.client as Record<string, unknown>).link_account === true }, event, services, palette };
+  if(data.service_details!==undefined&&(!data.service_details||typeof data.service_details!=="object"||Array.isArray(data.service_details)||Object.keys(data.service_details).length>40))throw Error("Confira os detalhes do serviço.");
+  const service_details=Object.fromEntries(Object.entries(data.service_details||{}).map(([key,value])=>[key,boundedText(value,4000)]));
+  return { service_details, request_id: request, client: { ...client, link_account: (data.client as Record<string, unknown>).link_account === true }, event, services, palette };
 }

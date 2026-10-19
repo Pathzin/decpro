@@ -1,3 +1,4 @@
+import {resolveCategoryCapabilities} from "@/lib/category-access";
 import type {ReactNode} from "react";
 import {requireIdentity,getWorkspace} from "@/lib/auth";
 import {accountType} from "@/lib/marketplace/account";
@@ -12,5 +13,6 @@ export default async function WorkspaceLayout({children}:{children:ReactNode}){
  // Independent providers keep their existing authorized professional layout.
  // Organization users share one header/sidebar across all workspace modules.
  if(!w.organization||w.organization.status!=="active")return <SessionBoundary userId={identity.user.id}>{children}</SessionBoundary>;
- return <WorkspaceFrame userId={w.user.id} fullName={w.fullName} organizationName={w.organization.name}>{children}</WorkspaceFrame>;
+ const categoryConfig=await resolveCategoryCapabilities(w.supabase,w.organization.id);
+ return <WorkspaceFrame categoryConfig={categoryConfig} userId={w.user.id} fullName={w.fullName} organizationName={w.organization.name}>{children}</WorkspaceFrame>;
 }

@@ -14,7 +14,7 @@ export const portalCases = [
   ['/cliente/gastos', 'Gastos'], ['/cliente/gastos/contrato', 'Gastos'],
   ['/cliente/favoritos', 'Favoritos'], ['/cliente/configuracoes', 'Configurações'],
   ['/cliente/assistente', 'DecPro Assist'], ['/cliente/sites/evento/preview', 'Site do evento'],
-  ['/cliente/propostas/proposta', 'Propostas'], ['/cliente/privacidade', 'Seus dados'],
+  ['/cliente/propostas/proposta', 'Orçamentos e propostas'], ['/cliente/privacidade', 'Seus dados'],
 ];
 
 test('each portal section and descendant selects exactly one item; home is exact', () => {

@@ -20,6 +20,17 @@ export function ChatWindow({ id, userId, name, initial }: { id: string; userId: 
   const [inHistory, setInHistory] = useState(false);
   const [status, setStatus] = useState("Conectando…");
   const bottom = useRef<HTMLDivElement>(null);
+  const container = useRef<HTMLElement>(null);
+  useEffect(()=>{
+    const element=container.current;if(!element)return;
+    const viewport=window.visualViewport;
+    let frame=0;
+    let fullHeight=viewport?.height||window.innerHeight;
+    const resize=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(!window.matchMedia("(max-width:768px)").matches){element.style.removeProperty("--chat-viewport");delete element.dataset.keyboard;return;}const height=viewport?.height||window.innerHeight;fullHeight=Math.max(fullHeight,height);const keyboard=element.contains(document.activeElement)&&height<fullHeight-120;element.dataset.keyboard=String(keyboard);const top=keyboard?72:Math.max(0,element.getBoundingClientRect().top-(viewport?.offsetTop||0));element.style.setProperty("--chat-top",`${(viewport?.offsetTop||0)+72}px`);element.style.setProperty("--chat-viewport",`${Math.max(keyboard?100:160,height-top-12)}px`);});};
+    const focus=()=>{if(window.matchMedia("(max-width:768px)").matches)element.scrollIntoView({block:"start",behavior:"instant"});resize();};
+    resize();viewport?.addEventListener("resize",resize);window.addEventListener("resize",resize);element.addEventListener("focusin",focus);
+    return()=>{cancelAnimationFrame(frame);viewport?.removeEventListener("resize",resize);window.removeEventListener("resize",resize);element.removeEventListener("focusin",focus);};
+  },[]);
   const sending = useRef(false);
   const historyMode = useRef(false);
   const refreshRunning = useRef(false);
@@ -93,7 +104,7 @@ export function ChatWindow({ id, userId, name, initial }: { id: string; userId: 
     await refresh();
   }
 
-  return <section className={s.chat} aria-label={`Conversa com ${name}`}>
+  return <section ref={container} className={s.chat} aria-label={`Conversa com ${name}`}>
     <header className={s.chatHeader}><Link href={back} aria-label="Voltar às conversas">←</Link><strong>{name}</strong><small>{status}</small></header>
     <div className={s.messages}>
       {inHistory && <button type="button" disabled={loadingHistory} onClick={showRecent}>Voltar às mensagens recentes</button>}

@@ -1,0 +1,7 @@
+{
+  "src/app/page.tsx": "57f44f0b36ae388a4662a873825af26797ad248d61fed7042943426fb2510d44",
+  "src/app/landing.module.css": "2bef3b5fc386f1505e746346c5a10b8183f3c8345164736f1fa810d4fce9ca5f",
+  "src/components/landing/footer.tsx": "b6139b4701d5e8cff5f5ed2e045c3716558715778f08271ac4215863ed310907",
+  "src/components/landing/footer.module.css": "500974cd8e40dd71c6de9ecf70cda55e6979265c9324e7e023cdff578dae66f5",
+  "src/components/landing/sections.tsx": "15aee3f59c263b9414f88ad0605b5a2b0e6194392c38a5eccd7fd5e05a458de7"
+}

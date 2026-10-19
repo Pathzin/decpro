@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-17",
+  "tests": {
+    "command": "npm test",
+    "passed": 563,
+    "failed": 0
+  },
+  "related": {
+    "passed": 21,
+    "failed": 0
+  },
+  "lint": "passed, no warnings",
+  "build": "passed; pre-existing Google Sans Flex fallback warning",
+  "browser": {
+    "views": 62,
+    "checks": 5,
+    "consoleErrors": 0,
+    "screenshots": 64,
+    "widths": [
+      1920,
+      1440,
+      1280,
+      1024,
+      768,
+      430,
+      390,
+      375,
+      360
+    ],
+    "desktopFooterHeights": [
+      {
+        "width": 1920,
+        "height": 348.390625
+      },
+      {
+        "width": 1440,
+        "height": 348.390625
+      },
+      {
+        "width": 1280,
+        "height": 348.390625
+      },
+      {
+        "width": 1024,
+        "height": 348.390625
+      }
+    ],
+    "checksPassed": [
+      "actual mobile photography, buffet, florist, planner and furniture-rental dashboards filter shortcuts by the stored category",
+      "mobile menu destination navigates through the actual Next router",
+      "chat composer remains visible with a reduced mobile viewport simulating the keyboard",
+      "customer signed the real frozen contract through the actual Server Action",
+      "print route serves the actual frozen contract as A4 PDF and denies another organization"
+    ]
+  },
+  "remoteChanges": false,
+  "commit": false,
+  "push": false,
+  "deploy": false
+}

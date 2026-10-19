@@ -1,0 +1,61 @@
+.layer {
+  --edge: max(clamp(20px, 4.5vw, 80px), calc((100% - 1440px) / 2));
+  --cap: 40px;
+  --foot: 0px;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  /* The supplied paper background was removed locally. The derived alpha
+     retains enclosed ivory petals and the original gold/green artwork. */
+  mask-image:
+    linear-gradient(to right, #000 0, #000 calc(var(--edge) * .3), transparent var(--edge), transparent calc(100% - var(--edge)), #000 calc(100% - var(--edge) * .3), #000 100%),
+    linear-gradient(to bottom, #000 0, #000 calc(var(--cap) * .4), transparent var(--cap), transparent calc(100% - var(--foot)), #000 100%);
+  mask-composite: add;
+}
+
+.branch {
+  position: absolute;
+  display: block;
+  width: 500px;
+  aspect-ratio: 2 / 3;
+  background-image: url('/branding/landing-golden-vine-transparent.webp');
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+  opacity: .3;
+}
+
+.ecosystem { --cap: 40px; }
+.ecosystem .branch { width: 440px; left: -210px; top: -80px; opacity: .22; transform: rotate(-12deg); }
+.featured { --cap: 66px; --foot: 22px; }
+.featured .branch:first-child { width: 470px; left: -175px; top: -50px; opacity: .32; }
+.featured .branch:last-child { width: 520px; right: -170px; top: -150px; opacity: .32; transform: scaleX(-1) rotate(-12deg); }
+.how { --cap: 14px; --foot: 56px; }
+.how .branch { width: 480px; right: -220px; top: -200px; opacity: .18; transform: rotate(180deg); }
+.why { --cap: 28px; --foot: 82px; }
+.why .branch { width: 440px; left: -200px; top: -130px; opacity: .16; transform: rotate(-8deg); }
+.clients { --cap: 30px; --foot: 24px; }
+.clients .branch { width: 540px; right: -170px; bottom: -150px; opacity: .2; transform: scaleX(-1); }
+.closing { --cap: 80px; --foot: 70px; }
+.closing .branch:first-child { width: 520px; left: -180px; bottom: -40px; opacity: .3; transform: rotate(12deg); }
+.closing .branch:last-child { width: 500px; right: -160px; bottom: -160px; opacity: .3; transform: rotate(180deg); }
+
+@media (max-width: 1100px) {
+  .ecosystem .branch, .how .branch, .why .branch { display: none; }
+  .featured .branch:first-child { width: 370px; left: -160px; top: -55px; opacity: .28; }
+  .featured .branch:last-child { width: 390px; right: -190px; top: -80px; opacity: .26; }
+  .clients .branch { width: 390px; right: -190px; bottom: -70px; opacity: .16; }
+  .closing .branch:first-child { width: 400px; left: -170px; bottom: -30px; opacity: .26; }
+  .closing .branch:last-child { width: 380px; right: -160px; bottom: -90px; opacity: .26; }
+}
+
+@media (max-width: 700px) {
+  .layer { --edge: 20px; }
+  .featured { --cap: 45px; --foot: 0px; }
+  .featured .branch:first-child { width: 320px; left: -135px; top: -35px; opacity: .26; }
+  .featured .branch:last-child, .clients .branch, .closing .branch:first-child { display: none; }
+  .closing { --cap: 45px; --foot: 48px; }
+  .closing .branch:last-child { width: 330px; right: -115px; bottom: -80px; opacity: .24; transform: scaleX(-1) rotate(-12deg); }
+}

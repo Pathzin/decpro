@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getWorkspace, getWorkspaceFresh, requireWorkspacePage, workspacePath } from "@/lib/auth";
-import { ADMIN_COOKIE } from "@/lib/admin";
+import { ADMIN_COOKIE, ADMIN_LOGIN_COOKIE } from "@/lib/admin";
 import type { FormState } from "@/components/action-form";
 import { organizationInput } from "@/lib/organization-input";
 import { accountType } from "@/lib/marketplace/account";
@@ -70,6 +70,7 @@ export async function signup(_state: FormState, data: FormData): Promise<FormSta
     return { error: "Não foi possível validar a sessão da nova conta. Entre com o e-mail e senha que você cadastrou." };
   }
   const { data: organizationId, error: organizationError } = await supabase.rpc("create_organization", business.values);
+  if (organizationError?.code === "23505") return {error:"Já existe uma empresa cadastrada com esse nome. Escolha outro nome para continuar."};
   if (organizationError) return { error: "Sua conta foi criada, mas não foi possível cadastrar a empresa. Entre com seu e-mail e senha para concluir os dados empresariais." };
   const { error: nameError } = await supabase.rpc("decpro_save_identity", {p_full_name: fullName});
   if (nameError) return {error: "Sua conta foi criada, mas o nome não pôde ser salvo. Entre para concluir seu perfil."};
@@ -85,6 +86,7 @@ export async function createOrganization(_state: FormState, data: FormData): Pro
   const category = await selectedProfessionalCategory(supabase, data);
   if (!category) return { error: "Selecione uma área de atuação ativa para concluir sua empresa." };
   const { error } = await supabase.rpc("create_organization", business.values);
+  if (error?.code === "23505") return {error:"Já existe uma empresa cadastrada com esse nome. Escolha outro nome para continuar."};
   if (error) return { error: "Não foi possível cadastrar sua empresa. Tente novamente." };
   const registeredName = String(user?.user_metadata?.full_name || "");
   if(validPersonName(registeredName)){const {error:nameError}=await supabase.rpc("decpro_save_identity",{p_full_name:registeredName});if(nameError)return {error:"A empresa foi cadastrada, mas não foi possível salvar seu nome."};}
@@ -97,7 +99,10 @@ export async function createOrganization(_state: FormState, data: FormData): Pro
 
 export async function logout() {
   (await cookies()).delete(ADMIN_COOKIE);
+  (await cookies()).delete(ADMIN_LOGIN_COOKIE);
   const supabase = await createClient({ requireCookieWrites: true });
+  // Sensitive authorization also requires this base DB grant in the same
+  // session. Revoking it disables both barriers before Supabase signs out.
   await supabase.rpc("decpro_revoke_admin_challenge");
   const { error } = await supabase.auth.signOut();
   if (error) throw new Error("Não foi possível encerrar a sessão. Tente novamente.");

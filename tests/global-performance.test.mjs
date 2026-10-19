@@ -26,7 +26,7 @@ test('full public trust enrichment runs twice for a preview and twelve times for
  try{await as(customer,()=>rpc('decpro_discover_catalog_preview',args));assert.equal((await db.query('select count(*)::int as n from trust_calls')).rows[0].n,2);await db.exec('truncate trust_calls');await as(customer,()=>rpc('decpro_discover_catalog_providers',args));assert.equal((await db.query('select count(*)::int as n from trust_calls')).rows[0].n,12);}finally{await db.exec(`create or replace function public.decpro_provider_trust_internal(p_provider uuid) returns jsonb language plpgsql stable security definer set search_path='' as $audit$${original}$audit$;drop function public.audit_trust_delegate;`);}
 });
 test('shared workspace layout authorizes before rendering and serializes only chrome identity',async()=>{
- const w={user:{id:ua},fullName:'João-Pedro',organization:{name:'Ateliê',status:'active'},supabase:{privateToken:'never-serialize'}};
+ const w={user:{id:ua},fullName:'João-Pedro',organization:{name:'Ateliê',status:'active'},supabase:{privateToken:'never-serialize',rpc:async()=>({data:{category:null,capabilities:[],fields:[]}})}};
  const load=categoryLoader({'@/lib/auth':{requireIdentity:async()=>w,getWorkspace:async()=>w},'@/lib/marketplace/account':{accountType:async()=> 'decorator'}});
  const node=await load('src/app/(workspace)/layout.tsx').default({children:React.createElement('h1',null,'Conteúdo protegido')});
  const html=renderToStaticMarkup(node);assert.equal((html.match(/data-workspace-frame=/g)||[]).length,1);assert.match(html,/Conteúdo protegido/);assert.ok(!html.includes('never-serialize'));

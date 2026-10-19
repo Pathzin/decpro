@@ -1,3 +1,4 @@
+import {signedLifecycle} from "../scripts/test-contract-lifecycle.mjs";
 import {readFileSync} from '../scripts/source-files.mjs';
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,8 @@ before(async()=>{const text=readFileSync(new URL('./database.test.mjs',import.me
 after(()=>db.close());
 // Each test simulates a fresh quota window. Production limits stay unchanged.
 async function as(user,fn){await db.exec("update decpro_private.write_attempts set window_started_at=now()-interval '11 minutes'");await db.exec(`set role authenticated;select set_config('request.jwt.claim.sub','${user}',false)`);try{return await fn();}finally{await db.exec(`reset role;select set_config('request.jwt.claim.sub','',false)`);}}
-async function rpc(name,args=[]){return (await db.query(`select public.${name}(${args.map((_,i)=>'$'+(i+1)).join(',')}) as result`,args)).rows[0].result;}
+async function rawRpc(name,args=[]){return (await db.query(`select public.${name}(${args.map((_,i)=>'$'+(i+1)).join(',')}) as result`,args)).rows[0].result;}
+const rpc=signedLifecycle(rawRpc);
 const data=(extra={})=>({title:'Contract fixture',total:'15000',deposit_type:'percent',deposit_value:'10',final_due_date:'2030-11-01',payment_model:'deposit_balance',contract_date:'2026-01-01',activate:true,installments:[],...extra});
 let client,event,provider,contract,quote,fromQuote,clientContract,payment;
 test('manual external contract reuses clients and needs no lead, proposal or Auth customer',async()=>{await as(ua,async()=>{client=(await db.query("insert into clients(organization_id,full_name) values($1,'External fixture') returning id",[a])).rows[0].id;contract=await rpc('decpro_create_managed_contract',[a,data({client_id:client}),key(1)]);const c=(await db.query('select * from client_contracts where id=$1',[contract])).rows[0];assert.equal(c.client_id,null);assert.equal(c.source_kind,'commercial');assert.equal(c.status,'confirmed');assert.equal(c.deposit_amount,'1500.00');assert.equal(await rpc('decpro_create_managed_contract',[a,data({client_id:client}),key(1)]),contract);});});

@@ -124,12 +124,12 @@ test("administrative logout revokes the grant and Supabase session before redire
   const actions = load("src/app/auth/actions.ts", {
     "next/headers": { cookies: async () => ({ delete: name => calls.push(name) }) },
     "next/navigation": { redirect },
-    "@/lib/admin": { ADMIN_COOKIE: "fixture-admin-cookie" },
+    "@/lib/admin": { ADMIN_COOKIE: "fixture-admin-cookie", ADMIN_LOGIN_COOKIE: "fixture-login-cookie" },
     "@/lib/auth": {}, "@/lib/organization-input": {}, "@/lib/marketplace/account": {},
     "@/lib/supabase/server": { createClient: async options => { assert.equal(options.requireCookieWrites,true);return ({ rpc: async name => calls.push(name), auth: { signOut: async () => { calls.push("signOut"); return { error: null }; } } });} },
   });
   await assert.rejects(actions.logout(), /REDIRECT:\/entrar$/);
-  assert.deepEqual(calls, ["fixture-admin-cookie", "decpro_revoke_admin_challenge", "signOut"]);
+  assert.deepEqual(calls, ["fixture-admin-cookie", "fixture-login-cookie", "decpro_revoke_admin_challenge", "signOut"]);
 });
 
 test("administrative pages and internal links exist only at the new route base", () => {
@@ -182,7 +182,7 @@ test("incorrect bcrypt response never issues an administrative cookie", async ()
   const actions = load("src/app/sitedoamor/actions.ts", {
     "next/headers": { cookies: async () => ({ delete() {}, set() { cookieWritten = true; } }) },
     "next/navigation": { redirect }, "next/cache": {}, "@/lib/supabase/server": {},
-    "@/lib/admin": { requirePlatformAdmin: async () => ({ user: { id: "user-a" }, sessionId: "session-a" }) },
+    "@/lib/admin": { requireAdminLogin: async () => ({ user: { id: "user-a" }, sessionId: "session-a" }) },
     "@/lib/admin-attempts": { takeChallengeAttempt: () => true },
   }, { ADMIN_SECURITY_ANSWER_HASH: await bcrypt.hash(answer, 4), ADMIN_SECURITY_QUESTION: "Pergunta de teste", ADMIN_CHALLENGE_SECRET: randomBytes(32).toString("hex") });
   const form = new FormData();
@@ -214,16 +214,18 @@ function loginHarness({ authError = false, member = true, databaseError = false 
     from(table) { events.push(["from", table]); return query; },
     auth: {
       async signInWithPassword() { events.push(["signin"]); return { data: { user: { id: userId }, session: { access_token: accessToken } }, error: authError }; },
+      async getClaims(token) { assert.equal(token, accessToken); return { data: { claims: { sub: userId, session_id: "session-a" } }, error: null }; },
       async signOut() { events.push(["signout"]); return { error: null }; },
     },
   };
-  const admin = load("src/lib/admin.ts", { "next/headers": {}, "next/navigation": {}, "@/lib/auth": {} });
+  const env = { ADMIN_CHALLENGE_SECRET: randomBytes(32).toString("hex") };
+  const admin = load("src/lib/admin.ts", { "next/headers": {}, "next/navigation": {}, "@/lib/auth": {} }, env);
   const actions = load("src/app/sitedoamor/actions.ts", {
-    "next/headers": { cookies: async () => ({ delete: name => events.push(["delete", name]) }) },
+    "next/headers": { cookies: async () => ({ delete: name => events.push(["delete", name]), set: name => events.push(["set", name]) }) },
     "next/navigation": { redirect }, "next/cache": {}, "@/lib/admin-attempts": {},
     "@/lib/admin": admin,
     "@/lib/supabase/server": { createClient: async options => { events.push(["client", options.requireCookieWrites]); return supabase; } },
-  });
+  }, env);
   const form = new FormData();
   form.set("email", "admin@example.invalid");
   form.set("password", randomBytes(20).toString("hex"));
@@ -232,7 +234,7 @@ function loginHarness({ authError = false, member = true, databaseError = false 
 
 test("invalid administrative credentials do not query membership", async () => {
   const { actions, form, events } = loginHarness({ authError: true });
-  assert.match((await actions.adminLogin({}, form)).error, /Confira seu e-mail e sua senha/);
+  assert.equal((await actions.adminLogin({}, form)).error, "Usuário ou senha incorretos.");
   assert.equal(events.some(([event]) => event === "from"), false);
 });
 
@@ -357,7 +359,7 @@ test("signup replaces the prior session and creates a pending organization from 
   assert.equal(rpc[1], "create_organization");
   assert.equal(rpc[2].p_name, form.get("name"));
   assert.equal(rpc[2].p_document_number, "52998224725");
-  assert.equal(rpc[2].p_phone, "11999999999");
+  assert.equal(rpc[2].p_phone, "+5511999999999");
   assert.equal(rpc[2].p_office_address, form.get("office_address"));
   assert.ok(events.some(event => event[0] === "delete" && event[1] === "decpro-admin-challenge"));
 });

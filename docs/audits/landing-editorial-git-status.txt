@@ -1,0 +1,175 @@
+ M .env.example
+ M scripts/commercial-preview.mjs
+ M scripts/contract-preview.mjs
+ M scripts/landing-audit-fixture.mjs
+ M scripts/planning-preview.mjs
+ M scripts/profile-reference-fixture.mjs
+ M scripts/trust-preview.mjs
+ M src/app/(workspace)/comercial/propostas/[id]/page.tsx
+ M src/app/(workspace)/comercial/propostas/page.tsx
+ M src/app/(workspace)/contratos/page.tsx
+ M src/app/(workspace)/conversas/[id]/page.tsx
+ M src/app/(workspace)/conversas/page.tsx
+ M src/app/(workspace)/eventos/[id]/page.tsx
+ M src/app/(workspace)/eventos/novo/page.tsx
+ M src/app/(workspace)/layout.tsx
+ M src/app/(workspace)/profissional/conversas/[id]/page.tsx
+ M src/app/(workspace)/profissional/conversas/page.tsx
+ M src/app/(workspace)/profissional/layout.tsx
+ M src/app/auth/actions.ts
+ M src/app/cadastro/cliente/actions.ts
+ M src/app/cliente/actions.ts
+ M src/app/cliente/conversas/page.tsx
+ M src/app/cliente/layout.tsx
+ M src/app/cliente/profissionais/[id]/solicitar-orcamento/page.tsx
+ M src/app/cliente/sites/page.tsx
+ M src/app/comercial/actions.ts
+ M src/app/contratos/actions.ts
+ M src/app/entrar/login.module.css
+ M src/app/eventos/novo/actions.ts
+ M src/app/globals.css
+ M src/app/landing.module.css
+ M src/app/layout.tsx
+ M src/app/page.tsx
+ M src/app/provider-actions.ts
+ M src/app/sitedoamor/(panel)/clientes/page.tsx
+ M src/app/sitedoamor/(panel)/layout.tsx
+ M src/app/sitedoamor/(panel)/privacidade/page.tsx
+ M src/app/trust-actions.ts
+ M src/components/admin/admin-shell.tsx
+ M src/components/admin/admin.module.css
+ M src/components/admin/new-company.tsx
+ M src/components/admin/trust-console.tsx
+ M src/components/commercial/navigation.tsx
+ M src/components/commercial/proposal-editor.tsx
+ M src/components/commercial/proposal-presentation.tsx
+ M src/components/contracts/contract-detail.tsx
+ M src/components/contracts/contract-editor.tsx
+ M src/components/events/client-intake.tsx
+ M src/components/landing/catalog.ts
+ M src/components/landing/continuation.module.css
+ M src/components/landing/continuation.tsx
+ D src/components/landing/dashboard-preview.tsx
+ M src/components/landing/resource-search.tsx
+ M src/components/landing/search.tsx
+ M src/components/landing/sections.tsx
+ M src/components/marketplace/chat-window.tsx
+ M src/components/marketplace/conversations.tsx
+ M src/components/marketplace/dashboard.module.css
+ M src/components/marketplace/portal-shell.tsx
+ M src/components/marketplace/portal.module.css
+ M src/components/marketplace/professional-navigation.tsx
+ M src/components/marketplace/profile-fields.tsx
+ M src/components/marketplace/provider-editor-legacy.tsx
+ M src/components/marketplace/provider-profile.tsx
+ M src/components/organization-fields.tsx
+ M src/components/planning/panels.tsx
+ M src/components/registration-input.tsx
+ M src/components/sidebar.tsx
+ M src/components/workspace/collection.tsx
+ M src/components/workspace/context-navigation.tsx
+ M src/components/workspace/frame.tsx
+ M src/components/workspace/record-form.tsx
+ M src/lib/admin-data.ts
+ M src/lib/auth.ts
+ M src/lib/commercial/types.ts
+ M src/lib/contracts/types.ts
+ M src/lib/events/intake.ts
+ M src/lib/marketplace/data.ts
+ M src/lib/marketplace/portal-navigation.ts
+ M src/lib/organization-input.ts
+ M src/lib/registration-fields.ts
+ M src/lib/workspace/validation.ts
+ M src/styles/tokens.css
+ M tests/auth.test.mjs
+ M tests/contract-receipts.test.mjs
+ M tests/event-wizard.test.mjs
+ M tests/final-workflows.test.mjs
+ M tests/global-performance.test.mjs
+ M tests/landing-continuation.test.mjs
+ M tests/landing-reference.test.mjs
+ M tests/marketplace-categories.test.mjs
+ M tests/marketplace.test.mjs
+ M tests/notifications.test.mjs
+ M tests/performance.test.mjs
+ M tests/planning.test.mjs
+ M tests/platform-controls.test.mjs
+ M tests/portal-navigation.test.mjs
+ M tests/registration-publication.test.mjs
+ M tests/trust-availability.test.mjs
+ M tests/ui.test.mjs
+ M tests/workspace.test.mjs
+?? docs/DISCOVERY-SUPPORT-HOTFIX.md
+?? docs/DISCOVERY-SUPPORT-MESSAGES.md
+?? docs/LANDING-EDITORIAL.md
+?? docs/LANDING-RESOURCES-FOOTER.md
+?? docs/MACRO-EVOLUTION.md
+?? docs/PENDING-MIGRATIONS-REVIEW.md
+?? docs/audits/discovery-support-hotfix/
+?? docs/audits/discovery-support-messages/
+?? docs/audits/landing-editorial/
+?? docs/audits/landing-resources-footer/
+?? docs/audits/macro-evolution/
+?? docs/company-name-preflight.sql
+?? public/branding/landing-botanicals.svg
+?? public/images/landing/footer-reception.webp
+?? public/images/landing/garden-ceremony.webp
+?? scripts/audit-admin-env.mjs
+?? scripts/audit-discovery-support-hotfix.mjs
+?? scripts/audit-discovery-support-messages.mjs
+?? scripts/audit-landing-editorial.mjs
+?? scripts/audit-landing-resources-footer.mjs
+?? scripts/audit-macro-evolution.mjs
+?? scripts/seed-category-capabilities.mjs
+?? scripts/test-contract-lifecycle.mjs
+?? src/app/api/company-name/
+?? src/app/api/location/
+?? src/app/buscar/
+?? src/app/cliente/sites/atendimento/
+?? src/app/contratos/[id]/
+?? src/app/site-support-actions.ts
+?? src/app/sitedoamor/(panel)/clientes/documento/
+?? src/app/sitedoamor/(panel)/clientes/verificacao/
+?? src/app/sitedoamor/(panel)/sites/
+?? src/app/sitedoamor/sensitive-actions.ts
+?? src/components/admin/sensitive-records.tsx
+?? src/components/commercial/category-request-fields.tsx
+?? src/components/commercial/quote-requests.tsx
+?? src/components/company-name-input.tsx
+?? src/components/contracts/signature-panel.tsx
+?? src/components/event-sites/support-read.tsx
+?? src/components/event-sites/support.tsx
+?? src/components/events/service-summary.tsx
+?? src/components/events/service-wizard.tsx
+?? src/components/landing/client-resources.module.css
+?? src/components/landing/client-resources.tsx
+?? src/components/landing/editorial.module.css
+?? src/components/landing/editorial.tsx
+?? src/components/landing/footer.module.css
+?? src/components/landing/footer.tsx
+?? src/components/landing/location-category.tsx
+?? src/components/marketplace/message-inbox-live.tsx
+?? src/components/ui/mobile-portal.tsx
+?? src/lib/admin-sensitive.ts
+?? src/lib/category-access.ts
+?? src/lib/category-capabilities.ts
+?? src/lib/commercial/proposal-input.ts
+?? src/lib/company-name.ts
+?? src/lib/formatters.ts
+?? src/lib/message-events.ts
+?? src/lib/portal-navigation.ts
+?? src/lib/reverse-location.ts
+?? src/styles/identity.css
+?? src/styles/mobile-portal.css
+?? supabase/migrations/202610160002_decpro_discovery_support_messages.sql
+?? supabase/migrations/202610160003_decpro_discovery_support_hotfix.sql
+?? supabase/migrations/202610170001_decpro_category_workflows.sql
+?? supabase/migrations/202610170002_decpro_contract_signatures.sql
+?? supabase/migrations/202610170003_decpro_portal_badges.sql
+?? supabase/migrations/202610170004_decpro_professional_conversations.sql
+?? supabase/migrations/202610170005_decpro_category_proposals.sql
+?? tests/discovery-support-hotfix.test.mjs
+?? tests/discovery-support-messages.test.mjs
+?? tests/landing-resources-footer.test.mjs
+?? tests/macro-evolution.test.mjs
+?? tests/pending-migrations-review.test.mjs

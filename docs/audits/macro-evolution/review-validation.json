@@ -1,0 +1,37 @@
+{
+  "tests": {
+    "total": 668,
+    "passed": 668,
+    "failed": 0
+  },
+  "relatedTests": 125,
+  "lint": {
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "build": {
+    "exitCode": 0,
+    "warning": "Pre-existing Google Sans Flex fallback warning"
+  },
+  "browser": {
+    "views": 65,
+    "checks": 7,
+    "errors": 0
+  },
+  "migrationsEdited": [
+    "202610170001",
+    "202610170002",
+    "202610170003",
+    "202610170005"
+  ],
+  "migrationReviewedUnchanged": "202610170004",
+  "remoteSQL": false,
+  "commit": false,
+  "push": false,
+  "deploy": false,
+  "git": {
+    "modified": 99,
+    "untracked": 179,
+    "staged": 0
+  }
+}

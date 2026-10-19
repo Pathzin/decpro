@@ -13,7 +13,7 @@ export async function saveEventIntake(input: unknown, eventId: string | null, fi
     const data = validateIntake(input, finalize);
     if (eventId && !uuid(eventId)) return { error: "Rascunho inválido." };
     if (leadId && !uuid(leadId)) return { error: "Atendimento inválido." };
-    const { data: id, error } = await workspace.supabase.rpc(leadId ? "decpro_save_commercial_event" : "decpro_save_event_intake", { p_organization: workspace.organization.id, p_event: eventId, p_data: data, p_finalize: finalize, ...(leadId ? { p_lead: leadId } : {}) });
+    const { data: id, error } = await workspace.supabase.rpc("decpro_save_service_intake", { p_organization: workspace.organization.id, p_event: eventId, p_data: data, p_finalize: finalize, p_lead:leadId||null });
     if (error?.message.includes("capacity exceeded")) return { error: "Esta data est? sem capacidade na agenda do profissional. Revise os contratos e bloqueios." };
     if (error || typeof id !== "string") return { error: "Não foi possível salvar. Confira o cliente, os fornecedores e os contratos. Se marcou vínculo DecPro, a conta precisa existir com o mesmo e-mail." };
     for (const path of ["/eventos", "/clientes", "/dashboard", "/financeiro", "/calendario", "/fornecedores", "/comercial"]) revalidatePath(path);

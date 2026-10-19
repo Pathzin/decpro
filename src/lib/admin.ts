@@ -6,6 +6,8 @@ import { requireIdentity } from "@/lib/auth";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const ADMIN_COOKIE = "decpro-admin-challenge";
+// Proof of an explicit password login, not authorization to read admin data.
+export const ADMIN_LOGIN_COOKIE = "decpro-admin-login";
 export const CHALLENGE_TTL = 10 * 60;
 export const adminCookieOptions = {
   httpOnly: true,
@@ -56,13 +58,18 @@ export function createChallengeToken(userId: string, sessionId: string) {
   return `${payload}.${sign(payload)}`;
 }
 
-export async function hasAdminChallenge(userId: string, sessionId: string) {
-  const token = (await cookies()).get(ADMIN_COOKIE)?.value;
+export function createAdminLoginToken(userId: string, sessionId: string) {
+  const payload = Buffer.from(JSON.stringify({ userId, sessionId, expires: Date.now() + CHALLENGE_TTL * 1000 })).toString("base64url");
+  return `${payload}.${sign(`admin-login:${payload}`)}`;
+}
+
+async function validCookie(name: string, userId: string, sessionId: string, purpose = "") {
+  const token = (await cookies()).get(name)?.value;
   if (!token || token.length > 2048) return false;
   const parts = token.split(".");
   if (parts.length !== 2) return false;
   const [payload, signature] = parts;
-  const expected = Buffer.from(sign(payload));
+  const expected = Buffer.from(sign(purpose + payload));
   const actual = Buffer.from(signature);
   if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) return false;
   try {
@@ -72,6 +79,20 @@ export async function hasAdminChallenge(userId: string, sessionId: string) {
   } catch {
     return false;
   }
+}
+
+export async function hasAdminChallenge(userId: string, sessionId: string) {
+  return validCookie(ADMIN_COOKIE, userId, sessionId);
+}
+
+export async function hasAdminLogin(userId: string, sessionId: string) {
+  return validCookie(ADMIN_LOGIN_COOKIE, userId, sessionId, "admin-login:");
+}
+
+export async function requireAdminLogin() {
+  const identity = await requirePlatformAdmin();
+  if (!await hasAdminLogin(identity.user.id, identity.sessionId)) redirect("/sitedoamor/entrar");
+  return identity;
 }
 
 export async function requireAdmin() {

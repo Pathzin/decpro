@@ -1,0 +1,59 @@
+{
+  "scope": "Local only; isolated PostgreSQL and intercepted Supabase transport",
+  "npm_test": {
+    "total": 547,
+    "passed": 547,
+    "failed": 0
+  },
+  "final_hotfix_tests": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+  },
+  "lint": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "build": {
+    "exit": 0,
+    "warning": "Existing Google Sans Flex fallback metrics warning"
+  },
+  "browser": {
+    "checks": 11,
+    "profiles": 3,
+    "errors": 0,
+    "auth": "Simulated verified users; no remote password login",
+    "realtime": "Offline to validate polling fallback"
+  },
+  "applied_migrations": [
+    {
+      "name": "202610150001_decpro_registration_publication.sql",
+      "sha256": "a95bb6b3a0dd42d01274e3b6cf6cf97a50ba8bd83920503a1d0c6dfc3a6b2de9",
+      "unchanged": true
+    },
+    {
+      "name": "202610150002_decpro_platform_controls.sql",
+      "sha256": "af5605d9e8559eef6078f3d5f07d34b1d12d8c87b8bc17d1eeaa378aa6c50d07",
+      "unchanged": true
+    },
+    {
+      "name": "202610160001_decpro_platform_controls_hotfix.sql",
+      "sha256": "79aecdd01b529b891bace76913a874018892163028ceb11c3cdffe961792e231",
+      "unchanged": true
+    },
+    {
+      "name": "202610160002_decpro_discovery_support_messages.sql",
+      "sha256": "da14b01978dd8d2480136461fabd79acf8f97f61a2b39756a8a73a3c080a2c34",
+      "unchanged": true
+    }
+  ],
+  "git": {
+    "entries": 64,
+    "committed": false,
+    "pushed": false
+  },
+  "remote_migration_applied": false,
+  "deployed": false,
+  "auth_session_revocation": "Not performed: installed signOut API requires target user JWT, not UUID. Stale JWT denied by database."
+}

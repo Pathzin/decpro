@@ -1,9 +1,10 @@
+import {signedLifecycle} from "../scripts/test-contract-lifecycle.mjs";
 // Real isolated PostgreSQL/RPC integration. Auth claims are fixture identities,
 // not Supabase-issued sessions; managed Auth/HTTP/Realtime need staging.
 import {test,before,after} from 'node:test';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import {fixture,a,ua,ub,customer} from './macrophase-fixture.mjs';
 let db,rpc,as,event,client,provider,quote,contract;
 const professional='80000000-0000-4000-8000-000000000001';
-before(async()=>{({db,rpc,as,event,client}=await fixture());await db.query("insert into auth.users(id,email) values($1,'professional@example.test')",[professional]);await db.query("insert into decpro_accounts(user_id,account_type) values($1,'provider')",[professional]);provider=(await db.query("insert into provider_profiles(owner_user_id,category_id,professional_name,company_name,city,state,active,daily_capacity) values($1,'decorator','Independent','Independent','Assis','SP',true,10) returning id",[professional])).rows[0].id;});after(()=>db?.close());
+before(async()=>{({db,rpc,as,event,client}=await fixture());rpc=signedLifecycle(rpc);await db.query("insert into auth.users(id,email) values($1,'professional@example.test')",[professional]);await db.query("insert into decpro_accounts(user_id,account_type) values($1,'provider')",[professional]);provider=(await db.query("insert into provider_profiles(owner_user_id,category_id,professional_name,company_name,city,state,active,daily_capacity) values($1,'decorator','Independent','Independent','Assis','SP',true,10) returning id",[professional])).rows[0].id;});after(()=>db?.close());
 test('decorator publishes, client accepts, immutable contract and receipt feed Assist totals',async()=>{
  const lead=await as(ua,()=>rpc('decpro_save_lead',[a,{title:'Integration lead',client:{id:client},event_id:event}]));
  quote=await as(ua,()=>rpc('decpro_create_proposal',[a,lead,randomUUID()]));

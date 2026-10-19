@@ -61,10 +61,10 @@ test("event listing escapes saved names and links to the real event detail route
 });
 test("sidebar renders every destination with the active route and no disabled modules", () => {
   const { Sidebar } = load("src/components/sidebar.tsx");
-  const html = renderToStaticMarkup(React.createElement(Sidebar,{ fullName: workspace.fullName,organizationName: workspace.organization.name }));
+  const html = renderToStaticMarkup(React.createElement(Sidebar,{ fullName: workspace.fullName,organizationName: workspace.organization.name,items:load("src/lib/portal-navigation.ts").getNavigationForRole("workspace",load("src/lib/category-capabilities.ts").getCategoryCapabilities("decorator")) }));
   assert.ok(html.includes('href="/acervo"'));
   assert.ok(!html.includes('aria-current="page"')); // deterministic SSR, active after hydration
-  assert.ok(html.includes("Operação"));
+  assert.ok(html.includes("Estoque e reservas"));
   assert.ok(!html.includes("aria-disabled")); assert.ok(html.includes('href="/configuracoes"'));
 });
 export async function renderPreview(resource = "inventory_items") {

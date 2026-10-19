@@ -10,7 +10,7 @@ before(async()=>{
  ({db,rpc,as,client}=await fixture());
  catalog=(await db.query('select * from provider_categories order by sort_order,id')).rows;
  for(const category of ['buffet','dj','venue','makeup','furniture_rental','bartender','photographer']) {
-  const id=(await db.query("insert into provider_profiles(owner_user_id,category_id,professional_name,company_name,city,state,active,starting_price,schedule_enabled,public_discovery) values($1,$2,'Premium Eventos','Empresa Real','Assis','SP',true,1000,true,true) returning id",[ub,category])).rows[0].id;
+  const id=(await db.query("insert into provider_profiles(owner_user_id,category_id,professional_name,company_name,city,state,active,starting_price,schedule_enabled,public_discovery) values($1,$2,'Premium Eventos','Empresa Real '||$2,'Assis','SP',true,1000,true,true) returning id",[ub,category])).rows[0].id;
   providers.push({id,category});
  }
 });after(()=>db?.close());

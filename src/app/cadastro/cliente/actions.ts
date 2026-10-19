@@ -1,5 +1,5 @@
 "use server";
-import {validPersonName, validCity, normalizePhone, normalizeText,moneyValue} from "@/lib/registration-fields";
+import {validPersonName, validCity, phoneE164 as normalizePhone, normalizeText,moneyValue} from "@/lib/registration-fields";
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";

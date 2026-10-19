@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { requireIdentity } from "@/lib/auth";
 import { requireAdmin } from "@/lib/admin";
+import { requireSensitiveAdmin } from "@/lib/admin-sensitive";
 import { clientIdentity } from "@/lib/marketplace/data";
 import { providerIdentity } from "@/lib/marketplace/provider-access";
 import { optimizeImage } from "@/lib/workspace/images";
@@ -58,7 +59,7 @@ export async function requestVerification(_: FormState, f: FormData): Promise<Fo
   return result;
 }
 export async function decideVerification(_: FormState, f: FormData) {
-  const w = await requireAdmin();
+  const w = await requireSensitiveAdmin("/sitedoamor/verificacoes");
   return execute(w.supabase, "decpro_admin_review_verification", { p_request: value(f, "request_id"), p_status: value(f, "status"), p_profile: f.get("profile_checked") === "on", p_document: f.get("document_checked") === "on", p_note: value(f, "note") }, "Análise registrada no histórico.");
 }
 export async function moderateReview(_: FormState, f: FormData) {

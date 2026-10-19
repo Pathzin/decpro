@@ -87,7 +87,7 @@ test('landing composition keeps semantic working destinations, no fabricated met
   for (const href of ['/cadastro', '/cadastro/decoradora', '/cliente/explorar', '/privacidade', '/termos']) assert.ok(html.includes('href="' + href + '"'), href);
   assert.doesNotMatch(html, /\+500|10\.000|4\.9 estrelas|href="#"|href="\/blog"|aria-disabled/);
   assert.match(html, /href="\/cliente\/explorar\?verified=on"/);
-  assert.equal((html.match(/class="market_stepNumber"/g) || []).length, 16);
+  assert.equal((html.match(/class="market_number"/g) || []).length, 4);
 });
 
 test('web photographs are local optimized WebP assets, with only the hero requesting preload', async () => {
@@ -123,4 +123,20 @@ test('anonymous landing reads only live public catalog RPC metadata, with no tab
   const catalogModule=categoryLoader({'@/lib/public-data':{anonymousClient:()=>client}})('src/components/landing/catalog-data.ts');
   assert.equal((await catalogModule.loadLandingCatalog())[0].id,'new_category');
   assert.deepEqual(calls.map(c=>c.name),['decpro_public_category_page']);
+});
+
+
+test('featured public search retains the canonical publication boundary and narrow DTO for anonymous viewers', async () => {
+  const names=[];
+  const {loadFeaturedProviders}=categoryLoader({'@/lib/public-data':{anonymousClient:()=>({rpc:async(name,args)=>{
+    names.push(name);return {data:await anonymous(name,[args.p_search,args.p_category,args.p_city,args.p_state,args.p_page]),error:null};
+  }})}})('src/components/landing/featured-providers.tsx');
+  const found=await loadFeaturedProviders();assert.equal(found.unavailable,false);assert.equal(found.providers.length,1);assert.equal(found.providers[0].id,publicProvider);
+  assert.equal(found.providers[0].phone,null);assert.equal(found.providers[0].commercial_email,undefined);
+  await db.query('update provider_profiles set public_discovery=false where id=$1',[publicProvider]);
+  assert.equal((await loadFeaturedProviders()).providers.length,0);
+  await db.query('update provider_profiles set public_discovery=true,active=false where id=$1',[publicProvider]);
+  assert.equal((await loadFeaturedProviders()).providers.length,0);
+  await db.query('update provider_profiles set active=true where id=$1',[publicProvider]);
+  assert.equal((await loadFeaturedProviders()).providers.length,1);assert.ok(names.every(name=>name==='decpro_public_search'));
 });

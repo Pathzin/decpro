@@ -1,4 +1,7 @@
 "use client";
+import {MobilePortalHeader,MobileQuickGrid} from "@/components/ui/mobile-portal";
+import type {NavigationItem} from "@/lib/portal-navigation";
+import {PortalBadge} from "./message-inbox-live";
 import Form from "next/form";
 
 import {IntentLink as Link} from "@/components/ui/intent-link";
@@ -39,14 +42,16 @@ export function PortalShell({ name, city, state, children }: { name: string; cit
   const { pathname, query } = usePortalLocation();
   const regionCity = query?.get("city");
   const region = regionCity ? `?${new URLSearchParams({ city: regionCity, state: query?.get("state") || state })}` : "";
+  const priorities=["/cliente/planejamento","/cliente/explorar","/cliente/propostas","/cliente/conversas","/notificacoes","/cliente/gastos","/cliente/sites","/cliente/favoritos"];
+  const items:NavigationItem[]=portalMenu.map(([href,label,icon])=>({href,label,icon,quick:priorities.includes(href)?priorities.indexOf(href)+1:undefined,badge:href==="/cliente/conversas"?"messages":href==="/notificacoes"?"notifications":undefined}));
   const nav = <nav className={s.nav} aria-label="Portal da cliente">
     {portalMenu.map(([href, label, icon]) => <Link title={label} key={href} href={`${href}${region}`} aria-current={isActivePortalRoute(pathname, href) ? "page" : undefined}>
-      <Icon name={icon}/><span>{label}</span>
+      <Icon name={icon}/><span>{label}</span>{href==="/notificacoes"&&<PortalBadge kind="notifications"/>}{href==="/cliente/conversas"&&<PortalBadge kind="messages"/>}
     </Link>)}
   </nav>;
   return <CompareProvider><div className={s.shell} data-chat={pathname && /^\/cliente\/conversas\/[^/]+$/.test(pathname) ? true : undefined}>
     <aside className={s.sidebar}><Link className={s.brand} href="/cliente"><Brand size="sidebar" priority/></Link>{nav}</aside>
-    <main className={s.main}>
+    <main className={s.main}><MobilePortalHeader home="/cliente" items={items}/><MobileQuickGrid home="/cliente" items={items}/>
       <header className={s.top}>
         <details className={s.mobile}><summary>☰ Menu</summary>{nav}</details>
         <Link className={s.mobileBrand} href="/cliente" aria-label="DecPro"><Brand size="compact"/></Link>

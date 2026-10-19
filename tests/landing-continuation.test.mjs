@@ -28,16 +28,15 @@ test('all resource destinations exist, are auth gated, and correspond to actual 
   }
 });
 
-test('both complete eight-step journeys and final account CTAs render with valid static HTML', () => {
-  const { EventJourneys, Differentials, DarkFinalCTA } = load('src/components/landing/continuation.tsx');
-  const journeys = renderToStaticMarkup(React.createElement(EventJourneys));
-  assert.equal((journeys.match(/<li>/g) || []).length, 16);
-  assert.match(journeys, /Para clientes/); assert.match(journeys, /Para profissionais/);
-  assert.match(journeys, /Do seu planejamento ao grande dia/);
-  const html = [journeys, renderToStaticMarkup(React.createElement(Differentials)), renderToStaticMarkup(React.createElement(DarkFinalCTA))].join('');
-  assert.match(html, /href="\/cadastro\/cliente"/); assert.match(html, /href="\/cadastro\/decoradora"/);
-  assert.doesNotMatch(html, /href="#"|R\$|579|139|49,90|Mais escolhido|<button/);
-  assert.equal((html.match(/<article>/g) || []).length, 4);
+test('four editorial steps replace the notebook while preserving closing and benefits', () => {
+ const {EventJourneys,Differentials,LandingClosing}=load('src/components/landing/editorial.tsx');
+ const journeys=renderToStaticMarkup(React.createElement(EventJourneys));
+ assert.equal((journeys.match(/<li>/g)||[]).length,4);
+ for(const title of ['Pesquise','Compare','Contrate','Celebre'])assert.ok(journeys.includes(title));
+ const html=[journeys,renderToStaticMarkup(React.createElement(Differentials)),renderToStaticMarkup(React.createElement(LandingClosing))].join('');
+ assert.match(html,/href="\/cadastro"/);
+ assert.doesNotMatch(html,/href="#"|R\$|579|139|49,90|Mais escolhido|<button/);
+ assert.equal((html.match(/<article>/g)||[]).length,3);
 });
 
 test('resource search uses the real category route with structured city/UF and retained intent', () => {
@@ -63,15 +62,15 @@ test('resource search uses the real category route with structured city/UF and r
 });
 import * as loadRuntime from 'react/jsx-runtime';
 
-test('integration preserves the existing hero/header and excludes pricing and dark professional section', () => {
-  const source = readFileSync('src/app/page.tsx', 'utf8');
-  for (const component of ['LandingHeader', 'HeroSection', 'FeaturedCategories', 'Inspiration', 'ClientResources', 'EventJourneys', 'Differentials', 'DarkFinalCTA', 'LandingFooter']) assert.ok(source.includes('<' + component), component);
-  assert.ok(source.indexOf('<ClientResources') > source.indexOf('<FeaturedCategories'));
-  assert.ok(source.indexOf('<EventJourneys') > source.indexOf('<ClientResources'));
-  assert.doesNotMatch(source, /Pricing|Plans|ProfessionalSection|DashboardPreview/);
-  const css = readFileSync('src/components/landing/continuation.module.css', 'utf8');
-  assert.match(css, /@media\(max-width:700px\)/);
-  assert.match(css, /grid-template-columns:44px 25px 1fr/);
+test('editorial integration preserves hero and existing discovery while placing clients immediately before closing', () => {
+ const source=readFileSync('src/app/page.tsx','utf8');
+ const sequence=['HeroSection','LandingFeatureStrip','FeaturedProviders','EventJourneys','Differentials','ClientResources','LandingClosing'];
+ let previous=-1;for(const name of sequence){const index=source.indexOf('<'+name);assert.ok(index>previous,name);previous=index;}
+ for(const name of ['LandingHeader','FeaturedCategories','Inspiration','LandingFooter'])assert.ok(source.includes('<'+name));
+ assert.match(source,/<ClientResources[^>]*showShortcuts=\{false\}[^>]*\/>\s*<LandingClosing\/>/);
+ assert.match(readFileSync('src/components/landing/sections.tsx','utf8'),/heroActions/);
+ assert.doesNotMatch(source,/Pricing|Plans|DashboardPreview|<DarkFinalCTA/);
+ const css=readFileSync('src/components/landing/editorial.module.css','utf8');assert.match(css,/@media\(max-width:700px\)/);assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 });
 
 test('resource professional preview renders only real public DTOs and honest unavailable states', async () => {

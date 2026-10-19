@@ -28,8 +28,8 @@ export function LandingSearch({ categories, initialService = "", initialLocation
     <form ref={form} className={s.searchForm} action="/" role="search" aria-label="Buscar fornecedores" aria-busy={pending || preparing} onSubmit={async event => {
       event.preventDefault(); if (busy.current) return; setError("");
       const matches = service.trim() ? findLandingCategories(service, categories) : [];
-      if (service.trim() && !matches.length) { setError("Escolha um serviço da lista. Para buscar pelo nome do profissional, entre no Explorar."); form.current?.querySelector<HTMLInputElement>("[name=service]")?.focus(); return; }
       if (matches.length > 2) { setError("Escolha um serviço mais específico na lista para consultar a cidade."); form.current?.querySelector<HTMLInputElement>("[name=service]")?.focus(); return; }
+      if (service.trim() && !matches.length && !location.trim()) { start(() => router.push(`/buscar?${new URLSearchParams({ q: service.trim() })}`)); return; }
       if (!location.trim()) { setError("Informe a cidade do evento para consultar os perfis públicos."); form.current?.querySelector<HTMLInputElement>("[name=location]")?.focus(); return; }
       busy.current = true; setPreparing(true);
       const rows = cities.length ? cities : await prepareCities();
@@ -37,12 +37,13 @@ export function LandingSearch({ categories, initialService = "", initialLocation
       const region = resolveLandingRegion(location, rows);
       if (!region) { setError("Selecione uma cidade com UF na lista, por exemplo: Assis - SP."); busy.current = false; setPreparing(false); form.current?.querySelector<HTMLInputElement>("[name=location]")?.focus(); return; }
       let href: string;
-      if (matches.length === 1) href = `/${matches[0].slug}/${publicRegionSlug(region)}`;
+      if (service.trim() && !matches.length) href = `/buscar?${new URLSearchParams({ q: service.trim(), city: region.city, state: region.state })}`;
+      else if (matches.length === 1) href = `/${matches[0].slug}/${publicRegionSlug(region)}`;
       else { const query = new URLSearchParams({ city: region.city, state: region.state }); if (service.trim()) query.set("service", service.trim()); href = `/?${query}#${matches.length ? "resultados" : "categorias"}`; }
       start(async () => { router.push(href); });
       setPreparing(false); busy.current = false;
     }}>
-      <label className={s.searchField}><Icon name="search"/><span className="sr-only">Serviço ou categoria</span><input name="service" value={service} onChange={event => { setService(event.target.value); setError(""); }} list="landing-services" placeholder="Qual serviço você procura?" maxLength={100} autoComplete="off"/></label>
+      <label className={s.searchField}><Icon name="search"/><span className="sr-only">Serviço, empresa ou profissional</span><input name="service" value={service} onChange={event => { setService(event.target.value); setError(""); }} list="landing-services" placeholder="Serviço, empresa ou profissional" maxLength={100} autoComplete="off"/></label>
       <label className={s.searchField}><Icon name="pin"/><span className="sr-only">Cidade ou região</span><input name="location" value={location} onFocus={() => { if (!cities.length) void prepareCities(); }} onChange={event => { setLocation(event.target.value); setError(""); }} list="landing-cities" placeholder="Cidade ou região" maxLength={110} autoComplete="off" aria-describedby={error ? "landing-search-error" : undefined}/></label>
       <datalist id="landing-services">{labels.map(label => <option key={label} value={label}/>)}</datalist>
       <datalist id="landing-cities">{suggestions.map(([city, state]) => <option key={`${city}-${state}`} value={`${city} - ${state}`}/>)}</datalist>
@@ -50,6 +51,6 @@ export function LandingSearch({ categories, initialService = "", initialLocation
       {error && <p id="landing-search-error" className={s.searchFeedback} role="alert">{error}</p>}
       {(pending || preparing) && <span className="sr-only" role="status">Buscando fornecedores…</span>}
     </form>
-    <p className={s.searchNotice}>Perfis públicos por serviço e cidade. <Link href="/cliente/explorar">Entre para explorar o catálogo completo.</Link></p>
+    <p className={s.searchNotice}>Busque por serviço, empresa ou profissional. <Link href="/cliente/explorar">Entre para explorar o catálogo completo.</Link></p>
   </>;
 }

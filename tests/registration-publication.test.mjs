@@ -96,7 +96,7 @@ test('F: a newly created active category is available in registration, landing s
   const load = categoryLoader(), category = categories.find(c => c.id === 'future_skill'); assert.ok(category);
   const html = renderToStaticMarkup(React.createElement(load('src/components/professional-category-field.tsx').ProfessionalCategoryField, { categories })); assert.match(html, /value="future_skill"/);
   assert.equal(load('src/components/landing/catalog.ts').findLandingCategories('serviço futuro', categories)[0].id, category.id);
-  await as(ub, () => rpc('decpro_save_publish_provider', [data('future_skill'), null, buffet, true]));
+  await as(ub, () => rpc('decpro_save_publish_provider', [{...data('future_skill'),company_name:'Buffet do Teste'}, null, buffet, true]));
   assert.equal((await publicSearch(category.slug)).total, 1); assert.equal((await publicSearch(category.seo_slug)).total, 1);
   assert.equal((await publicSearch('serviço futuro')).total, 1);
 });

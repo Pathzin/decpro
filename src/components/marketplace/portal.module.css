@@ -339,3 +339,14 @@
 @media(max-width:700px){.professionalDesktopNav{display:none}.professionalMenu{display:block;position:relative}.professionalMenu summary{min-height:44px;display:flex;align-items:center;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;cursor:pointer}.professionalMenu .professionalNav{position:absolute;right:0;top:52px;min-width:230px;max-width:calc(100vw - 40px);max-height:calc(100dvh - 130px);overflow-y:auto;display:grid;padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-soft);z-index:30}.professionalHeader>strong{font-size:12px}}
 
 .button,.filters button{color:var(--button-text)}.logout{min-height:44px;min-width:44px}.location button{min-height:44px}.trust summary,.card summary{min-height:44px}.mobile summary{padding-block:10px}
+
+.list>a[data-unread=true]{border-color:#bd934f;background:#fff8e9;box-shadow:inset 3px 0 #b78336}.list>a[data-unread=true] strong{color:#865c24}
+
+@media(max-width:768px){.top .mobile,.top .mobileBrand,.primaryNav,.professionalHeader{display:none}.main>:global(.mobile-portal-header){margin-inline:-16px}.top{margin-top:12px}}
+.shell{background:var(--background)}.sidebar{background:linear-gradient(165deg,var(--black-premium),var(--brown-dark));color:var(--text-on-dark)}.nav a[aria-current=page]{background:var(--brown);color:var(--text-on-dark);border-color:var(--gold-soft)}.card,.providerCard{border-color:var(--border);box-shadow:var(--shadow-card)}.button,.filters button{background:var(--brown-dark);color:var(--text-on-dark)}
+
+.summary>div:first-child{background:var(--brown-dark);color:var(--text-on-dark);border-color:var(--brown-dark)}.summary>div:first-child small{color:var(--muted-on-dark)}.summary>div:nth-child(3){background:var(--green-soft);color:var(--green-dark)}.composer button{background:var(--brown-dark);color:var(--text-on-dark)}
+
+@media(max-width:768px){.chat,.shell[data-chat=true] .chat{height:var(--chat-viewport,calc(100dvh - 84px));min-height:160px;scroll-margin-top:72px}.messages{min-height:0;overscroll-behavior:contain}.composer{padding-bottom:max(10px,env(safe-area-inset-bottom))}.chatHeader{flex-wrap:wrap}}
+
+@media(max-width:768px){.chat[data-keyboard=true],.shell[data-chat=true] .chat[data-keyboard=true]{position:fixed;top:var(--chat-top,72px);left:12px;right:12px;height:var(--chat-viewport);min-height:0;z-index:44;box-shadow:var(--shadow-soft)}}

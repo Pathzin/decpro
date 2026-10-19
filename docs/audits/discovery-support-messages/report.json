@@ -1,0 +1,918 @@
+{
+  "environment": "Local production Next + isolated Chrome + PostgreSQL/RLS. All Supabase HTTP intercepted; Realtime offline to exercise 15-second fallback. No remote operations.",
+  "checks": [
+    "category denied: manual city selector remains usable",
+    "category allowed: city/UF selects regional public results (reverse response simulated)",
+    "anonymous real public name search, private profile omitted",
+    "hero desktop/tablet/mobile, 1440/1024/768/430/390/375/360: no horizontal overflow",
+    "base admin challenge: sensitive records absent, second verification required",
+    "sensitive grant: collaborator/user records render on mobile without overflow",
+    "participant message: polling fallback updates badge AND conversation list; Notifications remains separate",
+    "trusted interaction unlocks Web Audio; preference persists; new event plays once; focus and refresh do not replay",
+    "mobile account closure modal/action requires EXCLUIR; old professional session loses protected access"
+  ],
+  "browsers": [
+    {
+      "label": "visitor",
+      "errors": [],
+      "failed": []
+    },
+    {
+      "label": "administrator",
+      "errors": [],
+      "failed": []
+    },
+    {
+      "label": "professional",
+      "errors": [],
+      "failed": []
+    }
+  ],
+  "calls": [
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_local_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_search",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_public_category_page",
+      "method": "POST",
+      "actor": "anonymous"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_sensitive_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_sensitive_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_sensitive_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_sensitive_records",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_sensitive_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_sensitive_records",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_conversation_list",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_message_inbox_state",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_message_inbox_state",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_conversation_list",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_message_inbox_state",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_set_message_sound",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_message_inbox_state",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_message_inbox_state",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_message_inbox_state",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_conversation_list",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_conversation_list",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_message_inbox_state",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/decpro_accounts",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organization_members",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/organizations",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/events",
+      "method": "HEAD",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/transactions",
+      "method": "HEAD",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/supplier_requests",
+      "method": "HEAD",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/events",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_commercial_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_receivables_summary",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_planning_dashboard",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_message_inbox_state",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_sensitive_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_close_account",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/platform_admins",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_admin_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/profiles",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_metrics",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_has_sensitive_challenge",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_admin_sensitive_records",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    },
+    {
+      "path": "/auth/v1/user",
+      "method": "GET",
+      "actor": "20000000-0000-4000-8000-000000000001"
+    },
+    {
+      "path": "/rest/v1/rpc/decpro_account_access",
+      "method": "POST",
+      "actor": "20000000-0000-4000-8000-000000000002"
+    }
+  ]
+}

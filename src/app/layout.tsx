@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 // Request-specific CSP nonces cannot be embedded in build-time HTML.
 export const dynamic = "force-dynamic";
-export const viewport: Viewport = { themeColor: "#F8F6F2" };
+export const viewport: Viewport = { themeColor: "#F8F4ED", interactiveWidget:"resizes-content" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return <html lang="pt-BR" className={`${sans.variable} ${serif.variable}`}><body>{children}<PWAInstall/></body></html>;
 }

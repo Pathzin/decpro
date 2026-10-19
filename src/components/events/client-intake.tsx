@@ -1,10 +1,11 @@
 "use client";
+import {formatField} from "@/lib/registration-fields";
 import { useState, useTransition } from "react";
 import { searchIntakeClients } from "@/app/eventos/novo/actions";
 import type { ClientOption } from "@/lib/events/intake";
 import s from "./wizard.module.css";
 export function IntakeField({ name, label, value, update, type = "text" }: { name: string; label: string; value: string; update: (name: string, value: string) => void; type?: string }) {
- return <label>{label}{type === "textarea" ? <textarea value={value} onChange={event => update(name,event.target.value)} maxLength={4000} rows={3}/> : <input type={type} value={value} onChange={event => update(name,event.target.value)} maxLength={500} min={type === "number" ? 0 : undefined} step={type === "number" ? "0.01" : undefined}/>}</label>;
+ return <label>{label}{type === "textarea" ? <textarea value={value} onChange={event => update(name,event.target.value)} maxLength={4000} rows={3}/> : <input type={type} value={value} inputMode={type==="number"?"decimal":/phone|whatsapp/.test(name)?"tel":undefined} onChange={event => update(name,/phone|whatsapp/.test(name)?formatField(event.target.value,"phone"):event.target.value)} maxLength={500} min={type === "number" ? 0 : undefined} step={type === "number" ? "0.01" : undefined}/>}</label>;
 }
 export function ClientIntake({ value, onChange }: { value: Record<string,string|boolean>; onChange: (value: Record<string,string|boolean>) => void }) {
  const [query,setQuery]=useState(""),[rows,setRows]=useState<ClientOption[]>([]),[page,setPage]=useState(1),[total,setTotal]=useState(0),[error,setError]=useState("");

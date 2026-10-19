@@ -1,0 +1,35 @@
+{
+  "tests": {
+    "passed": 551,
+    "failed": 0
+  },
+  "lint": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "build": {
+    "exit": 0,
+    "existingWarning": "Google Sans Flex fallback metrics"
+  },
+  "browser": {
+    "widths": [
+      2048,
+      1440,
+      1280,
+      1024,
+      768,
+      430,
+      390,
+      375,
+      360
+    ],
+    "checks": 10,
+    "errors": 0
+  },
+  "routesCreated": [],
+  "databaseChanged": false,
+  "migrationsChanged": false,
+  "remoteApplied": false,
+  "deployed": false
+}

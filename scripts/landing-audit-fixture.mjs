@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { fixture, ub, customer } from '../tests/macrophase-fixture.mjs';
 import { fixtureResponse, authUser } from './global-performance-fixture.mjs';
 
-export async function landingAuditAPI({ workspaceTables = false } = {}) {
+export async function landingAuditAPI({ workspaceTables = false, publicAssets = new Map() } = {}) {
   const { db, as } = await fixture(), calls = [];
   const provider = (await db.query("insert into provider_profiles(owner_user_id,category_id,professional_name,company_name,city,state,active,public_discovery,public_slug) values($1,'photographer','Pessoa do Teste','Fotografia Publicada','Assis','SP',true,true,'fotografia-publicada') returning id", [ub])).rows[0].id;
   await db.query("insert into provider_profiles(owner_user_id,category_id,professional_name,company_name,city,state,active,public_discovery) values($1,'photographer','Pessoa Privada','Empresa Restrita','Assis','SP',true,false)", [ub]);
@@ -19,6 +19,12 @@ export async function landingAuditAPI({ workspaceTables = false } = {}) {
     };
     calls.push({ path, method: input.method, actor: actor || 'anonymous' });
     if (path.includes('/auth/v1/')) return actor ? authUser(actor) : { user: null };
+    if (path.startsWith('/storage/v1/object/decpro-providers/')) {
+      const asset = path.slice('/storage/v1/object/decpro-providers/'.length);
+      const allowed = await run(async () => (await db.query('select public.decpro_public_provider_asset($1) as allowed', [asset])).rows[0].allowed);
+      if (!allowed || !publicAssets.has(asset)) throw Object.assign(Error('Public asset unavailable'), { code: '42501' });
+      return publicAssets.get(asset);
+    }
     if (path.includes('/rpc/')) {
       const name = path.split('/').at(-1); if (!/^decpro_[a-z_]+$/.test(name)) throw Error('Invalid RPC');
       if (mode === 'error' && name === 'decpro_public_local_page') throw Error('Synthetic local transport error');
@@ -26,7 +32,7 @@ export async function landingAuditAPI({ workspaceTables = false } = {}) {
       return run(async () => (await db.query(`select public.${name}(${args.map(([key], i) => key + '=>$' + (i + 1)).join(',')}) as result`, args.map(([, value]) => value))).rows[0].result);
     }
     const table = path.split('/').at(-1);
-    if (['provider_categories', 'client_profiles', 'provider_profiles', 'provider_portfolio', 'provider_service_areas', ...(workspaceTables ? ['organizations', 'organization_members', 'subscriptions', 'profiles', 'decpro_accounts', 'platform_admins'] : [])].includes(table)) {
+    if (['provider_categories', 'client_profiles', 'provider_profiles', 'provider_portfolio', 'provider_service_areas', ...(workspaceTables ? ['organizations', 'organization_members', 'subscriptions', 'profiles', 'decpro_accounts', 'platform_admins','quotes','inventory_items','supplier_catalog_items','client_contracts','contract_payments','contract_history','event_intake_options','provider_category_capabilities','conversations','messages'] : [])].includes(table)) {
       const select = url.searchParams.get('select') || '*'; if (!/^(\*|[a-z_,]+)$/.test(select)) throw Error('Unsupported select');
       const params = [], clauses = [];
       for (const [key, value] of url.searchParams) {
@@ -44,8 +50,8 @@ export async function landingAuditAPI({ workspaceTables = false } = {}) {
     let raw = ''; for await (const chunk of req) raw += chunk;
     const input = JSON.parse(raw), work = queue.then(() => response(input)); queue = work.catch(() => {});
     res.setHeader('Content-Type', 'application/json');
-    try { res.end(JSON.stringify(await work)); }
+    try { const result = await work; if (Buffer.isBuffer(result)) { res.setHeader('Content-Type', 'image/webp'); res.end(result); } else res.end(JSON.stringify(result)); }
     catch (error) { res.statusCode = error.code === '42501' ? 403 : 400; res.end(JSON.stringify({ code: error.code, message: error.message })); }
   });
-  return { server, calls, provider, customer, db, as, setMode(value) { mode = value; }, async close() { server.close(); await queue; await db.close(); } };
+  return { server, calls, provider, customer, db, as, owner(fn){const work=queue.then(fn);queue=work.catch(()=>{});return work;},setMode(value) { mode = value; }, async close() { server.close(); await queue; await db.close(); } };
 }

@@ -1,0 +1,120 @@
+{
+  "date": "2026-10-18",
+  "scope": "Public landing visual refinement only",
+  "lint": {
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "tests": {
+    "exitCode": 0,
+    "passed": 670,
+    "failed": 0,
+    "finalRelatedPassed": 33
+  },
+  "build": {
+    "exitCode": 0,
+    "warnings": [
+      "Existing Google Sans Flex fallback-font warning"
+    ]
+  },
+  "diffCheck": {
+    "exitCode": 0
+  },
+  "browser": {
+    "viewports": [
+      1920,
+      1440,
+      1280,
+      1024,
+      768,
+      430,
+      390,
+      375,
+      360
+    ],
+    "checks": 13,
+    "consoleErrors": 0,
+    "screenshots": 83,
+    "metrics": [
+      {
+        "width": 1920,
+        "cls": 0.000365890032191587,
+        "lcpMs": 904,
+        "footerHeight": 270
+      },
+      {
+        "width": 1440,
+        "cls": 0.000583317943982764,
+        "lcpMs": 468,
+        "footerHeight": 270
+      },
+      {
+        "width": 1280,
+        "cls": 0.0007366151634926339,
+        "lcpMs": 444,
+        "footerHeight": 270
+      },
+      {
+        "width": 1024,
+        "cls": 0.0009560214675125719,
+        "lcpMs": 412,
+        "footerHeight": 270
+      },
+      {
+        "width": 768,
+        "cls": 0.0006976513906937355,
+        "lcpMs": 420,
+        "footerHeight": 270
+      },
+      {
+        "width": 430,
+        "cls": 0,
+        "lcpMs": 436,
+        "footerHeight": 397
+      },
+      {
+        "width": 390,
+        "cls": 0,
+        "lcpMs": 396,
+        "footerHeight": 397
+      },
+      {
+        "width": 375,
+        "cls": 0,
+        "lcpMs": 412,
+        "footerHeight": 397
+      },
+      {
+        "width": 360,
+        "cls": 0,
+        "lcpMs": 404,
+        "footerHeight": 397
+      }
+    ],
+    "environment": "Local production Next + Chrome; isolated PostgreSQL and simulated Auth; no remote writes"
+  },
+  "botanical": {
+    "width": 720,
+    "height": 1080,
+    "bytes": 51514,
+    "sourceBytes": 2258131,
+    "format": "webp"
+  },
+  "heroPixelComparison": {
+    "widths": [
+      1440,
+      768,
+      390
+    ],
+    "meanChannelDifference": 0
+  },
+  "git": {
+    "modified": 102,
+    "deleted": 1,
+    "untracked": 361,
+    "staged": 0
+  },
+  "remoteMigrationsApplied": false,
+  "deploy": false,
+  "commits": false
+}

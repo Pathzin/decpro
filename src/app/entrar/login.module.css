@@ -36,9 +36,9 @@
 .recovery summary::-webkit-details-marker { display: none; }
 .recovery summary:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
 .recovery p { color: var(--muted); line-height: 1.7; font-size: 11px; margin-top: 8px; }
-.form > :global(.primary-button) { height: 54px; margin-top: 6px; border-radius: 6px; background: var(--champagne); font-size: 13px; font-weight: 500; }
+.form > :global(.primary-button) { height: 54px; margin-top: 6px; border-radius: 6px; background: var(--gold-soft); color:var(--black-premium); border-color:var(--gold); font-size: 13px; font-weight: 500; }
 .form > :global(.primary-button)::after { content: "→"; margin-left: 20px; font-size: 18px; font-weight: 400; vertical-align: -1px; }
-.form > :global(.primary-button):hover { background: #957346; }
+.form > :global(.primary-button):hover { background:var(--brown-dark);color:var(--text-on-dark); }
 .form > :global(.primary-button):disabled::after { content: none; }
 .form > :global(.form-error), .form > :global(.form-success) { margin: 0; }
 

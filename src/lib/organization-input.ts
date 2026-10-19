@@ -1,4 +1,4 @@
-import { digits, normalizePhone, validDocument } from "@/lib/registration-fields";
+import { digits, phoneE164 as normalizePhone, validDocument } from "@/lib/registration-fields";
 export function organizationInput(data: FormData) {
   const p_name = String(data.get("name") || "").trim();
   const p_document_number = String(data.get("document_number") || "").trim();

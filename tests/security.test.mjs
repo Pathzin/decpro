@@ -23,7 +23,7 @@ test('security: production CSP blocks framing, objects and untrusted scripts wit
 });
 test('security: service-role grant issuance follows verified identity and binds to that session only',async()=>{
  let calls=0;let sent;
- const deps={'@/lib/admin':{CHALLENGE_TTL:600,requirePlatformAdmin:async()=>({user:{id:'user-a'},sessionId:'session-a'})},'@supabase/supabase-js':{createClient:()=>{calls++;return {rpc:async(name,args)=>{sent={name,args};return {error:null};}};}}};
+ const deps={'@/lib/admin':{CHALLENGE_TTL:600,requireAdminLogin:async()=>({user:{id:'user-a'},sessionId:'session-a'})},'@supabase/supabase-js':{createClient:()=>{calls++;return {rpc:async(name,args)=>{sent={name,args};return {error:null};}};}}};
  const helper=load('src/lib/admin-challenge.ts',deps,{NEXT_PUBLIC_SUPABASE_URL:'https://backend.example.test',SUPABASE_SERVICE_ROLE_KEY:'isolated-fixture-not-a-real-key'});
  assert.equal(await helper.registerAdminChallenge('user-b','session-a'),false);assert.equal(calls,0);
  assert.equal(await helper.registerAdminChallenge('user-a','session-b'),false);assert.equal(calls,0);
@@ -74,7 +74,7 @@ test('security: production SSR session cookies explicitly require Secure and Sam
 });
 for(const issued of [true,false])test(`security: valid bcrypt answer ${issued?'issues a cookie only after':'cannot issue a cookie without'} database authorization`,async()=>{
  const answer=randomBytes(16).toString('hex');let cookie=false,grant=false;
- const action=load('src/app/sitedoamor/actions.ts',{'next/headers':{cookies:async()=>({delete(){},set(){assert.ok(grant);cookie=true;}})},'next/navigation':{redirect:path=>{throw new Error(`redirect:${path}`);}},'next/cache':{},'@/lib/supabase/server':{},'@/lib/admin':{ADMIN_COOKIE:'test-admin',CHALLENGE_TTL:600,adminCookieOptions:{httpOnly:true},createChallengeToken:()=> 'signed-fixture',requirePlatformAdmin:async()=>({user:{id:'user-a'},sessionId:'session-a',supabase:{}})},'@/lib/admin-attempts':{takeChallengeAttempt:async()=>true},'@/lib/admin-challenge':{registerAdminChallenge:async()=>{grant=issued;return issued;}}},{ADMIN_SECURITY_ANSWER_HASH:await bcrypt.hash(answer,4),ADMIN_SECURITY_QUESTION:'Fixture question',ADMIN_CHALLENGE_SECRET:randomBytes(32).toString('hex')});
+ const action=load('src/app/sitedoamor/actions.ts',{'next/headers':{cookies:async()=>({delete(){},set(){assert.ok(grant);cookie=true;}})},'next/navigation':{redirect:path=>{throw new Error(`redirect:${path}`);}},'next/cache':{},'@/lib/supabase/server':{},'@/lib/admin':{ADMIN_COOKIE:'test-admin',CHALLENGE_TTL:600,adminCookieOptions:{httpOnly:true},createChallengeToken:()=> 'signed-fixture',requireAdminLogin:async()=>({user:{id:'user-a'},sessionId:'session-a',supabase:{}})},'@/lib/admin-attempts':{takeChallengeAttempt:async()=>true},'@/lib/admin-challenge':{registerAdminChallenge:async()=>{grant=issued;return issued;}}},{ADMIN_SECURITY_ANSWER_HASH:await bcrypt.hash(answer,4),ADMIN_SECURITY_QUESTION:'Fixture question',ADMIN_CHALLENGE_SECRET:randomBytes(32).toString('hex')});
  const data=new FormData();data.set('answer',answer);
  if(issued)await assert.rejects(action.verifyAdmin({},data),/redirect:\/sitedoamor$/);else assert.ok((await action.verifyAdmin({},data)).error);
  assert.equal(cookie,issued);

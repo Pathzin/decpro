@@ -1,0 +1,30 @@
+{
+  "tests": {
+    "passed": 668,
+    "failed": 0,
+    "landingSubset": 21
+  },
+  "lint": {
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "build": {
+    "exitCode": 0,
+    "warning": "Pre-existing Google Sans Flex fallback warning"
+  },
+  "browser": {
+    "viewports": 9,
+    "checks": 10,
+    "errors": 0
+  },
+  "git": {
+    "modified": 100,
+    "deleted": 1,
+    "untracked": 269,
+    "staged": 0
+  },
+  "remoteChanges": false,
+  "commit": false,
+  "push": false,
+  "deploy": false
+}

@@ -1,10 +1,10 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
-import { CHALLENGE_TTL, requirePlatformAdmin } from "@/lib/admin";
+import { CHALLENGE_TTL, requireAdminLogin } from "@/lib/admin";
 
 // Called only after bcrypt succeeds. The privileged key never enters the SSR client.
 export async function registerAdminChallenge(userId: string, sessionId: string) {
-  const identity = await requirePlatformAdmin();
+  const identity = await requireAdminLogin();
   if (identity.user.id !== userId || identity.sessionId !== sessionId) return false;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;

@@ -10,7 +10,9 @@ const readIdentity = cache(async (tolerateSessionFailure: boolean) => {
   const supabase = await createClient();
   try {
     const { data: { user }, error } = await supabase.auth.getUser();
-    return { supabase, user: error ? null : user };
+    if (error || !user) return { supabase, user: null };
+    const { data: enabled, error: accessError } = await supabase.rpc("decpro_account_access");
+    return { supabase, user: !accessError && enabled === true ? user : null };
   } catch (error) {
     if (!tolerateSessionFailure) throw error;
     return { supabase, user: null };

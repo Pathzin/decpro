@@ -12,6 +12,7 @@ before(async () => { ({ db, rpc, as } = await fixture()); });
 after(() => db?.close());
 async function admin(fn) {
   await rpc('decpro_issue_admin_challenge', [ua, ua, 600]);
+  await rpc('decpro_issue_sensitive_challenge',[ua,ua]);
   await db.query("select set_config('request.jwt.claim.session_id',$1,false)", [ua]);
   try { return await as(ua, fn); } finally { await db.exec("select set_config('request.jwt.claim.session_id','',false)"); }
 }
@@ -25,7 +26,7 @@ const publicPage = (category = 'fotografos', region = 'assis-sp', page = 1) => a
 async function newOrganization() {
   const user = randomUUID();
   await db.query('insert into auth.users(id,email) values($1,$2)', [user, user + '@example.test']);
-  const org = await as(user, () => rpc('create_organization', ['Novo cadastro', '52998224725', '18999999999', 'Endereço de teste']));
+  const org = await as(user, () => rpc('create_organization', ['Novo cadastro '+user, '52998224725', '18999999999', 'Endereço de teste']));
   await as(user, () => rpc('decpro_initialize_workspace_provider', ['photographer']));
   return { user, org };
 }
@@ -70,7 +71,7 @@ test('E: real providers always first; combined total, preview and pagination hav
   for (let page = 1; collected.length < all.total; page++) collected.push(...(await discover({ p_page: page })).rows);
   assert.equal(collected.length, all.total); assert.equal(new Set(collected.map(p => p.id)).size, all.total);
   assert.equal(collected[0].id, profile);
-  assert.equal((await db.query("select prosrc like '%real_total%' as guarded from pg_proc where proname='decpro_discover_catalog_providers'")).rows[0].guarded, true);
+  assert.equal((await db.query("select prosrc like '%real_total%' as guarded from pg_proc where pronamespace='decpro_private'::regnamespace and proname='enabled_original_decpro_discover_catalog_providers'")).rows[0].guarded, true);
 });
 
 test('filters preserve category/region and exclude fake availability, verification, ratings, prices and favorites', async () => {
@@ -79,7 +80,7 @@ test('filters preserve category/region and exclude fake availability, verificati
   for (const args of [{ p_verified: true }, { p_rating: 1 }, { p_min: 1 }, { p_max: 500 }, { p_favorites: true }, { p_only_available: true, p_date: '2035-11-15' }]) assert.equal((await discover({ p_category: 'photographer', ...args })).rows.some(p => p.is_demo), false);
   assert.ok((await discover({ p_category: 'buffet' })).rows.every(p => p.category_id === 'buffet'));
   assert.equal((await discover({ p_search: 'fotografia', p_city: 'Assis', p_state: 'SP' })).rows.filter(p => p.is_demo).length, 5, 'free text uses the live catalog aliases just like real providers');
-  const source = (await db.query("select prosrc from pg_proc where proname='decpro_discover_catalog_providers'")).rows[0].prosrc;
+  const source = (await db.query("select prosrc from pg_proc where pronamespace='decpro_private'::regnamespace and proname='enabled_original_decpro_discover_catalog_providers'")).rows[0].prosrc;
   assert.match(source, /real_total/);
   const sum = async () => (await db.query("select coalesce(sum(result_sum),0)::integer as n from marketplace_search_daily where category_id='buffet' and city='palmital' and state='SP'")).rows[0].n;
   const before = await sum();
@@ -167,7 +168,7 @@ test('actual signup action follows saved manual/SaaS mode, never a browser flag 
     };
     const load = categoryLoader({ 'next/headers': { cookies: async () => ({ delete() {} }) }, 'next/navigation': { redirect: path => { throw Error('REDIRECT:' + path); } }, '@/lib/supabase/server': { createClient: async () => supabase }, '@/lib/admin': { ADMIN_COOKIE: 'test' }, '@/lib/auth': {} });
     const form = new FormData();
-    Object.entries({ full_name: 'Pessoa de Teste', email, password: 'test-password', confirm_password: 'test-password', name: 'Empresa de Teste', document_number: '52998224725', phone: '18999999999', office_address: 'Endereço de teste', category_id: 'photographer', manual_access_mode: String(!manual) }).forEach(([key, value]) => form.set(key, value));
+    Object.entries({ full_name: 'Pessoa de Teste', email, password: 'test-password', confirm_password: 'test-password', name: 'Empresa de Teste '+id, document_number: '52998224725', phone: '18999999999', office_address: 'Endereço de teste', category_id: 'photographer', manual_access_mode: String(!manual) }).forEach(([key, value]) => form.set(key, value));
     await assert.rejects(load('src/app/auth/actions.ts').signup({}, form), new RegExp('REDIRECT:' + (manual ? '/aguardando-liberacao' : '/planos')));
     assert.equal(await as(id, () => rpc('decpro_registration_access')), manual ? 'manual' : 'saas');
     const workspace = (await db.query('select o.status from organizations o join organization_members m on m.organization_id=o.id where m.user_id=$1', [id])).rows[0];
@@ -185,7 +186,7 @@ test('platform action verifies admin server-side, requires confirmation and inva
   form.set('confirm', 'yes'); assert.ok((await setPlatformSetting({}, form)).success); assert.equal(calls[0].args.p_enabled, true); assert.deepEqual(paths, [['/', 'layout']]);
   const denied = categoryLoader({ '@/lib/admin': { requireAdmin: async () => { throw Error('Denied'); } } })('src/app/sitedoamor/platform-actions.ts');
   await assert.rejects(denied.setPlatformSetting({}, form), /Denied/);
-  assert.match(readFileSync('src/components/admin/admin-shell.tsx', 'utf8'), /configuracoes/);
+  assert.match(readFileSync('src/lib/portal-navigation.ts', 'utf8'), /configuracoes/);
 });
 
 test('migration can be reapplied locally without recursive wrappers, flag resets or changes to account/subscription rows', async () => {

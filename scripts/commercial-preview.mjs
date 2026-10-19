@@ -33,7 +33,7 @@ export async function renderCommercialPreview(kind='pipeline',empty=false){
    if(name==='@/lib/commercial/data')return fixtures;
    if(name==='@/lib/workspace/access')return {requireActiveWorkspace:async()=>workspace};
    if(name==='@/lib/workspace/queries')return {searchRelations:async()=>[],getRecord:async()=>client};
-   if(name==='@/lib/marketplace/data')return {clientIdentity:async()=>({supabase:workspace.supabase,profile}),page:()=>1,text:(search,key)=>search[key]||''};
+   if(name==='@/lib/category-access')return {readCategoryCapabilities:async()=>({category:"photographer",capabilities:["services","proposals","contracts"],fields:[]}),resolveCategoryCapabilities:async()=>({category:'photographer',capabilities:['services','proposals','contracts','finance','calendar','partnerships'],fields:[]})};if(name==='@/lib/marketplace/data')return {clientIdentity:async()=>({supabase:workspace.supabase,profile}),page:()=>1,text:(search,key)=>search[key]||''};
    if(name.startsWith('@/app/'))return new Proxy({},{get:()=>async()=>({})});
    if(name.endsWith('.module.css')){const prefix=name.includes('commercial.module.css')?'commercial':name.includes('wizard.module.css')?'wizard':'portal';return {__esModule:true,default:new Proxy({},{get:(_,key)=>prefix+'_'+key})};}
    if(name.startsWith('@/'))return load('src/'+name.slice(2)+(name.includes('/components/')?'.tsx':'.ts'));

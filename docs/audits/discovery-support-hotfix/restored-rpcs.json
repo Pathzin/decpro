@@ -1,0 +1,1618 @@
+[
+  {
+    "rpc": "admin_confirm_payment",
+    "arguments": "p_organization_id uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "admin_list_organizations",
+    "arguments": "",
+    "result": "TABLE(organization_id uuid, organization_name text, organization_created_at timestamp with time zone, organization_status text)",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "admin_set_organization_status",
+    "arguments": "p_organization_id uuid, p_status text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "create_organization",
+    "arguments": "p_name text, p_document_number text, p_phone text, p_office_address text",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_accept_contract",
+    "arguments": "p_contract uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_active_organizations",
+    "arguments": "",
+    "result": "SETOF uuid",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_add_commercial_activity",
+    "arguments": "p_organization uuid, p_lead uuid, p_type text, p_description text, p_when timestamp with time zone, p_responsible uuid DEFAULT NULL::uuid, p_next timestamp with time zone DEFAULT NULL::timestamp with time zone, p_key uuid DEFAULT NULL::uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_add_installment",
+    "arguments": "p_contract uuid, p_amount numeric, p_due date",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_category",
+    "arguments": "p_id text, p_name text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_category_settings",
+    "arguments": "p_id text, p_data jsonb",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_companies",
+    "arguments": "p_page integer DEFAULT 1, p_search text DEFAULT ''::text, p_status text DEFAULT ''::text, p_payment text DEFAULT ''::text, p_plan text DEFAULT ''::text, p_from date DEFAULT NULL::date, p_until date DEFAULT NULL::date, p_queue text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_company_detail",
+    "arguments": "p_id uuid, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_create_company",
+    "arguments": "p_user_id uuid, p_name text, p_full_name text, p_phone text, p_document_number text, p_office_address text, p_plan text DEFAULT NULL::text, p_status text DEFAULT 'pending'::text",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_invite_available",
+    "arguments": "p_email text",
+    "result": "boolean",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_job_health",
+    "arguments": "",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_manual_registrations",
+    "arguments": "p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_marketplace",
+    "arguments": "p_page integer DEFAULT 1, p_kind text DEFAULT 'providers'::text, p_search text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_marketplace_demand",
+    "arguments": "p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_metrics",
+    "arguments": "p_from date DEFAULT NULL::date, p_until date DEFAULT NULL::date",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_moderate_review",
+    "arguments": "p_review uuid, p_action text, p_target text, p_note text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_organizations_page",
+    "arguments": "p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_payment_history",
+    "arguments": "p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_people",
+    "arguments": "p_kind text, p_page integer DEFAULT 1, p_search text DEFAULT ''::text, p_status text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_platform_settings",
+    "arguments": "",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_resolve_privacy_request",
+    "arguments": "p_id uuid, p_status text, p_response text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_review_verification",
+    "arguments": "p_request uuid, p_status text, p_profile boolean, p_document boolean, p_note text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_set_platform_setting",
+    "arguments": "p_key text, p_enabled boolean",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_set_workspace_access",
+    "arguments": "p_organization_id uuid, p_status text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_admin_trust_page",
+    "arguments": "p_kind text DEFAULT 'verification'::text, p_page integer DEFAULT 1, p_status text DEFAULT 'pending'::text",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_apply_planning_template",
+    "arguments": "p_event uuid, p_template uuid",
+    "result": "integer",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assign_load_item",
+    "arguments": "p_load uuid, p_reservation uuid, p_quantity integer",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_get_budget_summary",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_get_contract_summary",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_get_event_summary",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_get_guest_summary",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_get_inventory_conflicts",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_get_notification_summary",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_get_operation_summary",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_get_pending_followups",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_get_pending_tasks",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_get_upcoming_events",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_identity",
+    "arguments": "",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_assist_search_available_providers",
+    "arguments": "p_event uuid DEFAULT NULL::uuid, p_category text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_attach_contract_image",
+    "arguments": "p_contract uuid, p_payment uuid, p_path text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_attach_incident_image",
+    "arguments": "p_incident uuid, p_path text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_attach_planning_image",
+    "arguments": "p_task uuid, p_path text",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_attach_site_image",
+    "arguments": "p_event uuid, p_path text, p_cover boolean",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_browse_providers",
+    "arguments": "p_provider uuid, p_category text DEFAULT ''::text, p_city text DEFAULT ''::text, p_state text DEFAULT ''::text, p_search text DEFAULT ''::text, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_can_operate",
+    "arguments": "p_organization_id uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_cancel_proposal",
+    "arguments": "p_organization uuid, p_quote uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_change_contract_due",
+    "arguments": "p_contract uuid, p_installment uuid, p_due date, p_days integer, p_note text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_client_summary",
+    "arguments": "",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_comment_planning_task",
+    "arguments": "p_task uuid, p_content text",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_commercial_followups",
+    "arguments": "p_org uuid, p_bucket text DEFAULT 'today'::text, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_commercial_lead_detail",
+    "arguments": "p_organization uuid, p_lead uuid, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_commercial_leads_page",
+    "arguments": "p_organization uuid, p_filters jsonb DEFAULT '{}'::jsonb, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_commercial_members",
+    "arguments": "p_organization uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_commercial_metrics",
+    "arguments": "p_organization uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_commercial_quote_reader",
+    "arguments": "p_quote uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_compare_providers",
+    "arguments": "p_ids uuid[], p_date date DEFAULT NULL::date, p_budget boolean DEFAULT true, p_city text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_complete_commercial_task",
+    "arguments": "p_id uuid, p_status text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_complete_contract_service",
+    "arguments": "p_contract uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_confirm_contract_payment",
+    "arguments": "p_payment uuid, p_confirm boolean DEFAULT true",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_contract_balance",
+    "arguments": "p_contract uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_contract_info",
+    "arguments": "p_id uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_contract_installments_page",
+    "arguments": "p_contract uuid, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_contract_manager",
+    "arguments": "p_id uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_contract_member",
+    "arguments": "p_id uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_contract_page",
+    "arguments": "p_page integer DEFAULT 1, p_conversation uuid DEFAULT NULL::uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_contract_transition",
+    "arguments": "p_contract uuid, p_status text, p_date timestamp with time zone DEFAULT NULL::timestamp with time zone, p_reason text DEFAULT NULL::text, p_note text DEFAULT NULL::text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_conversation_detail",
+    "arguments": "p_id uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_conversation_list",
+    "arguments": "p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_conversation_member",
+    "arguments": "p_id uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_create_contract",
+    "arguments": "p_conversation uuid, p_description text, p_total numeric, p_deposit_type text, p_deposit_value numeric, p_due date, p_event uuid DEFAULT NULL::uuid, p_days_before integer DEFAULT NULL::integer",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_create_guest_invitation",
+    "arguments": "p_guest uuid, p_companions integer, p_dietary boolean, p_revoke boolean DEFAULT false",
+    "result": "text",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_create_managed_contract",
+    "arguments": "p_organization uuid, p_data jsonb, p_key uuid, p_quote uuid DEFAULT NULL::uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_create_proposal",
+    "arguments": "p_organization uuid, p_lead uuid, p_key uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_discover_catalog_preview",
+    "arguments": "p_category text DEFAULT ''::text, p_city text DEFAULT ''::text, p_state text DEFAULT ''::text, p_search text DEFAULT ''::text, p_budget boolean DEFAULT false, p_min numeric DEFAULT NULL::numeric, p_max numeric DEFAULT NULL::numeric, p_event_type text DEFAULT ''::text, p_date date DEFAULT NULL::date, p_only_available boolean DEFAULT false, p_sort text DEFAULT 'recommended'::text, p_page integer DEFAULT 1, p_favorites boolean DEFAULT false, p_rating numeric DEFAULT NULL::numeric, p_verified boolean DEFAULT false",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_discover_catalog_providers",
+    "arguments": "p_category text DEFAULT ''::text, p_city text DEFAULT ''::text, p_state text DEFAULT ''::text, p_search text DEFAULT ''::text, p_budget boolean DEFAULT false, p_min numeric DEFAULT NULL::numeric, p_max numeric DEFAULT NULL::numeric, p_event_type text DEFAULT ''::text, p_date date DEFAULT NULL::date, p_only_available boolean DEFAULT false, p_sort text DEFAULT 'recommended'::text, p_page integer DEFAULT 1, p_favorites boolean DEFAULT false, p_rating numeric DEFAULT NULL::numeric, p_verified boolean DEFAULT false",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_discover_providers",
+    "arguments": "p_category text DEFAULT ''::text, p_city text DEFAULT ''::text, p_state text DEFAULT ''::text, p_search text DEFAULT ''::text, p_budget boolean DEFAULT false, p_min numeric DEFAULT NULL::numeric, p_max numeric DEFAULT NULL::numeric, p_event_type text DEFAULT ''::text, p_available text DEFAULT ''::text, p_sort text DEFAULT 'recommended'::text, p_page integer DEFAULT 1, p_favorites boolean DEFAULT false",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_discover_trusted_providers",
+    "arguments": "p_category text DEFAULT ''::text, p_city text DEFAULT ''::text, p_state text DEFAULT ''::text, p_search text DEFAULT ''::text, p_budget boolean DEFAULT false, p_min numeric DEFAULT NULL::numeric, p_max numeric DEFAULT NULL::numeric, p_event_type text DEFAULT ''::text, p_date date DEFAULT NULL::date, p_only_available boolean DEFAULT false, p_sort text DEFAULT 'recommended'::text, p_page integer DEFAULT 1, p_favorites boolean DEFAULT false",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_dismiss_planning_reminder",
+    "arguments": "p_id uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_edit_portfolio",
+    "arguments": "p_image uuid, p_caption text, p_move integer DEFAULT 0, p_cover boolean DEFAULT false",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_ensure_workspace_provider",
+    "arguments": "p_organization uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_event_intake_summary",
+    "arguments": "p_organization uuid, p_event uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_event_recommendations",
+    "arguments": "p_organization uuid, p_category text, p_city text DEFAULT ''::text, p_state text DEFAULT ''::text, p_budget numeric DEFAULT NULL::numeric, p_page integer DEFAULT 1, p_search text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_event_trusted_recommendations",
+    "arguments": "p_organization uuid, p_category text, p_city text DEFAULT ''::text, p_state text DEFAULT ''::text, p_budget numeric DEFAULT NULL::numeric, p_page integer DEFAULT 1, p_search text DEFAULT ''::text, p_date date DEFAULT NULL::date",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_has_admin_challenge",
+    "arguments": "",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_initialize_workspace_provider",
+    "arguments": "p_category text",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_inventory_incident",
+    "arguments": "p_item uuid, p_quantity integer, p_description text, p_severity text, p_event uuid, p_key uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_inventory_scan",
+    "arguments": "p_scan uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_is_client",
+    "arguments": "",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_is_professional",
+    "arguments": "",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_link_external_client",
+    "arguments": "p_organization uuid, p_client uuid, p_email text, p_confirm boolean",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_manage_provider",
+    "arguments": "p_id uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_managed_contract_page",
+    "arguments": "p_organization uuid, p_page integer DEFAULT 1, p_search text DEFAULT ''::text, p_status text DEFAULT ''::text, p_event uuid DEFAULT NULL::uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_marketplace_admin",
+    "arguments": "",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_member_of",
+    "arguments": "p_organization uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_message_inbox_state",
+    "arguments": "",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_move_event_guest",
+    "arguments": "p_guest uuid, p_table uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_move_inventory",
+    "arguments": "p_reservation uuid, p_action text, p_quantity integer, p_key uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_move_lead",
+    "arguments": "p_organization uuid, p_lead uuid, p_stage text, p_reason text DEFAULT NULL::text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_next_contract_due",
+    "arguments": "p_contract uuid",
+    "result": "date",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_notice_access",
+    "arguments": "p_id uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_notification_preferences",
+    "arguments": "",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_notifications_page",
+    "arguments": "p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_operation_save",
+    "arguments": "p_org uuid, p_event uuid, p_kind text, p_data jsonb, p_id uuid DEFAULT NULL::uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_operations_page",
+    "arguments": "p_org uuid, p_event uuid DEFAULT NULL::uuid, p_kind text DEFAULT 'reservations'::text, p_page integer DEFAULT 1, p_item uuid DEFAULT NULL::uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_partnerships_page",
+    "arguments": "p_provider uuid, p_bucket text DEFAULT 'accepted'::text, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_assignment",
+    "arguments": "p_event uuid, p_user uuid, p_provider uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_client",
+    "arguments": "p_event uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_dashboard",
+    "arguments": "p_org uuid DEFAULT NULL::uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_day_access",
+    "arguments": "p_id uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_event_access",
+    "arguments": "p_event uuid, p_private boolean DEFAULT false",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_events_page",
+    "arguments": "p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_options",
+    "arguments": "p_event uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_page",
+    "arguments": "p_event uuid, p_kind text DEFAULT 'checklist'::text, p_page integer DEFAULT 1, p_search text DEFAULT ''::text, p_status text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_reminders_page",
+    "arguments": "p_org uuid DEFAULT NULL::uuid, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_staff",
+    "arguments": "p_event uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_summary",
+    "arguments": "p_event uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_task_access",
+    "arguments": "p_task uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_planning_task_thread",
+    "arguments": "p_task uuid, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_privacy_export",
+    "arguments": "p_kind text DEFAULT 'account'::text, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_proposal_detail",
+    "arguments": "p_quote uuid, p_version integer DEFAULT NULL::integer",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_proposals_page",
+    "arguments": "p_organization uuid DEFAULT NULL::uuid, p_state text DEFAULT ''::text, p_page integer DEFAULT 1, p_search text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_provider_contact",
+    "arguments": "p_id uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_provider_owner_options",
+    "arguments": "p_search text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_provider_partner_options",
+    "arguments": "p_provider uuid, p_search text DEFAULT ''::text",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_provider_presentation",
+    "arguments": "p_provider uuid, p_edit boolean DEFAULT false",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_provider_reviews_page",
+    "arguments": "p_provider uuid, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_provider_schedule_page",
+    "arguments": "p_provider uuid, p_from date, p_until date, p_page integer DEFAULT 1",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_provider_trust",
+    "arguments": "p_provider uuid, p_date date DEFAULT NULL::date",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_publish_event_site",
+    "arguments": "p_event uuid, p_status text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_read_commercial_lead",
+    "arguments": "p_organization uuid, p_lead uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_read_messages",
+    "arguments": "p_conversation uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_read_notification",
+    "arguments": "p_id uuid, p_dismiss boolean DEFAULT false",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_receivables_summary",
+    "arguments": "p_organization uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_record_contract_payment",
+    "arguments": "p_contract uuid, p_amount numeric, p_date date, p_method text, p_note text, p_key uuid, p_manual boolean DEFAULT false",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_register_client_account",
+    "arguments": "",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_registration_access",
+    "arguments": "",
+    "result": "text",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_registration_access",
+    "arguments": "p_organization_id uuid",
+    "result": "text",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_remove_planning_record",
+    "arguments": "p_event uuid, p_kind text, p_id uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_remove_provider_image",
+    "arguments": "p_image uuid",
+    "result": "text",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_remove_site_image",
+    "arguments": "p_event uuid, p_path text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_reply_provider_review",
+    "arguments": "p_review uuid, p_reply text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_report_payment",
+    "arguments": "p_contract uuid, p_amount numeric, p_date date",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_report_provider_review",
+    "arguments": "p_review uuid, p_target text, p_reason text, p_note text DEFAULT NULL::text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_request_commercial_quote",
+    "arguments": "p_provider uuid, p_data jsonb, p_key uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_request_partnership",
+    "arguments": "p_provider uuid, p_partner uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_request_privacy",
+    "arguments": "p_type text, p_note text DEFAULT NULL::text",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_request_provider_verification",
+    "arguments": "p_provider uuid, p_path text DEFAULT NULL::text, p_note text DEFAULT NULL::text",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_resolve_inventory_incident",
+    "arguments": "p_incident uuid, p_state text, p_key uuid",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_respond_partnership",
+    "arguments": "p_request uuid, p_status text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_respond_proposal",
+    "arguments": "p_quote uuid, p_version integer, p_response text, p_note text DEFAULT NULL::text, p_reason text DEFAULT NULL::text, p_external boolean DEFAULT false, p_when timestamp with time zone DEFAULT NULL::timestamp with time zone",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_review_eligibility",
+    "arguments": "p_contract uuid",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_revise_proposal",
+    "arguments": "p_organization uuid, p_quote uuid, p_key uuid",
+    "result": "integer",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_revoke_admin_challenge",
+    "arguments": "",
+    "result": "void",
+    "volatility": "v",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_run_planning_automations",
+    "arguments": "p_org uuid",
+    "result": "jsonb",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_client",
+    "arguments": "p_full_name text, p_phone text, p_city text, p_state text, p_budget numeric, p_event_date date DEFAULT NULL::date, p_event_type text DEFAULT NULL::text, p_guests integer DEFAULT NULL::integer",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_commercial_event",
+    "arguments": "p_organization uuid, p_event uuid, p_data jsonb, p_finalize boolean, p_lead uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_contract_plan",
+    "arguments": "p_contract uuid, p_model text, p_installments jsonb, p_deposit_due date DEFAULT NULL::date",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_event_guest",
+    "arguments": "p_event uuid, p_data jsonb, p_id uuid DEFAULT NULL::uuid, p_key uuid DEFAULT NULL::uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_event_intake",
+    "arguments": "p_organization uuid, p_event uuid, p_data jsonb, p_finalize boolean DEFAULT false",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_event_schedule",
+    "arguments": "p_event uuid, p_data jsonb, p_id uuid DEFAULT NULL::uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_event_seating",
+    "arguments": "p_event uuid, p_kind text, p_name text, p_capacity integer DEFAULT NULL::integer, p_id uuid DEFAULT NULL::uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_event_site",
+    "arguments": "p_event uuid, p_data jsonb",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_identity",
+    "arguments": "p_full_name text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_lead",
+    "arguments": "p_organization uuid, p_data jsonb, p_lead uuid DEFAULT NULL::uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_notification_preferences",
+    "arguments": "p_data jsonb",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_planning_rule",
+    "arguments": "p_org uuid, p_key text, p_enabled boolean, p_days integer",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_planning_task",
+    "arguments": "p_event uuid, p_data jsonb, p_task uuid DEFAULT NULL::uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_planning_template",
+    "arguments": "p_organization uuid, p_data jsonb, p_id uuid DEFAULT NULL::uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_proposal",
+    "arguments": "p_organization uuid, p_quote uuid, p_version integer, p_data jsonb",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_provider",
+    "arguments": "p_data jsonb, p_organization uuid DEFAULT NULL::uuid, p_id uuid DEFAULT NULL::uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_provider_image",
+    "arguments": "p_provider uuid, p_path text, p_kind text, p_caption text DEFAULT ''::text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_provider_presentation",
+    "arguments": "p_provider uuid, p_data jsonb",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_provider_review",
+    "arguments": "p_contract uuid, p_rating integer, p_comment text DEFAULT ''::text, p_scores jsonb DEFAULT '{}'::jsonb",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_provider_schedule",
+    "arguments": "p_provider uuid, p_enabled boolean, p_capacity integer, p_notice integer, p_off integer[]",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_save_publish_provider",
+    "arguments": "p_data jsonb, p_organization uuid DEFAULT NULL::uuid, p_id uuid DEFAULT NULL::uuid, p_publish boolean DEFAULT false",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_send_message",
+    "arguments": "p_conversation uuid, p_content text",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_send_proposal",
+    "arguments": "p_organization uuid, p_quote uuid, p_version integer",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_set_contract_service_date",
+    "arguments": "p_contract uuid, p_date date",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_set_event_schedule_status",
+    "arguments": "p_id uuid, p_status text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_set_message_sound",
+    "arguments": "p_enabled boolean",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_set_partner",
+    "arguments": "p_provider uuid, p_partner uuid, p_remove boolean DEFAULT false",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_set_planning_task_status",
+    "arguments": "p_task uuid, p_status text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_set_provider_block",
+    "arguments": "p_provider uuid, p_date date, p_reason text DEFAULT 'other'::text, p_note text DEFAULT NULL::text, p_remove boolean DEFAULT false",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_set_public_provider",
+    "arguments": "p_provider uuid, p_slug text, p_discovery boolean, p_phone boolean, p_whatsapp boolean",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_set_public_schedule",
+    "arguments": "p_event uuid, p_id uuid, p_visible boolean",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_site_asset_write",
+    "arguments": "p_path text",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_start_conversation",
+    "arguments": "p_provider uuid",
+    "result": "uuid",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_take_admin_attempt",
+    "arguments": "",
+    "result": "boolean",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_take_assist_turn",
+    "arguments": "",
+    "result": "boolean",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_take_operation_attempt",
+    "arguments": "p_action text",
+    "result": "boolean",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_take_planning_upload",
+    "arguments": "p_task uuid",
+    "result": "boolean",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_take_provider_upload",
+    "arguments": "p_provider uuid",
+    "result": "boolean",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_take_site_upload",
+    "arguments": "p_event uuid",
+    "result": "boolean",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_toggle_favorite",
+    "arguments": "p_provider uuid",
+    "result": "boolean",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_upcoming_client_payments",
+    "arguments": "",
+    "result": "jsonb",
+    "volatility": "s",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_update_settings",
+    "arguments": "p_organization_id uuid, p_name text, p_phone text, p_document_number text, p_office_address text, p_full_name text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "decpro_visible_provider",
+    "arguments": "p_id uuid",
+    "result": "boolean",
+    "volatility": "s",
+    "language": "sql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  },
+  {
+    "rpc": "select_subscription_plan",
+    "arguments": "p_plan text",
+    "result": "void",
+    "volatility": "v",
+    "language": "plpgsql",
+    "grants": "{postgres=X/postgres,authenticated=X/postgres}"
+  }
+]

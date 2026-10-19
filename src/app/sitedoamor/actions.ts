@@ -5,19 +5,20 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { ADMIN_COOKIE, CHALLENGE_TTL, adminCookieOptions, createChallengeToken, findPlatformAdmin, requireAdmin, requirePlatformAdmin } from "@/lib/admin";
+import { ADMIN_COOKIE, ADMIN_LOGIN_COOKIE, CHALLENGE_TTL, adminCookieOptions, createAdminLoginToken, createChallengeToken, findPlatformAdmin, requireAdmin, requireAdminLogin } from "@/lib/admin";
 import { takeChallengeAttempt } from "@/lib/admin-attempts";
 import { registerAdminChallenge } from "@/lib/admin-challenge";
 import type { FormState } from "@/components/action-form";
 
 export async function adminLogin(_state: FormState, data: FormData): Promise<FormState> {
   (await cookies()).delete(ADMIN_COOKIE);
+  (await cookies()).delete(ADMIN_LOGIN_COOKIE);
   const email = String(data.get("email") || "").trim();
   const password = String(data.get("password") || "");
   if (!email || email.length > 254 || !password || password.length > 1024) return { error: "Informe seu e-mail e sua senha." };
   const supabase = await createClient({ requireCookieWrites: true });
   const { data: result, error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error || !result.user || !result.session) return { error: "Não foi possível entrar. Confira seu e-mail e sua senha." };
+  if (error || !result.user || !result.session) return { error: "Usuário ou senha incorretos." };
   const { data: admin, error: adminError } = await findPlatformAdmin(supabase, result.user.id, result.session.access_token);
   if (adminError) {
     console.error("DecPro: falha ao consultar a permissão administrativa", { code: adminError.code });
@@ -27,11 +28,18 @@ export async function adminLogin(_state: FormState, data: FormData): Promise<For
     await supabase.auth.signOut();
     return { error: "Acesso administrativo não autorizado." };
   }
+  if (Buffer.byteLength(process.env.ADMIN_CHALLENGE_SECRET || "") < 32) return { error: "A confirmação do login administrativo ainda não foi configurada no servidor." };
+  // Verify the fresh login token through Auth; never trust a decoded JWT or an
+  // older cookie as evidence that this password form was submitted successfully.
+  const { data: verified, error: claimsError } = await supabase.auth.getClaims(result.session.access_token);
+  const sessionId = verified?.claims.session_id;
+  if (claimsError || verified?.claims.sub !== result.user.id || typeof sessionId !== "string" || !sessionId) return { error: "Não foi possível confirmar a sessão administrativa. Entre novamente." };
+  (await cookies()).set(ADMIN_LOGIN_COOKIE, createAdminLoginToken(result.user.id, sessionId), { ...adminCookieOptions, maxAge: CHALLENGE_TTL });
   redirect("/sitedoamor/verificacao");
 }
 
 export async function verifyAdmin(_state: FormState, data: FormData): Promise<FormState> {
-  const { user, sessionId, supabase } = await requirePlatformAdmin();
+  const { user, sessionId, supabase } = await requireAdminLogin();
   (await cookies()).delete(ADMIN_COOKIE);
   const answer = String(data.get("answer") || "");
   const hash = process.env.ADMIN_SECURITY_ANSWER_HASH;
@@ -40,13 +48,14 @@ export async function verifyAdmin(_state: FormState, data: FormData): Promise<Fo
   }
   if (!answer || Buffer.byteLength(answer, "utf8") > 72) return { error: "Informe uma resposta com até 72 bytes." };
   if (!await takeChallengeAttempt(supabase)) return { error: "Verificação temporariamente indisponível ou limite atingido. Tente novamente em 15 minutos." };
-  if (!await compare(answer, hash)) return { error: "Resposta incorreta. Tente novamente." };
+  if (!await compare(answer, hash)) return { error: "Resposta incorreta." };
   const token = createChallengeToken(user.id, sessionId);
   // Recheck membership/session immediately before issuing authorization.
-  const current = await requirePlatformAdmin();
+  const current = await requireAdminLogin();
   if (current.user.id !== user.id || current.sessionId !== sessionId) redirect("/sitedoamor/entrar");
   if (!await registerAdminChallenge(user.id, sessionId)) return { error: "Não foi possível autorizar a sessão administrativa. Verifique a configuração do servidor e a migration de segurança." };
   (await cookies()).set(ADMIN_COOKIE, token, { ...adminCookieOptions, maxAge: CHALLENGE_TTL });
+  (await cookies()).delete(ADMIN_LOGIN_COOKIE);
   redirect("/sitedoamor");
 }
 

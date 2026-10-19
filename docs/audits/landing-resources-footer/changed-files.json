@@ -1,0 +1,18 @@
+[
+  "src/components/landing/client-resources.tsx",
+  "src/components/landing/client-resources.module.css",
+  "src/components/landing/footer.tsx",
+  "src/components/landing/footer.module.css",
+  "src/components/landing/resource-search.tsx",
+  "src/components/landing/continuation.tsx",
+  "src/components/landing/sections.tsx",
+  "src/app/landing.module.css",
+  "src/components/planning/panels.tsx",
+  "src/app/buscar/page.tsx",
+  "public/branding/landing-botanicals.svg",
+  "public/images/landing/garden-ceremony.webp",
+  "public/images/landing/footer-reception.webp",
+  "tests/landing-resources-footer.test.mjs",
+  "scripts/audit-landing-resources-footer.mjs",
+  "docs/LANDING-RESOURCES-FOOTER.md"
+]

@@ -1,0 +1,13 @@
+{
+  "tool": "image_gen built-in (no CLI)",
+  "assets": [
+    {
+      "path": "public/images/landing/garden-ceremony.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: photographic website asset for DecPro, a premium Brazilian event planning website. Generate a single vertical 4:5 editorial wedding photograph, no text, no logo, no UI, no collage. A luxurious outdoor garden wedding ceremony at golden sunset in a Mediterranean garden: a large arch covered densely with ivory roses, white flowers and restrained greenery, symmetrical rows of empty champagne-gold chairs facing the arch, pale stone aisle with candles and small floral arrangements, tall slender cypress trees framing the scene, warm sunset visible through the floral arch. Beautiful refined realistic photography, soft champagne, warm gold and ivory palette, gentle amber light, rich photographic details. Eye-level composition with the complete floral arch prominently centered and occupying middle 60 percent of the frame. This is atmospheric inspiration photography, not a real provider portfolio. Avoid people, labels, letters, watermarks, split panels, icons, borders, or any rendered UI."
+    },
+    {
+      "path": "public/images/landing/footer-reception.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: decorative photograph for the curved outer edges of an elegant DecPro website footer. Generate ONE vertical 4:5 premium editorial wedding reception photo. A candlelit wedding dinner in a beautiful orangery at night, empty gold chairs, champagne linen, elegant plates and crystal wine glasses, lush cream roses and ivory floral centerpiece in the foreground on the left, warm candles along a long dining table, huge windows with dark garden beyond, amber chandeliers and golden bokeh in the upper background on the right. Deep brown, warm gold, ivory roses, rich nighttime contrast. Realistic refined photography, close enough to see flowers and crystal glass in the foreground, farther table and chandeliers remain softly focused. No people, no bride, no text, logos, watermarks, UI, panels, icons or borders. Entire frame filled by photography, no blank graphic regions."
+    }
+  ]
+}

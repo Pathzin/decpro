@@ -3,7 +3,7 @@ import { useRef, type InputHTMLAttributes } from "react";
 import { formatField, validDocument, normalizePhone, type Mask } from "@/lib/registration-fields";
 export function RegistrationInput({mask, defaultValue, onChange, ...props}: InputHTMLAttributes<HTMLInputElement> & {mask: Mask}) {
   const ref = useRef<HTMLInputElement>(null);
-  return <input {...props} ref={ref} defaultValue={props.value===undefined?formatField(String(defaultValue ?? ""),mask):undefined} inputMode={mask === "uf" ? "text" : "numeric"} onChange={event => {
+  return <input {...props} ref={ref} defaultValue={props.value===undefined?formatField(String(defaultValue ?? ""),mask):undefined} inputMode={mask === "uf" ? "text" : mask === "phone" ? "tel" : mask === "money" ? "decimal" : "numeric"} onChange={event => {
     const input = event.currentTarget, caret = input.selectionStart ?? input.value.length;
     const before = input.value.slice(0,caret).replace(mask === "uf" ? /[^a-z]/gi : /\D/g,"").length;
     const after = input.value.slice(caret).replace(/\D/g,"").length;

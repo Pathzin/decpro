@@ -1,0 +1,28 @@
+.footer {
+  position:relative;isolation:isolate;overflow:clip;min-height:480px;padding:84px 0 54px;
+  color:var(--text-on-dark);background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--brown-dark) 65%,var(--black-premium)) 0%,var(--black-premium) 85%);
+}
+.curves {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.curves path {fill:none;stroke:var(--gold-soft);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.topCurve {opacity:.7}.bottomCurve {opacity:.22}
+.botanical {position:absolute;right:0;bottom:18px;width:clamp(150px,16vw,300px);height:calc(100% - 100px);pointer-events:none;z-index:0;background:url('/branding/landing-golden-vine-transparent.webp') right -90px bottom -90px / 400px auto no-repeat;opacity:.22;filter:url('#decpro-footer-champagne');mask-image:linear-gradient(to right,transparent 10%,#000 85%)}
+.content {position:relative;z-index:1;width:calc(100% - clamp(40px,9vw,160px));max-width:1440px;margin:auto;display:grid;grid-template-columns:1.05fr 1fr .95fr;gap:44px;align-items:center}
+.brand {min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.logo {display:block;width:clamp(180px,17vw,230px);padding:0;border:0;background:none;flex-shrink:0}
+.logo img {display:block;width:100%;height:auto;aspect-ratio:1316 / 1195;object-fit:contain;filter:url('#decpro-footer-champagne')}
+.tagline {font:400 clamp(16px,1.4vw,22px)/1.55 var(--font-display),Georgia,serif;letter-spacing:.09em;color:var(--gold-soft);margin:16px 0 0}
+.navigation {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0}
+.navigation a {display:flex;align-items:center;justify-content:center;min-height:44px;font:400 clamp(22px,1.8vw,30px)/1.25 var(--font-display),Georgia,serif;letter-spacing:.025em;color:var(--text-on-dark);text-align:center;text-decoration:none}
+.navigation a:hover {color:var(--gold-soft)}
+.footer :is(.logo,.navigation a,.socials a):focus-visible {outline:2px solid var(--gold-soft);outline-offset:7px}
+.contact {position:relative;display:flex;align-items:center;justify-content:center;min-height:160px;min-width:0}
+.contact:before {content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:150px;background:color-mix(in srgb,var(--gold-soft) 28%,transparent)}
+.socials {display:flex;align-items:center;justify-content:center;gap:30px;padding-left:24px}
+.socials a {display:grid;place-items:center;flex-shrink:0;width:clamp(64px,5.5vw,80px);height:clamp(64px,5.5vw,80px);border:1.5px solid var(--gold-soft);border-radius:50%;color:var(--gold-soft);background:transparent}
+.socials svg {width:40px;height:40px}.socials a:hover {background:color-mix(in srgb,var(--gold-soft) 9%,transparent);transform:translateY(-3px);box-shadow:0 8px 24px color-mix(in srgb,var(--black-premium) 20%,transparent)}
+.copyright {position:relative;z-index:1;width:72%;max-width:1100px;margin:34px auto 0;padding-top:22px;border-top:1px solid color-mix(in srgb,var(--gold-soft) 28%,transparent);text-align:center;color:var(--gold-soft)}
+.copyright small {font:400 15px/1.7 var(--font-display),Georgia,serif;letter-spacing:.11em}
+@media(max-width:1100px){.content{gap:28px}.socials{gap:22px;padding-left:18px}.socials svg{width:34px;height:34px}.tagline{letter-spacing:.065em}}
+@media(max-width:1000px){.footer{padding:64px 0 52px}.content{grid-template-columns:1fr 1fr;gap:24px 32px}.brand{grid-column:1;grid-row:1 / 3}.logo{width:190px}.tagline{font-size:17px;margin-top:14px}.navigation{grid-column:2;grid-row:1;gap:4px}.navigation a{font-size:24px}.contact{grid-column:2;grid-row:2;min-height:66px}.contact:before{display:none}.socials{padding:0;gap:25px}.socials a{width:66px;height:66px}.socials svg{width:33px;height:33px}.copyright{margin-top:30px;width:76%;padding-top:20px}.copyright small{font-size:13px}.botanical{width:100px;background-size:320px auto;background-position:right -110px bottom -30px;opacity:.18}}
+@media(max-width:700px){.footer{min-height:0;padding:48px 0 max(36px,env(safe-area-inset-bottom))}.content{width:calc(100% - 40px);display:flex;flex-direction:column;gap:20px}.logo{width:132px}.tagline{font-size:16px;line-height:1.5;letter-spacing:.06em;margin-top:12px}.navigation{gap:0}.navigation a{font-size:22px;min-height:44px}.contact{min-height:58px}.socials{gap:24px}.socials a{width:58px;height:58px}.socials svg{width:29px;height:29px}.copyright{width:calc(100% - 48px);margin-top:26px;padding-top:18px}.copyright small{font-size:12px;letter-spacing:.04em;line-height:1.7}.botanical{width:100px;bottom:65px;height:310px;background-size:270px auto;background-position:right -100px bottom -20px;opacity:.14}.topCurve{transform:translateY(-35px)}.bottomCurve{display:none}}
+@media(prefers-reduced-motion:reduce){.footer .socials a:hover{transform:none}.footer :is(a){transition:none}}

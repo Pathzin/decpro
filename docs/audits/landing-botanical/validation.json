@@ -1,0 +1,147 @@
+{
+  "lint": {
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "build": {
+    "exitCode": 0,
+    "warnings": [
+      "Existing Google Sans Flex fallback-font warning"
+    ]
+  },
+  "relatedTests": {
+    "passed": 33,
+    "failed": 0
+  },
+  "diffCheck": {
+    "exitCode": 0
+  },
+  "browser": {
+    "widths": [
+      1920,
+      1440,
+      768,
+      390,
+      360
+    ],
+    "consoleErrors": 0,
+    "contentAndGeometryUnchanged": true,
+    "noPageOverflow": false,
+    "decorativePoints": [
+      {
+        "width": 1920,
+        "points": 8
+      },
+      {
+        "width": 1440,
+        "points": 8
+      },
+      {
+        "width": 768,
+        "points": 5
+      },
+      {
+        "width": 390,
+        "points": 2
+      },
+      {
+        "width": 360,
+        "points": 2
+      }
+    ],
+    "outsideLanding": [
+      "ornaments only on landing; outside login and registration"
+    ],
+    "comparisons": [
+      {
+        "area": "hero",
+        "width": 1920,
+        "changedChannels": 0,
+        "meanChannelDifference": 0
+      },
+      {
+        "area": "footer",
+        "width": 1920,
+        "changedChannels": 0,
+        "meanChannelDifference": 0
+      },
+      {
+        "area": "hero",
+        "width": 1440,
+        "changedChannels": 1099072,
+        "meanChannelDifference": 0.6973835824128222
+      },
+      {
+        "area": "footer",
+        "width": 1440,
+        "changedChannels": 0,
+        "meanChannelDifference": 0
+      },
+      {
+        "area": "hero",
+        "width": 768,
+        "changedChannels": 433851,
+        "meanChannelDifference": 0.3966648742453499
+      },
+      {
+        "area": "footer",
+        "width": 768,
+        "changedChannels": 0,
+        "meanChannelDifference": 0
+      },
+      {
+        "area": "hero",
+        "width": 390,
+        "changedChannels": 189000,
+        "meanChannelDifference": 0.21452422959303694
+      },
+      {
+        "area": "footer",
+        "width": 390,
+        "changedChannels": 0,
+        "meanChannelDifference": 0
+      },
+      {
+        "area": "hero",
+        "width": 360,
+        "changedChannels": 158621,
+        "meanChannelDifference": 0.19867731048805815
+      },
+      {
+        "area": "footer",
+        "width": 360,
+        "changedChannels": 0,
+        "meanChannelDifference": 0
+      }
+    ],
+    "unchangedSourceFiles": [
+      "src/app/page.tsx",
+      "src/app/landing.module.css",
+      "src/components/landing/footer.tsx",
+      "src/components/landing/footer.module.css",
+      "src/components/landing/sections.tsx"
+    ]
+  },
+  "asset": {
+    "path": "public/branding/landing-golden-vine-transparent.webp",
+    "width": 720,
+    "height": 1080,
+    "bytes": 144052,
+    "transparent": 627070,
+    "partial": 51002,
+    "opaque": 99528,
+    "sha256": "618b6734781da5c8e05fdba1bfff1d46e2148837bec3fca1c69074a0efbcdcca"
+  },
+  "operations": {
+    "commit": false,
+    "push": false,
+    "deploy": false,
+    "applicationDatabaseChanges": false
+  },
+  "git": {
+    "modified": 102,
+    "deleted": 1,
+    "untracked": 471,
+    "staged": 0
+  }
+}

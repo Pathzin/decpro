@@ -12,6 +12,7 @@ import {brazilianStates,eventOptionsFor,profileAvailabilityOptions} from "@/lib/
 import {ProfileCardHeading} from "./profile-heading";
 import s from "./profile-editor.module.css";
 import { publicationMissing } from "@/lib/marketplace/publication";
+import { CompanyNameInput } from "@/components/company-name-input";
 export function ProfileFields({provider,categories,areas}:{provider:Provider|null;categories:{id:string;name:string;active?:boolean}[];areas:{city:string;state:string}[]}){
  const [values,setValues]=useState(()=>({professional_name:provider?.professional_name||"",company_name:provider?.company_name||"",category_id:provider?.category_id||"",city:provider?.city||"",state:provider?.state||"SP",phone:formatField(provider?.phone||"","phone"),whatsapp:formatField(provider?.whatsapp||"","phone"),experience_years:String(provider?.experience_years??""),starting_price:formatField(provider?.starting_price!=null?Number(provider.starting_price).toFixed(2):"","money"),description:provider?.description||"",opening_hours:provider?.opening_hours||"",availability:provider?.availability||"",event_types:provider?.event_types||[],areas:normalizeServiceAreas(areas),active:!!provider?.active}));
  const snapshot=JSON.stringify(values),[saved,setSaved]=useState(snapshot),busy=useRef(false);
@@ -29,7 +30,7 @@ export function ProfileFields({provider,categories,areas}:{provider:Provider|nul
    <section className={`${s.card} ${s.information}`}><ProfileCardHeading icon="suppliers" title="Informações principais" description="Esses dados serão exibidos no seu perfil público."/>
     <div className={s.fields}>
      <label>Nome do profissional<input name="professional_name" required minLength={2} maxLength={150} placeholder="Ex.: Decorações Silva" value={values.professional_name} onChange={field("professional_name")}/></label>
-     <label>Nome da empresa<input name="company_name" required minLength={2} maxLength={150} placeholder="Ex.: Silva Decorações" value={values.company_name} onChange={field("company_name")}/></label>
+     <label>Nome da empresa<CompanyNameInput name="company_name" providerId={provider?.id} organizationId={provider?.organization_id} required minLength={2} maxLength={150} placeholder="Ex.: Silva Decorações" value={values.company_name} onChange={field("company_name")}/></label>
      <label className={s.full}>Categoria<select name="category_id" required value={values.category_id} onChange={field("category_id")}><option value="" disabled>Selecione uma categoria</option>{categories.map(category=><option key={category.id} value={category.id}>{category.name}</option>)}</select><small>Cada perfil utiliza uma categoria principal.</small></label>
      <label>Cidade base<input name="city" required minLength={2} maxLength={100} placeholder="Ex.: Assis" value={values.city} onChange={field("city")}/></label>
      <label>UF<select name="state" required value={values.state} onChange={field("state")}>{brazilianStates.map(state=><option key={state}>{state}</option>)}</select></label>

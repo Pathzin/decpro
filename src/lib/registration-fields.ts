@@ -10,6 +10,7 @@ export function normalizePhone(value: string) {
   if (number.startsWith("55") && number.length > 11) number = number.slice(2);
   return /^(?:[1-9][1-9])(?:[2-5]\d{7}|9\d{8})$/.test(number) ? number : null;
 }
+export function phoneE164(value:string){const national=normalizePhone(value);return national?`+55${national}`:null;}
 export function validDocument(value: string) {
   if (!/^[\d./\-\s]+$/.test(value)) return false;
   const number = digits(value);
