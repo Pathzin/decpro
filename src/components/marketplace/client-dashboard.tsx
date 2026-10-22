@@ -7,8 +7,8 @@ import s from "./dashboard.module.css";
 
 type UpcomingPayment = { id: string; description: string; next_due: string };
 
-export function ClientDashboard({ profile, summary, payments=[], paymentsPanel, planning, conversations }: {
-  profile: ClientProfile; summary: Summary; payments?: UpcomingPayment[];paymentsPanel?: ReactNode; planning: ReactNode; conversations: ReactNode;
+export function ClientDashboard({ profile, summary, payments=[], paymentsPanel, planning, conversations, commercial }: {
+  profile: ClientProfile; summary: Summary; payments?: UpcomingPayment[];paymentsPanel?: ReactNode; planning: ReactNode; conversations: ReactNode; commercial?: ReactNode;
 }) {
   return <div className={s.dashboard}>
     <div className={s.heading}>
@@ -26,6 +26,7 @@ export function ClientDashboard({ profile, summary, payments=[], paymentsPanel, 
     </section>
     <section aria-label="Resumo do orçamento"><ExpenseSummary summary={summary}/></section>
     {planning}
+    {commercial}
     <div className={s.columns}>
       {paymentsPanel??<ClientPayments payments={payments}/>}
       <section className={s.card} aria-labelledby="client-conversations-title"><header><h2 id="client-conversations-title">Conversas recentes</h2></header>{conversations}</section>

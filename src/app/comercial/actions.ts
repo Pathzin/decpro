@@ -1,5 +1,6 @@
 "use server";
 import {proposalInput,proposalFailure} from "@/lib/commercial/proposal-input";
+import {quoteRequestInput} from "@/lib/commercial/request-input";
 import { demoMutationError } from "@/lib/marketplace/demo";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -23,7 +24,16 @@ export async function commercialProposalAction(_state:FormState,form:FormData):P
  else if(op==="cancel")({error}=await workspace.supabase.rpc("decpro_cancel_proposal",{p_organization:workspace.organization.id,p_quote:id}));
  else if(["accepted","rejected","revision_requested"].includes(op))({error}=await workspace.supabase.rpc("decpro_respond_proposal",{p_quote:id,p_version:version,p_response:op,p_note:field(form,"note")||null,p_reason:field(form,"reason",40)||null,p_external:true,p_when:when(field(form,"when",40))||null}));
  else return failure;if(error)return failure;refresh();return {success:"Proposta atualizada."};}
-export async function requestCommercialQuote(_state:FormState,form:FormData):Promise<FormState>{const demoError=demoMutationError(form);if(demoError)return demoError;const client=await clientIdentity(),provider=field(form,"provider_id",36),key=field(form,"request_key",36);if(!uuid(provider)||!uuid(key))return failure;const data=Object.fromEntries(["service","event_type","event_date","city","state","guests","budget","notes"].map(name=>[name,field(form,name,name==="notes"?4000:500)]));data.state=data.state.toUpperCase();let serviceDetails;try{serviceDetails=JSON.parse(String(form.get("service_details")||"{}"));}catch{return {error:"Confira os detalhes do serviço."};}const {error}=await client.supabase.rpc("decpro_request_commercial_quote",{p_provider:provider,p_data:{...data,service_details:serviceDetails},p_key:key});if(error)return failure;refresh();revalidatePath("/cliente/conversas");return {success:"Solicitação enviada. O profissional recebeu uma nova oportunidade e poderá conversar com você."};}
+export async function requestCommercialQuote(_state:FormState,form:FormData):Promise<FormState>{
+ const demoError=demoMutationError(form);if(demoError)return demoError;
+ const client=await clientIdentity(),provider=String(form.get("provider_id")||""),key=String(form.get("request_key")||"");
+ if(!uuid(provider)||!uuid(key))return failure;
+ let input;try{input=quoteRequestInput(form);}catch(error){return {error:error instanceof Error?error.message:"Confira sua solicitação."};}
+ const {data,error}=await client.supabase.rpc("decpro_request_commercial_quote",{p_provider:provider,p_data:input,p_key:key});
+ if(error||!uuid(String(data)))return {error:error?.code==="54000"?"Você atingiu o limite de envios. Aguarde antes de tentar novamente.":"Não foi possível enviar. Confira os dados e se o profissional continua disponível."};
+ refresh();revalidatePath("/cliente/conversas");revalidatePath("/cliente/solicitacoes");
+ redirect(`/cliente/solicitacoes?sent=${data}`);
+}
 export async function respondClientProposal(_state:FormState,form:FormData):Promise<FormState>{const demoError=demoMutationError(form);if(demoError)return demoError;const client=await clientIdentity(),id=field(form,"quote_id",36),response=field(form,"response",40);if(!uuid(id)||!["accepted","revision_requested","rejected"].includes(response))return failure;const {error}=await client.supabase.rpc("decpro_respond_proposal",{p_quote:id,p_version:Number(field(form,"version",12)),p_response:response,p_note:field(form,"note")||null,p_reason:field(form,"reason",40)||null,p_external:false});if(error)return failure;refresh();return {success:"Sua resposta foi registrada."};}
 export async function recordProposalView(id:string,version:number){const client=await clientIdentity();if(!uuid(id)||!Number.isSafeInteger(version))return failure;const {error}=await client.supabase.rpc("decpro_respond_proposal",{p_quote:id,p_version:version,p_response:"viewed",p_external:false});if(error)return failure;refresh();return {success:"Visualização registrada."};}
 export async function recordCommercialLeadRead(id:string){const workspace=await requireActiveWorkspace();if(!uuid(id))return failure;const {error}=await workspace.supabase.rpc("decpro_read_commercial_lead",{p_organization:workspace.organization.id,p_lead:id});if(error)return failure;refresh();return {success:"Lead recebido."};}

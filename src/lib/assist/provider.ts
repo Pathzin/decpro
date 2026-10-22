@@ -11,15 +11,16 @@ export const assistInstructions = `Você é o DecPro Assist. Responda em portugu
 // redaction layer; there is no history, stored messages or model-controlled URL.
 export function minimizeContext(context: AssistContext, textLimit = 240): AssistContext {
   const clean = (value: unknown): unknown => {
-    if (typeof value === "string") return value.slice(0, textLimit)
+    if (typeof value === "string") return value
+      .replace(/\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g, "[dado pessoal]")
       .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, "[dado pessoal]")
       .replace(/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/gi, "[contato]")
       .replace(/\b(?:sk-(?:proj-)?|sb_secret_)[\w-]+\b/g, "[segredo]")
       .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+\b/g, "[token]")
       .replace(/\b[0-9a-f]{64}\b/gi, "[token]")
-      .replace(/(?:\+?55\s*)?\(?\d{2}\)?[\s-]*9?\d{4}[\s-]*\d{4}\b/g, "[contato]");
+      .replace(/(?:\+?55\s*)?\(?\d{2}\)?[\s-]*9?\d{4}[\s-]*\d{4}\b/g, "[contato]").slice(0, textLimit);
     if (Array.isArray(value)) return value.slice(0, 12).map(clean);
-    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).filter(([key]) => !/^(?:.*_id|id|.*path|.*hash|phone|email|document.*|.*token.*|.*secret.*|notes|comment|dietary|intake_data)$/i.test(key)).map(([key, val]) => [key, clean(val)]));
+    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).filter(([key]) => !/^(?:.*_id|id|.*path|.*hash|phone|email|cpf|cnpj|document.*|.*token.*|.*secret.*|notes|comment|dietary|intake_data)$/i.test(key)).map(([key, val]) => [key, clean(val)]));
     return value;
   };
   return { ...context, data: clean(context.data) };
@@ -40,7 +41,7 @@ export function aiProvider(): AIProvider {
           method: "POST", cache: "no-store", redirect: "error", signal: controller.signal,
           headers: { Authorization: `Bearer ${process.env.AI_API_KEY}`, "Content-Type": "application/json" },
           body: JSON.stringify({ model: process.env.AI_MODEL, store: false, max_output_tokens: 1200, instructions: assistInstructions,
-            input: [{ role: "user", content: JSON.stringify({ question: minimizeContext({ ...context, data: { question: question.slice(0, 1000) } }, 1000).data, authorized_data: minimized }) }] }),
+            input: [{ role: "user", content: JSON.stringify({ question: minimizeContext({ ...context, data: { question } }, 1000).data, authorized_data: minimized }) }] }),
         });
         if (!response.ok) { await response.body?.cancel(); throw new Error("ASSIST_PROVIDER_FAILED"); }
         const reader = response.body?.getReader();

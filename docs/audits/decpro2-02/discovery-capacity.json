@@ -1,0 +1,102 @@
+{
+  "environment": "local PGlite/WASM; not a Supabase production benchmark",
+  "providers": 5000,
+  "cases": [
+    {
+      "name": "all",
+      "total": 5000,
+      "pageRows": 12,
+      "milliseconds": [
+        2037,
+        1945,
+        1971
+      ]
+    },
+    {
+      "name": "service-region",
+      "total": 2500,
+      "pageRows": 12,
+      "milliseconds": [
+        2146,
+        2189,
+        2182
+      ]
+    },
+    {
+      "name": "last-page",
+      "total": 5000,
+      "pageRows": 8,
+      "milliseconds": [
+        1921,
+        1925,
+        1922
+      ]
+    },
+    {
+      "name": "empty",
+      "total": 0,
+      "pageRows": 0,
+      "milliseconds": [
+        2018,
+        2011,
+        2013
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "indexname": "decpro_portfolio_page",
+      "indexdef": "CREATE INDEX decpro_portfolio_page ON public.provider_portfolio USING btree (provider_id, created_at DESC, id)"
+    },
+    {
+      "indexname": "decpro_provider_category",
+      "indexdef": "CREATE INDEX decpro_provider_category ON public.provider_profiles USING btree (category_id, active, starting_price, id)"
+    },
+    {
+      "indexname": "decpro_provider_region",
+      "indexdef": "CREATE INDEX decpro_provider_region ON public.provider_service_areas USING btree (lower(city), state, provider_id)"
+    },
+    {
+      "indexname": "growth_provider_slug",
+      "indexdef": "CREATE UNIQUE INDEX growth_provider_slug ON public.provider_profiles USING btree (public_slug)"
+    },
+    {
+      "indexname": "provider_portfolio_order",
+      "indexdef": "CREATE INDEX provider_portfolio_order ON public.provider_portfolio USING btree (provider_id, \"position\", id)"
+    },
+    {
+      "indexname": "provider_portfolio_pkey",
+      "indexdef": "CREATE UNIQUE INDEX provider_portfolio_pkey ON public.provider_portfolio USING btree (id)"
+    },
+    {
+      "indexname": "provider_profiles_organization_id_key",
+      "indexdef": "CREATE UNIQUE INDEX provider_profiles_organization_id_key ON public.provider_profiles USING btree (organization_id)"
+    },
+    {
+      "indexname": "provider_profiles_pkey",
+      "indexdef": "CREATE UNIQUE INDEX provider_profiles_pkey ON public.provider_profiles USING btree (id)"
+    },
+    {
+      "indexname": "provider_reviews_contract_id_key",
+      "indexdef": "CREATE UNIQUE INDEX provider_reviews_contract_id_key ON public.provider_reviews USING btree (contract_id)"
+    },
+    {
+      "indexname": "provider_reviews_pkey",
+      "indexdef": "CREATE UNIQUE INDEX provider_reviews_pkey ON public.provider_reviews USING btree (id)"
+    },
+    {
+      "indexname": "provider_service_areas_pkey",
+      "indexdef": "CREATE UNIQUE INDEX provider_service_areas_pkey ON public.provider_service_areas USING btree (provider_id, city, state)"
+    },
+    {
+      "indexname": "trust_provider_region",
+      "indexdef": "CREATE INDEX trust_provider_region ON public.provider_profiles USING btree (category_id, lower(city), state, id) WHERE active"
+    },
+    {
+      "indexname": "trust_review_page",
+      "indexdef": "CREATE INDEX trust_review_page ON public.provider_reviews USING btree (provider_id, status, created_at DESC, id)"
+    }
+  ],
+  "rlsPolicies": 146,
+  "remoteChanges": false
+}

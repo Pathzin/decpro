@@ -1,0 +1,63 @@
+ M scripts/landing-audit-fixture.mjs
+ M src/app/[category]/[region]/page.tsx
+ M src/app/api/location/route.ts
+ M src/app/buscar/page.tsx
+ M src/app/cadastro/cliente/actions.ts
+ M src/app/cadastro/cliente/page.tsx
+ M src/app/cliente/page.tsx
+ M src/app/cliente/profissionais/[id]/solicitar-orcamento/page.tsx
+ M src/app/cliente/propostas/[id]/page.tsx
+ M src/app/comercial/actions.ts
+ M src/app/entrar/page.tsx
+ M src/app/p/[slug]/page.tsx
+ M src/app/page.tsx
+ M src/components/commercial/navigation.tsx
+ M src/components/commercial/proposal-list.tsx
+ M src/components/growth/growth.module.css
+ M src/components/growth/public-provider.tsx
+ M src/components/landing/footer.module.css
+ M src/components/landing/footer.tsx
+ M src/components/marketplace/client-dashboard.tsx
+ M src/components/marketplace/portal-shell.tsx
+ M src/components/marketplace/profile-editor.module.css
+ M src/components/marketplace/provider-editor-data.tsx
+ M src/components/marketplace/public-profile-editor.tsx
+ M src/lib/commercial/data.ts
+ M src/lib/commercial/types.ts
+ M src/lib/growth/types.ts
+ M src/lib/landing-destination.ts
+ M src/lib/marketplace/portal-navigation.ts
+ M src/proxy.ts
+ M tests/landing-continuation.test.mjs
+?? docs/DECPRO2-01-AUDIT-MARKETPLACE.md
+?? docs/DECPRO2-02-PROFILES-CONVERSION.md
+?? docs/LANDING-BLACK-GOLD-FOOTER.md
+?? docs/LANDING-DEPTH-REFINEMENT.md
+?? docs/audits/decpro2-01/
+?? docs/audits/decpro2-02/
+?? docs/audits/landing-black-gold-footer/
+?? docs/audits/landing-depth/
+?? scripts/audit-discovery-capacity.mjs
+?? scripts/audit-landing-black-gold-footer.mjs
+?? scripts/audit-landing-depth.mjs
+?? scripts/audit-profiles-conversion-v2.mjs
+?? scripts/audit-public-marketplace-v2.mjs
+?? src/app/cliente/solicitacoes/
+?? src/app/public-services-actions.ts
+?? src/components/commercial/client-requests.tsx
+?? src/components/commercial/proposal-contract-link.tsx
+?? src/components/growth/public-profile-view.tsx
+?? src/components/landing/depth.module.css
+?? src/components/landing/depth.tsx
+?? src/components/marketplace/public-services-editor.tsx
+?? src/components/marketplace/public-services-form.tsx
+?? src/lib/commercial/client-requests.ts
+?? src/lib/commercial/request-input.ts
+?? src/lib/growth/search-params.ts
+?? src/lib/growth/search.ts
+?? src/lib/marketplace/public-services.ts
+?? supabase/migrations/202610200001_decpro_public_discovery.sql
+?? supabase/migrations/202610200002_decpro_public_services.sql
+?? supabase/migrations/202610200003_decpro_client_requests.sql
+?? tests/profiles-conversion-v2.test.mjs
+?? tests/public-marketplace-v2.test.mjs

@@ -1,15 +1,24 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
+import { restoreFormValues } from "@/lib/forms/restore-values";
 import { askAssist } from "@/app/assist-actions";
 import { assistTools, clientTools, staffTools, independentTools, type AssistState } from "@/lib/assist/types";
 import s from "./assist.module.css";
 
 export function AssistPanel({ configured, client, independent = false, events, categories }: { configured: boolean; client: boolean; independent?: boolean; events: { id: string; name: string; event_date: string }[]; categories: { id: string; name: string }[] }) {
   const [state, action, pending] = useActionState<AssistState, FormData>(askAssist, {});
+  const form = useRef<HTMLFormElement>(null), snapshot = useRef<FormData | null>(null), submitting = useRef(false);
+  useEffect(() => {
+    if (!pending) submitting.current = false;
+    if (state.error && snapshot.current && form.current) restoreFormValues(form.current, snapshot.current);
+  }, [pending, state]);
   return <section className={s.panel} aria-label="DecPro Assist">
     <div className={s.intro}><span className={s.mark} aria-hidden="true">✦</span><div><p className={s.eyebrow}>{client ? "Seu planejamento, com clareza" : "Sua gestão, com clareza"}</p><h2>Como posso ajudar hoje?</h2><p>{client ? "Entenda suas pendências, seu orçamento e os próximos passos do seu evento." : "Confira urgências, propostas, recebimentos e a operação dos seus eventos."}</p></div></div>
     {!configured && <p className={s.notice} role="status">DecPro Assist ainda não configurado. Seus eventos e os demais recursos continuam disponíveis.</p>}
-    <form action={action} className={s.form}>
+    <form ref={form} action={action} className={s.form} aria-busy={pending} onSubmit={event => {
+      if (submitting.current) event.preventDefault();
+      else { submitting.current = true; snapshot.current = new FormData(event.currentTarget); }
+    }}>
       <div className={s.fields}><label>Assunto<select name="tool">{(client ? clientTools : independent ? independentTools : staffTools).map(tool => <option key={tool} value={tool}>{assistTools[tool]}</option>)}</select></label><label>Evento<select name="event"><option value="">Sem evento específico</option>{events.map(event => <option key={event.id} value={event.id}>{event.name} · {event.event_date}</option>)}</select></label><label>Categoria para recomendações<select name="category"><option value="">Selecione para buscar profissionais</option>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label></div>
       <label>Sua pergunta<textarea name="question" required maxLength={1000} rows={4} placeholder={client ? "Tenho alguma tarefa atrasada?" : "O que falta separar para este evento?"} /></label>
       <label className={s.consent}><input type="checkbox" name="consent" required /><span>Autorizo enviar esta pergunta e um resumo mínimo dos dados que posso acessar ao fornecedor de IA. Evite dados pessoais e credenciais.</span></label>

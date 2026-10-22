@@ -1,0 +1,100 @@
+{
+  "phase": "profiles-conversion",
+  "views": [
+    {
+      "name": "public-profile",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "public-profile",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0
+    },
+    {
+      "name": "public-profile",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0
+    },
+    {
+      "name": "public-profile",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0
+    },
+    {
+      "name": "public-profile",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    },
+    {
+      "name": "public-profile",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0
+    },
+    {
+      "name": "client-requests",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "client-requests",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0
+    },
+    {
+      "name": "client-requests",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0
+    },
+    {
+      "name": "client-requests",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0
+    },
+    {
+      "name": "client-requests",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    },
+    {
+      "name": "client-requests",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0
+    },
+    {
+      "name": "services-editor",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "services-editor",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    }
+  ],
+  "checks": [
+    "real public packages/category fields/prices, thumbnail gallery and portfolio pagination",
+    "quote intent survives anonymous login boundary; real Server Action submits once and redirects to owned request status",
+    "request opens its existing participant-guarded conversation",
+    "accepted proposal/request reuse the existing contract and its immutable accepted proposal snapshot instead of showing pending",
+    "existing dashboard includes real recent requests without replacing planning or financial panels",
+    "owner edits public services through real React/Server Action and authorized RPC"
+  ],
+  "consoleErrors": 0,
+  "remoteChanges": false,
+  "environment": "Actual production Next/Chrome and isolated PostgreSQL/RLS; synthetic Auth transport"
+}

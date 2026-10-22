@@ -47,7 +47,7 @@ test('featured cards render one to four actual profiles, honest trust and existi
  const rows=Array.from({length:6},(_,i)=>({id:String(i),slug:'perfil-'+i,company:'Empresa '+i,category:'Fotógrafos',city:'Assis',state:'SP',description:'Trabalhos publicados',cover:i===0?'cover.optimized.webp':null,trust:{rating:i===0?4.9:null,review_count:i===0?37:0,verified:i===0}}));
  for(const count of [1,2,4,6]){
   const html=renderToStaticMarkup(React.createElement(FeaturedProvidersContent,{providers:rows.slice(0,count)}));
-  assert.equal((html.match(/<article/g)||[]).length,Math.min(4,count));assert.match(html,/href="\/p\/perfil-0"/);assert.match(html,/src="\/p\/perfil-0\/imagem\/cover.optimized.webp"/);
+  assert.equal((html.match(/<article/g)||[]).length,Math.min(4,count));assert.match(html,/href="\/p\/perfil-0"/);assert.match(html,/src="\/p\/perfil-0\/imagem\/cover.thumb.webp"/);
   assert.match(html,/37 avaliações/);assert.match(html,/4,9/);assert.equal((html.match(/Perfil verificado/g)||[]).length,1);assert.doesNotMatch(html,/<button|aria-pressed|Rafael|Lumiar|Sabor &amp; Arte/);
   if(count>1)assert.match(html,/Ainda sem avaliações/);
  }

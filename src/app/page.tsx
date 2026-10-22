@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { headers } from "next/headers";
+import { siteOrigin } from "@/lib/public-data";
+import { publicMetadata } from "@/lib/growth/seo";
+import { serializeSchema } from "@/lib/growth/links";
 import { LandingHeader } from "@/components/landing/header";
 import { HeroSection, FeaturedCategories, Inspiration, LandingFooter } from "@/components/landing/sections";
 import { ClientResources } from "@/components/landing/client-resources";
 import { LandingFeatureStrip, EventJourneys, Differentials, LandingClosing } from "@/components/landing/editorial";
 import { FeaturedProviders } from "@/components/landing/featured-providers";
+import { OrganizedEvent, ConnectedJourney, PartnershipNetwork } from "@/components/landing/depth";
 import { categoryVisuals } from "@/components/landing/category-visuals";
 import { LandingSearch } from "@/components/landing/search";
 import { LandingSearchResults } from "@/components/landing/search-results";
@@ -14,11 +19,10 @@ import type { Search } from "@/lib/marketplace/data";
 import cities from "../../public/data/landing-cities.json";
 import styles from "./landing.module.css";
 
-export const metadata: Metadata = {
-  robots: { index: true, follow: true },
-  title: "DecPro | Os melhores fornecedores para o seu evento",
-  description: "Encontre fornecedores, conheça seus trabalhos e organize cada detalhe do seu evento no DecPro.",
-};
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }): Promise<Metadata> {
+  const search = await searchParams;
+  return publicMetadata(siteOrigin(), "/", "DecPro | Os melhores fornecedores para o seu evento", "Encontre fornecedores, conheça seus trabalhos e organize cada detalhe do seu evento no DecPro.", { index: Object.keys(search).length === 0, image: "/images/landing/hero-bride.webp", imageAlt: "Inspiração para celebrar seu evento com o DecPro" });
+}
 
 export default async function Home({ searchParams }: { searchParams: Promise<Search> }) {
   const search = await searchParams, categories = await loadLandingCatalog();
@@ -28,6 +32,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   const matches = service ? findLandingCategories(service, categories) : [];
   const categoryKeys = categoryVisuals.filter(group => categories.some(category => category.active && group.ids.includes(category.id))).map(group => group.key);
   const href = (key: string) => landingCategoryHref(key, categories, region);
+  const origin = siteOrigin(), nonce = (await headers()).get("x-nonce") || undefined;
   return <div className={styles.landing}>
     <LandingHeader/>
     <main id="conteudo">
@@ -41,10 +46,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
       </LandingFeatureStrip>
       <FeaturedProviders/>
       <EventJourneys/>
+      <OrganizedEvent/>
       <Differentials/>
+      <ConnectedJourney/>
       <ClientResources showShortcuts={false} categories={categories} region={region} category={matches[0]}/>
+      <PartnershipNetwork/>
       <LandingClosing/>
     </main>
     <LandingFooter/>
+    <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: serializeSchema({ "@context": "https://schema.org", "@type": "WebSite", name: "DecPro", url: origin, inLanguage: "pt-BR" }) }}/>
   </div>;
 }

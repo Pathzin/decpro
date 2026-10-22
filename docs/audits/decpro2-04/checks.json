@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-21",
+  "tests": {
+    "command": "npm test",
+    "exitCode": 0,
+    "total": 745,
+    "passed": 745,
+    "failed": 0
+  },
+  "lint": {
+    "command": "npm run lint",
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0
+  },
+  "diffCheck": {
+    "command": "git diff --check",
+    "exitCode": 0
+  },
+  "browser": {
+    "views": 24,
+    "checks": 6,
+    "consoleErrors": 0
+  },
+  "capacity": {
+    "providers": 5000,
+    "published": 4500,
+    "sitemap": {
+      "urls": 4509,
+      "milliseconds": 43610,
+      "rpcPages": 10
+    }
+  },
+  "productionDependencies": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "launchStatus": "A: ready for controlled homologation of local package; NO-GO for production pending external gates",
+  "remoteChanges": false
+}

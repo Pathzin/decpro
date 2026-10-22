@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <ul className={styles.benefits}><li><Icon name="calendar" /><span>Gestão completa<br />de eventos</span></li><li><Icon name="inventory" /><span>Controle de acervo<br />e reservas</span></li><li><Icon name="clients" /><span>Rede de fornecedores<br />confiáveis</span></li></ul>
     </section>
     <section className={styles.formPanel} aria-labelledby="login-title">
-      <div className={styles.signupPrompt}><span>Ainda não tem uma conta?</span><Link href="/cadastro">Criar conta gratuita</Link></div>
+      <div className={styles.signupPrompt}><span>Ainda não tem uma conta?</span><Link href={destination ? `/cadastro/cliente?${new URLSearchParams({next:destination})}` : "/cadastro"}>Criar conta gratuita</Link></div>
       <div className={styles.formPosition}><div className={styles.formContent}>
         <Link href="/" className={styles.formBrand} aria-label="DecPro — início"><Brand /></Link>
         <header className={styles.welcome}><h2 id="login-title">Bem-vinda!</h2><p>Faça seu login para acessar sua conta.</p></header>

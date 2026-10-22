@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-20",
+  "status": " M scripts/landing-audit-fixture.mjs\n M src/app/[category]/[region]/page.tsx\n M src/app/api/location/route.ts\n M src/app/buscar/page.tsx\n M src/app/page.tsx\n M src/components/growth/growth.module.css\n M src/components/growth/public-provider.tsx\n M src/components/landing/footer.module.css\n M src/components/landing/footer.tsx\n M src/lib/landing-destination.ts\n M src/proxy.ts\n M tests/landing-continuation.test.mjs\n?? docs/DECPRO2-01-AUDIT-MARKETPLACE.md\n?? docs/LANDING-BLACK-GOLD-FOOTER.md\n?? docs/LANDING-DEPTH-REFINEMENT.md\n?? docs/audits/decpro2-01/\n?? docs/audits/landing-black-gold-footer/\n?? docs/audits/landing-depth/\n?? scripts/audit-landing-black-gold-footer.mjs\n?? scripts/audit-landing-depth.mjs\n?? scripts/audit-public-marketplace-v2.mjs\n?? src/components/landing/depth.module.css\n?? src/components/landing/depth.tsx\n?? src/lib/growth/search-params.ts\n?? src/lib/growth/search.ts\n?? supabase/migrations/202610200001_decpro_public_discovery.sql\n?? tests/public-marketplace-v2.test.mjs\n",
+  "stage01": [
+    {
+      "file": "src/proxy.ts",
+      "sha256": "01ab4dd9ac2c601495d537c752b76dccbf2e49527f2058994722383350f297a4"
+    },
+    {
+      "file": "src/app/api/location/route.ts",
+      "sha256": "5c459bc7e1d1cbbaf5b4dc99c72b4dcfec37303a3f25fa2f10efe44550754294"
+    },
+    {
+      "file": "src/lib/landing-destination.ts",
+      "sha256": "0d19fff65c570d093b1624c5197707a226bdfe9d470ffaf03bbf81c6cc8b4cb6"
+    },
+    {
+      "file": "src/app/buscar/page.tsx",
+      "sha256": "884fb6160e5df6dfb25f034793d662fb0f12be4aa050b8aec9c968a03a3780ec"
+    },
+    {
+      "file": "src/lib/growth/search.ts",
+      "sha256": "65463ad70fdb003510e592f9e5e2d8a5b6a7cb940f5a510e86053ae9193d5c40"
+    },
+    {
+      "file": "src/lib/growth/search-params.ts",
+      "sha256": "13f3dcffd459f1e0eebf18e1ee3907b360e2f91336de05863fd405014d2bea23"
+    },
+    {
+      "file": "src/components/growth/public-provider.tsx",
+      "sha256": "eb379a7bfaa29cac8c0673de2173378d63df9fdb18fb29cffa695b4e259933c0"
+    },
+    {
+      "file": "src/components/growth/growth.module.css",
+      "sha256": "02efb0d159429aa4e8368161aaef35a946e2306191ac6330cee8938053a26657"
+    },
+    {
+      "file": "src/app/[category]/[region]/page.tsx",
+      "sha256": "510ea311ad6a615859da1dd30fbf6155c39919982dcbe5f9823dbfb5d6b94e8e"
+    },
+    {
+      "file": "supabase/migrations/202610200001_decpro_public_discovery.sql",
+      "sha256": "949aa3f74827f946c520a1a02579619e1ab79c1ea5492426de13247671fe40d6"
+    },
+    {
+      "file": "tests/public-marketplace-v2.test.mjs",
+      "sha256": "c4d6387d2aaf8d823fecd1a0326e75ac1b1d37b265a05bd491c0ebc2bc9ccc59"
+    }
+  ]
+}

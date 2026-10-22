@@ -1,0 +1,223 @@
+{
+  "date": "2026-10-21",
+  "environment": {
+    "runtime": "v24.19.0",
+    "database": "PGlite/WASM single serialized process; full local migration chain",
+    "platform": "win32",
+    "architecture": "x64",
+    "logicalCPUs": 24,
+    "memoryGiB": 16
+  },
+  "method": {
+    "providers": 5000,
+    "published": 4500,
+    "unpublished": 500,
+    "primaryCategories": 3,
+    "serviceAreas": 4500,
+    "portfolioRows": 5000,
+    "samplesPerCase": 4,
+    "warmSamples": 3,
+    "concurrentClients": 1
+  },
+  "counts": {
+    "total": 5000,
+    "published": 4500
+  },
+  "cases": [
+    {
+      "name": "all-name",
+      "coldMs": 1950.55,
+      "warmMs": [
+        1859.18,
+        1843.85,
+        1859.93
+      ],
+      "medianWarmMs": 1859.18,
+      "maxWarmMs": 1859.93,
+      "rows": 12,
+      "total": 4500
+    },
+    {
+      "name": "combined-service-category-region-price",
+      "coldMs": 1779.74,
+      "warmMs": [
+        1801.51,
+        1827.16,
+        1751.03
+      ],
+      "medianWarmMs": 1801.51,
+      "maxWarmMs": 1827.16,
+      "rows": 12,
+      "total": 666
+    },
+    {
+      "name": "service-area-without-duplicate-providers",
+      "coldMs": 2185.7,
+      "warmMs": [
+        2152.4,
+        2228.1,
+        2187.68
+      ],
+      "medianWarmMs": 2187.68,
+      "maxWarmMs": 2228.1,
+      "rows": 12,
+      "total": 4500
+    },
+    {
+      "name": "last-page",
+      "coldMs": 1821.91,
+      "warmMs": [
+        1759.53,
+        1682.12,
+        1737.37
+      ],
+      "medianWarmMs": 1737.37,
+      "maxWarmMs": 1759.53,
+      "rows": 12,
+      "total": 4500
+    },
+    {
+      "name": "empty",
+      "coldMs": 1820.82,
+      "warmMs": [
+        1861.48,
+        1873.17,
+        1892.06
+      ],
+      "medianWarmMs": 1873.17,
+      "maxWarmMs": 1892.06,
+      "rows": 0,
+      "total": 0
+    },
+    {
+      "name": "regional-page",
+      "coldMs": 764.26,
+      "warmMs": [
+        766.79,
+        715.63,
+        775.82
+      ],
+      "medianWarmMs": 766.79,
+      "maxWarmMs": 775.82,
+      "rows": 12,
+      "total": 666
+    },
+    {
+      "name": "public-profile",
+      "coldMs": 1290.08,
+      "warmMs": [
+        1323.12,
+        1287.71,
+        1285.09
+      ],
+      "medianWarmMs": 1287.71,
+      "maxWarmMs": 1323.12
+    }
+  ],
+  "sitemap": {
+    "urls": 4509,
+    "milliseconds": 43610,
+    "rpcPages": 10
+  },
+  "image": {
+    "source": "existing photography.webp optimized through the production Sharp helper",
+    "originalBytes": 11350,
+    "thumbnailBytes": 4646,
+    "reductionPercent": 59,
+    "twelveCardsOriginalBytes": 136200,
+    "twelveCardsThumbnailBytes": 55752
+  },
+  "indexes": [
+    {
+      "indexname": "commercial_request_identity",
+      "indexdef": "CREATE UNIQUE INDEX commercial_request_identity ON public.supplier_requests USING btree (client_user_id, provider_id, request_key) WHERE (request_key IS NOT NULL)"
+    },
+    {
+      "indexname": "commercial_request_lead",
+      "indexdef": "CREATE INDEX commercial_request_lead ON public.supplier_requests USING btree (organization_id, lead_id, created_at DESC) WHERE (lead_id IS NOT NULL)"
+    },
+    {
+      "indexname": "decpro_client_requests_page",
+      "indexdef": "CREATE INDEX decpro_client_requests_page ON public.supplier_requests USING btree (client_user_id, created_at DESC, id) WHERE (client_user_id IS NOT NULL)"
+    },
+    {
+      "indexname": "decpro_page_supplier_requests",
+      "indexdef": "CREATE INDEX decpro_page_supplier_requests ON public.supplier_requests USING btree (organization_id, created_at DESC, id)"
+    },
+    {
+      "indexname": "decpro_portfolio_page",
+      "indexdef": "CREATE INDEX decpro_portfolio_page ON public.provider_portfolio USING btree (provider_id, created_at DESC, id)"
+    },
+    {
+      "indexname": "decpro_provider_category",
+      "indexdef": "CREATE INDEX decpro_provider_category ON public.provider_profiles USING btree (category_id, active, starting_price, id)"
+    },
+    {
+      "indexname": "decpro_provider_region",
+      "indexdef": "CREATE INDEX decpro_provider_region ON public.provider_service_areas USING btree (lower(city), state, provider_id)"
+    },
+    {
+      "indexname": "decpro_requests_status",
+      "indexdef": "CREATE INDEX decpro_requests_status ON public.supplier_requests USING btree (organization_id, status)"
+    },
+    {
+      "indexname": "decpro_requests_supplier",
+      "indexdef": "CREATE INDEX decpro_requests_supplier ON public.supplier_requests USING btree (organization_id, supplier_id, created_at DESC, id)"
+    },
+    {
+      "indexname": "decpro_search_supplier_requests_message",
+      "indexdef": "CREATE INDEX decpro_search_supplier_requests_message ON public.supplier_requests USING gin (message extensions.gin_trgm_ops)"
+    },
+    {
+      "indexname": "growth_provider_slug",
+      "indexdef": "CREATE UNIQUE INDEX growth_provider_slug ON public.provider_profiles USING btree (public_slug)"
+    },
+    {
+      "indexname": "provider_portfolio_order",
+      "indexdef": "CREATE INDEX provider_portfolio_order ON public.provider_portfolio USING btree (provider_id, \"position\", id)"
+    },
+    {
+      "indexname": "provider_portfolio_pkey",
+      "indexdef": "CREATE UNIQUE INDEX provider_portfolio_pkey ON public.provider_portfolio USING btree (id)"
+    },
+    {
+      "indexname": "provider_profiles_organization_id_key",
+      "indexdef": "CREATE UNIQUE INDEX provider_profiles_organization_id_key ON public.provider_profiles USING btree (organization_id)"
+    },
+    {
+      "indexname": "provider_profiles_pkey",
+      "indexdef": "CREATE UNIQUE INDEX provider_profiles_pkey ON public.provider_profiles USING btree (id)"
+    },
+    {
+      "indexname": "provider_service_areas_pkey",
+      "indexdef": "CREATE UNIQUE INDEX provider_service_areas_pkey ON public.provider_service_areas USING btree (provider_id, city, state)"
+    },
+    {
+      "indexname": "supplier_requests_organization_id_created_at_idx",
+      "indexdef": "CREATE INDEX supplier_requests_organization_id_created_at_idx ON public.supplier_requests USING btree (organization_id, created_at)"
+    },
+    {
+      "indexname": "supplier_requests_organization_id_event_id_supplier_id_stat_idx",
+      "indexdef": "CREATE INDEX supplier_requests_organization_id_event_id_supplier_id_stat_idx ON public.supplier_requests USING btree (organization_id, event_id, supplier_id, status)"
+    },
+    {
+      "indexname": "supplier_requests_organization_id_id_key",
+      "indexdef": "CREATE UNIQUE INDEX supplier_requests_organization_id_id_key ON public.supplier_requests USING btree (organization_id, id)"
+    },
+    {
+      "indexname": "supplier_requests_pkey",
+      "indexdef": "CREATE UNIQUE INDEX supplier_requests_pkey ON public.supplier_requests USING btree (id)"
+    },
+    {
+      "indexname": "trust_provider_region",
+      "indexdef": "CREATE INDEX trust_provider_region ON public.provider_profiles USING btree (category_id, lower(city), state, id) WHERE active"
+    }
+  ],
+  "totalMs": 98010,
+  "limitations": [
+    "No network latency, Supabase pooler, concurrent clients or production I/O",
+    "Three warm samples are descriptive, not statistically robust percentiles",
+    "Synthetic QA records never leave local process; not proven production capacity"
+  ],
+  "remoteChanges": false
+}

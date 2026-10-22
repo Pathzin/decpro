@@ -11,6 +11,7 @@ export const portalMenu: readonly [string, string, IconName][] = [
   ["/cliente/assistente", "DecPro Assist", "chat"],
   ["/cliente/sites", "Site do evento", "events"],
   ["/cliente/propostas", "Orçamentos e propostas", "quotes"],
+  ["/cliente/solicitacoes", "Solicitações enviadas", "envelope"],
   ["/notificacoes", "Notificações", "envelope"],
   ["/cliente/privacidade", "Seus dados", "settings"],
 ];
@@ -27,3 +28,13 @@ export function isActivePortalRoute(pathname: string | null, href: string): bool
   if (path === "/cliente/comparar" || path === "/cliente/profissionais" || path.startsWith("/cliente/profissionais/")) return true;
   return /^\/cliente\/[^/]+$/.test(path) && !portalMenu.some(([section]) => section === path);
 }
+
+export function isClientDiscoveryRoute(pathname: string | null): boolean {
+  if (!pathname) return false;
+  return ["/cliente/explorar", "/cliente/favoritos", "/cliente/comparar", "/cliente/profissionais"].some(root => pathname === root || pathname.startsWith(root + "/"))
+    || (/^\/cliente\/[^/]+$/.test(pathname) && !portalMenu.some(([href]) => href === pathname));
+}
+export function clientRegionHref(href: string, city: string | null, state: string): string {
+  return isClientDiscoveryRoute(href) && city ? `${href}?${new URLSearchParams({ city, state })}` : href;
+}
+export const discoveryRegionFields = ["q", "min", "max", "event_type", "event_date", "available", "budget", "sort", "rating", "verified", "ids"] as const;

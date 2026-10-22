@@ -1,0 +1,200 @@
+{
+  "remoteDatabaseChanged": false,
+  "environmentChanged": false,
+  "previousMigrationsChanged": false,
+  "dependenciesChanged": false,
+  "checks": [
+    {
+      "path": "package-lock.json",
+      "unchanged": true
+    },
+    {
+      "path": "package.json",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610050001_decpro_operations.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610070001_decpro_scale.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610070002_decpro_admin_throttle.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610070003_decpro_rls_pagination.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610070004_decpro_admin_page.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610070005_decpro_write_limits.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610070006_decpro_admin_console.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610070007_decpro_marketplace.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610070008_decpro_provider_management.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610070009_decpro_security.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610080001_decpro_platform_admin_flag.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610080002_decpro_event_intake.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610080003_decpro_commercial.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610080004_decpro_contract_receipts.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610080005_decpro_trust_availability.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610100001_decpro_planning.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610110001_decpro_advanced_operations.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610110002_decpro_event_sites.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610110003_decpro_growth.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610110004_decpro_recommendations.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610110005_decpro_notifications.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610120001_decpro_assist.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610120002_decpro_privacy_hardening.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610120003_decpro_bounded_jobs.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610120004_decpro_read_performance.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610120005_decpro_rpc_hardening.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610120006_decpro_marketplace_categories.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610130001_decpro_provider_partnerships.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610130002_decpro_preview_performance.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610140001_decpro_profile_availability.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610140002_decpro_profile_upload_draft.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610140003_decpro_marketplace_publication.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610150001_decpro_registration_publication.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610150002_decpro_platform_controls.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610160001_decpro_platform_controls_hotfix.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610160002_decpro_discovery_support_messages.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610160003_decpro_discovery_support_hotfix.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610170001_decpro_category_workflows.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610170002_decpro_contract_signatures.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610170003_decpro_portal_badges.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610170004_decpro_professional_conversations.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610170005_decpro_category_proposals.sql",
+      "unchanged": true
+    },
+    {
+      "path": ".env.local",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610200001_decpro_public_discovery.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610200002_decpro_public_services.sql",
+      "unchanged": true
+    },
+    {
+      "path": "supabase/migrations/202610200003_decpro_client_requests.sql",
+      "unchanged": true
+    }
+  ]
+}

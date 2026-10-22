@@ -1,0 +1,657 @@
+{
+  "environment": "local desktop Chrome/headless; no CPU/network throttle; cache disabled; 15 public providers",
+  "measures": [
+    {
+      "name": "homepage",
+      "width": 1440,
+      "ttfbMs": 81,
+      "domContentLoadedMs": 287,
+      "lcpMs": 620,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "width": 1440,
+      "ttfbMs": 18,
+      "domContentLoadedMs": 147,
+      "lcpMs": 576,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-12/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-13/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-2/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-3/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-4/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "region",
+      "width": 1440,
+      "ttfbMs": 18,
+      "domContentLoadedMs": 141,
+      "lcpMs": 508,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-12/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-13/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-2/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-3/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-4/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-5/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-6/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "width": 1440,
+      "ttfbMs": 12,
+      "domContentLoadedMs": 55,
+      "lcpMs": 144,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/fotografia-publicada/imagem/85000000-0000-4000-8000-000000000001.optimized.webp",
+          "encodedBodyBytes": 11350
+        }
+      ]
+    },
+    {
+      "name": "homepage",
+      "width": 1024,
+      "ttfbMs": 10,
+      "domContentLoadedMs": 141,
+      "lcpMs": 468,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "width": 1024,
+      "ttfbMs": 10,
+      "domContentLoadedMs": 144,
+      "lcpMs": 536,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-12/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-13/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-2/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-3/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-4/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-5/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "region",
+      "width": 1024,
+      "ttfbMs": 12,
+      "domContentLoadedMs": 160,
+      "lcpMs": 516,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-12/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-13/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-2/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-3/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-4/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-5/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-6/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-7/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "width": 1024,
+      "ttfbMs": 10,
+      "domContentLoadedMs": 57,
+      "lcpMs": 140,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/fotografia-publicada/imagem/85000000-0000-4000-8000-000000000001.optimized.webp",
+          "encodedBodyBytes": 11350
+        }
+      ]
+    },
+    {
+      "name": "homepage",
+      "width": 768,
+      "ttfbMs": 10,
+      "domContentLoadedMs": 154,
+      "lcpMs": 492,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "width": 768,
+      "ttfbMs": 9,
+      "domContentLoadedMs": 151,
+      "lcpMs": 524,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-12/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-13/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-2/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "region",
+      "width": 768,
+      "ttfbMs": 9,
+      "domContentLoadedMs": 138,
+      "lcpMs": 552,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-12/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-13/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-2/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-3/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "width": 768,
+      "ttfbMs": 9,
+      "domContentLoadedMs": 53,
+      "lcpMs": 84,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/fotografia-publicada/imagem/85000000-0000-4000-8000-000000000001.optimized.webp",
+          "encodedBodyBytes": 11350
+        }
+      ]
+    },
+    {
+      "name": "homepage",
+      "width": 430,
+      "ttfbMs": 8,
+      "domContentLoadedMs": 141,
+      "lcpMs": 476,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "width": 430,
+      "ttfbMs": 13,
+      "domContentLoadedMs": 158,
+      "lcpMs": 412,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "region",
+      "width": 430,
+      "ttfbMs": 10,
+      "domContentLoadedMs": 134,
+      "lcpMs": 532,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "width": 430,
+      "ttfbMs": 16,
+      "domContentLoadedMs": 56,
+      "lcpMs": 140,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/fotografia-publicada/imagem/85000000-0000-4000-8000-000000000001.optimized.webp",
+          "encodedBodyBytes": 11350
+        }
+      ]
+    },
+    {
+      "name": "homepage",
+      "width": 390,
+      "ttfbMs": 10,
+      "domContentLoadedMs": 141,
+      "lcpMs": 476,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "width": 390,
+      "ttfbMs": 9,
+      "domContentLoadedMs": 141,
+      "lcpMs": 416,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "region",
+      "width": 390,
+      "ttfbMs": 8,
+      "domContentLoadedMs": 127,
+      "lcpMs": 468,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "width": 390,
+      "ttfbMs": 8,
+      "domContentLoadedMs": 53,
+      "lcpMs": 96,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/fotografia-publicada/imagem/85000000-0000-4000-8000-000000000001.optimized.webp",
+          "encodedBodyBytes": 11350
+        }
+      ]
+    },
+    {
+      "name": "homepage",
+      "width": 360,
+      "ttfbMs": 7,
+      "domContentLoadedMs": 142,
+      "lcpMs": 464,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "width": 360,
+      "ttfbMs": 8,
+      "domContentLoadedMs": 103,
+      "lcpMs": 432,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "region",
+      "width": 360,
+      "ttfbMs": 8,
+      "domContentLoadedMs": 148,
+      "lcpMs": 484,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/launch-browser-qa-0/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-1/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-10/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        },
+        {
+          "path": "/p/launch-browser-qa-11/imagem/85000000-0000-4000-8000-000000000001.thumb.webp",
+          "encodedBodyBytes": 4646
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "width": 360,
+      "ttfbMs": 8,
+      "domContentLoadedMs": 61,
+      "lcpMs": 148,
+      "cls": 0,
+      "loadedPublicImages": [
+        {
+          "path": "/p/fotografia-publicada/imagem/85000000-0000-4000-8000-000000000001.optimized.webp",
+          "encodedBodyBytes": 11350
+        }
+      ]
+    }
+  ],
+  "contrast": 6.422463125199439,
+  "notFound": {
+    "twitterbot": 200,
+    "googlebot": 200,
+    "unknownRoute": 404,
+    "noindex": true
+  },
+  "images": {
+    "originalBytes": 11350,
+    "thumbnailBytes": 4646
+  },
+  "limitations": [
+    "Synthetic navigation samples, not field p75 Core Web Vitals",
+    "INP was not measured; keyboard interaction checked functionally",
+    "PGlite SQL, local HTTP transport and warm machine do not model deployment latency"
+  ]
+}

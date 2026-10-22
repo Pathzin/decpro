@@ -1,0 +1,81 @@
+{
+  "environment": "ephemeral PGlite; baseline through 202610170005",
+  "remoteChecked": false,
+  "remoteChanges": false,
+  "results": [
+    {
+      "name": "202610200001_decpro_public_discovery.sql",
+      "localTransactionRollback": true,
+      "appliedLocally": true,
+      "existingDataPreserved": true,
+      "rlsUnchanged": true
+    },
+    {
+      "name": "202610200002_decpro_public_services.sql",
+      "localTransactionRollback": true,
+      "appliedLocally": true,
+      "existingDataPreserved": true,
+      "rlsUnchanged": true
+    },
+    {
+      "name": "202610200003_decpro_client_requests.sql",
+      "localTransactionRollback": true,
+      "appliedLocally": true,
+      "existingDataPreserved": true,
+      "rlsUnchanged": true
+    },
+    {
+      "name": "202610200004_decpro_contract_supplier_sync.sql",
+      "localTransactionRollback": true,
+      "appliedLocally": true,
+      "existingDataPreserved": true,
+      "rlsUnchanged": true
+    }
+  ],
+  "retainedIdentityAndACL": true,
+  "policies": 146,
+  "acl": [
+    {
+      "signature": "public.decpro_public_discovery(text,text,text,text,integer,text)",
+      "anon": true,
+      "authenticated": true,
+      "service_role": false
+    },
+    {
+      "signature": "public.decpro_provider_public_services(uuid)",
+      "anon": false,
+      "authenticated": true,
+      "service_role": false
+    },
+    {
+      "signature": "public.decpro_save_public_services(uuid,jsonb,jsonb,text)",
+      "anon": false,
+      "authenticated": true,
+      "service_role": false
+    },
+    {
+      "signature": "public.decpro_client_requests_page(integer)",
+      "anon": false,
+      "authenticated": true,
+      "service_role": false
+    },
+    {
+      "signature": "public.decpro_refresh_contract(uuid)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    },
+    {
+      "signature": "decpro_private.profile_without_public_services(text,integer)",
+      "anon": false,
+      "authenticated": false,
+      "service_role": false
+    }
+  ],
+  "index": [
+    {
+      "indexname": "decpro_client_requests_page",
+      "indexdef": "CREATE INDEX decpro_client_requests_page ON public.supplier_requests USING btree (client_user_id, created_at DESC, id) WHERE (client_user_id IS NOT NULL)"
+    }
+  ]
+}

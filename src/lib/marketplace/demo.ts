@@ -21,3 +21,8 @@ export function publicProviderImage(provider: { is_demo?: boolean; slug: string 
   if (!image) return null;
   return isDemoProfile(provider) ? image : `/p/${provider.slug}/imagem/${image}`;
 }
+
+export function publicProviderThumbnail(provider: { is_demo?: boolean; slug: string }, image?: string | null) {
+  const path = publicProviderImage(provider, image);
+  return path && !isDemoProfile(provider) ? path.replace(/\.optimized\.webp$/, ".thumb.webp") : path;
+}

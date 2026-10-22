@@ -1,5 +1,26 @@
-import {publicProviderImage} from '@/lib/marketplace/demo';
-import type {Metadata} from 'next';import {headers} from 'next/headers';import {notFound} from 'next/navigation';import Link from 'next/link';import {publicProfile} from '@/lib/growth/data';import {siteOrigin} from '@/lib/public-data';import {providerSchema,serializeSchema} from '@/lib/growth/links';import {PublicProfileView} from '@/components/growth/public-provider';import {page,type Search} from '@/lib/marketplace/data';
-type Props={params:Promise<{slug:string}>;searchParams:Promise<Search>};
-export async function generateMetadata({params}:Props):Promise<Metadata>{const{slug}=await params,p=await publicProfile(slug);if(!p)return{title:'Perfil não encontrado',robots:{index:false,follow:false}};const url=`${siteOrigin()}/p/${slug}`,title=`${p.company} | ${p.category} em ${p.city} | DecPro`,description=p.description.slice(0,160)||`${p.category} em ${p.city}, ${p.state}. Conheça o perfil e converse pelo DecPro.`,images=p.cover?[new URL(publicProviderImage(p,p.cover)!,siteOrigin()).href]:[];return{title,description,alternates:{canonical:url},robots:{index:!p.is_demo,follow:!p.is_demo},openGraph:{title,description,url,type:'website',images},twitter:{card:images.length?'summary_large_image':'summary',title,description,images}};}
-export default async function Page({params,searchParams}:Props){const{slug}=await params,n=page(await searchParams),p=await publicProfile(slug,n);if(!p)notFound();const nonce=(await headers()).get('x-nonce')||undefined;return <><PublicProfileView p={p}/>{n>1&&<Link href={`?page=${n-1}`}>Portfólio anterior</Link>}{n*12<(p.portfolio_total||0)&&<Link href={`?page=${n+1}`}>Mais portfólio</Link>}{!p.is_demo&&<script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{__html:serializeSchema(providerSchema(p,`${siteOrigin()}/p/${slug}`))}}/>}</>;}
+import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
+import { publicProviderImage } from "@/lib/marketplace/demo";
+import { publicProfile } from "@/lib/growth/data";
+import { siteOrigin } from "@/lib/public-data";
+import { providerSchema, serializeSchema } from "@/lib/growth/links";
+import { breadcrumbSchema, publicMetadata } from "@/lib/growth/seo";
+import { PublicProfileView } from "@/components/growth/public-provider";
+import { page, type Search } from "@/lib/marketplace/data";
+
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Search> };
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const { slug } = await params, n = page((await searchParams) || {}), p = await publicProfile(slug, n);
+  if (!p) notFound();
+  const title = `${p.company} | ${p.category} em ${p.city} | DecPro`;
+  const description = p.description.slice(0, 160) || `${p.category} em ${p.city}, ${p.state}. Conheça o perfil e converse pelo DecPro.`;
+  return publicMetadata(siteOrigin(), `/p/${slug}`, title, description, { image: p.cover ? publicProviderImage(p, p.cover) || undefined : undefined, imageAlt: `Trabalho de ${p.company}`, index: !p.is_demo && n === 1, follow: !p.is_demo });
+}
+export default async function Page({ params, searchParams }: Props) {
+  const { slug } = await params, n = page((await searchParams) || {}), p = await publicProfile(slug, n);
+  if (!p) notFound();
+  const nonce = (await headers()).get("x-nonce") || undefined;
+  const origin = siteOrigin();
+  return <><PublicProfileView p={p} portfolioPage={n}/>{!p.is_demo && <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: serializeSchema({ "@context": "https://schema.org", "@graph": [providerSchema(p, `${origin}/p/${slug}`), breadcrumbSchema([{ name: "DecPro", url: origin }, { name: `${p.category} em ${p.city}`, url: `${origin}/${p.category_slug}/${p.region_slug}` }, { name: p.company, url: `${origin}/p/${slug}` }])] }) }}/>}</>;
+}

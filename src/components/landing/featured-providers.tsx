@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { anonymousClient } from "@/lib/public-data";
 import type { PublicProvider } from "@/lib/growth/types";
-import { publicProviderImage } from "@/lib/marketplace/demo";
+import { publicProviderThumbnail } from "@/lib/marketplace/demo";
 import { ProviderPhoto } from "@/components/ui/provider-photo";
 import { Icon } from "@/components/icon";
 import { LandingBotanicalBackground } from "./botanical-background";
@@ -24,7 +24,7 @@ export async function loadFeaturedProviders(): Promise<{ providers: PublicProvid
 export function FeaturedProviderCard({ provider: p }: { provider: PublicProvider }) {
   return <article className={s.card}>
     <Link className={s.photo} href={`/p/${p.slug}`} prefetch={false} aria-label={`Ver perfil de ${p.company}`}>
-      <ProviderPhoto src={publicProviderImage(p, p.cover || p.avatar)} name={p.company}/>
+      <ProviderPhoto src={publicProviderThumbnail(p, p.cover || p.avatar)} name={p.company}/>
       <span className={s.category}>{p.category}</span>
     </Link>
     <div className={s.body}>

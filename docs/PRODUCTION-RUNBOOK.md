@@ -1,5 +1,7 @@
 # Operação, diagnóstico e recuperação
 
+> Para preparar a release regional DecPro 2.0, consulte o [checklist e procedimento atual](DECPRO2-04-LAUNCH-READINESS.md). Este runbook complementa a operação; não autoriza aplicação remota, deploy ou mudança de configuração por conta própria.
+
 Documento preparado; nenhuma configuração remota foi executada. Aplicar somente ao ambiente identificado e autorizado. Responsáveis por operação, segurança, privacidade e incidentes devem ser definidos antes da abertura pública.
 
 ## Sinais de saúde e falhas

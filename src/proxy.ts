@@ -13,8 +13,13 @@ export async function proxy(request: NextRequest) {
   requestHeaders.set("Content-Security-Policy", policy);
   const next = () => NextResponse.next({ request: { headers: requestHeaders } });
   let response = next();
+  const path = request.nextUrl.pathname;
+  const privateRoots = ["/assistente", "/conta", "/notificacoes", "/dashboard", "/comercial", "/contratos", "/clientes", "/eventos", "/acervo", "/fornecedores", "/orcamentos", "/financeiro", "/calendario", "/configuracoes", "/cliente", "/conversas", "/perfil-publico", "/profissional", "/planos", "/onboarding", "/aguardando-liberacao", "/acesso-bloqueado"];
+  const protectedRoot = privateRoots.some(root => path === root || path.startsWith(root + "/"));
+  const adminPage = path === "/sitedoamor" || path.startsWith("/sitedoamor/");
+  const publicRegion = !protectedRoot && !adminPage && /^\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*-[a-z]{2}$/.test(path);
   // The public site has no session refresh/authentication requirement.
-  const publicPage = /^\/cadastro(\/|$)/.test(request.nextUrl.pathname) || request.nextUrl.pathname === "/" || /^\/(e|p)(\/|$)/.test(request.nextUrl.pathname) || ["/offline","/offline.html","/sw.js","/manifest.webmanifest","/sitemap.xml","/robots.txt","/privacidade","/termos","/api/health"].includes(request.nextUrl.pathname);
+  const publicPage = publicRegion || /^\/cadastro(\/|$)/.test(path) || path === "/" || /^\/(e|p)(\/|$)/.test(path) || ["/buscar","/offline","/offline.html","/sw.js","/manifest.webmanifest","/sitemap.xml","/robots.txt","/privacidade","/termos","/api/health","/api/location"].includes(path);
   if (!publicPage) {
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -32,8 +37,6 @@ export async function proxy(request: NextRequest) {
       },
     },
   );
-  const path = request.nextUrl.pathname;
-  const adminPage = path === "/sitedoamor" || path.startsWith("/sitedoamor/");
   let authenticated = false;
   try {
     const { data: identity, error } = await supabase.auth.getClaims();
@@ -41,9 +44,8 @@ export async function proxy(request: NextRequest) {
   } catch (error) {
     if (!adminPage) throw error;
   }
-  const privateRoots = ["/assistente", "/conta", "/notificacoes", "/dashboard", "/comercial", "/contratos", "/clientes", "/eventos", "/acervo", "/fornecedores", "/orcamentos", "/financeiro", "/calendario", "/configuracoes", "/cliente", "/conversas", "/perfil-publico", "/profissional", "/planos", "/onboarding", "/aguardando-liberacao", "/acesso-bloqueado"];
   const privatePage = adminPage ? path !== "/sitedoamor/entrar"
-    : privateRoots.some(root => path === root || path.startsWith(root + "/"));
+    : protectedRoot;
   // Reject before rendering so a streamed page cannot change a 307 into a
   // client-side redirect. Every authenticated page/action still uses getUser
   // and its own organization/admin checks; claims are not final authorization.

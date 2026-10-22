@@ -6,6 +6,7 @@ import {thumbnailPath} from "@/lib/workspace/images";
 import {PublicProfileEditor} from "./public-profile-editor";
 import {LegacyProviderEditor} from "./provider-editor-legacy";
 import {ProviderPresentationEditor} from "./provider-presentation-editor";
+import {PublicServicesEditor} from "./public-services-editor";
 import {ProviderTrustSettings} from "./provider-trust-settings";
 import {PublicSettings} from "@/components/growth/public-settings";
 import {RouteSkeleton} from "@/components/ui/route-skeleton";
@@ -23,6 +24,7 @@ export async function ProviderEditor({supabase,provider,admin=false,search={},pa
  const photos=portfolioResult.data||[],urls=await images(supabase,[provider?.avatar_path,provider?.cover_path,...photos.map(photo=>photo.image_path)]);
  return <PublicProfileEditor provider={provider} categories={categories.filter(c=>c.active||c.id===provider?.category_id)} areas={areaResult.data||[]} photos={photos.map(photo=>({...photo,url:urls.get(thumbnailPath(photo.image_path))||null}))} avatarUrl={provider?.avatar_path?urls.get(thumbnailPath(provider.avatar_path))||null:null} coverUrl={provider?.cover_path?urls.get(thumbnailPath(provider.cover_path))||null:null} heading={heading}
   portfolioPager={<PortalPager total={portfolioResult.count||0} search={search} path={path} param="portfolio_page"/>}
+  services={id?<Suspense fallback={<RouteSkeleton kind="form"/>}><PublicServicesEditor supabase={supabase} id={id}/></Suspense>:null}
   team={id?<Suspense fallback={<RouteSkeleton kind="form"/>}><ProviderPresentationEditor supabase={supabase} id={id}/><PublicSettings supabase={supabase} id={id}/></Suspense>:null}
   trust={id?<Suspense fallback={<RouteSkeleton kind="planning"/>}><ProviderTrustSettings supabase={supabase} id={id} search={search} path={path}/></Suspense>:null}/>;
 }

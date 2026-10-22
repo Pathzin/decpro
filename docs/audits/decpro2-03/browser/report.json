@@ -1,0 +1,147 @@
+{
+  "phase": "management-sites-admin",
+  "views": [
+    {
+      "name": "professional-lead",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "professional-lead",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0
+    },
+    {
+      "name": "professional-lead",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0
+    },
+    {
+      "name": "professional-lead",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0
+    },
+    {
+      "name": "professional-lead",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    },
+    {
+      "name": "professional-lead",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0
+    },
+    {
+      "name": "site-editor",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "site-editor",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0
+    },
+    {
+      "name": "site-editor",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0
+    },
+    {
+      "name": "site-editor",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0
+    },
+    {
+      "name": "site-editor",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    },
+    {
+      "name": "site-editor",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0
+    },
+    {
+      "name": "admin-verification",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "admin-verification",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0
+    },
+    {
+      "name": "admin-verification",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0
+    },
+    {
+      "name": "admin-verification",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0
+    },
+    {
+      "name": "admin-verification",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    },
+    {
+      "name": "admin-verification",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0
+    },
+    {
+      "name": "assist",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "assist",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    },
+    {
+      "name": "public-event-site",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "public-event-site",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    }
+  ],
+  "checks": [
+    "existing lead renders stored category-specific request without raw JSON metadata",
+    "failed site Server Action preserves repeated FAQs/story/template; retry saves without unpublishing",
+    "protected 24-row verification queue reaches record 25; audit links preserve queue filters/page",
+    "simulated local AI outage: useful error, retained question/scope/consent, double-submit takes one turn, no live AI",
+    "published public site uses real saved template/content and remains responsive/noindex"
+  ],
+  "consoleErrors": 0,
+  "remoteChanges": false,
+  "environment": "Actual production Next/Chrome and isolated PostgreSQL/RLS; synthetic Auth transport"
+}

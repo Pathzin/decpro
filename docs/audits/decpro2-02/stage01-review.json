@@ -1,0 +1,51 @@
+{
+  "reviewed": true,
+  "files": [
+    {
+      "file": "src/proxy.ts",
+      "unchanged": true
+    },
+    {
+      "file": "src/app/api/location/route.ts",
+      "unchanged": true
+    },
+    {
+      "file": "src/lib/landing-destination.ts",
+      "unchanged": false
+    },
+    {
+      "file": "src/app/buscar/page.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/lib/growth/search.ts",
+      "unchanged": true
+    },
+    {
+      "file": "src/lib/growth/search-params.ts",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/growth/public-provider.tsx",
+      "unchanged": false
+    },
+    {
+      "file": "src/components/growth/growth.module.css",
+      "unchanged": false
+    },
+    {
+      "file": "src/app/[category]/[region]/page.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "supabase/migrations/202610200001_decpro_public_discovery.sql",
+      "unchanged": true
+    },
+    {
+      "file": "tests/public-marketplace-v2.test.mjs",
+      "unchanged": true
+    }
+  ],
+  "migrationUnchanged": true,
+  "remoteChanges": false
+}

@@ -5,7 +5,7 @@ export function landingDestination(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 1500 || /[\\\x00-\x20]/.test(value)) return null;
   try {
     const url = new URL(value, "https://decpro.invalid");
-    if (!value.startsWith("/") || url.origin !== "https://decpro.invalid" || !(pages.has(url.pathname) || /^\/cliente\/explorar\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(url.pathname))) return null;
+    if (!value.startsWith("/") || url.origin !== "https://decpro.invalid" || !(pages.has(url.pathname) || /^\/cliente\/explorar\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(url.pathname) || /^\/cliente\/profissionais\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:\/solicitar-orcamento)?$/i.test(url.pathname))) return null;
     return url.pathname + url.search;
   } catch { return null; }
 }

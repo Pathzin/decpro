@@ -1,5 +1,7 @@
 # Desenvolvimento, staging e produção
 
+> Lançamento regional DecPro 2.0 (21/10/2026): use a ordem de migrations e os gates atuais em [DECPRO2-04-LAUNCH-READINESS.md](DECPRO2-04-LAUNCH-READINESS.md). As sequências de migrations descritas abaixo são históricas; não reaplique arquivos antigos nem execute a sequência de 20261012 como roteiro da release atual.
+
 Preparação local em 11/10/2026. **Nenhum deploy, domínio, cron remoto ou migration remota foi executado.** O estado final é NOT READY enquanto os gates abaixo não forem confirmados.
 
 ## Ambientes e variáveis

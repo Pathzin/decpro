@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-20",
+  "scope": "local implementation and isolated fixtures",
+  "tests": { "command": "npm test", "passed": 702, "failed": 0, "newSuitePassed": 13 },
+  "lint": { "command": "npm run lint", "exitCode": 0 },
+  "build": { "command": "npm run build", "exitCode": 0, "warning": "Google Sans Flex fallback font metrics unavailable" },
+  "diffCheck": { "command": "git diff --check", "exitCode": 0 },
+  "browser": { "report": "browser/report.json", "widths": [1440, 1024, 768, 430, 390, 360], "checks": 6, "consoleErrors": 0, "horizontalOverflow": false },
+  "dependencies": { "productionVulnerabilities": 0, "developmentHighVulnerabilities": 5, "unsafeDowngradeApplied": false, "repeatProductionAuditSaveBlockedByApprovalUsageLimit": true },
+  "historicalMigrationsModified": false,
+  "newMigrationAppliedRemotely": false,
+  "remoteStateInspected": false,
+  "remoteChanges": false,
+  "commitPushDeploy": false
+}

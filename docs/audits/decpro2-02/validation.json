@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-20",
+  "fullTests": {
+    "passed": 719,
+    "failed": 0,
+    "newTests": 17
+  },
+  "lint": "passed",
+  "build": "passed",
+  "buildWarning": "Google Sans Flex fallback font metrics",
+  "browser": {
+    "views": 14,
+    "checks": 6,
+    "consoleErrors": 0
+  },
+  "capacity": {
+    "providers": 5000,
+    "environment": "isolated PGlite/WASM; not production latency"
+  },
+  "migration01Unchanged": true,
+  "newMigrations": [
+    "202610200002_decpro_public_services.sql",
+    "202610200003_decpro_client_requests.sql"
+  ],
+  "remoteChanges": false,
+  "commitPushDeploy": false
+}

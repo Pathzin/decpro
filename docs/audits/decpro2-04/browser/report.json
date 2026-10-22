@@ -1,0 +1,160 @@
+{
+  "phase": "launch-readiness",
+  "views": [
+    {
+      "name": "homepage",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "search",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "region",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "profile",
+      "width": 1440,
+      "scroll": 1440,
+      "invalid": 0
+    },
+    {
+      "name": "homepage",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0
+    },
+    {
+      "name": "search",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0
+    },
+    {
+      "name": "region",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0
+    },
+    {
+      "name": "profile",
+      "width": 1024,
+      "scroll": 1024,
+      "invalid": 0
+    },
+    {
+      "name": "homepage",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0
+    },
+    {
+      "name": "search",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0
+    },
+    {
+      "name": "region",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0
+    },
+    {
+      "name": "profile",
+      "width": 768,
+      "scroll": 768,
+      "invalid": 0
+    },
+    {
+      "name": "homepage",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0
+    },
+    {
+      "name": "search",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0
+    },
+    {
+      "name": "region",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0
+    },
+    {
+      "name": "profile",
+      "width": 430,
+      "scroll": 430,
+      "invalid": 0
+    },
+    {
+      "name": "homepage",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    },
+    {
+      "name": "search",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    },
+    {
+      "name": "region",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    },
+    {
+      "name": "profile",
+      "width": 390,
+      "scroll": 390,
+      "invalid": 0
+    },
+    {
+      "name": "homepage",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0
+    },
+    {
+      "name": "search",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0
+    },
+    {
+      "name": "region",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0
+    },
+    {
+      "name": "profile",
+      "width": 360,
+      "scroll": 360,
+      "invalid": 0
+    }
+  ],
+  "checks": [
+    "homepage, public filtered search, populated Assis page and public profile: metadata and layout in six widths",
+    "keyboard Tab/Enter activates visible skip link and focuses the public profile",
+    "homepage filter variants, extra regional pages and empty regions stay noindex with honest empty states",
+    "sitemap includes real supply only; robots origin/admin path correct; unknown route returns HTTP 404, streamed missing profile stays noindex without business schema; public pages make no Auth calls",
+    "one request-scoped public profile RPC serves both metadata and content without shared stale cache",
+    "sampled public heading/body-background contrast >=4.5; not an exhaustive accessibility certification"
+  ],
+  "consoleErrors": 0,
+  "remoteChanges": false,
+  "environment": "Actual production Next/Chrome and isolated PostgreSQL/RLS; synthetic Auth transport"
+}

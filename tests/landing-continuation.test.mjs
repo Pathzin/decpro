@@ -62,12 +62,12 @@ test('resource search uses the real category route with structured city/UF and r
 });
 import * as loadRuntime from 'react/jsx-runtime';
 
-test('editorial integration preserves hero and existing discovery while placing clients immediately before closing', () => {
+test('editorial integration preserves discovery and inserts three distinct sections before closing', () => {
  const source=readFileSync('src/app/page.tsx','utf8');
- const sequence=['HeroSection','LandingFeatureStrip','FeaturedProviders','EventJourneys','Differentials','ClientResources','LandingClosing'];
+ const sequence=['HeroSection','LandingFeatureStrip','FeaturedProviders','EventJourneys','OrganizedEvent','Differentials','ConnectedJourney','ClientResources','PartnershipNetwork','LandingClosing'];
  let previous=-1;for(const name of sequence){const index=source.indexOf('<'+name);assert.ok(index>previous,name);previous=index;}
  for(const name of ['LandingHeader','FeaturedCategories','Inspiration','LandingFooter'])assert.ok(source.includes('<'+name));
- assert.match(source,/<ClientResources[^>]*showShortcuts=\{false\}[^>]*\/>\s*<LandingClosing\/>/);
+ assert.match(source,/<ClientResources[^>]*showShortcuts=\{false\}[^>]*\/>\s*<PartnershipNetwork\/>\s*<LandingClosing\/>/);
  assert.match(readFileSync('src/components/landing/sections.tsx','utf8'),/heroActions/);
  assert.doesNotMatch(source,/Pricing|Plans|DashboardPreview|<DarkFinalCTA/);
  const css=readFileSync('src/components/landing/editorial.module.css','utf8');assert.match(css,/@media\(max-width:700px\)/);assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
