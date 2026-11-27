@@ -16,7 +16,7 @@ test('landing login intentions accept only existing client routes and preserve m
     assert.equal(landingDestination(path), path);
     assert.equal(new URL(landingAccess(path), 'https://decpro.test').searchParams.get('next'), path);
   }
-  for (const path of ['https://evil.test', '//evil.test/cliente', '/\\evil.test', '/entrar?next=/cliente', '/sitedoamor', '/auth/callback', '/cliente/inexistente', '/cliente/../admin', '\n/cliente', [' /cliente'], null]) assert.equal(landingDestination(path), null);
+  for (const path of ['https://evil.test', '//evil.test/cliente', '/\\evil.test', '/entrar?next=/cliente', '/daniel/olimbo@@/decpro22', '/auth/callback', '/cliente/inexistente', '/cliente/../admin', '\n/cliente', [' /cliente'], null]) assert.equal(landingDestination(path), null);
 });
 
 test('all resource destinations exist, are auth gated, and correspond to actual client tools', () => {
@@ -62,15 +62,21 @@ test('resource search uses the real category route with structured city/UF and r
 });
 import * as loadRuntime from 'react/jsx-runtime';
 
-test('editorial integration preserves discovery and inserts three distinct sections before closing', () => {
+test('editorial home keeps discovery first, real search and the closing invitation before the footer', () => {
  const source=readFileSync('src/app/page.tsx','utf8');
- const sequence=['HeroSection','LandingFeatureStrip','FeaturedProviders','EventJourneys','OrganizedEvent','Differentials','ConnectedJourney','ClientResources','PartnershipNetwork','LandingClosing'];
+ const sequence=['HomeHeader','HomeHero','HomeCategories','HomeSuppliers','HomeSteps','HomePanel','HomeInspiration','HomeEcosystem','HomeForProfessionals','HomeFaq','LandingFooter'];
  let previous=-1;for(const name of sequence){const index=source.indexOf('<'+name);assert.ok(index>previous,name);previous=index;}
- for(const name of ['LandingHeader','FeaturedCategories','Inspiration','LandingFooter'])assert.ok(source.includes('<'+name));
- assert.match(source,/<ClientResources[^>]*showShortcuts=\{false\}[^>]*\/>\s*<PartnershipNetwork\/>\s*<LandingClosing\/>/);
- assert.match(readFileSync('src/components/landing/sections.tsx','utf8'),/heroActions/);
+ assert.match(source,/<LandingSearch [^>]*skin=\{searchSkin\}/);
+ assert.match(source,/<HomeFaq\/>\s*<\/main>\s*<LandingFooter\/>/);
  assert.doesNotMatch(source,/Pricing|Plans|DashboardPreview|<DarkFinalCTA/);
- const css=readFileSync('src/components/landing/editorial.module.css','utf8');assert.match(css,/@media\(max-width:700px\)/);assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ const sections=readFileSync('src/components/home/sections.tsx','utf8');
+ for(const id of ['busca','categorias','ecossistema','inspiracao','como-funciona','profissionais','duvidas'])assert.ok(sections.includes(`id="${id}"`),id);
+ assert.doesNotMatch(sections,/R\$|\+500|10\.000|href="#"/);
+ const panel=readFileSync('src/components/home/panel-showcase.tsx','utf8');
+ assert.match(panel,/className=\{s\.laptop\} aria-hidden="true"/);assert.match(panel,/className=\{s\.phone\} aria-hidden="true"/);
+ assert.doesNotMatch(panel,/\+\d|clientes satisfeitos|fornecedores cadastrados|href="#"/);
+ const css=readFileSync('src/components/home/home.module.css','utf8');
+ assert.match(css,/@media\(max-width:640px\)/);assert.match(css,/\.supplierGrid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
 });
 
 test('resource professional preview renders only real public DTOs and honest unavailable states', async () => {

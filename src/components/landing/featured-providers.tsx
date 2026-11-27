@@ -4,25 +4,30 @@ import type { PublicProvider } from "@/lib/growth/types";
 import { publicProviderThumbnail } from "@/lib/marketplace/demo";
 import { ProviderPhoto } from "@/components/ui/provider-photo";
 import { Icon } from "@/components/icon";
+import { Tilt } from "@/components/ui/tilt";
 import { LandingBotanicalBackground } from "./botanical-background";
+import { sampleProviders, showSampleProviders } from "./sample-providers";
+import { isShowcaseReady } from "./showcase-quality";
 import s from "./featured-providers.module.css";
 
 // Reuse /buscar's public RPC and its publication predicate/DTO. The landing
 // adds only a presentation limit, preserving the server's order and eligibility.
+const FEATURED_LIMIT = 8;
+
 export async function loadFeaturedProviders(): Promise<{ providers: PublicProvider[]; unavailable: boolean }> {
   try {
     const { data, error } = await anonymousClient().rpc("decpro_public_search", {
       p_search: "", p_category: "", p_city: "", p_state: "", p_page: 1,
     });
     if (error || !data) return { providers: [], unavailable: true };
-    return { providers: (data.rows as PublicProvider[]).slice(0, 4), unavailable: false };
+    return { providers: (data.rows as PublicProvider[]).slice(0, FEATURED_LIMIT), unavailable: false };
   } catch {
     return { providers: [], unavailable: true };
   }
 }
 
 export function FeaturedProviderCard({ provider: p }: { provider: PublicProvider }) {
-  return <article className={s.card}>
+  return <Tilt as="article" className={s.card} max={7}>
     <Link className={s.photo} href={`/p/${p.slug}`} prefetch={false} aria-label={`Ver perfil de ${p.company}`}>
       <ProviderPhoto src={publicProviderThumbnail(p, p.cover || p.avatar)} name={p.company}/>
       <span className={s.category}>{p.category}</span>
@@ -37,19 +42,23 @@ export function FeaturedProviderCard({ provider: p }: { provider: PublicProvider
       </div></div>
       <p className={s.description}>{p.description || "Conheça o perfil e os serviços deste profissional."}</p>
     </div>
-  </article>;
+  </Tilt>;
 }
 
 export function FeaturedProvidersContent({ providers, unavailable = false }: { providers: PublicProvider[]; unavailable?: boolean }) {
   return <section className={s.section} id="fornecedores" aria-labelledby="featured-title"><LandingBotanicalBackground placement="featured"/><div className={s.inner}>
-    <header className={s.header}><div><p className={s.eyebrow}>FORNECEDORES EM DESTAQUE</p>
-      <h2 id="featured-title">Profissionais que fazem<br/>seu evento <em>acontecer</em></h2>
-      <p className={s.intro}>Conheça fornecedores verificados, com avaliações reais<br className={s.desktopBreak}/> e prontos para transformar o seu momento em algo inesquecível.</p>
-    </div><Link href="/cliente/explorar" className={s.more} prefetch={false}>Ver todos os fornecedores <span aria-hidden="true">→</span></Link></header>
-    {providers.length ? <div className={s.grid}>{providers.slice(0, 4).map(provider => <FeaturedProviderCard key={provider.id} provider={provider}/>)}</div> : <div className={s.empty} role="status"><Icon name="flower"/><div><h3>{unavailable ? "Os perfis estão indisponíveis no momento." : "Boas conexões começam aqui."}</h3><p>{unavailable ? "Tente novamente em instantes ou continue no Explorar." : "Novos perfis públicos aparecerão aqui conforme forem publicados. Explore as categorias para planejar seu evento."}</p></div></div>}
+    <header className={s.header}><div>
+      <h2 id="featured-title">Profissionais em destaque</h2>
+    </div><Link href="/cliente/explorar" className={s.more} prefetch={false}>Ver todos <span aria-hidden="true">→</span></Link></header>
+    {providers.length ? <div className={s.grid}>{providers.slice(0, FEATURED_LIMIT).map(provider => <FeaturedProviderCard key={provider.id} provider={provider}/>)}</div> : <div className={s.empty} role="status"><Icon name="flower"/><div><h3>{unavailable ? "Os perfis estão indisponíveis no momento." : "Boas conexões começam aqui."}</h3><p>{unavailable ? "Tente novamente em instantes ou continue no Explorar." : "Novos perfis públicos aparecerão aqui conforme forem publicados. Explore as categorias para planejar seu evento."}</p></div></div>}
   </div></section>;
 }
 
 export async function FeaturedProviders() {
-  return <FeaturedProvidersContent {...await loadFeaturedProviders()}/>;
+  const loaded = await loadFeaturedProviders();
+  // The home showcase only features complete profiles (photo + real description).
+  const featured = { ...loaded, providers: loaded.providers.filter(isShowcaseReady) };
+  // Local development only: pad the grid with fictional "Perfil demonstrativo" cards.
+  if (showSampleProviders) return <FeaturedProvidersContent providers={[...featured.providers, ...sampleProviders()].slice(0, FEATURED_LIMIT)}/>;
+  return <FeaturedProvidersContent {...featured}/>;
 }

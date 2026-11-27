@@ -1,0 +1,227 @@
+﻿ M docs/audits/account-provider/performance.json
+ M src/app/auth/actions.ts
+ M src/app/cadastro/account-page.module.css
+ M src/app/cadastro/cliente/actions.ts
+ M src/app/cadastro/cliente/page.tsx
+ M src/app/cadastro/decoradora/page.tsx
+ M src/app/cadastro/page.tsx
+ M src/app/cadastro/signup.module.css
+ M src/app/entrar/login.module.css
+ M src/app/entrar/page.tsx
+ M src/app/globals.css
+ M src/app/landing.module.css
+ M src/app/layout.tsx
+ M src/app/page.tsx
+ M src/app/planos/plans.module.css
+ M src/app/workspace.css
+ M src/components/account-choice.module.css
+ M src/components/action-form.tsx
+ M src/components/admin/admin.module.css
+ M src/components/auth-shell.tsx
+ M src/components/brand.tsx
+ M src/components/landing/botanical-background.module.css
+ M src/components/landing/category-visuals.ts
+ M src/components/landing/client-resources.module.css
+ M src/components/landing/continuation.module.css
+ M src/components/landing/depth.module.css
+ M src/components/landing/editorial.module.css
+ M src/components/landing/featured-providers.module.css
+ M src/components/landing/featured-providers.tsx
+ M src/components/landing/footer.module.css
+ M src/components/landing/footer.tsx
+ M src/components/landing/search.tsx
+ M src/components/landing/sections.tsx
+ M src/components/marketplace/client-fields.tsx
+ M src/components/marketplace/portal.module.css
+ M src/components/marketplace/profile-editor.module.css
+ M src/components/operations/operations.module.css
+ M src/components/ui/mobile-portal.tsx
+ M src/components/ui/primitives.tsx
+ M src/styles/admin-refinement.css
+ M src/styles/admin.css
+ M src/styles/auth-refinement.css
+ M src/styles/auth.css
+ M src/styles/identity.css
+ M src/styles/loading.css
+ M src/styles/primitives.css
+ M src/styles/product.css
+ M src/styles/responsive.css
+ M src/styles/tokens.css
+ M src/styles/workspace-shell.css
+ M supabase/migrations/202610170005_decpro_category_proposals.sql
+ M tests/landing-continuation.test.mjs
+ M tests/landing-reference.test.mjs
+ M tests/launch-readiness-v2.test.mjs
+ M tests/provider-preview.test.mjs
+?? .playwright-mcp/a1.png
+?? .playwright-mcp/a2.png
+?? .playwright-mcp/a3.png
+?? .playwright-mcp/a4.png
+?? .playwright-mcp/a5.png
+?? .playwright-mcp/c-explore.png
+?? .playwright-mcp/c-gastos.png
+?? .playwright-mcp/c-home.png
+?? .playwright-mcp/c-plan.png
+?? .playwright-mcp/c1.png
+?? .playwright-mcp/c2.png
+?? .playwright-mcp/cli1.png
+?? .playwright-mcp/full.png
+?? .playwright-mcp/g-cli.png
+?? .playwright-mcp/g-dec.png
+?? .playwright-mcp/g-gallery.png
+?? .playwright-mcp/g-hero.png
+?? .playwright-mcp/g-login.png
+?? .playwright-mcp/h1.png
+?? .playwright-mcp/h2.png
+?? .playwright-mcp/h3.png
+?? .playwright-mcp/h4.png
+?? .playwright-mcp/h5.png
+?? .playwright-mcp/h50.png
+?? .playwright-mcp/hover.png
+?? .playwright-mcp/hover2.png
+?? .playwright-mcp/m-cli.png
+?? .playwright-mcp/m1.png
+?? .playwright-mcp/m2.png
+?? .playwright-mcp/m3.png
+?? .playwright-mcp/m4.png
+?? .playwright-mcp/mb1.png
+?? .playwright-mcp/mb2.png
+?? .playwright-mcp/mb3.png
+?? .playwright-mcp/mb4.png
+?? .playwright-mcp/mc1.png
+?? .playwright-mcp/mc2.png
+?? .playwright-mcp/n-0.png
+?? .playwright-mcp/n-1.png
+?? .playwright-mcp/n-2.png
+?? .playwright-mcp/n-full.png
+?? .playwright-mcp/n-hero.png
+?? .playwright-mcp/n-mob.png
+?? .playwright-mcp/n-mob0.png
+?? .playwright-mcp/n1.png
+?? .playwright-mcp/n2.png
+?? .playwright-mcp/n3.png
+?? .playwright-mcp/n4.png
+?? .playwright-mcp/n5.png
+?? .playwright-mcp/p-home-m.png
+?? .playwright-mcp/p-home.png
+?? .playwright-mcp/p1.png
+?? .playwright-mcp/p2-home-m.png
+?? .playwright-mcp/p2-home.png
+?? .playwright-mcp/p2.png
+?? .playwright-mcp/p3.png
+?? .playwright-mcp/p4.png
+?? .playwright-mcp/p5.png
+?? .playwright-mcp/p6.png
+?? .playwright-mcp/page-2026-11-16T16-55-44-299Z.yml
+?? .playwright-mcp/page-2026-11-16T16-56-22-792Z.yml
+?? .playwright-mcp/page-2026-11-16T16-56-24-101Z.yml
+?? .playwright-mcp/page-2026-11-16T16-56-43-517Z.yml
+?? .playwright-mcp/page-2026-11-16T16-56-44-637Z.yml
+?? .playwright-mcp/page-2026-11-16T17-54-17-859Z.yml
+?? .playwright-mcp/page-2026-11-16T17-54-38-786Z.yml
+?? .playwright-mcp/page-2026-11-16T17-55-03-924Z.yml
+?? .playwright-mcp/page-2026-11-16T17-56-27-518Z.yml
+?? .playwright-mcp/page-2026-11-16T17-57-44-302Z.yml
+?? .playwright-mcp/page-2026-11-16T18-04-56-538Z.yml
+?? .playwright-mcp/page-2026-11-16T18-07-46-054Z.yml
+?? .playwright-mcp/page-2026-11-16T18-09-26-805Z.yml
+?? .playwright-mcp/page-2026-11-16T18-30-55-272Z.yml
+?? .playwright-mcp/page-2026-11-16T19-02-53-356Z.yml
+?? .playwright-mcp/page-2026-11-16T19-11-46-364Z.yml
+?? .playwright-mcp/page-2026-11-16T19-13-19-068Z.yml
+?? .playwright-mcp/page-2026-11-16T19-14-47-450Z.yml
+?? .playwright-mcp/page-2026-11-27T01-14-38-686Z.yml
+?? .playwright-mcp/page-2026-11-27T01-16-35-110Z.yml
+?? .playwright-mcp/page-2026-11-27T01-18-10-351Z.yml
+?? .playwright-mcp/page-2026-11-27T17-35-07-499Z.yml
+?? .playwright-mcp/page-2026-11-27T17-37-53-607Z.yml
+?? .playwright-mcp/page-2026-11-27T17-39-56-620Z.yml
+?? .playwright-mcp/page-2026-11-27T17-40-57-673Z.yml
+?? .playwright-mcp/page-2026-11-27T17-41-13-971Z.yml
+?? .playwright-mcp/page-2026-11-27T17-42-50-342Z.yml
+?? .playwright-mcp/page-2026-11-27T17-46-17-139Z.yml
+?? .playwright-mcp/page-2026-11-27T17-47-44-565Z.yml
+?? .playwright-mcp/page-2026-11-27T18-16-56-096Z.yml
+?? .playwright-mcp/page-2026-11-27T18-17-46-339Z.yml
+?? .playwright-mcp/page-2026-11-27T18-51-18-974Z.yml
+?? .playwright-mcp/pd.png
+?? .playwright-mcp/pm.png
+?? .playwright-mcp/pro-planos.png
+?? .playwright-mcp/pros.png
+?? .playwright-mcp/q1.png
+?? .playwright-mcp/r1.png
+?? .playwright-mcp/r2.png
+?? .playwright-mcp/r3.png
+?? .playwright-mcp/r4.png
+?? .playwright-mcp/r5.png
+?? .playwright-mcp/ref-o0.png
+?? .playwright-mcp/ref-o1.png
+?? .playwright-mcp/ref-o2.png
+?? .playwright-mcp/ref-olimbo.png
+?? .playwright-mcp/s1.png
+?? .playwright-mcp/s2.png
+?? .playwright-mcp/s3.png
+?? .playwright-mcp/se.png
+?? .playwright-mcp/t2.png
+?? .playwright-mcp/t3.png
+?? .playwright-mcp/t4.png
+?? .playwright-mcp/t5.png
+?? .playwright-mcp/t6.png
+?? .playwright-mcp/t7.png
+?? .playwright-mcp/vines.png
+?? .playwright-mcp/vines1.png
+?? .playwright-mcp/vines2.png
+?? .playwright-mcp/vines3.png
+?? .playwright-mcp/vines4.png
+?? .playwright-mcp/w1.png
+?? .playwright-mcp/w1920.png
+?? .playwright-mcp/w2.png
+?? .playwright-mcp/w3.png
+?? .playwright-mcp/w4.png
+?? public/branding/decpro-lockup-white.png
+?? public/branding/decpro-lockup.png
+?? public/branding/decpro-monogram-white.png
+?? public/branding/decpro-monogram.png
+?? public/branding/decpro-wordmark-white.png
+?? public/branding/decpro-wordmark.png
+?? public/images/home/bride.webp
+?? public/images/home/buffet.webp
+?? public/images/home/cake.webp
+?? public/images/home/ceremony.webp
+?? public/images/home/decoration.webp
+?? public/images/home/editorial-ceremony.webp
+?? public/images/home/editorial-flowers.webp
+?? public/images/home/editorial-table.webp
+?? public/images/home/flowers.webp
+?? public/images/home/hero.webp
+?? public/images/home/lighting.webp
+?? public/images/home/music.webp
+?? public/images/home/photography.webp
+?? public/images/home/professional-photo.webp
+?? public/images/home/table.webp
+?? public/images/home/venue.webp
+?? public/images/landing/events/birthday-table.webp
+?? public/images/landing/events/champagne-toast.webp
+?? public/images/landing/events/kids-candles.webp
+?? public/images/landing/events/night-party.webp
+?? public/images/landing/events/reception-toast.webp
+?? public/images/landing/events/sparkler-cake.webp
+?? public/images/landing/events/toddler-cake.webp
+?? public/images/landing/floral-vine-gold.webp
+?? src/components/home/header.tsx
+?? src/components/home/home.module.css
+?? src/components/home/icons.tsx
+?? src/components/home/interactive.tsx
+?? src/components/home/panel-showcase.tsx
+?? src/components/home/sections.tsx
+?? src/components/landing/hero-slideshow.module.css
+?? src/components/landing/hero-slideshow.tsx
+?? src/components/landing/sample-providers.ts
+?? src/components/landing/showcase-quality.ts
+?? src/components/landing/showcase.module.css
+?? src/components/landing/showcase.tsx
+?? src/components/ui/tilt-scope.tsx
+?? src/components/ui/tilt.tsx
+?? src/styles/mono-public.css
+?? src/styles/refresh.css
+?? tests/landing-showcase-quality.test.mjs

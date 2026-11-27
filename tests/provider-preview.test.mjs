@@ -21,10 +21,10 @@ test('application server preview preserves ranked RPC order and bounds response 
  assert.deepEqual(result.rows.map(p=>p.id),['0','1']);assert.equal(result.total,100);assert.equal(calls.length,1);
  assert.equal(calls[0].name,'decpro_discover_catalog_preview');assert.equal(calls[0].args.p_page,1);assert.equal(calls[0].args.p_sort,'recommended');assert.equal(calls[0].args.p_category,'photographer');assert.equal(calls[0].args.p_date,'2035-11-15');assert.equal(calls[0].args.p_budget,true);
 });
-test('landing preview reuses public search with no default region/date/budget exclusions and bounds its returned order to four',async()=>{
+test('landing preview reuses public search with no default region/date/budget exclusions and bounds its returned order to eight',async()=>{
  const calls=[];
  const {loadFeaturedProviders}=categoryLoader({'@/lib/public-data':{anonymousClient:()=>({from(){throw Error('Forbidden raw table read')},rpc:async(name,args)=>{calls.push({name,args});return {data:{rows:providers.slice(0,12)},error:null};}})}})('src/components/landing/featured-providers.tsx');
- const result=await loadFeaturedProviders();assert.equal(result.providers.length,4);assert.deepEqual(Array.from(result.providers,p=>p.id),['0','1','2','3']);assert.equal(calls.length,1);
+ const result=await loadFeaturedProviders();const expected=providers.slice(0,8).map(p=>p.id);assert.equal(result.providers.length,expected.length);assert.deepEqual(Array.from(result.providers,p=>p.id),expected);assert.equal(calls.length,1);
  assert.equal(calls[0].name,'decpro_public_search');assert.deepEqual({...calls[0].args},{p_search:'',p_category:'',p_city:'',p_state:'',p_page:1});
  const source=(await import('node:fs')).readFileSync('src/components/landing/featured-providers.tsx','utf8');assert.doesNotMatch(source,/from\("provider_profiles"\)|service_role|SUPABASE_SERVICE/);
 });
@@ -42,12 +42,12 @@ test('empty or unavailable landing keeps the real marketplace link and never fab
  }
 });
 
-test('featured cards render one to four actual profiles, honest trust and existing public image/profile paths',()=>{
+test('featured cards render one to eight actual profiles, honest trust and existing public image/profile paths',()=>{
  const {FeaturedProvidersContent}=load('src/components/landing/featured-providers.tsx');
- const rows=Array.from({length:6},(_,i)=>({id:String(i),slug:'perfil-'+i,company:'Empresa '+i,category:'Fotógrafos',city:'Assis',state:'SP',description:'Trabalhos publicados',cover:i===0?'cover.optimized.webp':null,trust:{rating:i===0?4.9:null,review_count:i===0?37:0,verified:i===0}}));
- for(const count of [1,2,4,6]){
+ const rows=Array.from({length:10},(_,i)=>({id:String(i),slug:'perfil-'+i,company:'Empresa '+i,category:'Fotógrafos',city:'Assis',state:'SP',description:'Trabalhos publicados',cover:i===0?'cover.optimized.webp':null,trust:{rating:i===0?4.9:null,review_count:i===0?37:0,verified:i===0}}));
+ for(const count of [1,2,4,6,10]){
   const html=renderToStaticMarkup(React.createElement(FeaturedProvidersContent,{providers:rows.slice(0,count)}));
-  assert.equal((html.match(/<article/g)||[]).length,Math.min(4,count));assert.match(html,/href="\/p\/perfil-0"/);assert.match(html,/src="\/p\/perfil-0\/imagem\/cover.thumb.webp"/);
+  assert.equal((html.match(/<article/g)||[]).length,Math.min(8,count));assert.match(html,/href="\/p\/perfil-0"/);assert.match(html,/src="\/p\/perfil-0\/imagem\/cover.thumb.webp"/);
   assert.match(html,/37 avaliações/);assert.match(html,/4,9/);assert.equal((html.match(/Perfil verificado/g)||[]).length,1);assert.doesNotMatch(html,/<button|aria-pressed|Rafael|Lumiar|Sabor &amp; Arte/);
   if(count>1)assert.match(html,/Ainda sem avaliações/);
  }

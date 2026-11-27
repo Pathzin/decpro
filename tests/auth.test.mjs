@@ -41,7 +41,7 @@ function adminHarness({ user = true, member = true, databaseError = false, datab
     rpc: async () => ({ data: databaseChallenge, error: null }),
     schema: () => supabase,
     from: () => { const query = { select: () => query, eq: () => query, maybeSingle: async () => ({ data: member ? { user_id: "user-a", is_admin: true } : null, error: databaseError }) }; return query; },
-    auth: { getClaims: async () => { if (claimsFailure) throw new Error("Session unavailable"); return { data: { claims: { session_id: sessionId } } }; } },
+    auth: { getClaims: async () => { if (claimsFailure) throw new Error("Session unavailable"); return { data: { claims: { sub: "user-a", session_id: sessionId } } }; } },
   };
   const admin = load("src/lib/admin.ts", {
     "next/headers": { cookies: async () => ({ get: () => cookie ? { value: cookie } : undefined }) },
@@ -61,10 +61,10 @@ test("workspace routes fail closed for every organization status", () => {
 });
 
 test("administrator authorization requires a verified identity and membership", async () => {
-  await assert.rejects(adminHarness({ user: false }).admin.requireAdmin(), /REDIRECT:\/sitedoamor\/entrar$/);
+  await assert.rejects(adminHarness({ user: false }).admin.requireAdmin(), /REDIRECT:\/daniel\/olimbo@@\/decpro22\/entrar$/);
   await assert.rejects(adminHarness({ member: false }).admin.requireAdmin(), /forbidden/);
   await assert.rejects(adminHarness({ databaseError: true }).admin.requireAdmin(), /permissão administrativa/);
-  await assert.rejects(adminHarness().admin.requireAdmin(), /REDIRECT:\/sitedoamor\/verificacao/);
+  await assert.rejects(adminHarness().admin.requireAdmin(), /REDIRECT:\/daniel\/olimbo@@\/decpro22\/verificacao/);
 });
 
 test("verified administrator passes the unchanged server guard at the new base", async () => {
@@ -73,36 +73,36 @@ test("verified administrator passes the unchanged server guard at the new base",
   assert.equal((await accepted.admin.requireAdmin()).user.id, "user-a");
   const denied = adminHarness();
   denied.setCookie(denied.admin.createChallengeToken("user-a", "session-a"));
-  await assert.rejects(denied.admin.requireAdmin(), /REDIRECT:\/sitedoamor\/verificacao/);
+  await assert.rejects(denied.admin.requireAdmin(), /REDIRECT:\/daniel\/olimbo@@\/decpro22\/verificacao/);
 });
 
 test("administrative identity redirects absent, rejected and unreadable sessions without granting access", async () => {
   for (const mode of ["absent", "error", "throw"]) {
     const supabase = { auth: { getUser: async () => { if (mode === "throw") throw new Error("Session unavailable"); return { data: { user: mode === "error" ? { id: "untrusted" } : null }, error: mode === "error" ? new Error("Invalid session") : null }; } } };
     const auth = load("src/lib/auth.ts", { "next/navigation": { redirect }, "@/lib/supabase/server": { createClient: async () => supabase }, "@/lib/marketplace/account": {} });
-    await assert.rejects(auth.requireIdentity("/sitedoamor/entrar"), /REDIRECT:\/sitedoamor\/entrar$/);
+    await assert.rejects(auth.requireIdentity("/daniel/olimbo@@/decpro22/entrar"), /REDIRECT:\/daniel\/olimbo@@\/decpro22\/entrar$/);
     assert.equal((await auth.getIdentity({ tolerateSessionFailure: true })).user, null);
     if (mode === "throw") await assert.rejects(auth.getIdentity(), /Session unavailable/);
   }
-  await assert.rejects(adminHarness({ claimsFailure: true }).admin.requireAdmin(), /REDIRECT:\/sitedoamor\/entrar$/);
+  await assert.rejects(adminHarness({ claimsFailure: true }).admin.requireAdmin(), /REDIRECT:\/daniel\/olimbo@@\/decpro22\/entrar$/);
 });
 
 test("administrative root resolves all server guards before redirecting to companies", async () => {
   for (const options of [{ user: false }, { member: false }, {}, { databaseChallenge: true }]) {
     const harness = adminHarness(options);
     if (options.databaseChallenge) harness.setCookie(harness.admin.createChallengeToken("user-a", "session-a"));
-    const page = load("src/app/sitedoamor/page.tsx", { "@/lib/admin": harness.admin, "next/navigation": { redirect } });
-    const expected = !options.user && options.user !== undefined ? "/sitedoamor/entrar" : options.member === false ? "/sitedoamor/entrar?error=forbidden" : options.databaseChallenge ? "/sitedoamor/empresas" : "/sitedoamor/verificacao";
+    const page = load("src/app/daniel/olimbo@@/decpro22/page.tsx", { "@/lib/admin": harness.admin, "next/navigation": { redirect } });
+    const expected = !options.user && options.user !== undefined ? "/daniel/olimbo@@/decpro22/entrar" : options.member === false ? "/daniel/olimbo@@/decpro22/entrar?error=forbidden" : options.databaseChallenge ? "/daniel/olimbo@@/decpro22/empresas" : "/daniel/olimbo@@/decpro22/verificacao";
     await assert.rejects(page.default(), error => error.message === `REDIRECT:${expected}`);
   }
 });
 
 test("proxy redirects administrative session failures before rendering while keeping login reachable", async () => {
   const handler = load("src/proxy.ts", { "@/lib/security-headers": { contentSecurityPolicy: () => "default-src 'self'" }, "@supabase/ssr": { createServerClient: () => ({ auth: { getClaims: async () => { throw new Error("Session unavailable"); } } }) } });
-  for (const pathname of ["/sitedoamor", "/sitedoamor/empresas", "/sitedoamor/verificacao", "/sitedoamor/entrar"]) {
+  for (const pathname of ["/daniel/olimbo@@/decpro22", "/daniel/olimbo@@/decpro22/empresas", "/daniel/olimbo@@/decpro22/verificacao", "/daniel/olimbo@@/decpro22/entrar"]) {
     const response = await handler.proxy({ nextUrl: { pathname }, url: `https://decpro.example.test${pathname}`, headers: new Headers(), cookies: { getAll: () => [] } });
     assert.equal(response.status, pathname.endsWith("/entrar") ? 200 : 307);
-    assert.equal(response.headers.get("location"), pathname.endsWith("/entrar") ? null : "https://decpro.example.test/sitedoamor/entrar");
+    assert.equal(response.headers.get("location"), pathname.endsWith("/entrar") ? null : "https://decpro.example.test/daniel/olimbo@@/decpro22/entrar");
   }
 });
 
@@ -115,7 +115,8 @@ test("retired administrative routes return 404 without authentication or redirec
     const response = await handler.proxy({ nextUrl: { pathname } });
     assert.equal(response.status, 404);
     assert.equal(response.headers.get("location"), null);
-    assert.ok(!(await response.text()).includes("sitedoamor"));
+    const body = await response.text();
+    assert.ok(!body.includes("sitedoamor") && !body.includes("olimbo"));
   }
 });
 
@@ -136,7 +137,7 @@ test("administrative pages and internal links exist only at the new route base",
   function files(directory) { return readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(join(directory, entry.name)) : [join(directory, entry.name)]); }
   const root = join(testDirectory, "..", "src");
   const sources = files(root).filter(file => /\.[cm]?[jt]sx?$/.test(file));
-  assert.ok(sources.some(file => file.endsWith(join("sitedoamor", "entrar", "page.tsx"))));
+  assert.ok(sources.some(file => file.endsWith(join("daniel", "olimbo@@", "decpro22", "entrar", "page.tsx"))));
   assert.ok(!sources.some(file => file.includes(join("app", "admin") + "/") || file.includes(join("app", "admin") + "\\")));
   for (const file of sources.filter(file => !file.endsWith("proxy.ts"))) {
     assert.doesNotMatch(readFileSync(file, "utf8"), /["'`]\/admin(?:[\/"'`?#]|$)/, file);
@@ -167,19 +168,19 @@ test("challenge cookie rejects forgery, another user, another session and expira
 
 test("administrative mutations recheck authorization before calling the RPC", async () => {
   let called = false;
-  const actions = load("src/app/sitedoamor/actions.ts", {
+  const actions = load("src/app/daniel/olimbo@@/decpro22/actions.ts", {
     "next/headers": {}, "next/navigation": {}, "next/cache": {}, "@/lib/supabase/server": {},
     "@/lib/admin-attempts": {},
-    "@/lib/admin": { requireAdmin: async () => { called = true; redirect("/sitedoamor/verificacao"); } },
+    "@/lib/admin": { requireAdmin: async () => { called = true; redirect("/daniel/olimbo@@/decpro22/verificacao"); } },
   });
-  await assert.rejects(actions.setOrganizationStatus({}, new FormData()), /REDIRECT:\/sitedoamor\/verificacao/);
+  await assert.rejects(actions.setOrganizationStatus({}, new FormData()), /REDIRECT:\/daniel\/olimbo@@\/decpro22\/verificacao/);
   assert.equal(called, true);
 });
 
 test("incorrect bcrypt response never issues an administrative cookie", async () => {
   const answer = randomBytes(16).toString("hex");
   let cookieWritten = false;
-  const actions = load("src/app/sitedoamor/actions.ts", {
+  const actions = load("src/app/daniel/olimbo@@/decpro22/actions.ts", {
     "next/headers": { cookies: async () => ({ delete() {}, set() { cookieWritten = true; } }) },
     "next/navigation": { redirect }, "next/cache": {}, "@/lib/supabase/server": {},
     "@/lib/admin": { requireAdminLogin: async () => ({ user: { id: "user-a" }, sessionId: "session-a" }) },
@@ -220,7 +221,7 @@ function loginHarness({ authError = false, member = true, databaseError = false 
   };
   const env = { ADMIN_CHALLENGE_SECRET: randomBytes(32).toString("hex") };
   const admin = load("src/lib/admin.ts", { "next/headers": {}, "next/navigation": {}, "@/lib/auth": {} }, env);
-  const actions = load("src/app/sitedoamor/actions.ts", {
+  const actions = load("src/app/daniel/olimbo@@/decpro22/actions.ts", {
     "next/headers": { cookies: async () => ({ delete: name => events.push(["delete", name]), set: name => events.push(["set", name]) }) },
     "next/navigation": { redirect }, "next/cache": {}, "@/lib/admin-attempts": {},
     "@/lib/admin": admin,
@@ -240,7 +241,7 @@ test("invalid administrative credentials do not query membership", async () => {
 
 test("administrative login uses returned user and fresh token, without organizations", async () => {
   const { actions, form, events, userId, accessToken } = loginHarness();
-  await assert.rejects(actions.adminLogin({}, form), /REDIRECT:\/sitedoamor\/verificacao$/);
+  await assert.rejects(actions.adminLogin({}, form), /REDIRECT:\/daniel\/olimbo@@\/decpro22\/verificacao$/);
   assert.ok(events.some(event => event[0] === "client" && event[1] === true));
   assert.ok(events.some(event => event[0] === "eq" && event[1] === "user_id" && event[2] === userId));
   assert.ok(events.some(event => event[0] === "header" && event[1] === "Authorization" && event[2] === `Bearer ${accessToken}`));
@@ -549,7 +550,7 @@ test("plans require pending organization; active, blocked and missing organizati
 
 test("payment confirmation requires full administrative authorization and never releases access", async () => {
   const calls = [];
-  const actions = load("src/app/sitedoamor/actions.ts", {
+  const actions = load("src/app/daniel/olimbo@@/decpro22/actions.ts", {
     "next/headers": {}, "next/navigation": {}, "next/cache": { revalidatePath() {} }, "@/lib/supabase/server": {}, "@/lib/admin-attempts": {},
     "@/lib/admin": { requireAdmin: async () => ({ supabase: { rpc: async (name, args) => { calls.push([name, args]); return { error: null }; } } }) },
   });
@@ -562,11 +563,11 @@ test("payment confirmation requires full administrative authorization and never 
   assert.equal(calls.length, 1);
   assert.equal(calls[0][0], "admin_confirm_payment");
   assert.deepEqual(Object.keys(calls[0][1]), ["p_organization_id"]);
-  const denied = load("src/app/sitedoamor/actions.ts", {
+  const denied = load("src/app/daniel/olimbo@@/decpro22/actions.ts", {
     "next/headers": {}, "next/navigation": {}, "next/cache": {}, "@/lib/supabase/server": {}, "@/lib/admin-attempts": {},
-    "@/lib/admin": { requireAdmin: async () => redirect("/sitedoamor/verificacao") },
+    "@/lib/admin": { requireAdmin: async () => redirect("/daniel/olimbo@@/decpro22/verificacao") },
   });
-  await assert.rejects(denied.confirmPayment({}, form), /REDIRECT:\/sitedoamor\/verificacao/);
+  await assert.rejects(denied.confirmPayment({}, form), /REDIRECT:\/daniel\/olimbo@@\/decpro22\/verificacao/);
 });
 
 test("subscription restoration and administrative list keep payment separate from access", async () => {

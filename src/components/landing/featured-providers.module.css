@@ -21,3 +21,51 @@
 @media(max-width:1100px){.header{padding-inline:0;gap:26px;align-items:start}.header h2{font-size:42px}.more{max-width:235px;gap:14px;padding-inline:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.body h3{font-size:25px}.photo :global(.provider-photo){aspect-ratio:1.8}.intro{font-size:15px}.desktopBreak{display:none}}
 @media(max-width:700px){.section{padding:52px 0 22px}.inner{width:calc(100% - 40px)}.header{display:block;margin-bottom:24px}.eyebrow{font-size:9px;letter-spacing:.2em}.header h2{font-size:clamp(33px,8.5vw,46px);line-height:1.08}.intro{font-size:14px}.more{margin-top:22px;max-width:none;font-size:13px;min-height:48px;padding-inline:22px}.grid{grid-template-columns:minmax(0,1fr);gap:22px}.photo :global(.provider-photo){aspect-ratio:1.65}.body{padding:20px}.body h3{font-size:25px}.rating,.location,.proof{font-size:13px}.description{font-size:14px}.empty{padding:24px 0;gap:15px;align-items:start}.empty h3{font-size:23px}.empty p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.photo :global(.provider-photo>img){transition:none}}
+
+/* ---- Refresh: tilt-ready cards (visual only) ---- */
+.grid{perspective:1400px}
+.card{--tilt-x:0deg;--tilt-y:0deg;--glare-x:50%;--glare-y:0%;position:relative;transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transform-style:preserve-3d;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 6px rgba(51,54,44,.05),0 16px 36px rgba(51,54,44,.08)}
+.card[data-tilting]{transition:transform .08s linear,box-shadow .3s;box-shadow:0 4px 10px rgba(51,54,44,.08),0 34px 60px rgba(51,54,44,.18)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(360px circle at var(--glare-x) var(--glare-y),rgba(255,255,255,.4),transparent 55%);opacity:0;transition:opacity .3s}
+.card[data-tilting]::after{opacity:1}
+
+/* ---- Clean light layout: matches the other card sections ---- */
+.section{padding:clamp(52px,6vw,88px) 0 0}
+.inner{width:calc(100% - clamp(40px,9vw,160px));max-width:1280px}
+.header{padding-inline:0;align-items:end;margin-bottom:24px}
+.header h2{font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.03em;margin:0}
+.more{gap:8px;min-height:44px;padding:0;background:none;border:0;box-shadow:none;color:#78736a;font-size:14px;font-weight:500}
+.more:hover{background:none;text-decoration:underline;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #eae5dc;border-radius:16px;box-shadow:0 1px 2px rgba(46,49,40,.04)}
+.card[data-tilting]{box-shadow:0 22px 40px rgba(51,54,44,.14)}
+.empty{border:1px solid #eae5dc;border-radius:16px;background:#f8f6f1}
+@media(max-width:700px){.inner{width:calc(100% - 32px)}.section{padding-top:44px}.header{display:flex;align-items:end;margin-bottom:18px}.header h2{font-size:26px}.more{margin-top:0}}
+
+/* ---- Glass cards on the champagne canvas ---- */
+.section :global([data-landing-botanical]){opacity:.5}
+.card{background:rgba(253,252,250,.62);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(51,54,44,.05),0 12px 32px rgba(51,54,44,.08)}
+.card[data-tilting]{background:rgba(253,252,250,.82);transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-6px);box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(51,54,44,.08),0 36px 64px rgba(51,54,44,.2)}
+.card::before{content:"";position:absolute;inset:-1px;z-index:3;pointer-events:none;padding:1px;border-radius:inherit;background:radial-gradient(280px circle at var(--glare-x) var(--glare-y),rgba(163,154,142,.95),rgba(163,154,142,.18) 45%,transparent 70%);-webkit-mask:linear-gradient(#1f211b 0 0) content-box,linear-gradient(#1f211b 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#1f211b 0 0) content-box exclude,linear-gradient(#1f211b 0 0);opacity:0;transition:opacity .35s}
+.card[data-tilting]::before{opacity:1}
+.monogram{background:linear-gradient(135deg,#f9f8f4,#e0dad0);box-shadow:0 6px 14px rgba(120,115,106,.16)}
+.empty{background:rgba(253,252,250,.62);border-color:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.header>div::before{content:"";display:block;width:40px;height:2px;margin-bottom:14px;border-radius:2px;background:linear-gradient(90deg,#a39a8e,rgba(163,154,142,0))}
+
+/* ---- Mobile: two compact cards per row ---- */
+@media(max-width:700px){
+ .header h2{font-size:24px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card{border-radius:14px}
+ .photo :global(.provider-photo){aspect-ratio:1/1}
+ .category{left:8px;top:8px;max-width:calc(100% - 16px);padding:4px 9px;font-size:10px;border-radius:20px}
+ .body{padding:12px 12px 14px}
+ .identity{grid-template-columns:minmax(0,1fr);gap:0}
+ .monogram{display:none}
+ .body h3{font-size:16px;line-height:1.2;margin:2px 0 6px}
+ .proof{font-size:10.5px;margin:2px 0}
+ .proof svg{width:12px;height:14px}
+ .rating,.location{font-size:11.5px;margin:3px 0}
+ .location svg{width:13px;height:15px}
+ .description{display:none}
+}
+@media(max-width:340px){.grid{gap:8px}.body{padding:10px}.body h3{font-size:14.5px}}

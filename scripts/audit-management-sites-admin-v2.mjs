@@ -85,7 +85,7 @@ try {
   await wait('document.querySelector("[role=status]")?.textContent.includes("Site atualizado")');
   const saved=await api.owner(async()=>(await api.db.query('select template,story,faq,status from event_sites where event_id=$1',[event])).rows[0]);assert.equal(saved.template,'romantic');assert.equal(saved.story,'Edited story QA');assert.equal(saved.faq[1].question,'Second question QA');assert.equal(saved.status,'published');
   checks.push('failed site Server Action preserves repeated FAQs/story/template; retry saves without unpublishing');
-  await navigate('/sitedoamor/verificacoes?status=pending');await wait(`document.querySelector('a[aria-label="Próxima página"]')`);
+  await navigate('/daniel/olimbo@@/decpro22/verificacoes?status=pending');await wait(`document.querySelector('a[aria-label="Próxima página"]')`);
   assert.ok(await evaluate('document.body.innerText.includes("1 a 24 de 25")'));
   for(const width of [1440,1024,768,430,390,360])await capture('admin-verification',width);
   await evaluate(`document.querySelector('a[aria-label="Próxima página"]').click()`);await wait('location.search.includes("page=2")&&document.body.innerText.includes("25 a 25 de 25")');assert.ok(await evaluate('location.search.includes("status=pending")'));

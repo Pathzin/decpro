@@ -54,14 +54,14 @@ test('24-row admin queues expose the 25th/49th records and keep other collection
   assert.equal(pagination.adminPagination(25,{page:'1'},'page',24).pages,2);
   assert.equal(pagination.adminPagination(49,{page:'3'},'page',24).from,49);
   const info=pagination.adminPagination(80,{page:'2',history_page:'3'},'history_page');assert.equal(info.page,3);assert.equal(info.from,51);
-  const url=new URL(pagination.adminPageHref('/sitedoamor/financeiro',{page:'2',history_page:'3',status:'pending',q:'Nome & texto'},'history_page',4),'https://fixture.test');
+  const url=new URL(pagination.adminPageHref('/daniel/olimbo@@/decpro22/financeiro',{page:'2',history_page:'3',status:'pending',q:'Nome & texto'},'history_page',4),'https://fixture.test');
   assert.equal(url.searchParams.get('page'),'2');assert.equal(url.searchParams.get('history_page'),'4');assert.equal(url.searchParams.get('q'),'Nome & texto');assert.equal(url.searchParams.get('status'),'pending');
   assert.equal(pagination.adminPagination(25,{page:'8'},'page',24).from,0);
 });
 
 test('real admin Pager renders correct counts and an enabled next link for 25 pending verifications',()=>{
   const {Pager}=categoryLoader()('src/components/admin/admin-collection.tsx');
-  const html=renderToStaticMarkup(React.createElement(Pager,{total:25,params:{page:'1',status:'pending'},path:'/sitedoamor/verificacoes',pageSize:24}));
+  const html=renderToStaticMarkup(React.createElement(Pager,{total:25,params:{page:'1',status:'pending'},path:'/daniel/olimbo@@/decpro22/verificacoes',pageSize:24}));
   assert.match(html,/Mostrando 1 a 24 de 25/);assert.match(html,/status=pending/);assert.match(html,/page=2/);assert.match(html,/aria-disabled="false" aria-label="Próxima página"/);
 });
 

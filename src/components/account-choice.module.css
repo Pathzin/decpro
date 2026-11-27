@@ -1,17 +1,47 @@
-.choices{border:0;padding:0;margin:0 0 1.25rem;display:grid;gap:.65rem;min-width:0}.choices legend{font-weight:600;margin-bottom:.5rem}.choice{display:flex;align-items:center;gap:.6rem;padding:.85rem;border:2px solid transparent;border-radius:12px;background:#f7f5f0;color:#47443e;min-height:48px}.choice[data-selected=true]{border-color:#b59964;background:#f2e9d7;color:#3c3323}.choice:hover{background:#eee8dc}.choice:focus-within{outline:2px solid #7e632e;outline-offset:3px}.choice input{width:auto;accent-color:#91723b}.choice a{margin-left:auto;color:inherit;white-space:nowrap;min-height:44px;display:flex;align-items:center}.choice:has(input:disabled){opacity:.5;cursor:not-allowed}
+.choices{border:0;padding:0;margin:0 0 1.25rem;display:grid;gap:.65rem;min-width:0}.choices legend{font-weight:600;margin-bottom:.5rem}.choice{display:flex;align-items:center;gap:.6rem;padding:.85rem;border:2px solid transparent;border-radius:12px;background:#f7f5ef;color:#414639;min-height:48px}.choice[data-selected=true]{border-color:#a49b8f;background:#efeae1;color:#32352b}.choice:hover{background:#ede8df}.choice:focus-within{outline:2px solid #68655c;outline-offset:3px}.choice input{width:auto;accent-color:#7a756c}.choice a{margin-left:auto;color:inherit;white-space:nowrap;min-height:44px;display:flex;align-items:center}.choice:has(input:disabled){opacity:.5;cursor:not-allowed}
 
 /* Only /cadastro opts in; signup forms retain their styling. */
 .registration{gap:16px;margin:0}.registration legend{font-size:14px;font-weight:500;margin-bottom:12px}
-.registration .choice{display:grid;grid-template-columns:24px 50px minmax(0,1fr);grid-template-rows:auto 44px;column-gap:16px;row-gap:0;min-height:120px;padding:14px 18px;border:1px solid #e8e2d9;border-radius:16px;background:#fffdfa;color:#302a21;box-shadow:0 2px 3px #5c493408;cursor:pointer;transition:background 160ms ease,border-color 160ms ease}
-.registration .choice[data-selected=true]{border-color:#a57325;background:linear-gradient(110deg,#f3ead8,#f7f0e3);box-shadow:inset 0 0 0 1px #a5732512}
-.registration .choice:hover{background:#faf6ed}.registration .choice[data-selected=true]:hover{background:#f1e7d4}
-.registration .choice input{appearance:none;width:24px;height:24px;min-height:24px;padding:0;margin:0;border:2px solid #96928b;border-radius:50%;background:transparent;grid-column:1;grid-row:1/3;align-self:center;box-shadow:none;flex:none}
-.registration .choice input:checked{border-color:#98651d;background:radial-gradient(circle,#98651d 0 6px,transparent 7px)}
-.registration .accountIcon{grid-column:2;grid-row:1/3;align-self:center;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#faf6ed;color:#695034}
-.registration .accountCopy{grid-column:3;grid-row:1;align-self:center;min-width:0}.registration .accountCopy strong{display:block;font-family:var(--font-display),Georgia,serif;font-size:20px;font-weight:400;line-height:1.2;letter-spacing:-.025em}.registration .accountCopy small{display:block;font-size:12px;line-height:1.5;font-weight:400;color:#746e64;margin-top:6px}
-.registration .choice a{grid-column:3;grid-row:2;justify-self:end;align-self:end;min-height:44px;font-size:12px;color:#8b5e1c;margin:0;padding:4px 0;gap:4px;position:relative}
+.registration .choice{display:grid;grid-template-columns:24px 50px minmax(0,1fr);grid-template-rows:auto 44px;column-gap:16px;row-gap:0;min-height:120px;padding:14px 18px;border:1px solid #e8e3da;border-radius:16px;background:#fdfdfc;color:#2c2f27;box-shadow:0 2px 3px #494e4008;cursor:pointer;transition:background 160ms ease,border-color 160ms ease}
+.registration .choice[data-selected=true]{border-color:#7d786f;background:linear-gradient(110deg,#f0ebe3,#f4f1ea);box-shadow:inset 0 0 0 1px #7d786f12}
+.registration .choice:hover{background:#f8f6f1}.registration .choice[data-selected=true]:hover{background:#ede8df}
+.registration .choice input{appearance:none;width:24px;height:24px;min-height:24px;padding:0;margin:0;border:2px solid #999287;border-radius:50%;background:transparent;grid-column:1;grid-row:1/3;align-self:center;box-shadow:none;flex:none}
+.registration .choice input:checked{border-color:#6f6b63;background:radial-gradient(circle,#6f6b63 0 6px,transparent 7px)}
+.registration .accountIcon{grid-column:2;grid-row:1/3;align-self:center;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#f8f6f1;color:#515548}
+.registration .accountCopy{grid-column:3;grid-row:1;align-self:center;min-width:0}.registration .accountCopy strong{display:block;font-family:var(--font-display),Georgia,serif;font-size:20px;font-weight:400;line-height:1.2;letter-spacing:-.025em}.registration .accountCopy small{display:block;font-size:12px;line-height:1.5;font-weight:400;color:#736f67;margin-top:6px}
+.registration .choice a{grid-column:3;grid-row:2;justify-self:end;align-self:end;min-height:44px;font-size:12px;color:#65645a;margin:0;padding:4px 0;gap:4px;position:relative}
 @media(min-width:901px) and (max-height:820px){.registration{gap:14px}.registration .choice{padding:12px 14px;min-height:110px;column-gap:12px;grid-template-columns:22px 44px minmax(0,1fr)}.registration .accountIcon{width:44px;height:44px}.registration .choice input{width:22px;height:22px;min-height:22px}.registration .accountCopy strong{font-size:19px}.registration legend{font-size:13px;margin-bottom:10px}}
 @media(max-width:900px){.registration .choice{grid-template-columns:22px 44px minmax(0,1fr);column-gap:12px;padding:14px;grid-template-rows:auto 44px}.registration .choice input{width:22px;height:22px;min-height:22px}.registration .accountIcon{width:44px;height:44px}.registration .accountCopy strong{font-size:21px}.registration .accountCopy small{font-size:12px}.registration .choice a{min-height:44px;padding:4px 0;font-size:13px}.registration .choice a:after{display:none}}
-@media(max-width:480px){.registration .choice{padding:14px 12px;column-gap:10px;grid-template-columns:20px 36px minmax(0,1fr);border-radius:14px}.registration .choice input{width:20px;height:20px;min-height:20px}.registration .choice input:checked{background:radial-gradient(circle,#98651d 0 5px,transparent 6px)}.registration .accountIcon{width:36px;height:36px}.registration .accountIcon svg{width:23px;height:23px}.registration .accountCopy strong{font-size:19px}.registration .accountCopy small{font-size:11px;line-height:1.45}.registration legend{font-size:13px}}
+@media(max-width:480px){.registration .choice{padding:14px 12px;column-gap:10px;grid-template-columns:20px 36px minmax(0,1fr);border-radius:14px}.registration .choice input{width:20px;height:20px;min-height:20px}.registration .choice input:checked{background:radial-gradient(circle,#6f6b63 0 5px,transparent 6px)}.registration .accountIcon{width:36px;height:36px}.registration .accountIcon svg{width:23px;height:23px}.registration .accountCopy strong{font-size:19px}.registration .accountCopy small{font-size:11px;line-height:1.45}.registration legend{font-size:13px}}
 @media(max-width:374px){.registration .choice{padding:12px 10px;column-gap:8px}.registration .accountCopy strong{font-size:18px}.registration .accountCopy small{font-size:11px}.registration .choice a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.registration .choice{transition:none}}
+
+/* Monochrome public identity (registration choice) */
+.registration .choice{border-color:#eae5dc;border-radius:0;background:#fff;color:#22241d;box-shadow:none;transition:border-color .25s,background .25s}
+.registration .choice:hover{background:#f7f5ef}
+.registration .choice[data-selected=true],.registration .choice[data-selected=true]:hover{border-color:#22241d;background:#fff;box-shadow:inset 0 0 0 1px #22241d}
+.registration .choice input{border-color:#938c81}
+.registration .choice input:checked{border-color:#22241d;background:radial-gradient(circle,#22241d 0 5px,transparent 6px)}
+.registration .accountIcon{border-radius:0;background:#f7f5ef;color:#22241d}
+.registration .accountCopy strong{font-family:var(--font-display),system-ui,sans-serif;font-weight:500;letter-spacing:-.035em}
+.registration .choice a{color:#22241d;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* ---- Garden Editorial: clear, high-contrast account choice ---- */
+.choices:not(.registration){grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}
+.choices:not(.registration) legend{grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--moss);margin-bottom:10px}
+.choices:not(.registration) .choice{position:relative;justify-content:flex-start;gap:10px;min-height:56px;padding:12px 16px;border:1.5px solid var(--rule-strong);border-radius:var(--radius-md);background:#fff;color:var(--forest);font-weight:500;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.choices:not(.registration) .choice:hover{border-color:var(--sage);background:#fff}
+.choices:not(.registration) .choice[data-selected=true]{border-color:var(--moss);background:#F1F4EC;color:var(--forest);box-shadow:0 0 0 3px rgba(102,114,85,.14)}
+.choices:not(.registration) .choice>span[aria-hidden]{margin-left:auto;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--moss);color:#fff;font-size:12px}
+.choices:not(.registration) .choice input{accent-color:var(--moss);width:18px;height:18px;min-height:0}
+.choices:not(.registration) .choice:focus-within{outline:2px solid var(--moss);outline-offset:2px}
+@media(max-width:420px){.choices:not(.registration){grid-template-columns:1fr}}
+
+/* Registration (account choice page) */
+.registration .choice{border:1.5px solid var(--rule-strong);border-radius:var(--radius-lg);background:#fff;color:var(--forest);box-shadow:var(--shadow-card)}
+.registration .choice:hover{background:#fff;border-color:var(--sage)}
+.registration .choice[data-selected=true],.registration .choice[data-selected=true]:hover{border-color:var(--moss);background:#F1F4EC;box-shadow:0 0 0 3px rgba(102,114,85,.14)}
+.registration .choice input{border-color:var(--taupe)}
+.registration .choice input:checked{border-color:var(--moss);background:radial-gradient(circle,var(--moss) 0 5px,transparent 6px)}
+.registration .accountIcon{border-radius:50%;background:var(--linen);color:var(--moss-deep)}
+.registration .choice a{color:var(--moss-deep);font-weight:600}

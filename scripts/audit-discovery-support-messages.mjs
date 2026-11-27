@@ -102,15 +102,15 @@ try {
   }
   checks.push('hero desktop/tablet/mobile, 1440/1024/768/430/390/375/360: no horizontal overflow');
   await administrator.command('Network.setCookies', { cookies: fixtureCookies(ua, origin) });
-  await administrator.navigate('/sitedoamor/clientes');
-  await administrator.wait('location.pathname==="/sitedoamor/clientes/verificacao"');
+  await administrator.navigate('/daniel/olimbo@@/decpro22/clientes');
+  await administrator.wait('location.pathname==="/daniel/olimbo@@/decpro22/clientes/verificacao"');
   assert.equal(await administrator.evaluate('document.body.innerText.includes("member@example.test")'), false);
   checks.push('base admin challenge: sensitive records absent, second verification required');
   await api.db.query('select decpro_issue_sensitive_challenge($1,$1)',[ua]);
-  await administrator.navigate('/sitedoamor/clientes');
+  await administrator.navigate('/daniel/olimbo@@/decpro22/clientes');
   await administrator.wait('document.body.innerText.includes("Fotografia Colaborador")');
   await administrator.command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-  await administrator.navigate('/sitedoamor/clientes?tab=users');
+  await administrator.navigate('/daniel/olimbo@@/decpro22/clientes?tab=users');
   assert.equal(await administrator.evaluate('document.documentElement.scrollWidth<=innerWidth'),true);
   await administrator.screenshot('sensitive-users-390');
   checks.push('sensitive grant: collaborator/user records render on mobile without overflow');

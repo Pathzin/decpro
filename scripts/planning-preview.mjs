@@ -37,7 +37,7 @@ export async function renderPlanningPreview(kind='checklist',empty=false){
   if(name==='server-only')return {};
   if(name==='next/form')return {__esModule:true,default:({children,...props})=>React.createElement('form',{...props,prefetch:undefined,scroll:undefined},children)};
    if(name==='next/link')return {useLinkStatus:()=>({pending:false}),__esModule:true,default:({children,...props})=>React.createElement('a',{...props,prefetch:undefined},children)};
-  if(name==='next/navigation')return {usePathname:()=>kind==='admin'?'/sitedoamor/planejamento':kind==='client'?'/cliente/planejamento':'/eventos/'+id+'/planejamento',useSearchParams:()=>new URLSearchParams(),useRouter:()=>({refresh(){}})};
+  if(name==='next/navigation')return {usePathname:()=>kind==='admin'?'/daniel/olimbo@@/decpro22/planejamento':kind==='client'?'/cliente/planejamento':'/eventos/'+id+'/planejamento',useSearchParams:()=>new URLSearchParams(),useRouter:()=>({refresh(){}})};
   if(name==='@/lib/category-access')return {resolveCategoryCapabilities:async()=>({category:'ceremonial',capabilities:['services','proposals','contracts','finance','calendar','partnerships','global_planning'],fields:[]})};if(name==='@/lib/marketplace/provider-access')return {providerIdentity:async()=>workspace};
   if(name==='@/lib/category-access')return {resolveCategoryCapabilities:async()=>({category:'ceremonial',capabilities:['services','proposals','contracts','finance','calendar','partnerships','global_planning'],fields:[]})};
    if(name==='@/lib/marketplace/data')return {rpc,text:(s,k)=>s[k]||'',page:s=>Math.max(1,Number(s.page)||1),date:n=>n?new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo'}).format(new Date(n.length===10?n+'T12:00:00Z':n)):'—'};

@@ -180,11 +180,11 @@ test('actual signup action follows saved manual/SaaS mode, never a browser flag 
 test('platform action verifies admin server-side, requires confirmation and invalidates all affected layouts', async () => {
   const calls = [], paths = [];
   const load = categoryLoader({ '@/lib/admin': { requireAdmin: async () => ({ supabase: { rpc: async (name, args) => { calls.push({ name, args }); return {}; } } }) }, 'next/cache': { revalidatePath: (...args) => paths.push(args) } });
-  const { setPlatformSetting } = load('src/app/sitedoamor/platform-actions.ts');
+  const { setPlatformSetting } = load('src/app/daniel/olimbo@@/decpro22/platform-actions.ts');
   const form = new FormData(); form.set('key', 'manual_access_mode'); form.set('enabled', 'true');
   assert.ok((await setPlatformSetting({}, form)).error); assert.equal(calls.length, 0);
   form.set('confirm', 'yes'); assert.ok((await setPlatformSetting({}, form)).success); assert.equal(calls[0].args.p_enabled, true); assert.deepEqual(paths, [['/', 'layout']]);
-  const denied = categoryLoader({ '@/lib/admin': { requireAdmin: async () => { throw Error('Denied'); } } })('src/app/sitedoamor/platform-actions.ts');
+  const denied = categoryLoader({ '@/lib/admin': { requireAdmin: async () => { throw Error('Denied'); } } })('src/app/daniel/olimbo@@/decpro22/platform-actions.ts');
   await assert.rejects(denied.setPlatformSetting({}, form), /Denied/);
   assert.match(readFileSync('src/lib/portal-navigation.ts', 'utf8'), /configuracoes/);
 });

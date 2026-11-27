@@ -1,0 +1,7 @@
+import { adminMetrics, currency, dateValue, value, type AdminParams } from "@/lib/admin-data";
+import { AdminHeading } from "@/components/admin/admin-collection";
+import { Kpis, PlanChart, GrowthChart } from "@/components/admin/admin-reports";
+import s from "@/components/admin/admin.module.css";
+export default async function ReportsPage({ searchParams }: {
+    searchParams: Promise<AdminParams>;
+}) { const params = await searchParams; const metrics = await adminMetrics(dateValue(params, "from"), dateValue(params, "until")); return <><AdminHeading title="Relatórios" description="Indicadores da plataforma, agregados no PostgreSQL."/><form className={s.filters} action="/daniel/olimbo@@/decpro22/relatorios"><label>Desde<input name="from" type="date" defaultValue={value(params, "from")}/></label><label>Até<input name="until" type="date" defaultValue={value(params, "until")}/></label><button type="submit">Aplicar período</button></form><Kpis items={[["Empresas cadastradas no período", metrics.companies], ["Ativas", metrics.active], ["Pendentes", metrics.pending], ["Bloqueadas", metrics.blocked], ["Pagamentos confirmados no período", metrics.paid], ["Receita confirmada no período", currency(metrics.revenue)], ["Clientes na plataforma · total", metrics.clients], ["Eventos na plataforma · total", metrics.events]]}/><div className={s.charts}><PlanChart metrics={metrics}/><GrowthChart metrics={metrics}/></div></>; }

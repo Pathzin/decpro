@@ -1,5 +1,5 @@
 .auth-shell.editorial-auth { display: grid; grid-template-columns: 44% 56%; padding: 0; align-items: stretch; }
-.auth-story { background: linear-gradient(to bottom,rgba(248,246,242,.6),rgba(248,246,242,.2) 55%,rgba(24,20,15,.4)),url('/images/login-wedding.webp') center/cover; padding: 40px clamp(28px,5vw,72px); display: flex; flex-direction: column; gap: 48px; min-height: 100dvh; }
+.auth-story { background: linear-gradient(to bottom,rgba(248,246,241,.6),rgba(248,246,241,.2) 55%,rgba(46,49,40,.4)),url('/images/login-wedding.webp') center/cover; padding: 40px clamp(28px,5vw,72px); display: flex; flex-direction: column; gap: 48px; min-height: 100dvh; }
 .auth-story > div { margin-block: auto; max-width: 345px; }
 .auth-story h2 { font-size: clamp(30px,3vw,44px); margin-block: 22px; }
 .auth-story p:last-child { line-height: 1.85; font-size: 14px; }

@@ -9,7 +9,7 @@ import type {FormState} from "@/components/action-form";
 const value=(f:FormData,k:string)=>String(f.get(k)||"");
 const nullable=(f:FormData,k:string)=>value(f,k)||null;
 function fields(f:FormData,keys:string[]){return Object.fromEntries(keys.map(k=>[k,value(f,k)]));}
-function refresh(){for(const p of ["/eventos","/cliente","/profissional","/comercial","/dashboard","/sitedoamor"])revalidatePath(p,"layout");}
+function refresh(){for(const p of ["/eventos","/cliente","/profissional","/comercial","/dashboard","/daniel/olimbo@@/decpro22"])revalidatePath(p,"layout");}
 async function run(name:string,args:Record<string,unknown>,message:string):Promise<FormState>{const w=await requireIdentity();const {error}=await w.supabase.rpc(name,args);if(error)return {error:error.message.includes("Table capacity")?"Esta mesa não tem vagas suficientes, incluindo acompanhantes. Escolha outra mesa ou ajuste a capacidade.":error.code==="23503"?"Este registro possui vínculos. Mova os convidados antes de remover a mesa ou o grupo.":error.code==="54000"?"O limite de operações foi atingido. Tente novamente mais tarde.":"Não foi possível salvar. Confira os dados e a permissão para este evento."};refresh();return {success:message};}
 export async function saveTask(_:FormState,f:FormData){return run("decpro_save_planning_task",{p_event:value(f,"event_id"),p_task:nullable(f,"id"),p_data:fields(f,["title","detail","status","due_date","days_before","priority","visibility","assigned_user_id","provider_id","contract_id","category_id","responsible"])},"Tarefa salva.");}
 export async function setTaskStatus(_:FormState,f:FormData){return run("decpro_set_planning_task_status",{p_task:value(f,"id"),p_status:value(f,"status")},"Tarefa atualizada.");}

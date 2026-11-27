@@ -33,23 +33,23 @@ export async function findPlatformAdmin(supabase: SupabaseClient, userId: string
   if (accessToken) query.setHeader("Authorization", `Bearer ${accessToken}`);
   const result = await query.maybeSingle();
   if (result.error && process.env.NODE_ENV === "development") {
-    const { code, message, details, hint } = result.error;
-    console.error({ code, message, details, hint });
+    console.error("DecPro: falha ao consultar a permissão administrativa.");
   }
   return result;
 }
 
 export async function requirePlatformAdmin() {
-  const identity = await requireIdentity("/sitedoamor/entrar");
+  const identity = await requireIdentity("/daniel/olimbo@@/decpro22/entrar");
   const { data, error } = await findPlatformAdmin(identity.supabase, identity.user.id);
   if (error) throw new Error("Não foi possível verificar a permissão administrativa.");
-  if (!data) redirect("/sitedoamor/entrar?error=forbidden");
+  if (!data) redirect("/daniel/olimbo@@/decpro22/entrar?error=forbidden");
   let sessionId: string | undefined;
   try {
-    const { data: claims, error: claimsError } = await identity.supabase.auth.getClaims();
-    if (!claimsError && typeof claims?.claims.session_id === "string") sessionId = claims.claims.session_id;
+    const { data, error: claimsError } = await identity.supabase.auth.getClaims();
+    const claims = data?.claims;
+    if (!claimsError && claims?.sub === identity.user.id && typeof claims.session_id === "string") sessionId = claims.session_id;
   } catch { /* An unreadable session never authorizes administrative access. */ }
-  if (!sessionId) redirect("/sitedoamor/entrar");
+  if (!sessionId) redirect("/daniel/olimbo@@/decpro22/entrar");
   return { ...identity, sessionId };
 }
 
@@ -91,14 +91,14 @@ export async function hasAdminLogin(userId: string, sessionId: string) {
 
 export async function requireAdminLogin() {
   const identity = await requirePlatformAdmin();
-  if (!await hasAdminLogin(identity.user.id, identity.sessionId)) redirect("/sitedoamor/entrar");
+  if (!await hasAdminLogin(identity.user.id, identity.sessionId)) redirect("/daniel/olimbo@@/decpro22/entrar");
   return identity;
 }
 
 export async function requireAdmin() {
   const identity = await requirePlatformAdmin();
-  if (!await hasAdminChallenge(identity.user.id, identity.sessionId)) redirect("/sitedoamor/verificacao");
-  if (!await hasDatabaseChallenge(identity.supabase)) redirect("/sitedoamor/verificacao");
+  if (!await hasAdminChallenge(identity.user.id, identity.sessionId)) redirect("/daniel/olimbo@@/decpro22/verificacao");
+  if (!await hasDatabaseChallenge(identity.supabase)) redirect("/daniel/olimbo@@/decpro22/verificacao");
   return identity;
 }
 

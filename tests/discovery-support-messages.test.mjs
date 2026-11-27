@@ -148,21 +148,21 @@ test('professional navigation retains Notifications and separates Messages; secr
 });
 
 test('the sensitive action requires base authorization, rate limit and real bcrypt before the server-only issuer', async () => {
-  const code = ts.transpileModule(readFileSync('src/app/sitedoamor/sensitive-actions.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  const code = ts.transpileModule(readFileSync('src/app/daniel/olimbo@@/decpro22/sensitive-actions.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   for (const mode of ['denied', 'limited', 'wrong', 'correct', 'unconfigured']) {
     let issued = 0, adminChecks = 0; const exports = {};
     vm.runInNewContext(code, { exports, Buffer, process: { env: { ADMIN_SENSITIVE_DATA_HASH: mode === 'unconfigured' ? '' : bcrypt.hashSync('additional-fixture-password', 4), SUPABASE_SERVICE_ROLE_KEY: 'local-fixture-only', NEXT_PUBLIC_SUPABASE_URL: 'https://fixture.invalid' } }, require(name) {
       if (name === 'bcryptjs') return bcrypt;
       if (name === '@/lib/admin') return { requireAdmin: async () => { adminChecks++; if (mode === 'denied') throw Error('denied'); return { user: { id: ua }, sessionId: ua, supabase: {} }; } };
       if (name === '@/lib/admin-attempts') return { takeChallengeAttempt: async () => mode !== 'limited' };
-      if (name === '@/lib/admin-sensitive-destination') return { sensitiveDestination: () => '/sitedoamor/clientes' };
+      if (name === '@/lib/admin-sensitive-destination') return { sensitiveDestination: () => '/daniel/olimbo@@/decpro22/clientes' };
       if (name === '@supabase/supabase-js') return { createClient: (_url, _key, options) => { assert.equal(options.auth.persistSession, false); return { rpc: async (name, args) => { assert.equal(name, 'decpro_issue_sensitive_challenge'); assert.deepEqual(JSON.parse(JSON.stringify(args)), { p_user_id: ua, p_session_id: ua }); issued++; return { error: null }; } }; } };
       if (name === 'next/navigation') return { redirect: path => { throw Error('REDIRECT:' + path); } };
       return {};
     } });
     const form = new FormData(); form.set('answer', mode === 'wrong' ? 'wrong-fixture' : 'additional-fixture-password');
     if (mode === 'denied') await assert.rejects(exports.verifySensitiveAdmin({}, form), /denied/);
-    else if (mode === 'correct') { await assert.rejects(exports.verifySensitiveAdmin({}, form), /REDIRECT:\/sitedoamor\/clientes/); assert.equal(adminChecks, 2); }
+    else if (mode === 'correct') { await assert.rejects(exports.verifySensitiveAdmin({}, form), /REDIRECT:\/daniel\/olimbo@@\/decpro22\/clientes/); assert.equal(adminChecks, 2); }
     else { const result = await exports.verifySensitiveAdmin({}, form); assert.ok(result.error); assert.doesNotMatch(JSON.stringify(result), /fixture-password|local-fixture-only|\$2[aby]/); }
     assert.equal(issued, mode === 'correct' ? 1 : 0);
   }

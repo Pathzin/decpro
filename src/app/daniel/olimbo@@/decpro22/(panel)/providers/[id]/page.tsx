@@ -1,0 +1,6 @@
+import { adminIdentity } from "@/lib/admin-data";
+import { ProviderEditor } from "@/components/marketplace/provider-editor";
+import { AdminHeading } from "@/components/admin/admin-collection";
+import type { Provider,Search } from "@/lib/marketplace/data";
+import { notFound } from "next/navigation";
+export default async function ProviderAdmin({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<Search>}){const w=await adminIdentity(),{id}=await params;let provider:Provider|null=null;if(id!=="novo"){const {data,error}=await w.supabase.from("provider_profiles").select("id,organization_id,owner_user_id,professional_name,company_name,category_id,description,city,state,starting_price,availability,avatar_path,cover_path,experience_years,opening_hours,event_types,active").eq("id",id).single();if(error||!data)notFound();const {data:contact,error:ce}=await w.supabase.rpc("decpro_provider_contact",{p_id:id});if(ce)throw Error("Contato indisponível.");provider={...data,...contact} as Provider;}return <><AdminHeading title={provider?"Configurar profissional":"Novo profissional"} description="O administrador gerencia a publicação, sem participar das conversas privadas."/><ProviderEditor supabase={w.supabase} provider={provider} admin search={await searchParams} path={`/daniel/olimbo@@/decpro22/providers/${id}`}/></>;}

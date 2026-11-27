@@ -81,8 +81,8 @@ try {
   await navigate('/fotografos/assis-sp?page=2');assert.ok(await evaluate('document.querySelector("meta[name=robots]").content.includes("noindex")'));await wait('document.querySelectorAll("main article").length===3');
   await navigate('/fotografos/cidade-sem-fornecedores-sp');assert.ok(await evaluate('document.querySelector("meta[name=robots]").content.includes("noindex")'));assert.equal(await evaluate('document.querySelectorAll("main article").length'),0);
   checks.push('homepage filter variants, extra regional pages and empty regions stay noindex with honest empty states');
-  const sitemap=await (await fetch(origin+'/sitemap.xml')).text();assert.ok(sitemap.includes(origin+'/fotografos/assis-sp'));assert.ok(!sitemap.includes('cidade-sem-fornecedores'));assert.ok(!sitemap.includes('/sitedoamor/'));
-  const robots=await (await fetch(origin+'/robots.txt')).text();assert.ok(robots.includes('Disallow: /sitedoamor'));assert.ok(robots.includes(origin+'/sitemap.xml'));
+  const sitemap=await (await fetch(origin+'/sitemap.xml')).text();assert.ok(sitemap.includes(origin+'/fotografos/assis-sp'));assert.ok(!sitemap.includes('cidade-sem-fornecedores'));assert.ok(!sitemap.includes('/daniel/olimbo@@/decpro22/'));
+  const robots=await (await fetch(origin+'/robots.txt')).text();assert.ok(robots.includes('Disallow: /daniel/olimbo@@/decpro22'));assert.ok(robots.includes(origin+'/sitemap.xml'));
   const notFound=await fetch(origin+'/p/perfil-nao-publicado-qa',{headers:{'User-Agent':'Twitterbot'}});assert.ok([200,404].includes(notFound.status));assert.ok((await notFound.text()).includes('noindex'));
   // Next can send a 200 shell before notFound for JS-capable crawlers. Assert
   // the documented soft-404 boundary rather than disable streaming site-wide.

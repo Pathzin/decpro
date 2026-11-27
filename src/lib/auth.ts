@@ -22,7 +22,7 @@ const readIdentity = cache(async (tolerateSessionFailure: boolean) => {
 export function getIdentity({tolerateSessionFailure = false} = {}) { return readIdentity(tolerateSessionFailure); }
 
 export async function requireIdentity(loginPath = "/entrar") {
-  const identity = await getIdentity({ tolerateSessionFailure: loginPath === "/sitedoamor/entrar" });
+  const identity = await getIdentity({ tolerateSessionFailure: loginPath === "/daniel/olimbo@@/decpro22/entrar" });
   if (!identity.user) redirect(loginPath);
   return { ...identity, user: identity.user };
 }

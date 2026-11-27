@@ -1,0 +1,43 @@
+/* =====================================================================
+   Public authentication screens (signup, account choice, onboarding,
+   password, approval wait) — Garden Editorial. Class name kept for
+   compatibility. Visual layer only: forms and actions are untouched.
+   ===================================================================== */
+.mono-public{background:var(--ivory);color:var(--forest);font-family:var(--font-interface);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.mono-public :is(h1,h2,h3){font-family:var(--font-display);font-weight:500;letter-spacing:-.035em;color:var(--forest)}
+.mono-public .eyebrow{font-family:var(--font-interface);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+
+/* Brand marks never sit on a plate */
+.mono-public .auth-story-brand,.mono-public [class*=storyBrand],.mono-public [class*=brand]{background:none!important;border-radius:0!important;box-shadow:none!important;padding:0!important;width:fit-content!important}
+.mono-public .brand-image-mono .brand-mark{height:44px!important}
+
+/* Story photo panel: natural colour under a soft forest veil */
+.mono-public .auth-story{background:linear-gradient(180deg,rgba(46,49,40,.35),rgba(46,49,40,.05) 40%,rgba(46,49,40,.82)),url('/images/login-wedding.webp') center/cover}
+.mono-public .auth-story :is(h1,h2,p,.eyebrow){color:var(--ivory)}
+
+/* The form card */
+.mono-public .auth-card{background:#fff;border:1px solid var(--rule);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft)}
+
+/* Inputs */
+.mono-public :where(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=file]),select,textarea){background:#fff!important;border:1px solid var(--rule-strong)!important;border-radius:var(--radius-sm)!important;box-shadow:none!important;color:var(--forest);min-height:48px}
+.mono-public :where(input,select,textarea)::placeholder{color:#A39C91}
+.mono-public :where(input,select,textarea):hover{border-color:var(--taupe)!important}
+.mono-public :where(input,select,textarea):focus-visible{border-color:var(--moss)!important;outline:none;box-shadow:0 0 0 3px rgba(102,114,85,.18)!important}
+.mono-public label{color:var(--forest);font-size:13px;font-weight:500}
+
+/* Buttons */
+.mono-public :is(.primary-button,.ui-button-primary,.premium-button){background:var(--moss)!important;border:1px solid var(--moss)!important;color:#fff!important;border-radius:var(--radius-sm)!important;box-shadow:0 1px 2px rgba(46,49,40,.12)!important;min-height:52px;font-weight:600}
+.mono-public :is(.primary-button,.ui-button-primary,.premium-button):hover{background:var(--moss-deep)!important;border-color:var(--moss-deep)!important}
+.mono-public :is(.outline-button,.ui-button-secondary){background:#fff!important;border:1px solid var(--rule-strong)!important;color:var(--forest)!important;border-radius:var(--radius-sm)!important}
+.mono-public a{color:var(--moss-deep)}
+.mono-public [class*=loginPrompt] a{border:1px solid var(--rule-strong)!important;border-radius:var(--radius-sm)!important;color:var(--forest)!important;background:#fff}
+
+/* ---------- Grouped signup form (client) ---------- */
+.signup-section{margin:0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.signup-section+.signup-section{margin-top:8px}
+.signup-section>legend{grid-column:1/-1;width:100%;margin-bottom:4px;padding-bottom:10px;border-bottom:1px solid var(--rule);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+.signup-section>label{display:grid;gap:6px;min-width:0}
+.signup-section>label.span-2{grid-column:1/-1}
+.signup-section small.hint{font-size:12px;font-weight:400;color:var(--ink-2)}
+.auth-form:has(.signup-section){display:grid;gap:20px}
+@media(max-width:560px){.signup-section{grid-template-columns:1fr}}

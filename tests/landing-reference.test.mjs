@@ -95,7 +95,7 @@ test('web photographs are local optimized WebP assets, with only the hero reques
     const file = `public/images/landing/${name}.webp`, meta = await sharp(file).metadata();
     assert.equal(meta.format, 'webp'); assert.ok(statSync(file).size < 500000, name);
   }
-  const source = readFileSync('src/components/landing/sections.tsx', 'utf8') + readFileSync('src/components/landing/header.tsx', 'utf8');
+  const source = readFileSync('src/components/landing/sections.tsx', 'utf8') + readFileSync('src/components/landing/hero-slideshow.tsx', 'utf8') + readFileSync('src/components/landing/header.tsx', 'utf8');
   assert.equal((source.match(/\bpreload\b/g) || []).length, 1);
   assert.doesNotMatch(source, /src="https:\/\//);
 });

@@ -13,7 +13,7 @@ import type { FormState } from "@/components/action-form";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const value = (f: FormData, k: string) => String(f.get(k) || "");
-function updated() { for (const path of ["/cliente", "/profissional", "/perfil-publico", "/calendario", "/sitedoamor", "/contratos"]) revalidatePath(path, "layout"); }
+function updated() { for (const path of ["/cliente", "/profissional", "/perfil-publico", "/calendario", "/daniel/olimbo@@/decpro22", "/contratos"]) revalidatePath(path, "layout"); }
 async function execute(supabase: SupabaseClient, name: string, args: Record<string, unknown>, success: string): Promise<FormState> {
   const { error } = await supabase.rpc(name, args);
   if (error) return { error: error.message.includes("capacity exceeded") || error.message.includes("Schedule conflicts") ? "Esta data ou capacidade conflita com a agenda. Revise os eventos, contratos e bloqueios antes de confirmar." : "Não foi possível concluir. Confira os dados e a permissão desta operação." };
@@ -59,7 +59,7 @@ export async function requestVerification(_: FormState, f: FormData): Promise<Fo
   return result;
 }
 export async function decideVerification(_: FormState, f: FormData) {
-  const w = await requireSensitiveAdmin("/sitedoamor/verificacoes");
+  const w = await requireSensitiveAdmin("/daniel/olimbo@@/decpro22/verificacoes");
   return execute(w.supabase, "decpro_admin_review_verification", { p_request: value(f, "request_id"), p_status: value(f, "status"), p_profile: f.get("profile_checked") === "on", p_document: f.get("document_checked") === "on", p_note: value(f, "note") }, "Análise registrada no histórico.");
 }
 export async function moderateReview(_: FormState, f: FormData) {

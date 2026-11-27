@@ -1,0 +1,165 @@
+/* DecPro refresh — visual layer only. Loaded last; changes no behaviour.
+   Direction: wedding stationery. Surfaces read as layered paper (two-step
+   shadow + top highlight), dark chrome reads as espresso velvet with a warm
+   gold glow, and interactive cards lift in perspective on pointer devices. */
+
+:root{
+  --paper-edge:inset 0 1px 0 rgba(255,255,255,.85);
+  --lift-1:0 1px 2px rgba(44,47,38,.06),0 4px 14px rgba(44,47,38,.06);
+  --lift-2:0 2px 4px rgba(44,47,38,.06),0 14px 34px rgba(44,47,38,.11);
+  --lift-3:0 4px 10px rgba(44,47,38,.08),0 28px 60px rgba(44,47,38,.16);
+  --velvet:radial-gradient(120% 60% at 0% 0%,rgba(188,178,165,.16),transparent 60%),radial-gradient(90% 50% at 100% 100%,rgba(148,141,130,.12),transparent 65%),linear-gradient(168deg,#272922 0%,#292c24 55%,#2d3027 100%);
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --radius-sm:8px;--radius-md:14px;--radius-lg:20px;
+  --tabbar-h:64px;
+}
+
+/* ---------- Buttons: tactile, pressed state ---------- */
+.primary-button,.ui-button-primary{background:linear-gradient(180deg,#3d4236,var(--brown-dark));border-color:var(--brown-dark);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px rgba(51,54,44,.22);border-radius:999px;padding-inline:26px;transition:transform .18s var(--ease-out),box-shadow .18s var(--ease-out),background .18s}
+.primary-button:hover,.ui-button-primary:hover{background:linear-gradient(180deg,#2d3027,var(--black-premium));transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(46,49,40,.28)}
+.primary-button:active,.ui-button-primary:active,.outline-button:active,.ui-button-secondary:active{transform:translateY(1px) scale(.99);box-shadow:inset 0 2px 6px rgba(46,49,40,.18)}
+.outline-button,.ui-button-secondary{border-radius:999px;background:var(--surface);box-shadow:var(--lift-1);padding-inline:24px}
+.outline-button:hover,.ui-button-secondary:hover{border-color:var(--gold);background:#fbfaf7;transform:translateY(-1px)}
+.ui-button-danger{border-radius:999px}
+.premium-button{border-radius:999px;background:linear-gradient(135deg,#cbc3b7,var(--gold-soft) 45%,#a89f92);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(148,141,130,.3)}
+
+/* ---------- Fields ----------
+   Zero-specificity (:where) so every component's own field styling — and the
+   hero search — keeps precedence; this only fills in where nothing else does. */
+:where(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=file]),select,textarea):where(:not(#busca *)){background-color:#fdfdfc}
+:where(input,select,textarea):where(:not(#busca *)):focus-visible{border-color:var(--gold)}
+.form-error,.form-success{border-left-width:0;border-radius:12px;padding:12px 14px;box-shadow:var(--lift-1)}
+.form-error{background:linear-gradient(90deg,#ece7de,#f7f5ef)}
+.form-success{background:linear-gradient(90deg,#eee9e0,#f7f5ef)}
+
+/* ---------- Paper surfaces ---------- */
+.ui-card,.stat-card,.featured-event,.record-form,.service-step,.support-compose,.provider-preview-empty{border-radius:var(--radius-md);box-shadow:var(--paper-edge),var(--lift-1);border-color:#ded8ce}
+.ui-card,.record-form,.service-step{background:linear-gradient(180deg,#fefefd,#fcfbf9)}
+.status-badge,.ui-badge{border-radius:999px;padding:5px 12px;letter-spacing:.01em}
+.ui-dialog{border-radius:var(--radius-lg);box-shadow:var(--lift-3);border-top-width:0;background:linear-gradient(180deg,#fdfdfc,var(--background))}
+.ui-dialog[open]{animation:dp-dialog .28s var(--ease-out)}
+.ui-dialog::backdrop,dialog::backdrop{background:rgba(46,49,40,.55);backdrop-filter:blur(4px)}
+@keyframes dp-dialog{from{opacity:0;transform:translateY(14px) scale(.98)}}
+
+/* Stat cards: physical tiles that tilt slightly toward the pointer (CSS only) */
+.stats{perspective:1200px}
+.stat-card{position:relative;overflow:hidden;transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.stat-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);transition:transform .8s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+  .stat-card:hover{transform:translateY(-3px) rotateX(4deg);box-shadow:var(--paper-edge),var(--lift-2)}
+  .stat-card:hover::after{transform:translateX(120%)}
+}
+.stats>.stat-card:first-child{background:var(--velvet);border-color:#2d3027}
+.stats>.stat-card:first-child::after{background:linear-gradient(115deg,transparent 40%,rgba(203,195,183,.18) 50%,transparent 60%)}
+.stat-value{font-size:clamp(26px,2.4vw,32px)}
+
+/* ---------- Workspace (empresa) shell ---------- */
+.sidebar{background:var(--velvet);box-shadow:inset -1px 0 0 rgba(188,178,165,.12)}
+.sidebar .brand .brand-image{width:104px}
+.sidebar .brand{background:rgba(246,244,238,.96);border-radius:14px;padding:10px 14px;width:fit-content;box-shadow:0 10px 26px rgba(46,49,40,.28)}
+.brand-caption{color:#b1a79a;letter-spacing:.24em}
+.nav-caption{color:#9f978b}
+.nav-item{position:relative;border-radius:12px;color:#e3ddd3;transition:background .2s,color .2s,transform .2s var(--ease-out)}
+.nav-item:hover{background:rgba(250,249,245,.06);color:#fff;transform:translateX(2px)}
+.nav-item.active{background:linear-gradient(135deg,rgba(188,178,165,.24),rgba(85,87,75,.55));color:#faf9f5;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px rgba(46,49,40,.25)}
+.nav-item.active::before{content:"";position:absolute;left:-10px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--gold-soft);box-shadow:0 0 12px var(--gold-soft)}
+.nav-item.active svg{opacity:1;color:var(--gold-soft)}
+.sidebar-profile{border-top-color:rgba(188,178,165,.18)}
+.sidebar-profile .avatar{background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:var(--black-premium);box-shadow:0 0 0 3px rgba(188,178,165,.18)}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(246,244,238,.82);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px)}
+.topbar .avatar{background:linear-gradient(135deg,var(--accent-soft),#dbd5cb);color:var(--brown-dark);box-shadow:var(--lift-1)}
+.welcome h1,.ui-header h1{letter-spacing:-.03em}
+.welcome h1 span{color:var(--accent-dark)}
+.event-row{border-radius:12px;transition:background .2s}
+.event-row:hover{background:rgba(232,227,218,.35)}
+.date-tile{border-radius:10px;background:linear-gradient(180deg,#fff,#f1ede5);box-shadow:var(--paper-edge),var(--lift-1)}
+.context-navigation a{border-radius:999px;padding-inline:16px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.context-navigation a:hover{border-color:var(--border)}
+.context-navigation a[aria-current=page]{border-color:var(--gold-soft);box-shadow:var(--lift-1)}
+
+/* ---------- Mobile chrome shared by every panel ---------- */
+.mobile-tabbar{display:none}
+@media(max-width:768px){
+  .mobile-portal-header{background:rgba(246,244,238,.86);backdrop-filter:saturate(1.2) blur(16px);-webkit-backdrop-filter:saturate(1.2) blur(16px);min-height:60px;border-bottom-color:rgba(211,204,193,.7)}
+  .mobile-portal-header>a{font-weight:500}
+  .mobile-portal-header details>summary{border-radius:999px;background:var(--surface);box-shadow:var(--lift-1);list-style:none;padding-inline:16px}
+  .mobile-portal-header details>summary::-webkit-details-marker{display:none}
+  .mobile-portal-header details[open]>nav{background:var(--velvet);border-bottom:0;border-radius:0 0 22px 22px;animation:dp-sheet .26s var(--ease-out);padding-bottom:calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom))}
+  .mobile-portal-header nav a{border-bottom-color:rgba(188,178,165,.14);border-radius:12px}
+  .mobile-portal-header nav a:active{background:rgba(250,249,245,.08)}
+  .mobile-portal-header nav form{padding-top:16px}
+  .mobile-portal-header nav .outline-button{width:100%;background:transparent;color:var(--text-on-dark);border-color:rgba(188,178,165,.4);box-shadow:none}
+
+  .mobile-quick-grid{gap:10px}
+  .mobile-quick-grid a{min-height:108px;border-radius:18px;box-shadow:var(--paper-edge),var(--lift-1);transition:transform .15s var(--ease-out)}
+  .mobile-quick-grid a:active{transform:scale(.97)}
+  .mobile-quick-grid a:nth-child(4n+1){background:var(--velvet);border-color:#2d3027}
+
+  .mobile-tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:60;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));height:var(--tabbar-h);padding:6px;border-radius:22px;background:rgba(46,49,40,.92);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 18px 40px rgba(46,49,40,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+  .mobile-tabbar>a,.mobile-tabbar>button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:0;padding:4px 2px;border:0;border-radius:16px;background:transparent;color:#c8bfb3;font:500 10.5px/1.15 var(--font-interface),sans-serif;text-align:center;transition:background .2s,color .2s}
+  .mobile-tabbar svg{width:22px;height:22px}
+  .mobile-tabbar span.label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mobile-tabbar [aria-current=page]{background:linear-gradient(160deg,rgba(188,178,165,.3),rgba(85,87,75,.5));color:#faf9f5}
+  .mobile-tabbar [aria-current=page] svg{color:var(--gold-soft)}
+  .mobile-tabbar .message-count{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;font-size:10px;margin:0}
+  body:has(.mobile-tabbar){padding-bottom:calc(var(--tabbar-h) + 20px + env(safe-area-inset-bottom))}
+  body:has([data-chat=true]) .mobile-tabbar{display:none}
+  body:has([data-chat=true]){padding-bottom:0}
+  body:has(.mobile-tabbar) .bottom-action-bar,body:has(.mobile-tabbar) .support-compose{bottom:calc(var(--tabbar-h) + 14px + env(safe-area-inset-bottom))}
+
+  .ui-card{border-radius:18px}
+  .primary-button,.outline-button,.ui-button{min-height:50px}
+}
+@keyframes dp-sheet{from{opacity:0;transform:translateY(-8px)}}
+
+/* ---------- Auth status pages (AuthShell) ---------- */
+.auth-story{position:relative;color:var(--text-on-dark);background:linear-gradient(180deg,rgba(46,49,40,.25),rgba(46,49,40,.15) 40%,rgba(46,49,40,.78)),url('/images/login-wedding.webp') center/cover}
+.auth-story h2{color:#faf9f5;text-shadow:0 2px 24px rgba(46,49,40,.35)}
+.auth-story p:last-child{color:#e8e3da}
+.auth-story .eyebrow{color:var(--gold-soft)}
+.auth-story-brand{width:fit-content;background:rgba(246,244,238,.94);border-radius:14px;padding:10px 14px;box-shadow:0 10px 26px rgba(46,49,40,.25)}
+.auth-status-content{background:radial-gradient(80% 60% at 100% 0%,rgba(232,227,218,.7),transparent 70%),var(--background)}
+.auth-card{border-radius:24px;border-color:#e1dbd1;background:linear-gradient(180deg,#fefefd,#fcfbf9);box-shadow:var(--paper-edge),var(--lift-3)}
+.auth-form input{border-radius:12px}
+.auth-form .primary-button{min-height:52px}
+
+/* ---------- Motion safety ---------- */
+@media(prefers-reduced-motion:reduce){
+  .stat-card:hover,.nav-item:hover,.primary-button:hover,.outline-button:hover{transform:none}
+}
+@media(min-width:769px){.editorial-auth .auth-story{position:sticky;top:0;height:100dvh;min-height:0}}
+
+/* ---- Garden Editorial identity for the panels -------------------------
+   Ivory page, white cards that clearly sit above it (border + soft shadow),
+   moss primary actions, forest-ink sidebar. Everything reads from tokens. */
+:root{--velvet:var(--forest);--paper-edge:inset 0 1px 0 rgba(255,255,255,.6);--lift-1:var(--shadow-card);--lift-2:0 2px 4px rgba(46,49,40,.05),0 14px 34px rgba(46,49,40,.10);--lift-3:0 4px 10px rgba(46,49,40,.06),0 28px 60px rgba(46,49,40,.14);--ease-out:cubic-bezier(.16,1,.3,1)}
+body{background:var(--background)}
+.primary-button,.ui-button-primary{background:var(--moss);border-color:var(--moss);color:#fff;border-radius:var(--radius-sm);box-shadow:0 1px 2px rgba(46,49,40,.12)}
+.primary-button:hover,.ui-button-primary:hover{background:var(--moss-deep);border-color:var(--moss-deep);box-shadow:0 8px 20px rgba(79,90,65,.25)}
+.outline-button,.ui-button-secondary{border-radius:var(--radius-sm);background:#fff;border-color:var(--rule-strong);color:var(--forest);box-shadow:none}
+.outline-button:hover,.ui-button-secondary:hover{border-color:var(--moss);background:#fff;color:var(--moss-deep)}
+.premium-button{border-radius:var(--radius-sm);background:var(--forest);color:var(--ivory);box-shadow:none}
+.ui-card,.stat-card,.featured-event,.record-form,.service-step,.support-compose,.provider-preview-empty{background:#fff;border:1px solid var(--rule);border-radius:var(--radius-md);box-shadow:var(--shadow-card)}
+.stats>.stat-card:first-child{background:var(--forest);border-color:var(--forest);color:var(--ivory)}
+.sidebar{background:var(--forest);box-shadow:inset -1px 0 0 rgba(255,255,255,.06)}
+.nav-item{border-radius:var(--radius-sm);color:#C9CDBF}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:var(--moss);color:#fff;box-shadow:none}
+.nav-item.active::before{background:var(--willow);box-shadow:none}
+.sidebar-profile .avatar,.topbar .avatar{background:var(--willow);color:var(--forest);box-shadow:none}
+.topbar{background:rgba(247,245,239,.92);border-bottom:1px solid var(--rule)}
+.date-tile{border-radius:var(--radius-sm);background:var(--linen);box-shadow:none}
+.event-row:hover{background:var(--linen)}
+.ui-dialog{border-radius:var(--radius-lg)}
+.form-error{background:var(--danger-soft);color:var(--danger);border:1px solid #E7C6C0;border-radius:var(--radius-sm);padding:12px 14px}
+.form-success{background:var(--success-soft);color:var(--moss-deep);border:1px solid var(--willow);border-radius:var(--radius-sm);padding:12px 14px}
+:where(input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=file]),select,textarea){background-color:#fff;border-color:var(--rule-strong)}
+:where(input,select,textarea):focus-visible{border-color:var(--moss);box-shadow:0 0 0 3px rgba(102,114,85,.18);outline:none}
+input[type=checkbox],input[type=radio]{accent-color:var(--moss)}
+@media(max-width:760px){
+  .mobile-tabbar{border-radius:14px;background:rgba(46,49,40,.96)}
+  .mobile-tabbar [aria-current=page]{background:var(--moss);color:#fff}
+  .mobile-portal-header details[open]>nav{border-radius:0 0 14px 14px}
+  .mobile-quick-grid a{border-radius:var(--radius-md);background:#fff;border:1px solid var(--rule)}
+  .mobile-quick-grid a:nth-child(4n+1){background:var(--forest);border-color:var(--forest)}
+}

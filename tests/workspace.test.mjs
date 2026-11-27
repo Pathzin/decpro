@@ -99,6 +99,46 @@ test("image upload input cannot inject another organization's storage path", asy
   const state = await actions.saveRecord({}, form({ resource: "events", client_id: own, name: "Wedding", principal_name: "Couple", event_type: "Wedding", event_date: "2027-10-17", venue: "Venue", status: "confirmado", cover_path: foreign + "/secret.webp" }));
   assert.ok(state.success); assert.equal(calls.at(-1).values.cover_path, undefined);
 });
+test("workspace image upload cleans up both paths after a partial transport failure", async () => {
+  const attempted = [], removed = [];
+  let thumbnailFinished = false;
+  const storage = {
+    async upload(path) {
+      attempted.push(path);
+      if (path.endsWith(".optimized.webp")) throw new Error("Upload transport failed");
+      await new Promise(resolve => setImmediate(resolve));
+      thumbnailFinished = true;
+      return { error: null };
+    },
+    async remove(paths) {
+      assert.equal(thumbnailFinished, true);
+      removed.push(...paths);
+      return { error: null };
+    },
+  };
+  const thumbnailPath = path => path.replace(".optimized.webp", ".thumb.webp");
+  const actions = load("src/app/workspace-actions.ts", {
+    "next/cache": { revalidatePath() {} },
+    "@/lib/workspace/access": { requireActiveWorkspace: async () => ({
+      organization: { id: tenant },
+      supabase: {
+        rpc: async () => ({ data: true, error: null }),
+        storage: { from: () => storage },
+        from() { assert.fail("A partial upload must never write a record"); },
+      },
+    }) },
+    "@/lib/workspace/images": {
+      optimizeImage: async bytes => ({ original: bytes, thumbnail: bytes }),
+      thumbnailPath,
+      assetPaths: path => [path, thumbnailPath(path)],
+    },
+  });
+  const payload = form({ resource: "inventory_items", name: "Fixture", category: "Fixture", total_quantity: 1, rental_price: 0, status: "ativo" });
+  payload.set("image_path", new File([Uint8Array.of(255, 216, 255)], "photo.jpg", { type: "image/jpeg" }));
+  assert.ok((await actions.saveRecord({}, payload)).error);
+  assert.equal(attempted.length, 2);
+  assert.deepEqual(removed, attempted);
+});
 test("every sidebar destination has a real protected page and proxy coverage", () => {
   const sidebar = readFileSync(new URL("../src/lib/portal-navigation.ts",import.meta.url),"utf8"), proxy = readFileSync(new URL("../src/proxy.ts",import.meta.url),"utf8");
   for (const route of ["dashboard","clientes","eventos","acervo","fornecedores","orcamentos","financeiro","calendario","configuracoes"]) {

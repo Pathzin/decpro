@@ -72,7 +72,7 @@ async function browser(label) {
 }
 
 async function changeSetting(browser, index, enabled) {
-  await browser.navigate('/sitedoamor/configuracoes');
+  await browser.navigate('/daniel/olimbo@@/decpro22/configuracoes');
   await browser.wait('document.querySelectorAll("main section").length===2');
   await browser.wait(`Object.keys(document.querySelectorAll('main section')[${index}].querySelector('button')).some(key=>key.startsWith('__reactProps'))`);
   await browser.evaluate(`document.querySelectorAll('main section')[${index}].querySelector('button').click()`);
@@ -137,7 +137,7 @@ try {
   assert.equal(await professional.evaluate('location.pathname'), '/aguardando-liberacao');
   checks.push('manual pending professional: direct /planos and /dashboard redirect to waiting without billing');
   await professional.screenshot('manual-waiting');
-  await administrator.navigate('/sitedoamor/liberacoes?queue=manual');
+  await administrator.navigate('/daniel/olimbo@@/decpro22/liberacoes?queue=manual');
   await administrator.wait('document.body.innerText.includes("Empresa manual")');
   assert.equal(await administrator.evaluate('document.body.innerText.includes("Fotógrafos")'), true);
   await administrator.wait('Object.keys(Array.from(document.querySelectorAll("button")).find(e=>e.textContent==="LIBERAR ACESSO")||{}).some(key=>key.startsWith("__reactProps"))');

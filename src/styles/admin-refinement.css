@@ -4,7 +4,7 @@
 .admin-table { font-size: 12px; }
 .admin-table th { background: var(--surface-soft); font-size: 11px; letter-spacing: .025em; }
 .admin-table th,.admin-table td { padding: 20px 18px; }
-.admin-table tbody tr:hover { background: #FCFAF7; }
+.admin-table tbody tr:hover { background: #fbfaf7; }
 .admin-action .primary-button { min-height: 40px; padding-inline: 12px; font-size: 10px; }
 .admin-table td { min-width: 125px; }
 .admin-table-wrap { max-width: 100%; }

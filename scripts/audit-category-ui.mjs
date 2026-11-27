@@ -15,9 +15,9 @@ const evidence=new URL('../docs/audits/marketplace-categories/',import.meta.url)
 mkdirSync(evidence,{recursive:true});
 
 const origin = process.env.AUDIT_ORIGIN || 'http://127.0.0.1:3109';
-for (const path of ['/cliente', '/cliente/explorar', ...catalog.map(category=>'/cliente/'+category.slug), '/cliente/decoradoras', '/cliente/fotografos', '/cliente/filmmakers', '/cliente/floriculturas', '/cliente/lugares', '/cliente/configuracoes', '/cliente/gastos', '/cliente/favoritos', '/cliente/conversas', '/conversas', '/perfil-publico', '/profissional', '/sitedoamor/providers', '/sitedoamor/marketplace', '/sitedoamor/categorias']) {
+for (const path of ['/cliente', '/cliente/explorar', ...catalog.map(category=>'/cliente/'+category.slug), '/cliente/decoradoras', '/cliente/fotografos', '/cliente/filmmakers', '/cliente/floriculturas', '/cliente/lugares', '/cliente/configuracoes', '/cliente/gastos', '/cliente/favoritos', '/cliente/conversas', '/conversas', '/perfil-publico', '/profissional', '/daniel/olimbo@@/decpro22/providers', '/daniel/olimbo@@/decpro22/marketplace', '/daniel/olimbo@@/decpro22/categorias']) {
   const response = await fetch(origin + path, { redirect: 'manual' });
-  if (![303, 307, 308].includes(response.status) || !response.headers.get('location')?.includes(path.startsWith('/sitedoamor') ? '/sitedoamor/entrar' : '/entrar')) throw new Error(`Missing unauthenticated redirect: ${path}`);
+  if (![303, 307, 308].includes(response.status) || !response.headers.get('location')?.includes(path.startsWith('/daniel/olimbo@@/decpro22') ? '/daniel/olimbo@@/decpro22/entrar' : '/entrar')) throw new Error(`Missing unauthenticated redirect: ${path}`);
 }
 const home = await (await fetch(origin)).text();
 const fonts = home.match(/<html[^>]*class="([^"]+)"/)?.[1] || '';

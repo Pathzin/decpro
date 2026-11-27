@@ -22,7 +22,7 @@ export async function renderFinal(kind){
   return native(name);
  }},{filename:file});cache.set(file,exports);return exports;}
  let element;
- if(kind==='privacy'||kind==='admin_privacy'){const Page=load(kind==='privacy'?'src/app/conta/privacidade/page.tsx':'src/app/sitedoamor/(panel)/privacidade/page.tsx').default;element=await Page({searchParams:Promise.resolve({})});}
+ if(kind==='privacy'||kind==='admin_privacy'){const Page=load(kind==='privacy'?'src/app/conta/privacidade/page.tsx':'src/app/daniel/olimbo@@/decpro22/(panel)/privacidade/page.tsx').default;element=await Page({searchParams:Promise.resolve({})});}
  else element=React.createElement('main',{className:'workspace-content assist_page',style:{margin:'auto',maxWidth:1240}},React.createElement('h1',null,'DecPro Assist'),React.createElement(load('src/components/assist/panel.tsx').AssistPanel,{configured:kind!=='assist_unconfigured',client:kind==='assist_client'||kind==='assist_answer',independent:kind==='assist_provider',events:[{id:eid,name:'Casamento · cerimônia e recepção',event_date:'2035-11-15'}],categories:[{id:'decorator',name:'Decoração'},{id:'photographer',name:'Fotografia'}]}));
  return renderToStaticMarkup(element);
 }

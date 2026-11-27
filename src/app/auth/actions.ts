@@ -60,7 +60,9 @@ export async function signup(_state: FormState, data: FormData): Promise<FormSta
   const { error: signOutError } = await supabase.auth.signOut({ scope: "local" });
   if (signOutError) return { error: "Não foi possível iniciar uma nova sessão de cadastro. Tente novamente." };
   const { data: result, error } = await supabase.auth.signUp({ ...input, options: { data: { full_name: fullName, provider_category_id: category } } });
-  if (error) return { error: "Não foi possível concluir o cadastro. Confira os dados e tente novamente." };
+  if (error && (error.code === "user_already_exists" || error.status === 422 || /already registered/i.test(error.message))) return { error: "Este e-mail já tem uma conta no DecPro. Entre com sua senha em /entrar — ou use outro e-mail." };
+  if (error) return { error: "Não foi possível concluir o cadastro agora. Tente novamente em instantes." };
+  if (result.user && Array.isArray(result.user.identities) && result.user.identities.length === 0) return { error: "Este e-mail já tem uma conta no DecPro. Entre com sua senha em /entrar — ou use outro e-mail." };
   const { data: current, error: identityError } = await supabase.auth.getUser();
   const emailMatches = (email: string | undefined) => email?.toLowerCase() === input.email.toLowerCase();
   if (!result.user || !result.session || result.session.user.id !== result.user.id

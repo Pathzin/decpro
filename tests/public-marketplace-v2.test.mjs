@@ -9,10 +9,10 @@ import { fixture, ub, b } from './macrophase-fixture.mjs';
 import { categoryLoader } from '../scripts/category-preview.mjs';
 import { renderToStaticMarkup } from 'react-dom/server';
 const native = createRequire(import.meta.url);
-function load(file, deps = {}) {
+function load(file, deps = {}, globals = {}) {
   const exports = {};
   vm.runInNewContext(ts.transpileModule(readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText,
-    { exports, Request, Response, Headers, URL, URLSearchParams, Buffer, crypto: globalThis.crypto, process: { env: { NEXT_PUBLIC_SUPABASE_URL: 'https://fixture.invalid', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'fixture-publishable' } }, require(name) { if (name === 'server-only') return {}; return name in deps ? deps[name] : native(name); } });
+    { exports, Request, Response, Headers, URL, URLSearchParams, TextDecoder, Buffer, crypto: globalThis.crypto, process: { env: { NEXT_PUBLIC_SUPABASE_URL: 'https://fixture.invalid', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'fixture-publishable' } }, ...globals, require(name) { if (name === 'server-only') return {}; return name in deps ? deps[name] : native(name); } });
   return exports;
 }
 let db, rpc, ids = [];
@@ -123,7 +123,7 @@ test('expired sessions cannot block anonymous search/regional pages; private reg
     const before = calls, response = await proxy.proxy(new NextRequest('https://fixture.test' + path, { headers: { cookie: 'sb-old-auth=expired' } }));
     assert.equal(response.status, 200); assert.equal(calls, before); assert.match(response.headers.get('cache-control'), /no-store/);
   }
-  for (const path of ['/cliente/assis-sp', '/profissional/assis-sp', '/eventos/assis-sp', '/sitedoamor/assis-sp']) assert.equal((await proxy.proxy(new NextRequest('https://fixture.test' + path))).status, 307);
+  for (const path of ['/cliente/assis-sp', '/profissional/assis-sp', '/eventos/assis-sp', '/daniel/olimbo@@/decpro22/assis-sp']) assert.equal((await proxy.proxy(new NextRequest('https://fixture.test' + path))).status, 307);
 });
 test('location API denies invalid coordinates before consuming quota or contacting external services', async () => {
   let calls = 0;
@@ -131,6 +131,54 @@ test('location API denies invalid coordinates before consuming quota or contacti
   for (const body of ['{"latitude":91,"longitude":0}', '{"latitude":0,"longitude":181}', '{"latitude":1e309,"longitude":0}', '{"latitude":"-22","longitude":0}']) assert.equal((await handler.POST(new Request('https://fixture.test/api/location', { method: 'POST', headers: { origin: 'https://fixture.test' }, body }))).status, 400);
   assert.equal(calls, 0);
   assert.equal((await handler.POST(new Request('https://fixture.test/api/location', { method: 'POST', headers: { origin: 'https://fixture.test' }, body: '{"latitude":-22,"longitude":-50}' }))).status, 200); assert.equal(calls, 1);
+});
+test('location accepts coordinates split across stream chunks at the supported size limit', async () => {
+  let calls = 0;
+  const handler = load('src/app/api/location/route.ts', {
+    '@/lib/public-data': { anonymousClient: () => ({ rpc: async () => ({ data: true }) }) },
+    '@/lib/reverse-location': { reverseLocation: async (latitude, longitude) => {
+      calls++;
+      assert.equal(latitude, -22);
+      assert.equal(longitude, -50);
+      return { city: 'Assis', state: 'SP' };
+    } },
+  });
+  const bytes = new TextEncoder().encode('{"latitude":-22,"longitude":-50}'.padEnd(256));
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(bytes.subarray(0, 20));
+      controller.enqueue(bytes.subarray(20));
+      controller.close();
+    },
+  });
+  const response = await handler.POST(new Request('https://fixture.test/api/location', {
+    method: 'POST', headers: { origin: 'https://fixture.test' }, body, duplex: 'half',
+  }));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(await response.json(), { city: 'Assis', state: 'SP' });
+  assert.equal(calls, 1);
+});
+test('reverse geocoder reads split UTF-8 city names and returns the matching region', async () => {
+  const encoded = new TextEncoder().encode(JSON.stringify({
+    results: [{ country_code: 'br', city: 'São Paulo', state_code: 'BR-SP' }],
+  }));
+  const split = encoded.indexOf(0xc3) + 1;
+  const { reverseLocation } = load('src/lib/reverse-location.ts', {
+    '../../public/data/landing-cities.json': [],
+    '@/components/landing/catalog': { resolveLandingRegion: query => query },
+  }, {
+    process: { env: { GEOAPIFY_API_KEY: 'fixture-key' } },
+    AbortSignal,
+    fetch: async () => new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(encoded.subarray(0, split));
+        controller.enqueue(encoded.subarray(split));
+        controller.close();
+      },
+    })),
+  });
+  assert.equal(await reverseLocation(-23.55, -46.63), 'São Paulo - SP');
 });
 test('public profile contact keeps only a valid internal profile intent after login', () => {
   const { landingDestination, landingAccess } = pure('src/lib/landing-destination.ts'), path = '/cliente/profissionais/20000000-0000-4000-8000-000000000002';

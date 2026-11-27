@@ -39,16 +39,16 @@ test('security: admin membership query explicitly excludes disabled administrato
  assert.ok(calls.some(([field,value])=>field==='is_admin'&&value===true));
 });
 
-test('security: development membership diagnostics expose only the four requested error fields',async()=>{
+test('security: development membership diagnostics contain only a fixed message',async()=>{
  for(const environment of ['development','production']){
   const logs=[];
-  const error={code:'42703',message:'column platform_admins.is_admin does not exist',details:null,hint:null,accessToken:'must-not-log'};
+  const error={code:'42703',message:'private message',details:'private details',hint:'private hint',accessToken:'must-not-log'};
   const q={select:()=>q,eq:()=>q,setHeader:()=>q,maybeSingle:async()=>({data:null,error})};
   const admin=load('src/lib/admin.ts',{'@/lib/auth':{},'next/headers':{},'next/navigation':{},__console:{error:value=>logs.push(value)}},{NODE_ENV:environment});
   const result=await admin.findPlatformAdmin({schema:()=>({from:()=>q})},'fixture-user','must-not-log');
   assert.equal(result.error,error);assert.equal(result.data,null);
   assert.equal(logs.length,environment==='development'?1:0);
-  if(logs.length){assert.deepEqual(Object.keys(logs[0]),['code','message','details','hint']);assert.ok(!JSON.stringify(logs).includes('must-not-log'));}
+  if(logs.length){assert.deepEqual(logs,['DecPro: falha ao consultar a permissão administrativa.']);assert.ok(!JSON.stringify(logs).includes('must-not-log'));}
  }
 });
 
@@ -74,9 +74,9 @@ test('security: production SSR session cookies explicitly require Secure and Sam
 });
 for(const issued of [true,false])test(`security: valid bcrypt answer ${issued?'issues a cookie only after':'cannot issue a cookie without'} database authorization`,async()=>{
  const answer=randomBytes(16).toString('hex');let cookie=false,grant=false;
- const action=load('src/app/sitedoamor/actions.ts',{'next/headers':{cookies:async()=>({delete(){},set(){assert.ok(grant);cookie=true;}})},'next/navigation':{redirect:path=>{throw new Error(`redirect:${path}`);}},'next/cache':{},'@/lib/supabase/server':{},'@/lib/admin':{ADMIN_COOKIE:'test-admin',CHALLENGE_TTL:600,adminCookieOptions:{httpOnly:true},createChallengeToken:()=> 'signed-fixture',requireAdminLogin:async()=>({user:{id:'user-a'},sessionId:'session-a',supabase:{}})},'@/lib/admin-attempts':{takeChallengeAttempt:async()=>true},'@/lib/admin-challenge':{registerAdminChallenge:async()=>{grant=issued;return issued;}}},{ADMIN_SECURITY_ANSWER_HASH:await bcrypt.hash(answer,4),ADMIN_SECURITY_QUESTION:'Fixture question',ADMIN_CHALLENGE_SECRET:randomBytes(32).toString('hex')});
+ const action=load('src/app/daniel/olimbo@@/decpro22/actions.ts',{'next/headers':{cookies:async()=>({delete(){},set(){assert.ok(grant);cookie=true;}})},'next/navigation':{redirect:path=>{throw new Error(`redirect:${path}`);}},'next/cache':{},'@/lib/supabase/server':{},'@/lib/admin':{ADMIN_COOKIE:'test-admin',CHALLENGE_TTL:600,adminCookieOptions:{httpOnly:true},createChallengeToken:()=> 'signed-fixture',requireAdminLogin:async()=>({user:{id:'user-a'},sessionId:'session-a',supabase:{}})},'@/lib/admin-attempts':{takeChallengeAttempt:async()=>true},'@/lib/admin-challenge':{registerAdminChallenge:async()=>{grant=issued;return issued;}}},{ADMIN_SECURITY_ANSWER_HASH:await bcrypt.hash(answer,4),ADMIN_SECURITY_QUESTION:'Fixture question',ADMIN_CHALLENGE_SECRET:randomBytes(32).toString('hex')});
  const data=new FormData();data.set('answer',answer);
- if(issued)await assert.rejects(action.verifyAdmin({},data),/redirect:\/sitedoamor$/);else assert.ok((await action.verifyAdmin({},data)).error);
+ if(issued)await assert.rejects(action.verifyAdmin({},data),/redirect:\/daniel\/olimbo@@\/decpro22$/);else assert.ok((await action.verifyAdmin({},data)).error);
  assert.equal(cookie,issued);
 });
 test('security: upload decode rejects scripts, SVG, oversized pixels and strips appended polyglot data',async()=>{

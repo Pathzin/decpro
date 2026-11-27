@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const path of data.rows) {
       // Only the existing public routes are eligible; never accept external or
       // private URLs from malformed transport. SQL still decides publication.
-      if (typeof path !== "string" || path.length > 240 || !/^\/(?:(?:p|e)\/[a-z0-9]+(?:-[a-z0-9]+)*|[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*-[a-z]{2})$/.test(path) || /^\/(?:sitedoamor|cliente|dashboard|comercial|eventos|profissional|auth|api)(?:\/|$)/.test(path)) throw Error("URL pública inválida no sitemap.");
+      if (typeof path !== "string" || path.length > 240 || !/^\/(?:(?:p|e)\/[a-z0-9]+(?:-[a-z0-9]+)*|[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*-[a-z]{2})$/.test(path) || /^\/(?:daniel|cliente|dashboard|comercial|eventos|profissional|auth|api)(?:\/|$)/.test(path)) throw Error("URL pública inválida no sitemap.");
       if (!seen.has(path)) { seen.add(path); rows.push({ url: origin + path, changeFrequency: "weekly" }); }
     }
   }

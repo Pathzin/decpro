@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 export function Button({ variant = "primary", className = "", ...props }: ComponentProps<"button"> & { variant?: "primary" | "secondary" | "danger" }) { return <button className={`ui-button ui-button-${variant} ${className}`} {...props} />; }
 export function Input(props: ComponentProps<"input">) { return <input {...props} />; }
@@ -11,4 +12,8 @@ export function EmptyState({ title, description, children, photography = true }:
 export function Search(props: ComponentProps<"input">) { return <label className="search-control"><span>Pesquisar</span><Input name="q" {...props} /></label>; }
 export function Filter({ children }: { children: ReactNode }) { return <div className="filter-control">{children}</div>; }
 export function Skeleton({ width = "100%" }: { width?: string }) { return <div className="ui-skeleton" style={{ width }} aria-hidden="true" />; }
-export function Feedback({ message, error = false }: { message: string; error?: boolean }) { return <p className={error ? "form-error" : "form-success"} role={error ? "alert" : "status"}>{message}</p>; }
+export function Feedback({ message, error = false }: { message: string; error?: boolean }) {
+  // "/entrar" inside a message becomes a real link to the login page.
+  const parts = message.split("/entrar");
+  return <p className={error ? "form-error" : "form-success"} role={error ? "alert" : "status"}>{parts.map((part, index) => <span key={index}>{part}{index < parts.length - 1 && <Link href="/entrar" style={{ textDecoration: "underline", fontWeight: 600 }}>Entrar</Link>}</span>)}</p>;
+}

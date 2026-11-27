@@ -77,7 +77,7 @@ try {
    await view('landing','/',width,height);await captureSection('footer','footer-'+width);const footer=await evaluate('document.querySelector("footer").getBoundingClientRect().height');views.push({label:'footer',width,height:footer});if(width>=1024)assert.ok(footer>=320&&footer<=400,'footer height '+footer);
    await view('client','/cliente',width,height,api.customer);
    await view('professional','/dashboard',width,height,ua);
-   await view('admin','/sitedoamor/empresas',width,height,ua);
+   await view('admin','/daniel/olimbo@@/decpro22/empresas',width,height,ua);
   }
   for(const category of ['photographer','buffet','florist','ceremonial','furniture_rental']){
    await api.owner(()=>api.db.query('update provider_profiles set category_id=$1 where id=$2',[category,provider]));
@@ -127,7 +127,7 @@ try {
   assert.ok(await evaluate('document.body.innerText.includes("Atendimento DecPro")'));
   checks.push('support entry is reachable from messages and event choices come from the canonical catalog');
   await view('support-chat','/cliente/sites/atendimento/'+thread,390,844,api.customer);
-  await view('admin-sites','/sitedoamor/sites',390,844,ua);
+  await view('admin-sites','/daniel/olimbo@@/decpro22/sites',390,844,ua);
   await view('login','/entrar',1440,900);await view('login','/entrar',390,844);await view('registration','/cadastro',1440,900);await view('registration','/cadastro',360,800);
   assert.deepEqual(errors,[]);
   writeFileSync(evidence+'/report.json',JSON.stringify({environment:'Production Next + Chrome, responsive/touch emulation. Synthetic Auth transport and real isolated PostgreSQL/RPC/RLS. No remote Supabase access or deployment.',views,checks,errors,calls:api.calls},null,2));

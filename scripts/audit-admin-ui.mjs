@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { renderAdminPreview } from '../tests/admin.test.mjs';
 const origin=process.env.AUDIT_ORIGIN||'http://127.0.0.1:3100';
-for(const path of ['/sitedoamor','/sitedoamor/empresas','/sitedoamor/usuarios','/sitedoamor/liberacoes','/sitedoamor/clientes','/sitedoamor/financeiro','/sitedoamor/relatorios','/sitedoamor/conta','/sitedoamor/empresas/10000000-0000-4000-8000-000000000001']){const response=await fetch(origin+path,{redirect:'manual'});if(![303,307,308].includes(response.status)||!response.headers.get('location')?.includes('/sitedoamor/entrar'))throw new Error(`Unauthenticated admin route did not redirect: ${path}`);}
+for(const path of ['/daniel/olimbo@@/decpro22','/daniel/olimbo@@/decpro22/empresas','/daniel/olimbo@@/decpro22/usuarios','/daniel/olimbo@@/decpro22/liberacoes','/daniel/olimbo@@/decpro22/clientes','/daniel/olimbo@@/decpro22/financeiro','/daniel/olimbo@@/decpro22/relatorios','/daniel/olimbo@@/decpro22/conta','/daniel/olimbo@@/decpro22/empresas/10000000-0000-4000-8000-000000000001']){const response=await fetch(origin+path,{redirect:'manual'});if(![303,307,308].includes(response.status)||!response.headers.get('location')?.includes('/daniel/olimbo@@/decpro22/entrar'))throw new Error(`Unauthenticated admin route did not redirect: ${path}`);}
 const home=await(await fetch(origin)).text(),fonts=home.match(/<html[^>]*class="([^"]+)"/)?.[1]||'';
 const links=[...home.matchAll(/<link[^>]*rel="stylesheet"[^>]*>/g)].map(m=>m[0]).join('');
 const globals=[];

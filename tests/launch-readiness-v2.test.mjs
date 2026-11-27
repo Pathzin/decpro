@@ -13,7 +13,7 @@ test('public metadata has consistent absolute canonical, Open Graph, Twitter and
 });
 test('homepage indexes only the clean canonical and shares the existing hero image',async()=>{
  const route=categoryLoader({'@/lib/public-data':{siteOrigin:()=>origin},'../../public/data/landing-cities.json':[]})('src/app/page.tsx');
- const m=await route.generateMetadata({searchParams:Promise.resolve({})});assert.equal(m.robots.index,true);assert.equal(m.alternates.canonical,origin+'/');assert.ok(m.openGraph.images[0].url.endsWith('/hero-bride.webp'));
+ const m=await route.generateMetadata({searchParams:Promise.resolve({})});assert.equal(m.robots.index,true);assert.equal(m.alternates.canonical,origin+'/');assert.ok(m.openGraph.images[0].url.endsWith('/images/landing/garden-ceremony.webp'));
  for(const query of [{city:'Assis',state:'SP'},{service:'Fotografia'},{page:'2'}]){const filtered=await route.generateMetadata({searchParams:Promise.resolve(query)});assert.equal(filtered.robots.index,false);assert.equal(filtered.alternates.canonical,m.alternates.canonical);}
 });
 test('profile share metadata excludes demo/additional portfolio pages and includes only public cover',async()=>{
@@ -64,7 +64,7 @@ test('sitemap rejects external/private paths, malformed transport, partial pages
  await assert.rejects(sitemapLoader(()=>({data:null,error:{code:'42501'}}))());
 });
 test('robots protects the real admin path and keeps public regional/profile crawling possible',()=>{
- const robots=categoryLoader({'@/lib/public-data':{siteOrigin:()=>origin}})('src/app/robots.ts').default();assert.ok(robots.rules.disallow.includes('/sitedoamor'));assert.ok(!robots.rules.disallow.includes('/p'));assert.ok(!robots.rules.disallow.includes('/e'));assert.equal(robots.sitemap,origin+'/sitemap.xml');
+ const robots=categoryLoader({'@/lib/public-data':{siteOrigin:()=>origin}})('src/app/robots.ts').default();assert.ok(!JSON.stringify(robots).includes('olimbo'));assert.ok(!robots.rules.disallow.includes('/p'));assert.ok(!robots.rules.disallow.includes('/e'));assert.equal(robots.sitemap,origin+'/sitemap.xml');
 });
 let db,rpc;
 before(async()=>{({db,rpc}=await fixture());for(let n=0;n<4;n++)await db.query("insert into provider_profiles(owner_user_id,category_id,professional_name,company_name,city,state,active,public_discovery,public_slug) values($1,'photographer',$2,$2,'Assis','SP',true,$3,$4)",[ub,'Fornecedor Regional QA '+n,n!==3,'regional-launch-qa-'+n]);});after(()=>db?.close());

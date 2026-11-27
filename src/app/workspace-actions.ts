@@ -60,8 +60,14 @@ export async function saveRecord(_state: FormState, form: FormData): Promise<For
       try { optimized = await optimizeImage(bytes,file.type); } catch { return {error:"Imagem invalida, muito grande ou com resolucao excessiva."}; }
       uploaded = `${workspace.organization.id}/${resource}/${crypto.randomUUID()}.optimized.webp`;
       const storage = workspace.supabase.storage.from("decpro-assets");
-      const results = await Promise.all([storage.upload(uploaded,optimized.original,{contentType:"image/webp",upsert:false}),storage.upload(thumbnailPath(uploaded),optimized.thumbnail,{contentType:"image/webp",upsert:false})]);
-      if(results.some(result => result.error)) { await storage.remove(assetPaths(uploaded)); return {error:"Nao foi possivel enviar a imagem."}; }
+      const results = await Promise.allSettled([
+        storage.upload(uploaded, optimized.original, { contentType: "image/webp", upsert: false }),
+        storage.upload(thumbnailPath(uploaded), optimized.thumbnail, { contentType: "image/webp", upsert: false }),
+      ]);
+      if (results.some(result => result.status === "rejected" || result.value.error)) {
+        await storage.remove(assetPaths(uploaded));
+        return { error: "Nao foi possivel enviar a imagem." };
+      }
       values[imageField.name] = uploaded;
     } else if (form.get("remove_image") === "yes") {
       if (resource === "event_references") return { error: "Exclua a referência para remover a imagem." };

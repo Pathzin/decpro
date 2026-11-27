@@ -1,0 +1,56 @@
+import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Arrow } from "./icons";
+import s from "./home.module.css";
+
+/* Product demonstration of the client panel. The figures are sample values
+   inside the illustrated interface (aria-hidden); they are not claims about
+   DecPro's business. */
+function SectionHead({ id, title, text, link }: { id: string; title: string; text?: string; link?: ReactNode }) {
+  return <header className={s.sectionHead}><div><h2 id={id} className={s.h2}>{title}</h2>{text && <p>{text}</p>}</div>{link}</header>;
+}
+
+/* ================= Panel showcase (desktop + phone) ================= */
+const panelNav = ["Início", "Explorar", "Conversas", "Planejamento", "Gastos", "Favoritos", "Site do evento", "Orçamentos"];
+const panelTiles = [["Orçamento total", "R$ 45.000"], ["Contratado", "R$ 28.400"], ["Pago", "R$ 12.600"], ["A pagar", "R$ 15.800"], ["Restante", "R$ 16.600"]] as const;
+const panelSteps = [["Confirmar o cardápio com o buffet", "12/05"], ["Enviar o site aos convidados", "18/05"], ["Definir a disposição das mesas", "02/06"]] as const;
+
+export function HomePanel() {
+  return <section className={s.section} id="painel" aria-labelledby="panel-title">
+    <div className={s.container}>
+      <SectionHead id="panel-title" title="Seu evento inteiro em um painel" text="Orçamento, fornecedores, convidados e próximos passos sempre à mão, no computador e no celular." link={<Link href="/cadastro/cliente" className={s.link}>Criar meu painel<Arrow/></Link>}/>
+      <div className={s.panelStage} role="img" aria-label="Painel do DecPro no computador e no celular, com orçamento do evento, fornecedores contratados e próximos passos">
+        <div className={s.laptop} aria-hidden="true">
+          <div className={s.browserBar}><i/><i/><i/><span>decpro.com.br/cliente</span></div>
+          <div className={s.app}>
+            <aside className={s.appSide}>
+              <Image src="/branding/decpro-lockup-white.png" alt="" width={922} height={622} className={s.appLogo}/>
+              {panelNav.map((item, index) => <span key={item} data-active={index === 0 || undefined}>{item}</span>)}
+            </aside>
+            <div className={s.appMain}>
+              <div className={s.appTop}><span>Assis · SP</span><b>M</b></div>
+              <p className={s.appHello}>Seu próximo capítulo, Mariana</p>
+              <div className={s.appEvent}><div><small>Seu evento</small><strong>Casamento Mariana &amp; Rafael</strong></div><div><small>Data</small><strong>14/09/2026</strong></div><div><small>Convidados</small><strong>180</strong></div></div>
+              <div className={s.appTiles}>{panelTiles.map(([label, value], index) => <div key={label} data-tone={index === 0 ? "dark" : index === 2 ? "soft" : undefined}><small>{label}</small><strong>{value}</strong></div>)}</div>
+              <div className={s.appColumns}>
+                <div className={s.appCard}><b>Próximos passos</b>{panelSteps.map(([task, date]) => <p key={task}><span>{task}</span><em>{date}</em></p>)}</div>
+                <div className={s.appCard}><b>Planejamento</b><div className={s.appProgress}><i style={{ "--p": .64 } as CSSProperties}/></div><p><span>64% concluído</span><em>126 dias</em></p><p><span>Fornecedores contratados</span><em>5 de 8</em></p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className={s.phone} aria-hidden="true">
+          <div className={s.phoneScreen}>
+            <div className={s.phoneTop}><Image src="/branding/decpro-monogram.png" alt="" width={499} height={467}/><span>Menu</span></div>
+            <p className={s.appHello}>Olá, Mariana</p>
+            <div className={s.appEvent}><div><small>Seu evento</small><strong>Casamento · 14/09</strong></div></div>
+            <div className={s.phoneTile}><small>Orçamento restante</small><strong>R$ 16.600</strong><div className={s.appProgress}><i style={{ "--p": .63 } as CSSProperties}/></div></div>
+            <div className={s.appCard}><b>Próximos passos</b>{panelSteps.slice(0, 2).map(([task, date]) => <p key={task}><span>{task}</span><em>{date}</em></p>)}</div>
+            <div className={s.phoneTabs}><span data-active>Início</span><span>Plano</span><span>Explorar</span><span>Mais</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>;
+}

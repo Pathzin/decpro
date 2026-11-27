@@ -1,5 +1,5 @@
 .signupPage { display: grid; grid-template-columns: 43fr 57fr; min-height: 100dvh; background: var(--background); }
-.photoPanel { display: flex; flex-direction: column; padding: 48px clamp(35px, 4.5vw, 75px); background-image: linear-gradient(to bottom, rgba(24,20,15,.03), rgba(24,20,15,.08) 50%, rgba(24,20,15,.55)), url("/images/login-wedding.webp"); background-size: cover; background-position: center; }
+.photoPanel { display: flex; flex-direction: column; padding: 48px clamp(35px, 4.5vw, 75px); background-image: linear-gradient(to bottom, rgba(46,49,40,.03), rgba(46,49,40,.08) 50%, rgba(46,49,40,.55)), url("/images/login-wedding.webp"); background-size: cover; background-position: center; }
 .brand, .formBrand { font-family: var(--font-display), Georgia, serif; font-size: 48px; line-height: 1; letter-spacing: -1.8px; width: fit-content; }
 .brand span, .formBrand span { color: var(--champagne); }
 .story { margin-block: auto; padding-block: 75px; }
@@ -9,8 +9,8 @@
 .photoCaption svg { flex-shrink: 0; }
 .formPanel { padding: 34px clamp(30px, 4vw, 70px) 45px; min-width: 0; }
 .loginPrompt { display: flex; justify-content: flex-end; align-items: center; gap: 16px; font-size: 12px; color: var(--muted); }
-.loginPrompt a { border: 1px solid var(--border); border-radius: 5px; padding: 10px 22px; color: #89673e; }
-.loginPrompt a:hover { background: #f0ece5; }
+.loginPrompt a { border: 1px solid var(--border); border-radius: 5px; padding: 10px 22px; color: #6f6b63; }
+.loginPrompt a:hover { background: #f0ece4; }
 .formContent { max-width: 610px; margin: 38px auto 0; }
 .formBrand { display: block; font-size: 49px; margin-bottom: 26px; }
 .formContent h1 { font-family: var(--font-display), Georgia, serif; font-size: 32px; line-height: 1.25; letter-spacing: -.6px; font-weight: 400; }
@@ -27,7 +27,7 @@
 @media (max-width: 800px) { .signupPage { grid-template-columns: 1fr; } .photoPanel { display: none; } .formPanel { padding: 25px 28px 40px; } .formContent { margin-top: 34px; } .formBrand { margin-inline: auto; } .formContent header { text-align: center; } }
 @media (max-width: 480px) { .formPanel { padding-inline: 22px; } .fieldGrid { grid-template-columns: 1fr; gap: 17px; } .formContent h1 { font-size: 35px; } .formBrand { font-size: 50px; } }
 
-.brand { background: rgba(248,246,242,.92); padding: 14px 18px; border-radius: var(--radius-sm); }
+.brand { background: rgba(248,246,241,.92); padding: 14px 18px; border-radius: var(--radius-sm); }
 .formBrand :global(.brand-image) { width: 108px; }
 .fieldGrid label { font-size: 12px; }
 .fieldGrid input { font-size: 14px; }
@@ -40,3 +40,12 @@
 
 @media(max-width:800px){.fieldGrid{grid-template-columns:minmax(0,1fr)}.formContent{max-width:540px}.formPanel{padding-bottom:max(32px,env(safe-area-inset-bottom))}.fieldGrid input{font-size:16px}.loginPrompt a{min-height:44px;display:inline-flex;align-items:center}.loginPrompt{flex-wrap:wrap}}
 
+
+/* Garden Editorial: legible story over the photograph */
+.photoPanel{background-image:linear-gradient(180deg,rgba(46,49,40,.30),rgba(46,49,40,.12) 30%,rgba(46,49,40,.55) 55%,rgba(46,49,40,.90)),url("/images/login-wedding.webp");color:var(--ivory)}
+.story :is(h1,h2,p),.story p,.photoCaption{color:var(--ivory)!important}
+.story h2{font-family:var(--font-display);font-weight:500;letter-spacing:-.035em;line-height:1.08}
+.photoCaption{border-top-color:rgba(247,245,239,.35)}
+.formPanel{background:var(--ivory)}
+.formContent{background:#fff;border:1px solid var(--rule);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:clamp(24px,3vw,40px)}
+.form legend{color:var(--moss);font-weight:600}

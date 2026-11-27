@@ -11,16 +11,16 @@
 .content { max-width: 1160px; margin: 0 auto; padding: 38px 30px 30px; }
 .intro { max-width: 940px; margin: 0 auto 40px; text-align: center; }
 .eyebrow { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 10px; letter-spacing: 3px; color: var(--champagne); }
-.eyebrow::before, .eyebrow::after { content: ""; width: 48px; height: 1px; background: #d2bfa5; }
+.eyebrow::before, .eyebrow::after { content: ""; width: 48px; height: 1px; background: #c9c1b5; }
 .intro h1 { font-family: var(--font-display), Georgia, serif; letter-spacing: -1.3px; margin: 16px 0 12px; }
 .intro > p:last-child { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 810px; margin: 0 auto; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
 .card { position: relative; padding: 30px 30px 25px; background: var(--card); border: 1px solid var(--border); display: flex; flex-direction: column; }
-.featured { border: 1px solid var(--champagne); background: #fcfaf7; }
+.featured { border: 1px solid var(--champagne); background: #fbfaf7; }
 .selected { outline: 2px solid var(--champagne); outline-offset: 3px; }
 .badge { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; border-radius: 20px; padding: 8px 18px; color: var(--button-text); white-space: nowrap; }
 .cardHeading { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
-.planIcon { display: grid; place-items: center; width: 58px; height: 58px; flex-shrink: 0; border-radius: 50%; background: #f3ede4; color: var(--champagne); }
+.planIcon { display: grid; place-items: center; width: 58px; height: 58px; flex-shrink: 0; border-radius: 50%; background: #f2eee6; color: var(--champagne); }
 .planIcon svg { width: 25px; height: 25px; }
 .cardHeading h2 { font-family: var(--font-display), Georgia, serif; line-height: 1.1; }
 .cardHeading p { color: var(--muted); font-size: 11px; margin-top: 5px; }
@@ -31,7 +31,7 @@
 .billing { color: var(--muted); margin: 4px 0 0 49px; }
 .features { display: grid; margin-block: 27px 30px; }
 .features li { display: flex; align-items: center; gap: 11px; font-size: 11px; color: var(--muted); }
-.features li span { width: 21px; height: 21px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: #f3ede4; color: #89673e; }
+.features li span { width: 21px; height: 21px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; background: #f2eee6; color: #6f6b63; }
 .featured .features li span { background: var(--champagne); color: var(--button-text); }
 .choose { margin-top: auto; min-height: 48px; border: 1px solid var(--accent); border-radius: var(--radius-sm); background: transparent; color: var(--accent-dark); font-family: var(--font-interface), Arial, sans-serif; font-size: 13px; font-weight: 500; }
 .featured .choose, .selected .choose { background: var(--champagne); color: var(--button-text); border-color: var(--champagne); }
@@ -62,7 +62,7 @@
 .badge { background: var(--accent-dark); font-size: 11px; }
 .header { min-height: 120px; }
 .content { position: relative; }
-.content::before { content: ""; position: absolute; inset: 0 -7% auto; height: 180px; background: linear-gradient(var(--background),rgba(248,246,242,.83),var(--background)),url('/images/login-wedding.webp') center 70% / cover; opacity: .45; pointer-events: none; }
+.content::before { content: ""; position: absolute; inset: 0 -7% auto; height: 180px; background: linear-gradient(var(--background),rgba(248,246,241,.83),var(--background)),url('/images/login-wedding.webp') center 70% / cover; opacity: .45; pointer-events: none; }
 .intro,.grid,.checkout,.footer { position: relative; }
 @media(max-width:1000px) { .price { font-size: 34px; } .card { padding-inline: 23px; } }
 @media(max-width:760px) { .intro h1 { font-size: 33px; } .price { font-size: 38px; } .description { min-height: auto; } .content::before { inset-inline: 0; } }

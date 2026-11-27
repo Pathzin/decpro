@@ -8,4 +8,6 @@ export const categoryVisuals: { key: string; label: string; ids: string[]; icon:
   { key: "venues", label: "Espaços", ids: ["venue"], icon: "suppliers", image: "ceremony", alt: "Espaço de cerimônia com arco de flores e vista para o mar" },
   { key: "music", label: "Música", ids: ["band", "dj"], icon: "microphone", image: "music", alt: "Músicos em apresentação com saxofone e microfone" },
   { key: "ceremonial", label: "Cerimonial", ids: ["ceremonial"], icon: "heart", image: "flowers", alt: "Arranjo floral delicado para a cerimônia" },
+  { key: "flowers", label: "Flores", ids: ["florist"], icon: "flower", image: "flowers", alt: "Arranjo de flores em tons suaves sobre a mesa" },
+  { key: "sweets", label: "Doces e bolos", ids: ["sweets"], icon: "heart", image: "cake", alt: "Bolo de casamento branco decorado com flores de açúcar" },
 ];

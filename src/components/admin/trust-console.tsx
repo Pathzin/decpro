@@ -11,7 +11,7 @@ import p from "@/components/marketplace/portal.module.css";
 type Verification = { id: string; professional_name: string; company_name: string; category_name: string; document_path: string | null; status: string; private_note: string | null; created_at: string; review_note: string | null };
 type Report = { id: string; review_id: string; rating: number; comment: string; reply: string | null; company_name: string; target: string; reason: string; note: string | null; created_at: string };
 export async function TrustConsole({ kind, params }: { kind: "verification" | "reviews"; params: AdminParams }) {
-  const w = await requireAdmin(), path = kind === "verification" ? "/sitedoamor/verificacoes" : "/sitedoamor/avaliacoes";
+  const w = await requireAdmin(), path = kind === "verification" ? "/daniel/olimbo@@/decpro22/verificacoes" : "/daniel/olimbo@@/decpro22/avaliacoes";
   if (kind === "verification") await requireSensitiveAdmin(`${path}?${new URLSearchParams({ status: value(params, "status"), page: String(pageNumber(params)), audit_page: String(pageNumber({ page: params.audit_page })) })}`);
   const data = await adminRpc<{ total: number; rows: (Verification | Report)[] }>("decpro_admin_trust_page", { p_kind: kind, p_page: pageNumber(params), p_status: value(params,"status") || "pending" });
   const paths = kind === "verification" ? (data.rows as Verification[]).flatMap(row => row.document_path ? [row.document_path] : []) : [];

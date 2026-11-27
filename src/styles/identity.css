@@ -18,7 +18,7 @@
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--brown);outline-offset:2px;box-shadow:0 0 0 4px var(--accent-soft)}
 input::placeholder,textarea::placeholder{color:var(--text-secondary);opacity:1}
 .ui-dialog{background:var(--background);border-top:3px solid var(--gold);box-shadow:var(--shadow-soft)}
-.ui-dialog::backdrop,dialog::backdrop{background:rgba(24,21,18,.65)}
+.ui-dialog::backdrop,dialog::backdrop{background:rgba(46,49,40,.65)}
 .message-count{background:var(--green-dark);color:var(--text-on-dark)}
 .card-brown{background:var(--brown-dark);color:var(--text-on-dark)}.card-green{background:var(--green-soft);color:var(--green-dark)}.card-premium{background:var(--black-premium);color:var(--text-on-dark)}
 .service-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.service-fields label{display:grid;gap:6px}.service-fields input,.service-fields textarea{width:100%;padding:12px;border:1px solid var(--border)}

@@ -5,10 +5,11 @@ import { Icon } from "@/components/icon";
 import { categoryVisuals } from "./category-visuals";
 import s from "@/app/landing.module.css";
 import { LocationCategory } from "./location-category";
+import { HeroSlideshow } from "./hero-slideshow";
 import type { MarketplaceCategory } from "@/lib/marketplace/category-types";
 import type { LandingRegion } from "./catalog";
 
-function CategoryIcon({ kind }: { kind: string }) {
+export function CategoryIcon({ kind }: { kind: string }) {
   if (kind === "photography") return <Icon name="camera"/>;
   const paths: Record<string, ReactNode> = {
     decoration: <><circle cx="12" cy="12" r="2.2"/>{[0,60,120,180,240,300].map(angle => <ellipse key={angle} cx="12" cy="5.3" rx="2.7" ry="3.8" transform={`rotate(${angle} 12 12)`}/>)}</>,
@@ -23,7 +24,7 @@ function CategoryIcon({ kind }: { kind: string }) {
 type CategoryProps = { categories?: MarketplaceCategory[]; region?: LandingRegion | null; categoryHref?: (key: string) => string; categoryKeys?: string[] };
 export function HeroSection({ search, categoryHref = () => "#busca", categoryKeys, categories = [], region }: CategoryProps & { search?: ReactNode }) {
   return <section className={s.hero} aria-labelledby="hero-title">
-    <div className={s.heroImage}><Image src="/images/landing/hero-bride.webp" alt="Noiva com buquê durante uma recepção de casamento" fill preload sizes="(max-width: 700px) 100vw, 62vw" /></div>
+    <HeroSlideshow className={s.heroImage}/>
     <div className={s.heroVeil} aria-hidden="true"/>
     <div className={s.heroCopy}>
       <p className={s.eyebrow}>EVENTOS EXTRAORDINÁRIOS <span aria-hidden="true"/></p>
