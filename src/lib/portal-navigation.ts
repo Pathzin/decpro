@@ -14,7 +14,7 @@ export const workspaceNavigation:NavigationItem[]=[
  {href:"/comercial",label:"Comercial e clientes",icon:"clients",roots:["/comercial","/clientes","/orcamentos"]},
  {href:"/clientes",label:"Clientes",icon:"clients"},
  {href:"/orcamentos",label:"Orçamentos anteriores",icon:"quotes"},
- {href:"/assistente",label:"DecPro Assist",icon:"light"},
+ {href:"/assistente",label:"Romam Assist",icon:"light"},
  {href:"/acervo",label:"Estoque e reservas",icon:"inventory",capability:"inventory",quick:10},
  {href:"/fornecedores",label:"Fornecedores",icon:"suppliers",capability:"global_planning"},
  {href:"/profissional/planejamento",label:"Planejamento global",icon:"calendar",capability:"global_planning",quick:3.5},

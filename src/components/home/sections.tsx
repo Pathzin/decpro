@@ -69,7 +69,7 @@ export function HomeCategories({ categories, region }: { categories: Marketplace
     <div className={s.container}>
       <SectionHead id="categories-title" title="Fornecedores por especialidade" text="Escolha o que você procura e veja quem atende na sua cidade." link={<Link href="/cliente/explorar" prefetch={false} className={s.link}>Ver todas<Arrow/></Link>}/>
       {items.length === 0
-        ? <p className={s.lead} role="status">As categorias estão sendo preparadas. Explore o DecPro para conhecer as opções disponíveis.</p>
+        ? <p className={s.lead} role="status">As categorias estão sendo preparadas. Explore o Romam para conhecer as opções disponíveis.</p>
         : <ul className={s.categoryStrip}>{items.map(item => <li key={item.key}>
           <LocationCategory categoryKey={item.key} categories={categories} region={region} className={s.category} aria-label={`Ver fornecedores de ${item.label}`}>
             <span className={s.photo}><Image src={`/images/home/${item.photo}.webp`} alt="" fill sizes="64px"/></span>
@@ -89,7 +89,7 @@ function SupplierCard({ provider: p }: { provider: PublicProvider }) {
       <span className={s.supplierPhoto}><ProviderPhoto src={publicProviderThumbnail(p, p.cover || p.avatar)} name={p.company}/>{p.trust.verified && <span className={s.badge}>Verificado</span>}</span>
       <span className={s.supplierMeta}>{p.category}</span>
       <span className={s.supplierName}>{p.company}</span>
-      <span className={s.supplierInfo}>{p.city}, {p.state} · {reviews ? <><span className={s.supplierStars} aria-hidden="true">★</span> {p.trust.rating!.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ({p.trust.review_count})</> : "Novo no DecPro"}{p.is_demo ? " · Ilustrativo" : ""}</span>
+      <span className={s.supplierInfo}>{p.city}, {p.state} · {reviews ? <><span className={s.supplierStars} aria-hidden="true">★</span> {p.trust.rating!.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ({p.trust.review_count})</> : "Novo no Romam"}{p.is_demo ? " · Ilustrativo" : ""}</span>
     </Link>
   </article>;
 }
@@ -199,7 +199,7 @@ function AssistPreview() {
     <p className={s.chatUser}>Faltam 60 dias. O que devo priorizar esta semana?</p>
     <p className={s.chatBot}>Três pontos pendentes: confirmar o buffet, enviar o site aos convidados e revisar a disposição das mesas.</p>
     <p className={s.chatUser}>Crie um lembrete para o buffet.</p>
-    <div className={s.chatInput}><span>Pergunte ao DecPro Assist</span><b><Arrow direction="up"/></b></div>
+    <div className={s.chatInput}><span>Pergunte ao Romam Assist</span><b><Arrow direction="up"/></b></div>
   </div>;
 }
 function ProPreview() {
@@ -216,12 +216,12 @@ export function HomeEcosystem() {
     { id: "mesas", title: "Mesas", text: "Distribua os convidados pelo salão e veja os lugares livres.", href: tool("Mesas"), cta: "Montar as mesas", preview: <TablesPreview/> },
     { id: "gastos", title: "Controle de gastos", text: "Parcelas, contratos e pagamentos de cada fornecedor.", href: tool("Controle de gastos"), cta: "Controlar gastos", preview: <FinancePreview/> },
     { id: "site", title: "Site do evento", text: "Data, local, programação e confirmação de presença em um link.", href: tool("Site do evento"), cta: "Criar o site", preview: <SitePreview/> },
-    { id: "assist", title: "DecPro Assist", text: "Um assistente que conhece o seu planejamento.", href: tool("DecPro Assist"), cta: "Conversar com o Assist", preview: <AssistPreview/> },
+    { id: "assist", title: "Romam Assist", text: "Um assistente que conhece o seu planejamento.", href: tool("Romam Assist"), cta: "Conversar com o Assist", preview: <AssistPreview/> },
     { id: "profissional", title: "Gestão para profissionais", text: "Leads, propostas, agenda, clientes e financeiro do negócio.", href: "/cadastro/decoradora", cta: "Conhecer para profissionais", preview: <ProPreview/> },
   ];
   return <section className={s.section} id="ecossistema" aria-labelledby="eco-title">
     <div className={s.container}>
-      <SectionHead id="eco-title" title="Planeje tudo em um só lugar" text="Além de encontrar fornecedores, o DecPro organiza o seu evento do começo ao fim."/>
+      <SectionHead id="eco-title" title="Planeje tudo em um só lugar" text="Além de encontrar fornecedores, o Romam organiza o seu evento do começo ao fim."/>
       <Ecosystem tabs={tabs}/>
     </div>
   </section>;
@@ -248,10 +248,10 @@ export function HomeForProfessionals() {
 /* ================= FAQ ================= */
 export const homeFaq = [
   ["Como encontro fornecedores?", "Use a busca no topo da página ou escolha uma especialidade. Informe a cidade do evento para ver quem atende na sua região."],
-  ["Como peço um orçamento?", "Abra o perfil do profissional e envie sua solicitação. Vocês conversam diretamente pelo DecPro."],
+  ["Como peço um orçamento?", "Abra o perfil do profissional e envie sua solicitação. Vocês conversam diretamente pelo Romam."],
   ["Que tipos de evento posso organizar?", "Casamentos, aniversários, festas infantis, formaturas, eventos corporativos e outras celebrações."],
-  ["O que significa “Perfil verificado”?", "É o selo exibido nos perfis que passaram pela verificação do DecPro."],
-  ["Sou fornecedor. Como apareço no DecPro?", "Crie sua conta de profissional, monte o perfil com portfólio e publique os seus serviços."],
+  ["O que significa “Perfil verificado”?", "É o selo exibido nos perfis que passaram pela verificação do Romam."],
+  ["Sou fornecedor. Como apareço no Romam?", "Crie sua conta de profissional, monte o perfil com portfólio e publique os seus serviços."],
 ] as const;
 
 export function HomeFaq() {

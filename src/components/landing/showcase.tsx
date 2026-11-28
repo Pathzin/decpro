@@ -58,7 +58,7 @@ export function CategoryShowcase({ categories = [], region, categoryKeys }: { ca
   const visible = categoryVisuals.filter(category => !categoryKeys || categoryKeys.includes(category.key));
   return <section className={s.section} id="categorias" aria-labelledby="categories-title">
     <SectionHead id="categories-title" title="Fornecedores por categoria" link={<Link href="/cliente/explorar" prefetch={false} className={s.more} title="Ver todas as categorias no Explorar — é necessário entrar">Ver todas <span aria-hidden="true">→</span></Link>}/>
-    {visible.length === 0 ? <p className={s.status} role="status">As categorias estão sendo preparadas. Explore o DecPro para conhecer as opções disponíveis.</p>
+    {visible.length === 0 ? <p className={s.status} role="status">As categorias estão sendo preparadas. Explore o Romam para conhecer as opções disponíveis.</p>
       : <div className={s.categories}>{visible.map(category => <LocationCategory key={category.key} categoryKey={category.key} categories={categories} region={region} className={s.category} aria-label={`Explorar ${category.label}`}>
         <span className={s.categoryPhoto}><Image src={`/images/landing/${category.image}.webp`} alt="" fill sizes="(max-width: 700px) 45vw, (max-width: 1100px) 30vw, 16vw"/><span className={s.categoryIcon}><CategoryIcon kind={category.key}/></span></span>
         <strong>{category.label}</strong>
@@ -123,10 +123,10 @@ const reasons = [
   { icon: "calendar", title: "Tudo num só lugar", text: "Do orçamento ao dia do evento." },
 ] as const;
 
-export function WhyDecPro() {
+export function WhyRomam() {
   return <section className={s.section} aria-labelledby="why-title">
     <div className={s.why}>
-      <h2 id="why-title">Por que escolher o DecPro</h2>
+      <h2 id="why-title">Por que escolher o Romam</h2>
       <ul>{reasons.map(item => <li key={item.title}><span className={s.whyIcon}><Icon name={item.icon}/></span><strong>{item.title}</strong><small>{item.text}</small></li>)}</ul>
     </div>
   </section>;
@@ -182,10 +182,10 @@ export function ForProfessionals() {
 
 const faq = [
   ["Como encontro fornecedores?", "Use a busca no topo da página ou escolha uma categoria e a cidade do seu evento."],
-  ["Como peço um orçamento?", "Abra o perfil do profissional e envie sua solicitação. Vocês conversam diretamente pelo DecPro."],
+  ["Como peço um orçamento?", "Abra o perfil do profissional e envie sua solicitação. Vocês conversam diretamente pelo Romam."],
   ["Que tipos de evento posso organizar?", "Casamentos, aniversários, festas infantis, confraternizações e outras celebrações."],
-  ["O que significa “Perfil verificado”?", "É o selo exibido nos perfis que passaram pela verificação do DecPro."],
-  ["Sou fornecedor. Como apareço no DecPro?", "Crie sua conta de profissional, monte o seu perfil e publique os seus serviços."],
+  ["O que significa “Perfil verificado”?", "É o selo exibido nos perfis que passaram pela verificação do Romam."],
+  ["Sou fornecedor. Como apareço no Romam?", "Crie sua conta de profissional, monte o seu perfil e publique os seus serviços."],
 ] as const;
 
 export function LandingFaq() {

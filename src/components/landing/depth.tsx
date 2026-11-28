@@ -7,7 +7,7 @@ import s from "./depth.module.css";
 const pillars = [
   { title: "Planejamento", text: "Organize etapas, informações do evento, convidados e mesas em um planejamento que acompanha suas decisões.", path: "/cliente/planejamento", link: "Conhecer o planejamento" },
   { title: "Orçamento e propostas", text: "Acompanhe propostas, consulte serviços e condições e organize os gastos antes de tomar uma decisão.", path: "/cliente/propostas", link: "Acompanhar propostas" },
-  { title: "Comunicação", text: "Converse com os profissionais pelo DecPro e mantenha o histórico das conversas próximo das suas propostas.", path: "/cliente/conversas", link: "Abrir suas conversas" },
+  { title: "Comunicação", text: "Converse com os profissionais pelo Romam e mantenha o histórico das conversas próximo das suas propostas.", path: "/cliente/conversas", link: "Abrir suas conversas" },
 ];
 
 export function OrganizedEvent() {
@@ -39,7 +39,7 @@ export function PartnershipNetwork() {
   return <section id="boas-parcerias" data-landing-depth="network" className={`${s.section} ${s.network}`} aria-labelledby="network-title">
     <LandingBotanicalBackground placement="clients"/>
     <div className={s.inner}>
-      <header className={s.networkHeader}><p className={s.kicker}>UM ECOSSISTEMA DE EVENTOS</p><h2 id="network-title">Boas parcerias fazem<br/> <em>eventos extraordinários.</em></h2><p className={s.description}>O DecPro aproxima quem está planejando um evento de quem trabalha todos os dias para fazê-lo acontecer.</p></header>
+      <header className={s.networkHeader}><p className={s.kicker}>UM ECOSSISTEMA DE EVENTOS</p><h2 id="network-title">Boas parcerias fazem<br/> <em>eventos extraordinários.</em></h2><p className={s.description}>O Romam aproxima quem está planejando um evento de quem trabalha todos os dias para fazê-lo acontecer.</p></header>
       <div className={s.audiences}>
         <article className={s.organizer}><p className={s.audienceLabel}>PARA QUEM ORGANIZA</p><h3>Seu sonho ganha<br/> boas companhias.</h3><p>Encontre profissionais, centralize decisões e acompanhe seu planejamento com mais clareza.</p><Link href="/cadastro/cliente" prefetch={false}>Quero organizar meu evento<span aria-hidden="true"> →</span></Link></article>
         <article className={s.professional}><p className={s.audienceLabel}>PARA QUEM FAZ ACONTECER</p><h3>Seu trabalho encontra<br/> novas conexões.</h3><p>Apresente seu trabalho, converse com clientes, envie propostas e construa parcerias profissionais com consentimento mútuo.</p><Link href="/cadastro/decoradora" prefetch={false}>Quero apresentar meu trabalho<span aria-hidden="true"> →</span></Link></article>

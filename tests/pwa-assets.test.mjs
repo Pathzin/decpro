@@ -32,7 +32,7 @@ async function pwa(mode){
  vm.runInNewContext(code,{exports,process:{env:{NODE_ENV:mode}},window:{location:{origin:'https://decpro.test'},addEventListener(){},removeEventListener(){}},navigator:{serviceWorker:{register:async(...args)=>registered.push(args),getRegistrations:async()=>[registration('https://decpro.test/sw.js'),registration('https://decpro.test/other-worker.js')]}},caches:{keys:async()=>['decpro-public-assets-v1','other-cache'],delete:async name=>deleted.push(name)},URL,require:name=>name==='react'?{useEffect:fn=>effects.push(fn),useState:value=>[value,()=>{}]}:name==='react/jsx-runtime'?{jsx:React.createElement,jsxs:React.createElement}:null});
  exports.PWAInstall();for(const effect of effects)effect();for(let n=0;n<12;n++)await Promise.resolve();return {removed,deleted,registered};
 }
-test('development removes only the DecPro worker/caches instead of registering stale assets',async()=>{
+test('development removes only the Romam worker/caches instead of registering stale assets',async()=>{
  const result=await pwa('development');assert.equal(result.registered.length,0);assert.deepEqual(result.removed,['https://decpro.test/sw.js']);assert.deepEqual(result.deleted,['decpro-public-assets-v1']);
 });
 test('production keeps the PWA registration and offline support',async()=>{

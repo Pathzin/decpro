@@ -10,7 +10,7 @@ const load = categoryLoader();
 
 test('new resources render six real tools in reference order, with Convidados and no fake provider claims', () => {
   const { ClientResources, resourceShortcuts } = load('src/components/landing/client-resources.tsx');
-  assert.deepEqual(Array.from(resourceShortcuts, item => item.title), ['Portfólio', 'Convidados', 'Mesas', 'Site do evento', 'Controle de gastos', 'DecPro Assist']);
+  assert.deepEqual(Array.from(resourceShortcuts, item => item.title), ['Portfólio', 'Convidados', 'Mesas', 'Site do evento', 'Controle de gastos', 'Romam Assist']);
   const html = renderToStaticMarkup(React.createElement(ClientResources, { categories }));
   assert.match(html, /Planeje seu evento/);
   assert.match(html, /facilidade/);

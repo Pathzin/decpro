@@ -48,7 +48,7 @@ test('security: development membership diagnostics contain only a fixed message'
   const result=await admin.findPlatformAdmin({schema:()=>({from:()=>q})},'fixture-user','must-not-log');
   assert.equal(result.error,error);assert.equal(result.data,null);
   assert.equal(logs.length,environment==='development'?1:0);
-  if(logs.length){assert.deepEqual(logs,['DecPro: falha ao consultar a permissão administrativa.']);assert.ok(!JSON.stringify(logs).includes('must-not-log'));}
+  if(logs.length){assert.deepEqual(logs,['Romam: falha ao consultar a permissão administrativa.']);assert.ok(!JSON.stringify(logs).includes('must-not-log'));}
  }
 });
 

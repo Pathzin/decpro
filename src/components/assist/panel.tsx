@@ -12,9 +12,9 @@ export function AssistPanel({ configured, client, independent = false, events, c
     if (!pending) submitting.current = false;
     if (state.error && snapshot.current && form.current) restoreFormValues(form.current, snapshot.current);
   }, [pending, state]);
-  return <section className={s.panel} aria-label="DecPro Assist">
+  return <section className={s.panel} aria-label="Romam Assist">
     <div className={s.intro}><span className={s.mark} aria-hidden="true">✦</span><div><p className={s.eyebrow}>{client ? "Seu planejamento, com clareza" : "Sua gestão, com clareza"}</p><h2>Como posso ajudar hoje?</h2><p>{client ? "Entenda suas pendências, seu orçamento e os próximos passos do seu evento." : "Confira urgências, propostas, recebimentos e a operação dos seus eventos."}</p></div></div>
-    {!configured && <p className={s.notice} role="status">DecPro Assist ainda não configurado. Seus eventos e os demais recursos continuam disponíveis.</p>}
+    {!configured && <p className={s.notice} role="status">Romam Assist ainda não configurado. Seus eventos e os demais recursos continuam disponíveis.</p>}
     <form ref={form} action={action} className={s.form} aria-busy={pending} onSubmit={event => {
       if (submitting.current) event.preventDefault();
       else { submitting.current = true; snapshot.current = new FormData(event.currentTarget); }
@@ -25,8 +25,8 @@ export function AssistPanel({ configured, client, independent = false, events, c
       <button disabled={!configured || pending}>{pending ? "Consultando seus dados…" : "Perguntar ao Assist"}</button>
     </form>
     {state.error && <p className={s.notice} role="alert">{state.error}</p>}
-    {state.answer && <article className={s.answer} aria-live="polite"><h3>DecPro Assist</h3><p>{state.answer}</p><small>Orientação baseada nos dados consultados. Confira os fatos abaixo antes de tomar decisões. Nenhuma alteração foi executada.</small></article>}
-    {state.context && <details className={s.evidence}><summary>Dados usados nesta resposta · {state.context.as_of}</summary><pre>{JSON.stringify(state.context.data, null, 2)}</pre><p>Listas são limitadas. Para ver todos os registros e realizar alterações, use as telas do DecPro.</p></details>}
-    <p className={s.footnote}>Esta conversa não é salva pelo DecPro. O Assist orienta; alterações continuam nas telas existentes, sob sua confirmação.</p>
+    {state.answer && <article className={s.answer} aria-live="polite"><h3>Romam Assist</h3><p>{state.answer}</p><small>Orientação baseada nos dados consultados. Confira os fatos abaixo antes de tomar decisões. Nenhuma alteração foi executada.</small></article>}
+    {state.context && <details className={s.evidence}><summary>Dados usados nesta resposta · {state.context.as_of}</summary><pre>{JSON.stringify(state.context.data, null, 2)}</pre><p>Listas são limitadas. Para ver todos os registros e realizar alterações, use as telas do Romam.</p></details>}
+    <p className={s.footnote}>Esta conversa não é salva pelo Romam. O Assist orienta; alterações continuam nas telas existentes, sob sua confirmação.</p>
   </section>;
 }

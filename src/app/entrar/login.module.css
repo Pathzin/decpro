@@ -1,4 +1,4 @@
-/* Login — monochrome DecPro identity. A black photographic panel on the
+/* Login — monochrome Romam identity. A black photographic panel on the
    left, a precise white form on the right. Visual layer only: the form,
    validation and auth actions are untouched. */
 .loginPage{
@@ -17,7 +17,7 @@
 .photoPanel{display:flex;flex-direction:column;min-height:100dvh;padding:36px clamp(32px,5vw,72px) 44px}
 .photoBrand{display:inline-flex;align-items:center;gap:12px;width:fit-content}
 .brandMark{width:auto;height:30px}
-.brandWord{width:auto;height:12px}
+.brandWord{width:auto;height:15px}
 .story{margin-block:auto;max-width:600px;padding-block:48px}
 .story h1{font-family:inherit;font-weight:500;font-size:clamp(40px,4.6vw,76px);line-height:.95;letter-spacing:-.055em;color:#fff;text-wrap:balance;animation:up 1s var(--ease) both}
 .story p{max-width:430px;margin-top:24px;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.72);animation:up 1s var(--ease) .12s both}
@@ -70,7 +70,7 @@
  .loginPage{display:block;min-height:100dvh;background:#fff}
  .backdrop{inset:0 0 auto;width:100%;height:min(44svh,340px);animation:none}
  .photoPanel{min-height:0;height:min(44svh,340px);padding:max(18px,env(safe-area-inset-top)) 20px 28px;justify-content:space-between}
- .brandMark{height:26px}.brandWord{height:10px}
+ .brandMark{height:26px}.brandWord{height:13px}
  .story{margin:0;padding:0}.story h1{font-size:clamp(32px,9.4vw,42px)}.story p,.benefits{display:none}
  .formPanel{padding:32px 20px max(32px,env(safe-area-inset-bottom))}
  .formBrand{display:none}

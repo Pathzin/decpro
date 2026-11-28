@@ -65,7 +65,7 @@ test('invalid amounts, overspending, NaN and repeated CPF fail closed',async()=>
  for(const overrides of [{total:'NaN'},{total:'100',paid:'101'},{total:'100',deposit:'101'}])await asUser(ua,async()=>await assert.rejects(save(input({services:{florist:{state:'defined',name:'External',contract:{enabled:true,total:'100',paid:'0',deposit:'0',due_date:'2030-01-01',...overrides}}}})),/Invalid existing/));
  await asUser(ua,async()=>{await assert.rejects(save(input({client:{full_name:'Private',document_number:'11111111111'}})),/Invalid CPF/);await assert.rejects(save(input({event:{name:'Event',event_type:'Other',event_date:'2030-01-01',expected_budget:'NaN'}})),/Invalid event budget/);});
 });
-test('optional DecPro link confirms exact customer account and preserves all record IDs',async()=>{
+test('optional Romam link confirms exact customer account and preserves all record IDs',async()=>{
  const user='30000000-0000-4000-8000-000000000001';await db.exec(`insert into auth.users(id,email) values('${user}','fixture@example.test');insert into decpro_accounts(user_id,account_type) values('${user}','client');insert into client_profiles(user_id,full_name,phone,city,state,budget) values('${user}','Client account','11999999999','Assis','SP',1000);`);
  await asUser(ua,async()=>{await assert.rejects(db.query('select decpro_link_external_client($1,$2,$3,false)',[a,externalClient,'fixture@example.test']),/Client link denied/);await db.query('select decpro_link_external_client($1,$2,$3,true)',[a,externalClient,'fixture@example.test']);});
  assert.equal((await db.query('select linked_user_id from clients where id=$1',[externalClient])).rows[0].linked_user_id,user);
@@ -82,7 +82,7 @@ test('recommendations rank actual partners first, then local and served regions,
  await db.query('insert into provider_service_areas values($1,$2,$3)',[serves,'Assis','SP']);await db.query('insert into provider_partnerships values($1,$2)',[owner,partner]);
  await asUser(ua,async()=>{const result=(await db.query('select decpro_event_recommendations($1,$2,$3,$4,null,1) as result',[a,'photographer','Assis','SP'])).rows[0].result;assert.deepEqual(result.rows.map(p=>p.id),[partner,regional,serves]);assert.equal(result.rows[0].partner,true);assert.ok(!JSON.stringify(result).includes('document_number'));assert.ok(!JSON.stringify(result).includes('availability'));});
 });
-test('selecting a DecPro provider creates a private event supplier and never edits its profile',async()=>{
+test('selecting a Romam provider creates a private event supplier and never edits its profile',async()=>{
  const original=(await db.query('select company_name from provider_profiles where id=$1',[regional])).rows[0].company_name;
  const id=await asUser(ua,()=>save(input({services:{photographer:{state:'defined',provider_id:regional,name:'Private local label'}}})));
  assert.equal((await db.query('select company_name from provider_profiles where id=$1',[regional])).rows[0].company_name,original);

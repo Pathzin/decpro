@@ -145,7 +145,7 @@ test('manual waiting screen omits billing; direct plans and actions redirect, er
   const workspace = { organization: { id: randomUUID(), name: 'Empresa', status: 'pending' }, user: { id: randomUUID() }, supabase: { rpc: async () => ({ data: 'manual' }) } };
   const load = categoryLoader({ '@/lib/auth': { requireWorkspacePage: async () => workspace, getWorkspace: async () => workspace, workspacePath: () => '/aguardando-liberacao' }, 'next/navigation': { redirect } });
   const html = renderToStaticMarkup(await load('src/app/aguardando-liberacao/page.tsx').default());
-  assert.match(html, /Seu acesso ao DecPro está aguardando liberação/); assert.doesNotMatch(html, /Escolher plano|WhatsApp|Pagamento confirmado/);
+  assert.match(html, /Seu acesso ao Romam está aguardando liberação/); assert.doesNotMatch(html, /Escolher plano|WhatsApp|Pagamento confirmado/);
   await assert.rejects(load('src/lib/subscription.ts').requirePendingWorkspace(), /REDIRECT:\/aguardando-liberacao/);
   const { registrationAccess } = categoryLoader()('src/lib/registration-access.ts');
   await assert.rejects(registrationAccess({ rpc: async () => ({ data: null, error: { code: '42501' } }) }, a), /Não foi possível/);

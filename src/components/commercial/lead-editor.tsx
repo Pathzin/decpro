@@ -1,4 +1,5 @@
 "use client";
+import { rebrand } from "@/lib/brand";
 import { useState,useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ClientIntake } from "@/components/events/client-intake";
@@ -10,7 +11,7 @@ import type { Lead,Member } from "@/lib/commercial/types";
 import s from "./commercial.module.css";
 import w from "@/components/events/wizard.module.css";
 export function LeadEditor({options,members,events,requestId,initial,client={}}:{options:IntakeOption[];members:Member[];events:Row[];requestId:string;initial?:Lead;client?:Record<string,string|boolean>}){
- const router=useRouter(),[person,setPerson]=useState(client),[data,setData]=useState<Record<string,string>>(()=>({title:initial?.title||"",source:initial?.source||"",stage:initial?.stage||"novo_lead",assigned_to:initial?.assigned_to||"",estimated_value:initial?.estimated_value===null||initial?.estimated_value===undefined?"":String(initial.estimated_value),event_date:initial?.event_date||"",city:initial?.city||"",notes:initial?.notes||"",next_contact:initial?.next_contact?new Date(initial.next_contact).toLocaleString("sv-SE",{timeZone:"America/Sao_Paulo"}).replace(" ","T").slice(0,16):"",priority:initial?.priority||"",lost_reason:initial?.lost_reason||"",event_id:initial?.event_id||""})),[error,setError]=useState(""),[pending,start]=useTransition();
+ const router=useRouter(),[person,setPerson]=useState(client),[data,setData]=useState<Record<string,string>>(()=>({title:initial?.title||"",source:rebrand(initial?.source)||"",stage:initial?.stage||"novo_lead",assigned_to:initial?.assigned_to||"",estimated_value:initial?.estimated_value===null||initial?.estimated_value===undefined?"":String(initial.estimated_value),event_date:initial?.event_date||"",city:initial?.city||"",notes:initial?.notes||"",next_contact:initial?.next_contact?new Date(initial.next_contact).toLocaleString("sv-SE",{timeZone:"America/Sao_Paulo"}).replace(" ","T").slice(0,16):"",priority:initial?.priority||"",lost_reason:initial?.lost_reason||"",event_id:initial?.event_id||""})),[error,setError]=useState(""),[pending,start]=useTransition();
  const change=(name:string,value:string)=>setData(current=>({...current,[name]:value}));
  const save=()=>start(async()=>{const result=await saveCommercialLead({...data,client:person,request_id:requestId,next_contact:data.next_contact?data.next_contact+":00-03:00":""},initial?.id||null);if(result.error)setError(result.error);else router.push(`/comercial/leads/${result.id}`);});
  return <section className={w.panel}><h2>{initial?"Atualizar atendimento":"Uma nova oportunidade"}</h2><ClientIntake value={person} onChange={setPerson}/><div className={s.grid}>

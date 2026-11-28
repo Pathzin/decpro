@@ -1,4 +1,4 @@
-export const demoNotice = 'Este é um perfil demonstrativo criado para apresentar os recursos do DecPro.';
+export const demoNotice = 'Este é um perfil demonstrativo criado para apresentar os recursos do Romam.';
 
 export function isDemoProfile(value: unknown): value is { is_demo: true } {
   return !!value && typeof value === 'object' && 'is_demo' in value && value.is_demo === true;

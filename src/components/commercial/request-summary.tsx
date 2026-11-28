@@ -6,7 +6,7 @@ export function RequestSummary({ request }: { request: LeadDetail["requests"][nu
   const data = request.request_data;
   const details = data.service_details && typeof data.service_details === "object" && !Array.isArray(data.service_details) ? data.service_details as Record<string, unknown> : {};
   const fields = Array.isArray(data.service_fields) ? data.service_fields : [];
-  return <div className={s.snapshotNotice}><strong>Solicitação recebida pelo DecPro</strong>
+  return <div className={s.snapshotNotice}><strong>Solicitação recebida pelo Romam</strong>
     <p>{Object.entries(labels).flatMap(([key, label]) => {
       const value = data[key];
       return (typeof value === "string" && value.trim()) || typeof value === "number" ? [`${label}: ${value}`] : [];

@@ -56,7 +56,7 @@ export function PortalShell({ name, city, state, children }: { name: string; cit
     <main className={s.main}><MobilePortalHeader home="/cliente" items={items}/><MobileQuickGrid home="/cliente" items={items}/>
       <header className={s.top}>
         <details className={s.mobile}><summary>☰ Menu</summary>{nav}</details>
-        <Link className={s.mobileBrand} href="/cliente" aria-label="DecPro"><Brand size="compact"/></Link>
+        <Link className={s.mobileBrand} href="/cliente" aria-label="Romam"><Brand size="compact"/></Link>
         <Link className={s.notifications} href="/notificacoes" aria-label="Notificações"><Icon name="bell"/><span>Notificações</span></Link>
         <LocationSelector city={city} state={state}/>
         <div className={s.profile}><span className={s.avatar}>{name[0]?.toUpperCase()}</span><strong title={name}>{name}</strong><form action={logout}><button className={s.logout}>Sair</button></form></div>

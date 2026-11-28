@@ -38,7 +38,7 @@ export function Ecosystem({ tabs }: { tabs: EcosystemTab[] }) {
     if (focus) list.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[next]?.focus();
   };
   return <div className={s.eco}>
-    <div ref={list} className={s.ecoTabs} role="tablist" aria-label="Recursos do DecPro" onKeyDown={event => {
+    <div ref={list} className={s.ecoTabs} role="tablist" aria-label="Recursos do Romam" onKeyDown={event => {
       if (["ArrowDown", "ArrowRight"].includes(event.key)) { event.preventDefault(); select(active + 1, true); }
       if (["ArrowUp", "ArrowLeft"].includes(event.key)) { event.preventDefault(); select(active - 1, true); }
     }}>

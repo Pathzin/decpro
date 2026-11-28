@@ -9,7 +9,7 @@ import type { Search } from "@/lib/marketplace/data";
 import s from "@/components/growth/growth.module.css";
 
 export const metadata = {
-  title: "Buscar profissionais | DecPro", description: "Encontre profissionais por nome, serviço, categoria, cidade e UF no DecPro.",
+  title: "Buscar profissionais | Romam", description: "Encontre profissionais por nome, serviço, categoria, cidade e UF no Romam.",
   alternates: { canonical: "/buscar" }, robots: { index: false, follow: true },
 };
 export default async function SearchPage({ searchParams }: { searchParams: Promise<Search> }) {
@@ -22,8 +22,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const { result, enhanced, error } = filterError ? { result: null, enhanced: true, error: filterError } : await searchPublicProviders(query);
   const pageCount = result ? Math.ceil(result.total / 12) : 0;
   return <><a href="#busca-publica" className={s.skipLink}>Ir para a busca</a><main id="busca-publica" tabIndex={-1} className={s.page}>
-    <header className={s.header}><Link href="/">DecPro</Link><Link href="/cadastro/cliente">Planejar meu evento</Link></header>
-    <section className={s.hero} aria-labelledby="public-search-title"><h1 id="public-search-title">Encontre seu profissional</h1><p>Empresas e profissionais com perfis públicos no DecPro.</p>
+    <header className={s.header}><Link href="/">Romam</Link><Link href="/cadastro/cliente">Planejar meu evento</Link></header>
+    <section className={s.hero} aria-labelledby="public-search-title"><h1 id="public-search-title">Encontre seu profissional</h1><p>Empresas e profissionais com perfis públicos no Romam.</p>
       <form action="/buscar" role="search" aria-label="Buscar profissionais públicos" className={`${s.form} ${s.searchForm}`}>
         <label className={s.searchTerm}>{enhanced ? "Nome, serviço ou empresa" : "Nome ou empresa"}<input name="q" defaultValue={query.q} maxLength={150}/></label>
         <label>Categoria<select name="category" defaultValue={selected?.id || ""}><option value="">Todas</option>{categories.map(c => <option key={c.id} value={c.id}>{c.display_name || c.name}</option>)}</select></label>

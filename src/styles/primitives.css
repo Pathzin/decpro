@@ -52,16 +52,16 @@ input[type=checkbox],input[type=radio] { accent-color: var(--accent); }
 
 .inline-check { min-height: 44px; }
 
-/* DecPro monochrome mark (see components/brand.tsx) */
+/* Romam monochrome mark (see components/brand.tsx) */
 .brand-image-mono{gap:10px;width:auto!important;background:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
 .brand-image-mono img{width:auto!important;object-fit:contain}
 .brand-image-mono .brand-mark{height:30px!important}
-.brand-image-mono .brand-word{height:11px!important}
+.brand-image-mono .brand-word{height:14px!important}
 .brand-image-auth .brand-mark{height:44px!important}
 .brand-image-compact .brand-mark{height:26px!important}
 .sidebar .brand,.sidebar .brand-image{background:none!important;box-shadow:none!important;padding:0!important}
 /* Size the mark by position too, so it never depends on the img class */
 .brand-image-mono>img:first-child{height:30px!important;width:auto!important;max-width:none}
-.brand-image-mono>img:nth-child(2){height:11px!important;width:auto!important;max-width:none}
+.brand-image-mono>img:nth-child(2){height:14px!important;width:auto!important;max-width:none}
 .brand-image-auth>img:first-child{height:44px!important}
 .brand-image-compact>img:first-child{height:26px!important}

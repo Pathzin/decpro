@@ -21,19 +21,19 @@ export function LandingFooter() {
       </div>
       <div className={s.footerGrid}>
         <div className={s.footerBrand}>
-          <Link href="/" aria-label="DecPro — início"><Image src="/branding/decpro-lockup-white.png" alt="DecPro" width={922} height={622} style={{ height: 56, width: "auto" }}/></Link>
+          <Link href="/" aria-label="Romam — início"><Image src="/branding/romam-lockup-white.png" alt="Romam" width={1153} height={307} style={{ height: 48, width: "auto" }}/></Link>
           <p>Fornecedores e planejamento para casamentos e eventos, em um só lugar.</p>
         </div>
         <nav aria-label="Descubra"><h2>Descubra</h2><a href="#categorias">Fornecedores</a><a href="#inspiracao">Inspiração</a><a href="#como-funciona">Como funciona</a></nav>
         <nav aria-label="Categorias"><h2>Categorias</h2>{categoryVisuals.map(group => <Link key={group.key} href={`/?${new URLSearchParams({ service: group.label })}#busca`} prefetch={false}>{footerLabels[group.key] || group.label}</Link>)}</nav>
-        <nav aria-label="Seu DecPro"><h2>Seu DecPro</h2><Link href="/cadastro/cliente">Planejar meu evento</Link><Link href="/cadastro/decoradora">Para profissionais</Link><Link href="/entrar">Entrar</Link><Link href="/cadastro">Criar conta</Link></nav>
+        <nav aria-label="Seu Romam"><h2>Seu Romam</h2><Link href="/cadastro/cliente">Planejar meu evento</Link><Link href="/cadastro/decoradora">Para profissionais</Link><Link href="/entrar">Entrar</Link><Link href="/cadastro">Criar conta</Link></nav>
         <nav aria-label="Contato"><h2>Contato</h2>
-          <a href={landingSocialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram do DecPro (abre em nova aba)">Instagram</a>
-          <a href={landingSocialLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp do DecPro: 18 99671-6753 (abre em nova aba)">WhatsApp</a>
+          <a href={landingSocialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram do Romam (abre em nova aba)">Instagram</a>
+          <a href={landingSocialLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp do Romam: 18 99671-6753 (abre em nova aba)">WhatsApp</a>
         </nav>
       </div>
       <div className={s.footerLegal}>
-        <small>© 2026 DecPro. Todos os direitos reservados.</small>
+        <small>© 2026 Romam. Todos os direitos reservados.</small>
         <nav aria-label="Informações legais"><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link></nav>
       </div>
     </div>

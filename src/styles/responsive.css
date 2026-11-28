@@ -1,4 +1,4 @@
-/* Shared composition and interaction rules across DecPro surfaces. */
+/* Shared composition and interaction rules across Romam surfaces. */
 :root { --page-gutter: clamp(20px, 3vw, 48px); --section-gap: clamp(24px, 3vw, 40px); }
 main, section, article, fieldset { min-width: 0; }
 img, video { max-width: 100%; }

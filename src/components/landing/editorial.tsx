@@ -7,7 +7,7 @@ import s from "./editorial.module.css";
 import {LandingBotanicalBackground} from "./botanical-background";
 
 export function LandingFeatureStrip({children}:{children?:ReactNode}){
- return <section className={s.ecosystem} id="ecossistema" aria-label="Recursos do DecPro"><LandingBotanicalBackground placement="ecosystem"/><div className={s.inner}>
+ return <section className={s.ecosystem} id="ecossistema" aria-label="Recursos do Romam"><LandingBotanicalBackground placement="ecosystem"/><div className={s.inner}>
   <nav className={s.features} aria-label="Ferramentas do seu evento">{resourceShortcuts.map(item=><Link href={landingAccess(item.path)} key={item.title} prefetch={false}><Icon name={item.icon}/><strong>{item.title}</strong><small>{item.description}</small></Link>)}</nav>
   <div className={s.discovery}>{children}</div>
  </div></section>;

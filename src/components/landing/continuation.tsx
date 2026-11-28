@@ -24,7 +24,7 @@ export const clientResources = [
   ["Mesas", "chair", "/cliente/planejamento"],
   ["Site do evento", "events", "/cliente/sites"],
   ["RSVP", "envelope", "/cliente/sites"],
-  ["DecPro Assist", "light", "/cliente/assistente"],
+  ["Romam Assist", "light", "/cliente/assistente"],
 ] as const;
 
 function ProviderPlaceholder({ message = "Escolha um serviço e uma cidade na busca principal para conhecer perfis públicos reais." }: { message?: string }) {

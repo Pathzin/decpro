@@ -14,7 +14,7 @@ export const resourceShortcuts = [
   { title: "Mesas", description: "Organize sua recepção", icon: "chair", path: "/cliente/planejamento?tab=tables" },
   { title: "Site do evento", description: "Seu evento online", icon: "calendar", path: "/cliente/sites" },
   { title: "Controle de gastos", description: "Tudo sob controle", icon: "finance", path: "/cliente/gastos" },
-  { title: "DecPro Assist", description: "Seu assistente de IA", icon: "light", path: "/cliente/assistente" },
+  { title: "Romam Assist", description: "Seu assistente de IA", icon: "light", path: "/cliente/assistente" },
 ] as const;
 
 export function ClientResources({ categories, region, category, showShortcuts=true }: { categories: MarketplaceCategory[]; region?: LandingRegion | null; category?: MarketplaceCategory; showShortcuts?:boolean }) {

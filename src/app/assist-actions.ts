@@ -8,7 +8,7 @@ import { validAssistScope } from "@/lib/assist/input";
 export async function askAssist(_state: AssistState, form: FormData): Promise<AssistState> {
   const { supabase } = await requireIdentity();
   const provider = aiProvider();
-  if (!provider.configured) return { error: "DecPro Assist ainda não configurado." };
+  if (!provider.configured) return { error: "Romam Assist ainda não configurado." };
   const fields = ["question", "tool", "event", "category", "consent"];
   if (fields.some(key => form.getAll(key).length > 1 || (form.has(key) && typeof form.get(key) !== "string"))) return { error: "Confira os campos da consulta." };
   const question = String(form.get("question") || "").trim();

@@ -82,7 +82,7 @@ test('signature hash A never signs document B; evidence and review audit retain 
  const audit=(await db.query("select actor_id,details from contract_history where contract_id=$1 and action='signature_review'",[first.id])).rows;
  assert.equal(audit.length,1);assert.equal(audit[0].actor_id,ua);assert.equal(audit[0].details.reviewer,ua);assert.equal(audit[0].details.hash,first.doc.hash);assert.ok(audit[0].details.timestamp);
 });
-test('physical signature requires an actual signer name and date; it never impersonates a DecPro customer or self-notifies',async()=>{
+test('physical signature requires an actual signer name and date; it never impersonates a Romam customer or self-notifies',async()=>{
  const {id,doc}=await acceptedContract();
  for(const name of [null,'','A','123','A'.repeat(151)])await as(ua,()=>assert.rejects(rpc('decpro_contract_signature_action',[id,'physical',doc.hash,true,'2026-01-01',name]),/signer name/));
  await as(ua,()=>assert.rejects(rpc('decpro_contract_signature_action',[id,'physical',doc.hash,true,null,'Ana Silva']),/date/));

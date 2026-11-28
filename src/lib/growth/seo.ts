@@ -4,7 +4,7 @@ export function publicMetadata(origin: string, path: string, title: string, desc
   const url = new URL(path, origin).href;
   const images = options.image ? [{ url: new URL(options.image, origin).href, alt: options.imageAlt || title }] : [];
   return { title, description, alternates: { canonical: url }, robots: { index: options.index ?? true, follow: options.follow ?? true },
-    openGraph: { title, description, url, type: "website", siteName: "DecPro", locale: "pt_BR", images },
+    openGraph: { title, description, url, type: "website", siteName: "Romam", locale: "pt_BR", images },
     twitter: { card: images.length ? "summary_large_image" : "summary", title, description, images: images.map(image => image.url) } };
 }
 

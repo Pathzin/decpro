@@ -8,7 +8,7 @@ export const portalMenu: readonly [string, string, IconName][] = [
   ["/cliente/gastos", "Gastos", "finance"],
   ["/cliente/favoritos", "Favoritos", "heart"],
   ["/cliente/configuracoes", "Configurações", "settings"],
-  ["/cliente/assistente", "DecPro Assist", "chat"],
+  ["/cliente/assistente", "Romam Assist", "chat"],
   ["/cliente/sites", "Site do evento", "events"],
   ["/cliente/propostas", "Orçamentos e propostas", "quotes"],
   ["/cliente/solicitacoes", "Solicitações enviadas", "envelope"],

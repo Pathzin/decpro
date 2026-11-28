@@ -13,7 +13,7 @@ export const portalCases = [
   ['/cliente/planejamento', 'Planejamento'], ['/cliente/planejamento/evento', 'Planejamento'],
   ['/cliente/gastos', 'Gastos'], ['/cliente/gastos/contrato', 'Gastos'],
   ['/cliente/favoritos', 'Favoritos'], ['/cliente/configuracoes', 'Configurações'],
-  ['/cliente/assistente', 'DecPro Assist'], ['/cliente/sites/evento/preview', 'Site do evento'],
+  ['/cliente/assistente', 'Romam Assist'], ['/cliente/sites/evento/preview', 'Site do evento'],
   ['/cliente/propostas/proposta', 'Orçamentos e propostas'], ['/cliente/privacidade', 'Seus dados'],
 ];
 

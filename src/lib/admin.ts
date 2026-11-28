@@ -33,7 +33,7 @@ export async function findPlatformAdmin(supabase: SupabaseClient, userId: string
   if (accessToken) query.setHeader("Authorization", `Bearer ${accessToken}`);
   const result = await query.maybeSingle();
   if (result.error && process.env.NODE_ENV === "development") {
-    console.error("DecPro: falha ao consultar a permissão administrativa.");
+    console.error("Romam: falha ao consultar a permissão administrativa.");
   }
   return result;
 }

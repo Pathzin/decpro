@@ -15,7 +15,7 @@ export async function saveEventIntake(input: unknown, eventId: string | null, fi
     if (leadId && !uuid(leadId)) return { error: "Atendimento inválido." };
     const { data: id, error } = await workspace.supabase.rpc("decpro_save_service_intake", { p_organization: workspace.organization.id, p_event: eventId, p_data: data, p_finalize: finalize, p_lead:leadId||null });
     if (error?.message.includes("capacity exceeded")) return { error: "Esta data est? sem capacidade na agenda do profissional. Revise os contratos e bloqueios." };
-    if (error || typeof id !== "string") return { error: "Não foi possível salvar. Confira o cliente, os fornecedores e os contratos. Se marcou vínculo DecPro, a conta precisa existir com o mesmo e-mail." };
+    if (error || typeof id !== "string") return { error: "Não foi possível salvar. Confira o cliente, os fornecedores e os contratos. Se marcou vínculo Romam, a conta precisa existir com o mesmo e-mail." };
     for (const path of ["/eventos", "/clientes", "/dashboard", "/financeiro", "/calendario", "/fornecedores", "/comercial"]) revalidatePath(path);
     revalidatePath(`/eventos/${id}`);
     return { id, success: finalize ? "Evento criado." : "Rascunho salvo. Você pode continuar depois." };
@@ -44,5 +44,5 @@ export async function linkExternalClient(_previous: { error?: string; success?: 
   if (!uuid(client) || !email || form.get("confirm") !== "yes") return { error: "Informe o e-mail da cliente e confirme o vínculo." };
   const { error } = await workspace.supabase.rpc("decpro_link_external_client", { p_organization: workspace.organization.id, p_client: client, p_email: email, p_confirm: true });
   if (error) return { error: "Não foi possível confirmar o vínculo. A conta deve ser de cliente e usar o e-mail já cadastrado neste atendimento." };
-  revalidatePath("/clientes"); return { success: "Cliente conectado ao DecPro. Histórico preservado." };
+  revalidatePath("/clientes"); return { success: "Cliente conectado ao Romam. Histórico preservado." };
 }

@@ -21,7 +21,7 @@ export async function adminLogin(_state: FormState, data: FormData): Promise<For
   if (error || !result.user || !result.session) return { error: "Usuário ou senha incorretos." };
   const { data: admin, error: adminError } = await findPlatformAdmin(supabase, result.user.id, result.session.access_token);
   if (adminError) {
-    console.error("DecPro: falha ao consultar a permissão administrativa.");
+    console.error("Romam: falha ao consultar a permissão administrativa.");
     return { error: "Não foi possível verificar a permissão administrativa. Tente novamente." };
   }
   if (!admin) {

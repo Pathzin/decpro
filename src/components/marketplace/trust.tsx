@@ -13,7 +13,7 @@ export function TrustSummary({ trust: t, compact = false }: { trust: Trust; comp
       {t.document_verified && <p>✓ Documento verificado</p>}
       {t.email_verified && <p>✓ E-mail da conta confirmado</p>}
       {t.phone_verified && <p>✓ Telefone da conta confirmado</p>}
-      {t.completed_events > 0 && <p>{t.completed_events} trabalhos concluídos pelo DecPro</p>}
+      {t.completed_events > 0 && <p>{t.completed_events} trabalhos concluídos pelo Romam</p>}
       {t.response_rate !== null && <p>Respondeu {Number(t.response_rate).toLocaleString("pt-BR")}% das conversas iniciadas por clientes</p>}
       {t.response_hours !== null && <p>Tempo médio até a primeira resposta: {Number(t.response_hours).toLocaleString("pt-BR")} horas</p>}
     </>}
@@ -31,7 +31,7 @@ export function ReviewForm({ contractId }: { contractId: string }) {
 function Score({ name, label, required = false }: { name: string; label: string; required?: boolean }) { return <label>{label}<select name={name} defaultValue="" required={required}><option value="">{required ? "Selecione uma nota" : "Não avaliar"}</option>{[5,4,3,2,1].map(n => <option key={n} value={n}>{n} {n === 1 ? "estrela" : "estrelas"}</option>)}</select></label>; }
 export function Reviews({ rows, owner = false }: { rows: Review[]; owner?: boolean }) {
   return <section className={s.reviews}><h2>Avaliações {owner ? "recebidas" : "verificadas"}</h2>{!rows.length && <p className={s.muted}>Ainda não possui avaliações.</p>}
-    {rows.map(r => <article className={s.review} key={r.id}><p className={s.company}>★ {r.rating} · {date(r.created_at)}{r.verified && " · ✓ Avaliação verificada"}</p><p>Cliente DecPro</p><p>{r.comment || "A cliente compartilhou sua nota."}</p>
+    {rows.map(r => <article className={s.review} key={r.id}><p className={s.company}>★ {r.rating} · {date(r.created_at)}{r.verified && " · ✓ Avaliação verificada"}</p><p>Cliente Romam</p><p>{r.comment || "A cliente compartilhou sua nota."}</p>
       {owner && r.status && r.status !== "active" && <p className={s.muted}>Situação: {({ reported: "Denunciada, em análise", hidden: "Ocultada pela administração", removed: "Removida pela administração" } as Record<string,string>)[r.status]}</p>}
       {r.reply && !r.reply_hidden && <blockquote><strong>Resposta do profissional</strong><p>{r.reply}</p></blockquote>}
       {owner && !r.reply_hidden && !["hidden","removed"].includes(r.status || "") && <details><summary>{r.reply ? "Atualizar resposta" : "Responder avaliação"}</summary><ActionForm action={replyReview} className={s.form} submitLabel="Publicar resposta"><input type="hidden" name="review_id" value={r.id}/><label>Resposta pública<textarea name="reply" maxLength={2000} defaultValue={r.reply || ""} required/></label></ActionForm></details>}

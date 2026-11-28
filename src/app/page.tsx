@@ -19,7 +19,7 @@ import styles from "./landing.module.css";
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Search> }): Promise<Metadata> {
   const search = await searchParams;
-  return publicMetadata(siteOrigin(), "/", "DecPro | Os melhores fornecedores para o seu evento", "Encontre fornecedores, conheça seus trabalhos e organize cada detalhe do seu evento no DecPro.", { index: Object.keys(search).length === 0, image: "/images/landing/garden-ceremony.webp", imageAlt: "Cerimônia ao ar livre — DecPro" });
+  return publicMetadata(siteOrigin(), "/", "Romam | Os melhores fornecedores para o seu evento", "Encontre fornecedores, conheça seus trabalhos e organize cada detalhe do seu evento no Romam.", { index: Object.keys(search).length === 0, image: "/images/landing/garden-ceremony.webp", imageAlt: "Cerimônia ao ar livre — Romam" });
 }
 
 const searchSkin = { form: home.search, field: home.searchField, caption: home.searchCaption, submit: home.searchSubmit, feedback: home.searchFeedback };
@@ -50,7 +50,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
       <HomeFaq/>
     </main>
     <LandingFooter/>
-    <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: serializeSchema({ "@context": "https://schema.org", "@type": "WebSite", name: "DecPro", url: origin, inLanguage: "pt-BR" }) }}/>
+    <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: serializeSchema({ "@context": "https://schema.org", "@type": "WebSite", name: "Romam", url: origin, inLanguage: "pt-BR" }) }}/>
     <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: serializeSchema({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homeFaq.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }) }}/>
   </div>;
 }

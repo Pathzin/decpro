@@ -16,6 +16,6 @@ export function paymentLabel(value: string | null) {
 }
 export function whatsappUrl({ organizationName, fullName, email, planId }: { organizationName: string; fullName: string; email: string; planId: PlanId }) {
   const plan = plans.find(item => item.id === planId)!;
-  const text = ["Olá! Acabei de criar minha conta no DecPro e gostaria de finalizar minha assinatura.", "", `Empresa: ${organizationName}`, `Responsável: ${fullName}`, `Plano: ${plan.name}`, `Valor: ${plan.price}`, `E-mail: ${email}`].join("\n");
+  const text = ["Olá! Acabei de criar minha conta no Romam e gostaria de finalizar minha assinatura.", "", `Empresa: ${organizationName}`, `Responsável: ${fullName}`, `Plano: ${plan.name}`, `Valor: ${plan.price}`, `E-mail: ${email}`].join("\n");
   return `https://wa.me/5518996716753?text=${encodeURIComponent(text)}`;
 }

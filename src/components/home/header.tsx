@@ -38,9 +38,9 @@ export function HomeHeader({ categories }: { categories: HomeNavCategory[] }) {
       <div className={s.container}>
         <div className={s.headerTop}>
           <a href="#busca" className={s.headerSearch}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar fornecedores</a>
-          <Link href="/" className={s.brand} aria-label="DecPro — início">
-            <Image src="/branding/decpro-monogram.png" alt="" width={499} height={467} className={s.brandMark}/>
-            <Image src="/branding/decpro-wordmark.png" alt="DecPro" width={922} height={152} className={s.brandWord}/>
+          <Link href="/" className={s.brand} aria-label="Romam — início">
+            <Image src="/branding/romam-monogram.png" alt="" width={458} height={359} className={s.brandMark}/>
+            <Image src="/branding/romam-wordmark.png" alt="Romam" width={1153} height={223} className={s.brandWord}/>
           </Link>
           <div className={s.headerActions}>
             <Link href="/entrar" className={s.textAction}>Entrar</Link>
@@ -65,7 +65,7 @@ export function HomeHeader({ categories }: { categories: HomeNavCategory[] }) {
 
       {sheet && <div id="menu-mobile" className={s.sheet} role="dialog" aria-modal="true" aria-label="Menu">
         <div className={s.sheetTop}>
-          <Image src="/branding/decpro-monogram.png" alt="DecPro" width={499} height={467} className={s.brandMark}/>
+          <Image src="/branding/romam-monogram.png" alt="Romam" width={458} height={359} className={s.brandMark}/>
           <button type="button" className={s.menuButton} style={{ display: "inline-flex" }} autoFocus onClick={() => { setSheet(false); sheetButton.current?.focus(); }}>Fechar</button>
         </div>
         <nav className={s.sheetNav} aria-label="Navegação móvel">

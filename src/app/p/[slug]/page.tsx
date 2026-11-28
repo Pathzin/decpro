@@ -13,8 +13,8 @@ type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Search> 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params, n = page((await searchParams) || {}), p = await publicProfile(slug, n);
   if (!p) notFound();
-  const title = `${p.company} | ${p.category} em ${p.city} | DecPro`;
-  const description = p.description.slice(0, 160) || `${p.category} em ${p.city}, ${p.state}. Conheça o perfil e converse pelo DecPro.`;
+  const title = `${p.company} | ${p.category} em ${p.city} | Romam`;
+  const description = p.description.slice(0, 160) || `${p.category} em ${p.city}, ${p.state}. Conheça o perfil e converse pelo Romam.`;
   return publicMetadata(siteOrigin(), `/p/${slug}`, title, description, { image: p.cover ? publicProviderImage(p, p.cover) || undefined : undefined, imageAlt: `Trabalho de ${p.company}`, index: !p.is_demo && n === 1, follow: !p.is_demo });
 }
 export default async function Page({ params, searchParams }: Props) {
@@ -22,5 +22,5 @@ export default async function Page({ params, searchParams }: Props) {
   if (!p) notFound();
   const nonce = (await headers()).get("x-nonce") || undefined;
   const origin = siteOrigin();
-  return <><PublicProfileView p={p} portfolioPage={n}/>{!p.is_demo && <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: serializeSchema({ "@context": "https://schema.org", "@graph": [providerSchema(p, `${origin}/p/${slug}`), breadcrumbSchema([{ name: "DecPro", url: origin }, { name: `${p.category} em ${p.city}`, url: `${origin}/${p.category_slug}/${p.region_slug}` }, { name: p.company, url: `${origin}/p/${slug}` }])] }) }}/>}</>;
+  return <><PublicProfileView p={p} portfolioPage={n}/>{!p.is_demo && <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: serializeSchema({ "@context": "https://schema.org", "@graph": [providerSchema(p, `${origin}/p/${slug}`), breadcrumbSchema([{ name: "Romam", url: origin }, { name: `${p.category} em ${p.city}`, url: `${origin}/${p.category_slug}/${p.region_slug}` }, { name: p.company, url: `${origin}/p/${slug}` }])] }) }}/>}</>;
 }

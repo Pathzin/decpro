@@ -9,7 +9,7 @@ const provider={id:'84000000-0000-4000-8000-000000000001',slug:'fornecedor-qa',n
 const props=(params,search={})=>({params:Promise.resolve(params),searchParams:Promise.resolve(search)});
 test('public metadata has consistent absolute canonical, Open Graph, Twitter and locale',()=>{
  const m=seo.publicMetadata(origin,'/fotografos/assis-sp','Fotógrafos em Assis','Perfis reais',{image:'/images/landing/hero-bride.webp',index:false});
- assert.equal(m.alternates.canonical,origin+'/fotografos/assis-sp');assert.equal(m.openGraph.url,m.alternates.canonical);assert.equal(m.openGraph.locale,'pt_BR');assert.equal(m.openGraph.siteName,'DecPro');assert.equal(m.twitter.card,'summary_large_image');assert.equal(m.twitter.images[0],origin+'/images/landing/hero-bride.webp');assert.equal(m.robots.index,false);
+ assert.equal(m.alternates.canonical,origin+'/fotografos/assis-sp');assert.equal(m.openGraph.url,m.alternates.canonical);assert.equal(m.openGraph.locale,'pt_BR');assert.equal(m.openGraph.siteName,'Romam');assert.equal(m.twitter.card,'summary_large_image');assert.equal(m.twitter.images[0],origin+'/images/landing/hero-bride.webp');assert.equal(m.robots.index,false);
 });
 test('homepage indexes only the clean canonical and shares the existing hero image',async()=>{
  const route=categoryLoader({'@/lib/public-data':{siteOrigin:()=>origin},'../../public/data/landing-cities.json':[]})('src/app/page.tsx');
@@ -44,10 +44,10 @@ test('unknown regional page retains the actual notFound path and noindex metadat
 test('provider structured data uses LocalBusiness, truthful location and no invented reviews',()=>{
  const {providerSchema,serializeSchema}=pure('src/lib/growth/links.ts');const schema=providerSchema(provider,origin+'/p/'+provider.slug);
  assert.equal(schema['@type'],'LocalBusiness');assert.equal(schema.serviceType,undefined);assert.equal(schema.knowsAbout,'Fotógrafos');assert.equal(schema.aggregateRating,undefined);assert.equal(schema.review,undefined);assert.equal(schema.address.streetAddress,undefined);assert.equal(schema.address.addressLocality,'Assis');assert.ok(!serializeSchema({text:'</script>'}).includes('</script>'));
- const rated=providerSchema({...provider,trust:{rating:4.5,review_count:2},reviews:[{author:'Cliente DecPro',rating:4,comment:'Comentário real QA',created_at:'2026-10-20'}]},origin+'/p/'+provider.slug);assert.equal(rated.aggregateRating.reviewCount,2);assert.equal(rated.review[0].reviewBody,'Comentário real QA');
+ const rated=providerSchema({...provider,trust:{rating:4.5,review_count:2},reviews:[{author:'Cliente Romam',rating:4,comment:'Comentário real QA',created_at:'2026-10-20'}]},origin+'/p/'+provider.slug);assert.equal(rated.aggregateRating.reviewCount,2);assert.equal(rated.review[0].reviewBody,'Comentário real QA');
 });
 test('visible public breadcrumbs and schema agree on meaningful destinations',()=>{
- const items=[{name:'DecPro',href:'/'},{name:'Fotógrafos em Assis',href:'/fotografos/assis-sp'},{name:'Empresa QA'}];
+ const items=[{name:'Romam',href:'/'},{name:'Fotógrafos em Assis',href:'/fotografos/assis-sp'},{name:'Empresa QA'}];
  const html=renderToStaticMarkup(React.createElement(pure('src/components/growth/public-breadcrumbs.tsx').PublicBreadcrumbs,{items}));assert.match(html,/aria-label="Caminho de navegação"/);assert.match(html,/aria-current="page"/);assert.ok(html.includes('/fotografos/assis-sp'));
  const data=seo.breadcrumbSchema(items.map(i=>({name:i.name,url:origin+(i.href||'/p/fornecedor-qa')})));assert.deepEqual(data.itemListElement.map(i=>i.position),[1,2,3]);assert.equal(data.itemListElement[1].item,origin+'/fotografos/assis-sp');
 });

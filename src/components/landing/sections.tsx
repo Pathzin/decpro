@@ -35,7 +35,7 @@ export function HeroSection({ search, categoryHref = () => "#busca", categoryKey
       <div className={s.heroActions}><Link className={s.primaryCta} href="/cadastro/cliente">Quero organizar meu evento →</Link><Link className={s.secondaryCta} href="/cadastro/decoradora">Quero divulgar meus serviços →</Link></div>
       <p className={s.heroBenefits}>Mais eventos incríveis · Mais conexões reais · Gestão para profissionais · Uma comunidade que celebra</p>
     </div>
-    <Link className={s.trustCard} href="/cliente/explorar?verified=on" prefetch={false} title="Explorar perfis verificados — é necessário entrar"><span className={s.trustIcon}><Icon name="shield"/></span><strong>Profissionais<br/>verificados</strong><p>Encontre especialistas<br/>no DecPro <span aria-hidden="true">→</span></p></Link>
+    <Link className={s.trustCard} href="/cliente/explorar?verified=on" prefetch={false} title="Explorar perfis verificados — é necessário entrar"><span className={s.trustIcon}><Icon name="shield"/></span><strong>Profissionais<br/>verificados</strong><p>Encontre especialistas<br/>no Romam <span aria-hidden="true">→</span></p></Link>
   </section>;
 }
 
@@ -43,7 +43,7 @@ export function FeaturedCategories({ categoryHref = () => "#busca", categoryKeys
   if(compact)return <details><summary>Explore todas as categorias</summary><FeaturedCategories categories={categories} region={region} categoryKeys={categoryKeys} categoryHref={categoryHref}/></details>;
   return <section className={`${s.container} ${s.featuredCategories}`} id="categorias" aria-labelledby="categories-title">
     <header className={s.sectionHeader}><h2 id="categories-title">Categorias em destaque</h2><Link href="/cliente/explorar" prefetch={false} className={s.textCta} title="Ver todas as categorias no Explorar — é necessário entrar">Ver todas <span aria-hidden="true">→</span></Link></header>
-    {categoryKeys?.length === 0 && <p className={s.photoNote} role="status">As categorias estão sendo preparadas. Explore o DecPro para conhecer as opções disponíveis.</p>}
+    {categoryKeys?.length === 0 && <p className={s.photoNote} role="status">As categorias estão sendo preparadas. Explore o Romam para conhecer as opções disponíveis.</p>}
     <div className={s.categoryGrid}>{categoryVisuals.filter(category => !categoryKeys || categoryKeys.includes(category.key)).map(category => <LocationCategory key={category.key} categoryKey={category.key} categories={categories} region={region} title={categoryHref(category.key)} className={s.categoryCard} aria-label={`Explorar ${category.label}`}><Image src={`/images/landing/${category.image}.webp`} alt={category.alt} fill sizes="(max-width: 700px) 47vw, (max-width: 1024px) 30vw, 16vw"/><span className={s.categoryOverlay}/><span className={s.categoryLabel}><CategoryIcon kind={category.key}/>{category.label}</span><span className={s.roundArrow} aria-hidden="true">→</span></LocationCategory>)}</div>
   </section>;
 }

@@ -6,7 +6,7 @@ import s from "./home.module.css";
 
 /* Product demonstration of the client panel. The figures are sample values
    inside the illustrated interface (aria-hidden); they are not claims about
-   DecPro's business. */
+   Romam's business. */
 function SectionHead({ id, title, text, link }: { id: string; title: string; text?: string; link?: ReactNode }) {
   return <header className={s.sectionHead}><div><h2 id={id} className={s.h2}>{title}</h2>{text && <p>{text}</p>}</div>{link}</header>;
 }
@@ -20,12 +20,12 @@ export function HomePanel() {
   return <section className={s.section} id="painel" aria-labelledby="panel-title">
     <div className={s.container}>
       <SectionHead id="panel-title" title="Seu evento inteiro em um painel" text="Orçamento, fornecedores, convidados e próximos passos sempre à mão, no computador e no celular." link={<Link href="/cadastro/cliente" className={s.link}>Criar meu painel<Arrow/></Link>}/>
-      <div className={s.panelStage} role="img" aria-label="Painel do DecPro no computador e no celular, com orçamento do evento, fornecedores contratados e próximos passos">
+      <div className={s.panelStage} role="img" aria-label="Painel do Romam no computador e no celular, com orçamento do evento, fornecedores contratados e próximos passos">
         <div className={s.laptop} aria-hidden="true">
-          <div className={s.browserBar}><i/><i/><i/><span>decpro.com.br/cliente</span></div>
+          <div className={s.browserBar}><i/><i/><i/><span>romam.com.br/cliente</span></div>
           <div className={s.app}>
             <aside className={s.appSide}>
-              <Image src="/branding/decpro-lockup-white.png" alt="" width={922} height={622} className={s.appLogo}/>
+              <Image src="/branding/romam-lockup-white.png" alt="" width={1153} height={307} className={s.appLogo}/>
               {panelNav.map((item, index) => <span key={item} data-active={index === 0 || undefined}>{item}</span>)}
             </aside>
             <div className={s.appMain}>
@@ -42,7 +42,7 @@ export function HomePanel() {
         </div>
         <div className={s.phone} aria-hidden="true">
           <div className={s.phoneScreen}>
-            <div className={s.phoneTop}><Image src="/branding/decpro-monogram.png" alt="" width={499} height={467}/><span>Menu</span></div>
+            <div className={s.phoneTop}><Image src="/branding/romam-monogram.png" alt="" width={458} height={359}/><span>Menu</span></div>
             <p className={s.appHello}>Olá, Mariana</p>
             <div className={s.appEvent}><div><small>Seu evento</small><strong>Casamento · 14/09</strong></div></div>
             <div className={s.phoneTile}><small>Orçamento restante</small><strong>R$ 16.600</strong><div className={s.appProgress}><i style={{ "--p": .63 } as CSSProperties}/></div></div>
