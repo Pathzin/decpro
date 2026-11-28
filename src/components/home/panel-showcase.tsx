@@ -20,7 +20,7 @@ export function HomePanel() {
   return <section className={s.section} id="painel" aria-labelledby="panel-title">
     <div className={s.container}>
       <SectionHead id="panel-title" title="Seu evento inteiro em um painel" text="Orçamento, fornecedores, convidados e próximos passos sempre à mão, no computador e no celular." link={<Link href="/cadastro/cliente" className={s.link}>Criar meu painel<Arrow/></Link>}/>
-      <div className={s.panelStage} role="img" aria-label="Painel do Romam no computador e no celular, com orçamento do evento, fornecedores contratados e próximos passos">
+      <div className={s.panelStage} data-reveal-group role="img" aria-label="Painel do Romam no computador e no celular, com orçamento do evento, fornecedores contratados e próximos passos">
         <div className={s.laptop} aria-hidden="true">
           <div className={s.browserBar}><i/><i/><i/><span>romam.com.br/cliente</span></div>
           <div className={s.app}>

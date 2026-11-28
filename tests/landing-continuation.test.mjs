@@ -64,7 +64,7 @@ import * as loadRuntime from 'react/jsx-runtime';
 
 test('editorial home keeps discovery first, real search and the closing invitation before the footer', () => {
  const source=readFileSync('src/app/page.tsx','utf8');
- const sequence=['HomeHeader','HomeHero','HomeCategories','HomeSuppliers','HomeSteps','HomePanel','HomeInspiration','HomeEcosystem','HomeForProfessionals','HomeFaq','LandingFooter'];
+ const sequence=['HomeHeader','HomeHero','HomeCategories','HomeSuppliers','HomeSteps','HomePanel','HomeApp','HomeInspiration','HomeEcosystem','HomeForProfessionals','HomeFaq','LandingFooter'];
  let previous=-1;for(const name of sequence){const index=source.indexOf('<'+name);assert.ok(index>previous,name);previous=index;}
  assert.match(source,/<LandingSearch [^>]*skin=\{searchSkin\}/);
  assert.match(source,/<HomeFaq\/>\s*<\/main>\s*<LandingFooter\/>/);

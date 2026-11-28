@@ -12,6 +12,8 @@ import { findLandingCategories, resolveLandingRegion, type LandingCity } from "@
 import { HomeHeader } from "@/components/home/header";
 import { HomeHero, HomeCategories, HomeSuppliers, HomeEcosystem, HomeInspiration, HomeSteps, HomeForProfessionals, HomeFaq, homeCategories, homeFaq } from "@/components/home/sections";
 import { HomePanel } from "@/components/home/panel-showcase";
+import { HomeApp } from "@/components/home/app-download";
+import { RevealOnScroll } from "@/components/home/reveal";
 import home from "@/components/home/home.module.css";
 import type { Search } from "@/lib/marketplace/data";
 import cities from "../../public/data/landing-cities.json";
@@ -32,7 +34,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   const matches = service ? findLandingCategories(service, categories) : [];
   const navCategories = homeCategories(categories, region).map(({ label, href, photo }) => ({ label, href, photo }));
   const origin = siteOrigin(), nonce = (await headers()).get("x-nonce") || undefined;
-  return <div className={`${home.home}`}>
+  return <div className={`${home.home}`} data-reveal-root>
+    <RevealOnScroll/>
     <a href="#conteudo" className={styles.skipLink}>Ir para o conteúdo</a>
     <HomeHeader categories={navCategories}/>
     <main id="conteudo">
@@ -44,6 +47,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
       <HomeSuppliers/>
       <HomeSteps/>
       <HomePanel/>
+      <HomeApp/>
       <HomeInspiration categories={categories}/>
       <HomeEcosystem/>
       <HomeForProfessionals/>

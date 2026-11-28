@@ -70,7 +70,7 @@ export function HomeCategories({ categories, region }: { categories: Marketplace
       <SectionHead id="categories-title" title="Fornecedores por especialidade" text="Escolha o que você procura e veja quem atende na sua cidade." link={<Link href="/cliente/explorar" prefetch={false} className={s.link}>Ver todas<Arrow/></Link>}/>
       {items.length === 0
         ? <p className={s.lead} role="status">As categorias estão sendo preparadas. Explore o Romam para conhecer as opções disponíveis.</p>
-        : <ul className={s.categoryStrip}>{items.map(item => <li key={item.key}>
+        : <ul className={s.categoryStrip} data-reveal-group>{items.map(item => <li key={item.key}>
           <LocationCategory categoryKey={item.key} categories={categories} region={region} className={s.category} aria-label={`Ver fornecedores de ${item.label}`}>
             <span className={s.photo}><Image src={`/images/home/${item.photo}.webp`} alt="" fill sizes="64px"/></span>
             <span className={s.categoryText}><strong>{item.label}</strong><small>{item.note}</small></span>
@@ -103,7 +103,7 @@ export async function HomeSuppliers() {
     <div className={s.container}>
       <SectionHead id="suppliers-title" title="Profissionais em destaque" text="Perfis completos, com fotos de trabalhos e avaliações de quem já contratou." link={<Link href="/cliente/explorar" prefetch={false} className={s.link}>Ver todos<Arrow/></Link>}/>
       {providers.length > 0
-        ? <div className={s.supplierGrid}>{providers.map(provider => <SupplierCard key={provider.id} provider={provider}/>)}</div>
+        ? <div className={s.supplierGrid} data-reveal-group>{providers.map(provider => <SupplierCard key={provider.id} provider={provider}/>)}</div>
         : <div className={s.emptyState} role="status"><p>{loaded.unavailable ? "Os perfis estão indisponíveis no momento. Tente novamente em instantes." : "Novos perfis aparecem aqui conforme são publicados."}</p><Link href="/cliente/explorar" prefetch={false} className={s.button}>Explorar fornecedores</Link></div>}
       {providers.some(provider => provider.is_demo) && <p className={s.fine}>Perfis ilustrativos, exibidos apenas em ambiente de desenvolvimento.</p>}
     </div>
@@ -122,7 +122,7 @@ export function HomeSteps() {
   return <section className={s.section} id="como-funciona" aria-labelledby="steps-title">
     <div className={s.container}>
       <SectionHead id="steps-title" title="Como funciona" text="Do primeiro clique ao grande dia, em quatro passos."/>
-      <ol className={s.steps}>{steps.map(([title, text], index) => <li key={title}><span className={s.stepNum}>{index + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      <ol className={s.steps} data-reveal-group>{steps.map(([title, text], index) => <li key={title}><span className={s.stepNum}>{index + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
     </div>
   </section>;
 }
@@ -140,7 +140,7 @@ export function HomeInspiration({ categories }: { categories: MarketplaceCategor
   return <section className={s.section} id="inspiracao" aria-labelledby="inspiration-title">
     <div className={s.container}>
       <SectionHead id="inspiration-title" title="Inspiração para o seu evento" text="Referências para começar a imaginar. Cada imagem leva aos profissionais da especialidade."/>
-      <div className={s.gallery}>{frames.map(frame => <Link key={frame.photo} href={frame.href} prefetch={false} className={s.frame}>
+      <div className={s.gallery} data-reveal-group>{frames.map(frame => <Link key={frame.photo} href={frame.href} prefetch={false} className={s.frame}>
         <span className={s.photo}><Image src={`/images/home/${frame.photo}.webp`} alt={frame.alt} fill sizes="(max-width: 640px) 92vw, 40vw"/></span>
         <span className={s.frameCaption}>{frame.title}<Arrow/></span>
       </Link>)}</div>
@@ -230,7 +230,7 @@ export function HomeEcosystem() {
 /* ================= For professionals ================= */
 export function HomeForProfessionals() {
   return <section className={s.section} id="profissionais" aria-labelledby="pro-title">
-    <div className={`${s.container} ${s.pro}`}>
+    <div className={`${s.container} ${s.pro}`} data-reveal-group>
       <span className={s.photo}><Image src="/images/home/decoration.webp" alt="Mesa de recepção decorada com flores e velas" fill sizes="(max-width: 900px) 92vw, 45vw"/></span>
       <div className={s.proCopy}>
         <h2 id="pro-title" className={s.h2}>Você trabalha com eventos?</h2>
@@ -258,7 +258,7 @@ export function HomeFaq() {
   return <section className={s.section} id="duvidas" aria-labelledby="faq-title">
     <div className={`${s.container} ${s.faqGrid}`}>
       <div className={s.sectionHead} style={{ display: "grid" }}><h2 id="faq-title" className={s.h2}>Perguntas frequentes</h2><p>Não encontrou o que procurava? Fale com a gente pelo WhatsApp no rodapé.</p></div>
-      <div className={s.faq}>{homeFaq.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true"/></summary><p>{answer}</p></details>)}</div>
+      <div className={s.faq} data-reveal-group>{homeFaq.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true"/></summary><p>{answer}</p></details>)}</div>
     </div>
   </section>;
 }

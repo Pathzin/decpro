@@ -36,6 +36,7 @@ export function LandingFooter() {
         <small>© 2026 Romam. Todos os direitos reservados.</small>
         <nav aria-label="Informações legais"><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link></nav>
       </div>
+      <p className={s.footerWord} aria-hidden="true">ROMAM</p>
     </div>
   </footer>;
 }
