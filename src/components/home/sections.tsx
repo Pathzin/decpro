@@ -11,7 +11,7 @@ import { landingCategoryHref, type LandingRegion } from "@/components/landing/ca
 import { LocationCategory } from "@/components/landing/location-category";
 import { loadFeaturedProviders } from "@/components/landing/featured-providers";
 import { isShowcaseReady } from "@/components/landing/showcase-quality";
-import { sampleProviders, showSampleProviders } from "@/components/landing/sample-providers";
+import { fillHomeWithDemoProfiles, sampleProviders } from "@/components/landing/sample-providers";
 import { resourceShortcuts } from "@/components/landing/client-resources";
 import { Arrow } from "./icons";
 import { Ecosystem, HeroSlides, type EcosystemTab } from "./interactive";
@@ -98,7 +98,7 @@ export async function HomeSuppliers() {
   const loaded = await loadFeaturedProviders();
   const real = loaded.providers.filter(isShowcaseReady);
   // Local development only: fictional, clearly labelled profiles fill the grid.
-  const providers = (showSampleProviders ? [...real, ...sampleProviders()] : real).slice(0, 8);
+  const providers = (fillHomeWithDemoProfiles && !loaded.unavailable ? [...real, ...sampleProviders()] : real).slice(0, 8);
   return <section className={s.section} id="profissionais-em-destaque" aria-labelledby="suppliers-title">
     <div className={s.container}>
       <SectionHead id="suppliers-title" title="Profissionais em destaque" text="Perfis completos, com fotos de trabalhos e avaliações de quem já contratou." link={<Link href="/cliente/explorar" prefetch={false} className={s.link}>Ver todos<Arrow/></Link>}/>

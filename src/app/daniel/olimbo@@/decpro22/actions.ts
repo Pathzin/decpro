@@ -7,15 +7,16 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { ADMIN_COOKIE, ADMIN_LOGIN_COOKIE, CHALLENGE_TTL, adminCookieOptions, createAdminLoginToken, createChallengeToken, findPlatformAdmin, requireAdmin, requireAdminLogin } from "@/lib/admin";
 import { takeChallengeAttempt } from "@/lib/admin-attempts";
+import { adminLoginEmail } from "@/lib/admin-path";
 import { registerAdminChallenge } from "@/lib/admin-challenge";
 import type { FormState } from "@/components/action-form";
 
 export async function adminLogin(_state: FormState, data: FormData): Promise<FormState> {
   (await cookies()).delete(ADMIN_COOKIE);
   (await cookies()).delete(ADMIN_LOGIN_COOKIE);
-  const email = String(data.get("email") || "").trim();
+  const email = adminLoginEmail(String(data.get("email") || ""));
   const password = String(data.get("password") || "");
-  if (!email || email.length > 254 || !password || password.length > 1024) return { error: "Informe seu e-mail e sua senha." };
+  if (!email || email.length > 254 || !password || password.length > 1024) return { error: "Informe seu usuário e sua senha." };
   const supabase = await createClient({ requireCookieWrites: true });
   const { data: result, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error || !result.user || !result.session) return { error: "Usuário ou senha incorretos." };

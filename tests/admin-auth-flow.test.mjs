@@ -14,6 +14,7 @@ function load(file, deps, env = {}, clock = Date) {
   vm.runInNewContext(source, { exports, Buffer, Date: clock, URL, URLSearchParams, process: { env }, require(name) {
     if (name in deps) return deps[name];
     if (name === 'server-only') return {};
+    if (name === '@/lib/admin-path') return load('src/lib/admin-path.ts', {});
     if (name.endsWith('.module.css')) return new Proxy({}, { get: (_, key) => String(key) });
     return nativeRequire(name);
   } });

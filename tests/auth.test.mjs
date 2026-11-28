@@ -22,6 +22,7 @@ function load(file, dependencies, env = {}) {
     require(name) {
       if (name === "server-only") return {};
       if (name === "@/lib/registration-fields") return load("src/lib/registration-fields.ts", {});
+      if (name === "@/lib/admin-path") return load("src/lib/admin-path.ts", {});
       if (name === "@/lib/landing-destination") return load("src/lib/landing-destination.ts", {});
       if (name === "@/lib/registration-access") return load("src/lib/registration-access.ts", {});
       if (name in dependencies) return dependencies[name];

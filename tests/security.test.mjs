@@ -10,7 +10,7 @@ import bcrypt from 'bcryptjs';
 import { randomBytes } from 'node:crypto';
 import { PGlite } from '@electric-sql/pglite';
 const native=createRequire(import.meta.url);
-function load(file,deps={},env={}){const exports={};const code=ts.transpileModule(readFileSync(new URL('../'+file,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;vm.runInNewContext(code,{exports,Buffer,Date,URL,console:deps.__console||console,process:{env},Uint8Array,require(name){if(name==='server-only')return {};return name in deps?deps[name]:native(name);}});return exports;}
+function load(file,deps={},env={}){const exports={};const code=ts.transpileModule(readFileSync(new URL('../'+file,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;vm.runInNewContext(code,{exports,Buffer,Date,URL,console:deps.__console||console,process:{env},Uint8Array,require(name){if(name==='server-only')return {};return name in deps?deps[name]:name==='@/lib/admin-path'?load('src/lib/admin-path.ts'):native(name);}});return exports;}
 test('security: production CSP blocks framing, objects and untrusted scripts without unsafe-eval',()=>{
  const {contentSecurityPolicy}=load('src/lib/security-headers.ts');
  const policy=contentSecurityPolicy('fixture-nonce','https://backend.example.test',false);
