@@ -1,5 +1,5 @@
 /* Public static assets only. No HTML, API, signed image, mutation or user data cache. */
-const CACHE='decpro-public-assets-v4';
+const CACHE='decpro-public-assets-v5';
 const OFFLINE='/offline.html';
 function cacheable(request){const url=new URL(request.url);return request.method==='GET'&&url.origin===self.location.origin&&!url.search&&(url.pathname===OFFLINE||url.pathname.startsWith('/_next/static/')||url.pathname.startsWith('/pwa/')||url.pathname.startsWith('/branding/'));}
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([OFFLINE,'/pwa/icon-192.png','/pwa/icon-512.png'])).then(()=>self.skipWaiting()));});

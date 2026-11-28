@@ -21,7 +21,7 @@ export function LandingFooter() {
       </div>
       <div className={s.footerGrid}>
         <div className={s.footerBrand}>
-          <Link href="/" aria-label="Romam — início"><Image src="/branding/roma-lockup-white.png" alt="Romam" width={1049} height={268} style={{ height: 48, width: "auto" }}/></Link>
+          <Link href="/" aria-label="Romam — início"><Image src="/branding/logo-romam-lockup-white.png" alt="Romam" width={1104} height={267} style={{ height: 48, width: "auto" }}/></Link>
           <p>Fornecedores e planejamento para casamentos e eventos, em um só lugar.</p>
         </div>
         <nav aria-label="Descubra"><h2>Descubra</h2><a href="#categorias">Fornecedores</a><a href="#inspiracao">Inspiração</a><a href="#como-funciona">Como funciona</a></nav>

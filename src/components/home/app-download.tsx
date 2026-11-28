@@ -19,7 +19,7 @@ export async function HomeApp() {
       </div>
       <div className={s.appVisual} aria-hidden="true" data-reveal-group>
         <div className={s.appIcon}>
-          <span><Image src="/branding/roma-monogram.png" alt="" width={434} height={286}/></span>
+          <span><Image src="/branding/logo-romam-monogram.png" alt="" width={434} height={287}/></span>
           <small>Romam</small>
         </div>
         <div className={s.appQr}>
