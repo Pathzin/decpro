@@ -25,7 +25,7 @@ export function HomePanel() {
           <div className={s.browserBar}><i/><i/><i/><span>romam.com.br/cliente</span></div>
           <div className={s.app}>
             <aside className={s.appSide}>
-              <Image src="/branding/romam-lockup-white.png" alt="" width={1153} height={307} className={s.appLogo}/>
+              <Image src="/branding/roma-lockup-white.png" alt="" width={1049} height={268} className={s.appLogo}/>
               {panelNav.map((item, index) => <span key={item} data-active={index === 0 || undefined}>{item}</span>)}
             </aside>
             <div className={s.appMain}>
@@ -42,7 +42,7 @@ export function HomePanel() {
         </div>
         <div className={s.phone} aria-hidden="true">
           <div className={s.phoneScreen}>
-            <div className={s.phoneTop}><Image src="/branding/romam-monogram.png" alt="" width={458} height={359}/><span>Menu</span></div>
+            <div className={s.phoneTop}><Image src="/branding/roma-monogram.png" alt="" width={434} height={286}/><span>Menu</span></div>
             <p className={s.appHello}>Olá, Mariana</p>
             <div className={s.appEvent}><div><small>Seu evento</small><strong>Casamento · 14/09</strong></div></div>
             <div className={s.phoneTile}><small>Orçamento restante</small><strong>R$ 16.600</strong><div className={s.appProgress}><i style={{ "--p": .63 } as CSSProperties}/></div></div>

@@ -385,7 +385,8 @@
 }
 
 /* ================= Editorial serif ================= */
-.home .heroTitle,.home .heroTitle em,.home .footerWord{font-family:var(--font-serif),Georgia,"Times New Roman",serif}
+.home .heroTitle,.home .heroTitle em{font-family:var(--font-serif),Georgia,"Times New Roman",serif}
+.home .footerWord{font-family:var(--font-wordmark),"Libre Baskerville",Georgia,serif}
 
 /* ================= Reveal on scroll =================
    Hidden state only exists after RevealOnScroll marks the root ready, so
@@ -415,6 +416,6 @@
 }
 
 /* ================= Footer wordmark ================= */
-.home .footerWord{margin:4px 0 0;padding-bottom:.04em;font-size:clamp(84px,20.4vw,300px);font-weight:500;line-height:.8;letter-spacing:.045em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(247,245,239,.34);user-select:none;overflow:hidden}
+.home .footerWord{margin:8px 0 0;padding-bottom:.08em;font-size:clamp(66px,16vw,236px);font-weight:400;line-height:.9;letter-spacing:0;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(247,245,239,.9);user-select:none;overflow:hidden}
 @supports not (-webkit-text-stroke:1px){.home .footerWord{color:rgba(247,245,239,.12)}}
 @media(max-width:900px){.appDl:has([data-mode="desktop"]) .appQr{display:grid}}

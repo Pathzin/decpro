@@ -19,14 +19,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return <main className={`${styles.loginPage}`}><SessionBoundary userId={null}/>
     <div className={styles.backdrop} aria-hidden="true"/>
     <section className={styles.photoPanel} aria-labelledby="story-title">
-      <Link href="/" className={styles.photoBrand} aria-label="Romam — início"><Image src="/branding/romam-monogram-white.png" alt="" width={458} height={359} className={styles.brandMark}/><Image src="/branding/romam-wordmark-white.png" alt="Romam" width={1153} height={223} className={styles.brandWord}/></Link>
+      <Link href="/" className={styles.photoBrand} aria-label="Romam — início"><Image src="/branding/roma-monogram-white.png" alt="" width={434} height={286} className={styles.brandMark}/><Image src="/branding/roma-wordmark-white.png" alt="Romam" width={974} height={200} className={styles.brandWord}/></Link>
       <div className={styles.story}><h1 id="story-title">Organização para eventos extraordinários.</h1><p>Uma plataforma completa para decoradoras de casamento e eventos que desejam mais gestão, controle e liberdade para criar experiências inesquecíveis.</p></div>
       <ul className={styles.benefits}><li><Icon name="calendar" /><span>Gestão completa de eventos</span></li><li><Icon name="inventory" /><span>Controle de acervo e reservas</span></li><li><Icon name="clients" /><span>Rede de fornecedores confiáveis</span></li></ul>
     </section>
     <section className={styles.formPanel} aria-labelledby="login-title">
       <div className={styles.stage}>
         <div className={styles.card}>
-          <Link href="/" className={styles.formBrand} aria-label="Romam — início"><Image src="/branding/romam-monogram.png" alt="Romam" width={458} height={359} className={styles.formMark}/></Link>
+          <Link href="/" className={styles.formBrand} aria-label="Romam — início"><Image src="/branding/roma-monogram.png" alt="Romam" width={434} height={286} className={styles.formMark}/></Link>
           <header className={styles.welcome}><h2 id="login-title">Bem-vindo(a) de volta</h2><p>Entre com seu e-mail e senha para acessar sua conta.</p></header>
           <LoginForm action={login} destination={destination} />
           <p className={styles.signupPrompt}><span>Ainda não tem uma conta?</span> <Link href={signupHref}>Criar conta gratuita</Link></p>
