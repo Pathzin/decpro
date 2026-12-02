@@ -1,0 +1,45 @@
+{
+  "client": "codex-cli 0.169.0 app-server skills/list",
+  "projectSkills": [
+    {
+      "name": "find-skills",
+      "enabled": true,
+      "scope": "repo"
+    },
+    {
+      "name": "frontend-design",
+      "enabled": true,
+      "scope": "repo"
+    },
+    {
+      "name": "next-bundle-optimizer",
+      "enabled": true,
+      "scope": "repo"
+    },
+    {
+      "name": "next-dev-loop",
+      "enabled": true,
+      "scope": "repo"
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "enabled": true,
+      "scope": "repo"
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "enabled": true,
+      "scope": "repo"
+    },
+    {
+      "name": "web-design-guidelines",
+      "enabled": true,
+      "scope": "repo"
+    },
+    {
+      "name": "writing-guidelines",
+      "enabled": true,
+      "scope": "repo"
+    }
+  ]
+}

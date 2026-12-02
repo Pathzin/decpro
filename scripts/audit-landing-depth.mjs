@@ -30,7 +30,7 @@ let socket, chrome, currentURL = origin; const views = [], checks = [], errors =
 try {
   for (let i = 0; i < 150; i++) { try { if ((await fetch(origin + '/api/health')).ok) break; } catch {} if (i === 149) throw Error('Next did not start'); await new Promise(r => setTimeout(r, 100)); }
   const directory = mkdtempSync(join(tmpdir(), 'decpro-landing-'));
-  chrome = spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--hide-scrollbars', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+  chrome = spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--hide-scrollbars', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
   let port; for (let i = 0; i < 150; i++) { try { port = readFileSync(join(directory, 'DevToolsActivePort'), 'utf8').split('\n')[0]; break; } catch { await new Promise(r => setTimeout(r, 100)); } }
   const tabs = await (await fetch('http://127.0.0.1:' + port + '/json')).json(); socket = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise((r, j) => { socket.onopen = r; socket.onerror = j; });
   let id = 0; const pending = new Map();
@@ -88,7 +88,7 @@ try {
     }
     views.push(metrics);
   }
-  for(const hash of ['categorias','como-funciona','inspiracao']){await navigate();await evaluate(`document.querySelector('footer a[href="#${hash}"]').click()`);await wait('location.hash==='+JSON.stringify('#'+hash));if(hash!=='como-funciona')await wait(`document.getElementById('${hash}').closest('details').open`);}
+  for(const hash of ['categorias','como-funciona']){await navigate();await evaluate(`document.querySelector('footer a[href="#${hash}"]').click()`);await wait('location.hash==='+JSON.stringify('#'+hash));if(hash!=='como-funciona')await wait(`document.getElementById('${hash}').closest('details').open`);}
   for(const path of ['/privacidade','/termos']){await navigate();await evaluate(`document.querySelector('footer a[href="${path}"]').click()`);await wait('location.pathname==='+JSON.stringify(path));}
   await navigate();await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});await evaluate('document.querySelector("footer nav a").focus()');assert.notEqual(await evaluate('getComputedStyle(document.activeElement).outlineStyle'),'none');
   checks.push('all five internal footer links navigate; external configured URLs/target/rel unchanged; visible keyboard focus');

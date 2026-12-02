@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const origin='http://127.0.0.1:3100';
 const directory=mkdtempSync(join(tmpdir(),'decpro-landing-ui-'));
-const chrome=spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=9234',`--user-data-dir=${directory}`,'about:blank'],{windowsHide:true,stdio:'ignore'});
+const chrome=spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=9234',`--user-data-dir=${directory}`,'about:blank'],{windowsHide:true,stdio:'ignore'});
 let socket;
 try{
  let pages;

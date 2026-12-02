@@ -30,7 +30,7 @@ let socket, chrome, currentURL = origin; const views = [], checks = [], errors =
 try {
   for (let i = 0; i < 150; i++) { try { if ((await fetch(origin + '/api/health')).ok) break; } catch {} if (i === 149) throw Error('Next did not start'); await new Promise(r => setTimeout(r, 100)); }
   const directory = mkdtempSync(join(tmpdir(), 'decpro-landing-'));
-  chrome = spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+  chrome = spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
   let port; for (let i = 0; i < 150; i++) { try { port = readFileSync(join(directory, 'DevToolsActivePort'), 'utf8').split('\n')[0]; break; } catch { await new Promise(r => setTimeout(r, 100)); } }
   const tabs = await (await fetch('http://127.0.0.1:' + port + '/json')).json(); socket = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise((r, j) => { socket.onopen = r; socket.onerror = j; });
   let id = 0; const pending = new Map();
@@ -124,7 +124,7 @@ try {
   await wait('location.pathname==="/buscar"&&document.readyState==="complete"&&document.body.innerText.includes("Fotografia Publicada")');
   assert.equal(await evaluate('document.querySelector("select[name=category]").value'),'photographer');
   checks.push('native pre-hydration fallback opens the existing real public search with category/city/UF preserved and selected');
-  for(const hash of ['categorias','como-funciona','inspiracao']){
+  for(const hash of ['categorias','como-funciona']){
     await navigate();await evaluate(`document.querySelector('footer a[href="#${hash}"]').click()`);await wait('location.hash==='+JSON.stringify('#'+hash));if(hash!=='como-funciona'){await wait(`document.getElementById('${hash}').closest('details').open`);assert.equal(await evaluate(`document.getElementById('${hash}').closest('details').open`),true,hash);}
   }
   for(const path of ['/privacidade','/termos']){
@@ -157,7 +157,7 @@ try {
     await navigate(shortcut.href,destination.split('?')[0]);
     assert.equal(await evaluate('document.body.innerText.includes("This page could not be found")'),false);
   }
-  checks.push('remaining signed-in Portfolio, Event Site, Expenses and Assist destinations resolve to existing flows');
+  checks.push('remaining signed-in Portfolio, Event Site, Expenses destinations resolve to existing flows');
   assert.ok(requests.some(url=>url.includes('/branding/landing-golden-vine.webp')),'provided optimized artwork requested');
   assert.ok(api.calls.some(call=>call.path.endsWith('/decpro_public_search')&&call.actor==='anonymous'));
   assert.ok(api.calls.some(call=>call.path.includes('/storage/v1/object/decpro-providers/')));

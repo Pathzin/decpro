@@ -6,12 +6,14 @@ import {createServer} from 'node:http';
 import {spawn} from 'node:child_process';
 import {readdirSync,mkdtempSync,mkdirSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,resolve,sep} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {fixture} from '../tests/macrophase-fixture.mjs';
 import {renderClientPortal,portalPreviewKinds} from './client-portal-preview.mjs';
 
-const widths=[1440,1280,1024,768,390,360];
-const evidence=new URL('../docs/audits/client-portal/',import.meta.url);
+const widths=[1440,1280,1024,768,390,360,320];
+const evidence=process.env.AUDIT_EVIDENCE_DIR?pathToFileURL(resolve(process.env.AUDIT_EVIDENCE_DIR)+sep):new URL('../docs/audits/client-portal/',import.meta.url);
+const distDir=process.env.AUDIT_DIST_DIR||'.next';
 mkdirSync(evidence,{recursive:true});
 const {db}=await fixture();
 const catalog=(await db.query('select * from provider_categories where active order by sort_order,id')).rows;
@@ -19,10 +21,23 @@ await db.close();
 const app=process.env.AUDIT_ORIGIN||'http://127.0.0.1:3110';
 const root=await(await fetch(app)).text();
 const fonts=root.match(/<html[^>]*class="([^"]+)"/)?.[1]||'';
-const cssFiles=readdirSync('.next/static/chunks').filter(file=>file.endsWith('.css'));
-const css=new Map(cssFiles.map(file=>['/_next/static/chunks/'+file,readFileSync('.next/static/chunks/'+file,'utf8').replace(/\.([a-zA-Z][\w-]*)-module__[\w-]+?__([\w-]+)/g,(whole,module,cls)=>module.startsWith('google_')||module.startsWith('rufina_')?whole:'.'+module.replace('category-discovery','category')+'_'+cls)]));
+// Next 16.4 exports opaque CSS class names; server source maps keep the mapping.
+const classNames=new Map();
+for(const file of readdirSync(join(distDir,'server/chunks/ssr')).filter(file=>file.endsWith('.js.map'))){
+ const map=JSON.parse(readFileSync(join(distDir,'server/chunks/ssr',file),'utf8'));
+ for(const [index,source] of (map.sources||[]).entries()){
+  const name=source.match(/\/src\/.*\/([^/]+)\.module\.css /)?.[1];
+  const content=map.sourcesContent?.[index]||'';
+  if(!name||!content.startsWith('__turbopack_context__.v({'))continue;
+  const exports=JSON.parse(content.slice(content.indexOf('{'),content.lastIndexOf('}')+1).replace(/,\s*}/g,'}'));
+  for(const [key,value] of Object.entries(exports))classNames.set(value,name.replace('category-discovery','category')+'_'+key);
+ }
+}
+assert.ok(classNames.size,'Production CSS module mapping is required for fixture fidelity');
+const cssFiles=readdirSync(join(distDir,'static/chunks')).filter(file=>file.endsWith('.css'));
+const css=new Map(cssFiles.map(file=>['/_next/static/chunks/'+file,readFileSync(join(distDir,'static/chunks',file),'utf8').replace(/\.([a-zA-Z_][\w-]*)/g,(whole,name)=>classNames.has(name)?'.'+classNames.get(name):whole).replace(/\.([a-zA-Z][\w-]*)-module__[\w-]+?__([\w-]+)/g,(whole,module,cls)=>module.startsWith('google_')||module.startsWith('rufina_')?whole:'.'+module.replace('category-discovery','category')+'_'+cls)]));
 const links=[...css.keys()].map(path=>`<link rel="stylesheet" href="${path}">`).join('');
-const paths={home:'/cliente',explore:'/cliente/explorar',category:'/cliente/explorar/fotografos',conversations:'/cliente/conversas',planning:'/cliente/planejamento',expenses:'/cliente/gastos',favorites:'/cliente/favoritos',settings:'/cliente/configuracoes',assist:'/cliente/assistente',sites:'/cliente/sites',proposals:'/cliente/propostas',privacy:'/cliente/privacidade',empty:'/cliente/explorar?empty=1'};
+const paths={home:'/cliente',explore:'/cliente/explorar',category:'/cliente/explorar/fotografos',conversations:'/cliente/conversas',planning:'/cliente/planejamento',expenses:'/cliente/gastos',favorites:'/cliente/favoritos',settings:'/cliente/configuracoes',sites:'/cliente/sites',proposals:'/cliente/propostas',privacy:'/cliente/privacidade',empty:'/cliente/explorar?empty=1'};
 const cache=new Map();
 for(const kind of portalPreviewKinds)cache.set(paths[kind],await renderClientPortal(kind,catalog));
 const server=createServer(async(req,res)=>{
@@ -61,17 +76,18 @@ try {
   const value=await evaluate(`(()=>{
    const box=el=>{const b=el.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height}},main=document.querySelector('.portal_main'),grid=document.querySelector('.category_grid'),cards=[...document.querySelectorAll('.category_card')],query=document.querySelector('#category-search');
    const visible=el=>!!(el.offsetWidth||el.offsetHeight||el.getClientRects().length);
-   const clipped=[...document.querySelectorAll('h1,h2,h3,.portal_price,.portal_summary strong')].filter(visible).filter(el=>el.scrollWidth>el.clientWidth+2||(el.scrollHeight>el.clientHeight+2&&getComputedStyle(el).webkitLineClamp==='none')).map(el=>({text:el.textContent,class:el.className}));
+   const clipped=[...document.querySelectorAll('h1,h2,h3,.portal_price,.portal_summary strong')].filter(visible).filter(el=>el.scrollWidth>el.clientWidth+2||(el.scrollHeight>el.clientHeight+2&&getComputedStyle(el).webkitLineClamp==='none'&&['hidden','clip'].includes(getComputedStyle(el).overflowY))).map(el=>({text:el.textContent,class:el.className}));
    const beyond=[...document.querySelectorAll('main input, main button,main select,main h1,main h2,main h3')].filter(visible).filter(el=>{const b=el.getBoundingClientRect();return b.right>innerWidth+2||b.left<0}).map(el=>({tag:el.tagName,text:el.textContent,class:el.className}));
    const sidebar=document.querySelector('.portal_sidebar');
-   return {width:innerWidth,scroll:document.documentElement.scrollWidth,main:box(main),sidebar:getComputedStyle(sidebar).display,sidebarWidth:sidebar.clientWidth,sidebarScroll:sidebar.scrollWidth,menu:getComputedStyle(document.querySelector('.portal_mobile')).display,background:getComputedStyle(document.querySelector('.portal_shell')).backgroundColor,font:getComputedStyle(main).fontFamily,titleFont:getComputedStyle(document.querySelector('h1')||main).fontFamily,titleSize:getComputedStyle(document.querySelector('h1')||main).fontSize,grid:grid?{...box(grid),columns:getComputedStyle(grid).gridTemplateColumns,gap:getComputedStyle(grid).gap}:null,cards:cards.map(el=>({...box(el),title:el.querySelector('h3').textContent,titleSize:getComputedStyle(el.querySelector('h3')).fontSize,padding:getComputedStyle(el).padding,background:getComputedStyle(el).backgroundColor})),query:query?box(query):null,clipped,beyond,invalid:document.querySelectorAll('a a,button button,form form,header header').length};
+   const sidebarClipped=[...sidebar.querySelectorAll('a,button,input')].filter(visible).filter(el=>{const b=el.getBoundingClientRect(),s=sidebar.getBoundingClientRect();return b.right>s.right+2||b.left<s.left-2}).map(el=>({text:el.textContent,class:el.className}));
+   return {width:innerWidth,scroll:document.documentElement.scrollWidth,main:box(main),sidebar:getComputedStyle(sidebar).display,sidebarWidth:sidebar.clientWidth,sidebarScroll:sidebar.scrollWidth,sidebarClipped,menu:getComputedStyle(document.querySelector('.portal_mobile')).display,background:getComputedStyle(document.querySelector('.portal_shell')).backgroundColor,font:getComputedStyle(main).fontFamily,titleFont:getComputedStyle(document.querySelector('h1')||main).fontFamily,titleSize:getComputedStyle(document.querySelector('h1')||main).fontSize,grid:grid?{...box(grid),columns:getComputedStyle(grid).gridTemplateColumns,gap:getComputedStyle(grid).gap}:null,cards:cards.map(el=>({...box(el),title:el.querySelector('h3').textContent,titleSize:getComputedStyle(el.querySelector('h3')).fontSize,padding:getComputedStyle(el).padding,background:getComputedStyle(el).backgroundColor})),query:query?box(query):null,clipped,beyond,invalid:document.querySelectorAll('a a,button button,form form,header header').length};
   })()`);
   results.push({kind,...value});
-  if(value.scroll>width||value.clipped.length||value.beyond.length||value.invalid||(value.sidebar!=='none'&&value.sidebarScroll>value.sidebarWidth+1)||parseFloat(value.titleSize)<28)issues.push({kind,width,reason:'overflow/clipping/HTML/heading',detail:{scroll:value.scroll,clipped:value.clipped,beyond:value.beyond,invalid:value.invalid,sidebarWidth:value.sidebarWidth,sidebarScroll:value.sidebarScroll,titleSize:value.titleSize}});
+  if(value.scroll>width||value.clipped.length||value.beyond.length||value.invalid||value.sidebarClipped.length||parseFloat(value.titleSize)<28)issues.push({kind,width,reason:'overflow/clipping/HTML/heading',detail:{scroll:value.scroll,clipped:value.clipped,beyond:value.beyond,invalid:value.invalid,sidebarWidth:value.sidebarWidth,sidebarScroll:value.sidebarScroll,sidebarClipped:value.sidebarClipped,titleSize:value.titleSize}});
   if(kind==='explore'){
    const expected=width>=1400?5:width>1100?4:width>820?3:2;
-   if(value.cards.length!==catalog.length||value.grid.columns.split(' ').length!==expected||value.cards.some(card=>card.width<140||card.height<150)||value.query.width<180)issues.push({kind,width,reason:'category dimensions',detail:value});
-   if(value.background!=='rgb(248, 246, 242)'||!value.titleFont.includes('Rufina')||!value.font.includes('Google Sans Flex'))issues.push({kind,width,reason:'design tokens/fonts',detail:value});
+   if(value.cards.length!==catalog.length||value.grid.columns.split(' ').length!==expected||value.cards.some(card=>card.width<Math.min(140,(width-44)/2)||card.height<150)||value.query.width<180)issues.push({kind,width,reason:'category dimensions',detail:value});
+   if(value.background!=='rgb(247, 245, 239)'||!value.titleFont.includes('Geist')||!value.font.includes('Geist'))issues.push({kind,width,reason:'design tokens/fonts',detail:value});
   }
   if(kind==='home'||kind==='explore'||(width===360&&!['category','empty'].includes(kind))){const screenshot=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(new URL(`${kind}-${width}.png`,evidence),Buffer.from(screenshot.data,'base64'));}
   if((kind==='home'||kind==='explore')&&(width===1440||width===360)){

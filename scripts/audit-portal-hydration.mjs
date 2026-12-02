@@ -13,7 +13,7 @@ const cases = [
   ['/cliente/fotografos', 'Explorar'], ['/cliente/categoria-futura', 'Explorar'],
   ['/cliente/profissionais/profissional', 'Explorar'], ['/cliente/comparar', 'Explorar'],
   ['/cliente/conversas/conversa', 'Conversas'], ['/cliente/planejamento/evento', 'Planejamento'],
-  ['/cliente/gastos/contrato', 'Gastos'], ['/cliente/assistente', 'DecPro Assist'],
+  ['/cliente/gastos/contrato', 'Gastos'],
   ['/cliente/sites/evento/preview', 'Site do evento'], ['/cliente/propostas/proposta', 'Propostas'],
   ['/cliente/privacidade', 'Seus dados'],
 ];

@@ -17,7 +17,7 @@ let socket, chrome; const views = [], checks = [], errors = [], requests = [];
 try {
   for (let i = 0; i < 150; i++) { try { if ((await fetch(origin + '/api/health')).ok) break; } catch {} if (i === 149) throw Error('Next did not start'); await new Promise(r => setTimeout(r, 100)); }
   const directory = mkdtempSync(join(tmpdir(), 'decpro-landing-'));
-  chrome = spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+  chrome = spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
   let port; for (let i = 0; i < 150; i++) { try { port = readFileSync(join(directory, 'DevToolsActivePort'), 'utf8').split('\n')[0]; break; } catch { await new Promise(r => setTimeout(r, 100)); } }
   const tabs = await (await fetch('http://127.0.0.1:' + port + '/json')).json(); socket = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise((r, j) => { socket.onopen = r; socket.onerror = j; });
   let id = 0; const pending = new Map(), navigating = new Set();
@@ -47,7 +47,7 @@ try {
     assert.ok(view.scroll <= width, 'no horizontal overflow ' + width); assert.equal(view.invalid, 0); assert.deepEqual(view.unresolvedAnchors, []); assert.equal(view.externalImages, 0); assert.ok(view.images.every(i => i.loaded)); assert.equal(view.categories.length, 6); assert.ok(view.categories.every(c => c.width >= 120 && c.height >= 90)); assert.ok(view.quick.every(c => c.height >= 44)); assert.ok(view.cls < .1, 'stable layout ' + width);
   }
   await navigate(); await evaluate(`document.querySelector('a[aria-label="DecPro — início"]').click()`); await settle(); await wait('location.pathname==="/"'); checks.push('logo → /');
-  for (const hash of ['categorias', 'como-funciona', 'inspiracao']) { await evaluate(`document.querySelector('header a[href="#${hash}"]').click()`); await settle(); await wait('location.hash==='+JSON.stringify('#'+hash)); checks.push('navbar → #' + hash); }
+  for (const hash of ['categorias', 'como-funciona']) { await evaluate(`document.querySelector('header a[href="#${hash}"]').click()`); await settle(); await wait('location.hash==='+JSON.stringify('#'+hash)); checks.push('navbar → #' + hash); }
   for (const path of ['/entrar', '/cadastro']) { await navigate(); await evaluate(`document.querySelector('header a[href="${path}"]').click()`); await wait('location.pathname==='+JSON.stringify(path)); checks.push('header → ' + path); }
   await navigate(); await evaluate(`document.querySelector('header a[href="/"]').focus()`); await command('Input.dispatchKeyEvent', { type:'keyDown', key:'Tab', code:'Tab', windowsVirtualKeyCode:9 }); await command('Input.dispatchKeyEvent', { type:'keyUp', key:'Tab', code:'Tab', windowsVirtualKeyCode:9 }); assert.notEqual(await evaluate('getComputedStyle(document.activeElement).outlineStyle'), 'none'); checks.push('keyboard navigation has visible focus');
   await navigate(); await submit('Fotógrafos', 'Assis'); await wait('location.pathname==="/fotografos/assis-sp"&&document.body.innerText.includes("Fotografia Publicada")'); checks.push('service + unique city → real public regional RPC and provider');
@@ -66,7 +66,7 @@ try {
   for (const width of [430,390,375,360]) {
     await command('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: true }); await navigate();
     await evaluate('document.querySelector("details summary").click()'); await wait('document.querySelector("details").open'); assert.equal(await evaluate('document.querySelector("details nav").getBoundingClientRect().right<=innerWidth'), true);
-    await evaluate(`document.querySelector('details a[href="#inspiracao"]').click()`); await wait('location.hash==="#inspiracao"&&!document.querySelector("details").open');
+    await evaluate(`document.querySelector('details a[href="#categorias"]').click()`); await wait('location.hash==="#categorias"&&!document.querySelector("details").open');
     await evaluate('document.querySelector("details summary").click();document.querySelector("details summary").focus()'); await command('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await wait('!document.querySelector("details").open'); checks.push('mobile ' + width + ': menu, anchor, touch and Escape');
   }
   await navigate(); await evaluate(`document.querySelector('#como-funciona a[href="/cadastro"]').click()`); await wait('location.pathname==="/cadastro"'); checks.push('How it works CTA → existing registration');

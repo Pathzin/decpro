@@ -98,8 +98,5 @@ try{
  const confirm=`select decpro_confirm_contract_payment('${reported}',true);`;
  await serializeSuccess(confirm,confirm,'simultaneous-payment-confirmation');
  assert.equal(sql(`select count(*) from transactions where source_payment_id='${reported}'`),'1');assert.equal(sql(`select status from client_contracts where id='${managed}'`),'completed');
- for(let n=0;n<5;n++)assert.equal(sql(`${user}select decpro_take_assist_turn();`),'t');
- await serializeSuccess('select decpro_take_assist_turn();','select decpro_take_assist_turn();','simultaneous-assist-quota');
- assert.equal(sql(`select attempts from decpro_private.assist_usage where scope='user' and subject_id='${ids.ua}'`),'6');
  writeFileSync(join(root,'report.json'),JSON.stringify(cases,null,2));console.log(JSON.stringify({passed:cases.length,cases,localCluster:root},null,2));
 }finally{if(started)run('pg_ctl',['-D',directory,'-m','fast','-w','stop'],{stdio:'ignore'});}

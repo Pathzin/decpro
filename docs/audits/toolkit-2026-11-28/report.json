@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-28",
+  "project": "Romam",
+  "scope": "Local incremental toolkit setup, message read receipts, proposal budget commitments and Assist retirement",
+  "toolkit": {
+    "repository": "soumatheusgomes/vibe-coding-toolkit",
+    "revision": "7ef68dd7b00ddfc5cd464458855e4ab66dd2128f"
+  },
+  "versions": {
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "next": "16.4.6",
+    "react": "19.2.8",
+    "typescript": "5.9.3",
+    "eslint": "9.39.5",
+    "skillsCLI": "1.9.1",
+    "codexCLI": "0.169.0",
+    "rtk": "1.0.1",
+    "graphify": "0.9.95",
+    "agentBrowser": "0.39.2"
+  },
+  "checks": {
+    "rules": {
+      "command": "npm run lint:rules",
+      "status": "passed"
+    },
+    "lint": {
+      "command": "npm run lint",
+      "status": "passed",
+      "errors": 0,
+      "warnings": 3,
+      "rule": "quality/no-direct-console"
+    },
+    "typedLint": {
+      "command": "npm run lint:typed",
+      "status": "passed",
+      "errors": 0,
+      "warnings": 16,
+      "asyncCallbackDebt": 13,
+      "consoleDebt": 3,
+      "seconds": 12.2,
+      "maxResidentBytes": 1601716224
+    },
+    "types": {
+      "command": "npm run typecheck",
+      "status": "passed"
+    },
+    "tests": {
+      "command": "npm test",
+      "passed": 758,
+      "failed": 0,
+      "skipped": 0
+    },
+    "targetedAfterFixtureUpdate": {
+      "command": "node --test tests/client-portal-ui.test.mjs tests/proposal-expenses.test.mjs",
+      "passed": 14,
+      "failed": 0
+    },
+    "build": {
+      "command": "DECPRO_AUDIT_DIST=development npm run build",
+      "status": "passed",
+      "originalTsconfigPreserved": true
+    },
+    "interface": {
+      "command": "node scripts/audit-client-portal-ui.mjs (AUDIT_ORIGIN/AUDIT_DIST_DIR/AUDIT_EVIDENCE_DIR/CHROME_PATH set)",
+      "cases": 84,
+      "issues": 0,
+      "widths": [
+        320,
+        360,
+        390,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "data": "Synthetic read-only fixtures with real components and production CSS/fonts",
+      "initialAudit": "34 flags from stale font/sidebar/heading/card-width heuristics, preserved in ui/responsive.initial.json; assertions updated to current identity and actual interactive clipping without product redesign"
+    },
+    "http": [
+      {
+        "path": "/assistente",
+        "status": 404
+      },
+      {
+        "path": "/privacidade",
+        "status": 200
+      },
+      {
+        "path": "/termos",
+        "status": 200
+      }
+    ],
+    "context7": {
+      "resolveLibraryId": "passed",
+      "queryDocs": "passed",
+      "library": "/vercel/next.js",
+      "newServerConfigured": false
+    },
+    "skills": {
+      "client": "codex-cli 0.169.0 app-server skills/list",
+      "projectSkills": [
+        {
+          "name": "find-skills",
+          "enabled": true,
+          "scope": "repo"
+        },
+        {
+          "name": "frontend-design",
+          "enabled": true,
+          "scope": "repo"
+        },
+        {
+          "name": "next-bundle-optimizer",
+          "enabled": true,
+          "scope": "repo"
+        },
+        {
+          "name": "next-dev-loop",
+          "enabled": true,
+          "scope": "repo"
+        },
+        {
+          "name": "vercel-composition-patterns",
+          "enabled": true,
+          "scope": "repo"
+        },
+        {
+          "name": "vercel-react-best-practices",
+          "enabled": true,
+          "scope": "repo"
+        },
+        {
+          "name": "web-design-guidelines",
+          "enabled": true,
+          "scope": "repo"
+        },
+        {
+          "name": "writing-guidelines",
+          "enabled": true,
+          "scope": "repo"
+        }
+      ]
+    },
+    "nextMCP": {
+      "tools": [
+        "get_project_metadata",
+        "get_errors",
+        "get_page_metadata",
+        "get_logs",
+        "get_server_action_by_id",
+        "get_routes",
+        "get_request_insights",
+        "get_compilation_issues",
+        "compile_route"
+      ],
+      "routesQueried": true,
+      "assistRoutePresent": false,
+      "compilation": "{\"issues\":[]}"
+    },
+    "browser": {
+      "publicDevHome": "passed",
+      "runtimeErrors": 0,
+      "sessionIsolated": true,
+      "privateAuthenticatedFlows": "not run"
+    },
+    "bundleBaseline": {
+      "capture": "next analyze --output --snapshot romam-toolkit",
+      "export": "next analyze export --snapshot romam-toolkit --dist-dir .next-audit-dev",
+      "status": "passed",
+      "records": 172076,
+      "routesInGraph": 131,
+      "gzipBytes": 4170150,
+      "note": "Analyzer graph size is not browser initial-load transfer size. Raw graph kept outside version control. No bundle-driven product optimization applied."
+    }
+  },
+  "review": {
+    "method": "Independent read-only cross-review of product changes; separate configuration/CI review",
+    "resolved": [
+      "Idle chat reads consumed write quota; now avoid no-op DML and test 160 reads without resetting quota",
+      "Ambiguous professional sender had no recipient; reject ambiguous side and ignore forged side payload",
+      "Upgrade renamed tasks assigned to ex-members and failed guards; preserve all historical tasks and change future automation only",
+      "Financial migration now atomic with explicit ACL and PostgREST reload"
+    ],
+    "configuration": "No blocking finding; final report link completed"
+  },
+  "migrations": {
+    "remoteApplied": false,
+    "files": [
+      "202611280002_romam_message_read_sides.sql",
+      "202611280003_romam_proposal_expenses.sql",
+      "202611280004_romam_remove_assist.sql"
+    ]
+  },
+  "graph": {
+    "mode": "local AST code-only, no model/API calls",
+    "initialNodes": 2713,
+    "initialEdges": 9181,
+    "query": "ChatWindow",
+    "queryStatus": "passed",
+    "limits": [
+      "SQL parser absent: 53 SQL files skipped",
+      "34 files yielded no symbols",
+      "tokens.css skipped by sensitivity heuristic"
+    ],
+    "finalNodes": 2712,
+    "finalEdges": 9180,
+    "finalRefresh": "completed after all code/fixture changes"
+  },
+  "preservation": {
+    "applicationDependencyVersionsChanged": false,
+    "packageLockChanged": false,
+    "existingWorktreeChangesPreserved": true,
+    "userDevServerPort": 3001,
+    "userDevServerPreserved": true,
+    "temporaryProductionServerStopped": true,
+    "browserSessionClosed": true,
+    "commitPushMergeDeploy": false
+  },
+  "limitations": [
+    "No hosted CI run",
+    "No remote SQL, real Auth/Storage/Realtime, mobile delivery or production load test",
+    "No reconstruction of historical professional-message sides or incorrect old read receipts",
+    "Warning debt remains documented",
+    "Graph has partial syntax coverage"
+  ],
+  "changedAreas": {
+    "configuration": [
+      "AGENTS.md",
+      "README.md",
+      "package.json",
+      "eslint.config.mjs",
+      "eslint.typed.config.mjs",
+      ".github/workflows/check.yml",
+      ".graphifyignore",
+      ".gitignore",
+      "skills-lock.json",
+      ".agents/skills/",
+      "eslint-rules/",
+      "scripts/verify-quality-rules.mjs"
+    ],
+    "context": [
+      "PRODUCT.md",
+      "docs/architecture.md",
+      "docs/design.md",
+      "docs/onboarding.md",
+      "docs/quality.md",
+      "docs/setup.md",
+      "docs/prompts/security-review.md"
+    ],
+    "product": [
+      "src/components/marketplace/chat-window.tsx",
+      "src/components/marketplace/contracts.tsx",
+      "src/components/commercial/proposal-contract-link.tsx",
+      "src/app/comercial/actions.ts",
+      "src/app/cliente/gastos/page.tsx",
+      "src/app/cliente/propostas/[id]/page.tsx",
+      "src/app/(workspace)/comercial/propostas/[id]/page.tsx"
+    ],
+    "removedModule": [
+      "src/lib/assist/",
+      "src/components/assist/",
+      "src/app/assist-actions.ts",
+      "src/app/(workspace)/assistente/",
+      "src/app/cliente/assistente/"
+    ],
+    "regressions": [
+      "tests/message-reading.test.mjs",
+      "tests/proposal-expenses.test.mjs",
+      "tests/remove-assist.test.mjs",
+      "tests/environment.test.mjs"
+    ],
+    "relatedAdaptations": "Navigation, legal text, .env files, fixtures/tests and audit scripts updated for the changed product. Historical reports marked as historical. Existing unrelated changes left intact."
+  }
+}

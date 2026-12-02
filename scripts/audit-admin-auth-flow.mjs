@@ -68,7 +68,7 @@ const app = spawn(process.execPath, ['--require', './scripts/global-fetch-adapte
 
 async function browser(label) {
   const directory = mkdtempSync(join(tmpdir(), 'decpro-publication-' + label));
-  const chrome = spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+  const chrome = spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
   const state = { label, chrome, errors: [], failed: [], responses: [] }; browsers.push(state);
   let port;
   for (let n = 0; n < 150; n++) { try { port = readFileSync(join(directory, 'DevToolsActivePort'), 'utf8').split('\n')[0]; break; } catch { await new Promise(r => setTimeout(r, 100)); } }

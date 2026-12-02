@@ -2,20 +2,20 @@
   "environment": "Local PGlite/PostgreSQL in memory; not remote Supabase or multi-backend concurrency",
   "providers": 500,
   "catalogRows": 12,
-  "referenceMs": 2237.5452000000005,
-  "catalogMs": 1042.9428999999946,
+  "referenceMs": 426.26829200000066,
+  "catalogMs": 406.15320900000006,
   "samples": [
     {
-      "referenceMs": 2258.229099999997,
-      "catalogMs": 920.7325999999957
+      "referenceMs": 371.2180410000001,
+      "catalogMs": 406.15320900000006
     },
     {
-      "referenceMs": 2237.5452000000005,
-      "catalogMs": 1042.9428999999946
+      "referenceMs": 426.26829200000066,
+      "catalogMs": 344.37725000000137
     },
     {
-      "referenceMs": 1663.1590999999971,
-      "catalogMs": 1089.8687999999966
+      "referenceMs": 728.637084,
+      "catalogMs": 533.5653340000008
     }
   ],
   "method": "Median of 3 alternating samples after warming both paths; may share CPU with other local tests",
@@ -30,8 +30,8 @@
         "Total Cost": 1.03,
         "Plan Rows": 1,
         "Plan Width": 24,
-        "Actual Startup Time": 0.33,
-        "Actual Total Time": 0.361,
+        "Actual Startup Time": 0.142,
+        "Actual Total Time": 0.15,
         "Actual Rows": 0,
         "Actual Loops": 1,
         "Disabled": false,
@@ -55,8 +55,8 @@
             "Total Cost": 1.03,
             "Plan Rows": 1,
             "Plan Width": 24,
-            "Actual Startup Time": 0.243,
-            "Actual Total Time": 0.253,
+            "Actual Startup Time": 0.136,
+            "Actual Total Time": 0.138,
             "Actual Rows": 0,
             "Actual Loops": 1,
             "Disabled": false,
@@ -89,12 +89,12 @@
                 "Total Cost": 1.01,
                 "Plan Rows": 1,
                 "Plan Width": 24,
-                "Actual Startup Time": 0.184,
-                "Actual Total Time": 0.187,
+                "Actual Startup Time": 0.116,
+                "Actual Total Time": 0.116,
                 "Actual Rows": 0,
                 "Actual Loops": 1,
                 "Disabled": false,
-                "Filter": "((partner_id = '012fcd4b-899e-4d45-b9fd-248cba7e0c44'::uuid) AND (status = 'pending'::text))",
+                "Filter": "((partner_id = '3b9322d2-b5a2-43c5-ad88-1f9d3801d063'::uuid) AND (status = 'pending'::text))",
                 "Rows Removed by Filter": 1,
                 "Shared Hit Blocks": 1,
                 "Shared Read Blocks": 0,
@@ -123,9 +123,9 @@
         "Temp Read Blocks": 0,
         "Temp Written Blocks": 0
       },
-      "Planning Time": 1.256,
+      "Planning Time": 0.408,
       "Triggers": [],
-      "Execution Time": 0.743
+      "Execution Time": 0.262
     }
   ]
 }

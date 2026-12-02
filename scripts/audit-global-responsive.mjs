@@ -80,7 +80,7 @@ const server=createServer(async(req,res)=>{try{
  }catch(e){res.statusCode=500;res.end(e.stack);}});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin='http://127.0.0.1:'+server.address().port;
 const profile=mkdtempSync(join(tmpdir(),'decpro-global-responsive-'));
-const chrome=spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',['--headless=new','--no-first-run','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
+const chrome=spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',['--headless=new','--no-first-run','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
 let socket;const results=[],issues=[],interactions=[],browserErrors=[];
 try{
  let port;for(let n=0;n<100;n++){try{port=readFileSync(join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];break}catch{await new Promise(r=>setTimeout(r,100))}}
@@ -92,7 +92,7 @@ try{
  const screenshot=async(name,width,full=false)=>{const {contentSize}=await command('Page.getLayoutMetrics');const r=await command('Page.captureScreenshot',{format:'png',captureBeyondViewport:full,...(full?{clip:{x:0,y:0,width,height:Math.ceil(contentSize.height),scale:1}}:{})});writeFileSync(evidence+'/'+name+'-'+width+'.png',Buffer.from(r.data,'base64'));};
  await command('Page.enable');await command('Runtime.enable');
  await command('Page.addScriptToEvaluateOnNewDocument',{source:`window.responsivePerformance={lcp:null,cls:0};new PerformanceObserver(list=>{for(const entry of list.getEntries())window.responsivePerformance.lcp=entry.startTime}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)window.responsivePerformance.cls+=entry.value}).observe({type:'layout-shift',buffered:true});`});
- const selected=['client_home','client_explore','client_all_providers','client_chat','workspace_dashboard','workspace_plans','professional_shell','admin','workspace_inventory_items','workspace_events','wizard_1','wizard_3','crm_pipeline','crm_leads','crm_proposal_tenant','planning_guests','planning_checklist','operations_scanner','operations_loads','operations_rsvp','operations_site_classic','final_assist_answer'];
+ const selected=['client_home','client_explore','client_all_providers','client_chat','workspace_dashboard','workspace_plans','professional_shell','admin','workspace_inventory_items','workspace_events','wizard_1','wizard_3','crm_pipeline','crm_leads','crm_proposal_tenant','planning_guests','planning_checklist','operations_scanner','operations_loads','operations_rsvp','operations_site_classic'];
  const routes=[...Object.entries(publicPages),...[...pages.keys()].map(name=>[name,'/audit/'+name])];
  for(const [name,path] of (process.env.AUDIT_INTERACTIVE_ONLY?[]:routes.filter(([name])=>!requested||requested.includes(name))))for(const width of widths){
   await command('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<700});await navigate(path);

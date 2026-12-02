@@ -30,12 +30,12 @@ for(let i=0;i<25;i++){const p=(await api.db.query("insert into provider_profiles
  await new Promise(r => api.server.listen(0, '127.0.0.1', r));
 const apiOrigin = 'http://127.0.0.1:' + api.server.address().port, origin = 'http://127.0.0.1:3143';
 const out = openSync(evidence + '/server.log', 'w');
-const app = spawn(process.execPath, ['--require', './scripts/management-fetch-adapter.cjs', 'node_modules/next/dist/bin/next', 'start', '--port', '3143'], { windowsHide: true, stdio: ['ignore', out, out], env: { ...process.env, DECPRO_AUDIT_API: apiOrigin, ADMIN_CHALLENGE_SECRET: challengeSecret, AI_PROVIDER:'openai',AI_API_KEY:'isolated-qa-only',AI_MODEL:'qa-no-model', SUPABASE_SERVICE_ROLE_KEY: 'unused-local-audit' } }); closeSync(out);
+const app = spawn(process.execPath, ['--require', './scripts/management-fetch-adapter.cjs', 'node_modules/next/dist/bin/next', 'start', '--port', '3143'], { windowsHide: true, stdio: ['ignore', out, out], env: { ...process.env, DECPRO_AUDIT_API: apiOrigin, ADMIN_CHALLENGE_SECRET: challengeSecret, SUPABASE_SERVICE_ROLE_KEY: 'unused-local-audit' } }); closeSync(out);
 let socket, chrome, currentURL = origin; const views = [], checks = [], errors = [], requests = [];
 try {
   for (let i = 0; i < 150; i++) { try { if ((await fetch(origin + '/api/health')).ok) break; } catch {} if (i === 149) throw Error('Next did not start'); await new Promise(r => setTimeout(r, 100)); }
   const directory = mkdtempSync(join(tmpdir(), 'decpro-landing-'));
-  chrome = spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--hide-scrollbars', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
+  chrome = spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', ['--headless=new', '--hide-scrollbars', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + directory, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
   let port; for (let i = 0; i < 150; i++) { try { port = readFileSync(join(directory, 'DevToolsActivePort'), 'utf8').split('\n')[0]; break; } catch { await new Promise(r => setTimeout(r, 100)); } }
   const tabs = await (await fetch('http://127.0.0.1:' + port + '/json')).json(); socket = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise((r, j) => { socket.onopen = r; socket.onerror = j; });
   let id = 0; const pending = new Map();
@@ -91,12 +91,6 @@ try {
   await evaluate(`document.querySelector('a[aria-label="Próxima página"]').click()`);await wait('location.search.includes("page=2")&&document.body.innerText.includes("25 a 25 de 25")');assert.ok(await evaluate('location.search.includes("status=pending")'));
   const auditLink=await evaluate('Array.from(document.querySelectorAll("a")).find(e=>e.textContent==="Próxima").getAttribute("href")');assert.ok(auditLink.includes('status=pending'));assert.ok(auditLink.includes('page=2'));
   checks.push('protected 24-row verification queue reaches record 25; audit links preserve queue filters/page');
-  await navigate('/assistente');await wait('document.querySelector("textarea[name=question]")');
-  for(const width of [1440,390])await capture('assist',width);
-  await evaluate(`(()=>{const f=document.querySelector('form:has(textarea[name=question])');f.elements.question.value='QA pending tasks?';f.elements.tool.value='get_pending_tasks';f.elements.event.value=${JSON.stringify(event)};f.elements.consent.checked=true;f.requestSubmit();f.requestSubmit()})()`);
-  await wait('document.querySelector("[role=alert]")');assert.equal(await evaluate('document.querySelector("textarea[name=question]").value'),'QA pending tasks?');assert.equal(await evaluate('document.querySelector("select[name=event]").value'),event);assert.equal(await evaluate('document.querySelector("input[name=consent]").checked'),true);
-  const quotaCalls=api.calls.filter(c=>c.path.endsWith('/decpro_take_assist_turn'));assert.equal(quotaCalls.length,1);
-  checks.push('simulated local AI outage: useful error, retained question/scope/consent, double-submit takes one turn, no live AI');
   await api.owner(()=>api.as(ua,()=>sql('decpro_save_event_site',[event,{...siteData,privacy:'public',template:'romantic',story:saved.story,faq:saved.faq}])));
   for(const width of [1440,390]){await command('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<700});await navigate('/e/'+siteData.slug);await wait('document.body.innerText.includes("Edited story QA")');await capture('public-event-site',width);}
   checks.push('published public site uses real saved template/content and remains responsive/noindex');
