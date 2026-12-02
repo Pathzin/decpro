@@ -1,0 +1,50 @@
+import {test,before,after} from 'node:test';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';
+import {fixture,a,ua,ub,customer} from './macrophase-fixture.mjs';
+let db,rpc,as,provider;
+before(async()=>{({db,rpc,as}=await fixture());provider=(await db.query("insert into provider_profiles(organization_id,category_id,professional_name,company_name,city,state,active,public_discovery) values($1,'ceremonial','Cerimonial','Cerimonial Real','Assis','SP',true,true) returning id",[a])).rows[0].id;});
+after(()=>db?.close());
+const summary=()=>as(customer,()=>rpc('decpro_client_summary'));
+const row=id=>db.query('select status,registered_by,disputed_by,dispute_reason,cancellation_reason from client_contracts where id=$1',[id]).then(r=>r.rows[0]);
+test('a client registers a contract; it counts only after the professional recognises it',async()=>{
+ const before=(await summary()).contracted,key=randomUUID();
+ const id=await as(customer,()=>rpc('decpro_client_register_contract',[provider,{title:'Cerimonial completo',total:'20000',contract_date:'2026-11-01'},key]));
+ assert.equal(await as(customer,()=>rpc('decpro_client_register_contract',[provider,{title:'Cerimonial completo',total:'20000'},key])),id,'idempotent');
+ assert.deepEqual({...await row(id)},{status:'proposed',registered_by:'client',disputed_by:null,dispute_reason:null,cancellation_reason:null});
+ assert.equal((await summary()).contracted,before,'pending contracts stay out of the budget');
+ assert.equal((await db.query('select count(*)::int n from planning_reminders where source_record_id=$1',[id])).rows[0].n,1,'the professional is notified');
+ const page=await as(customer,()=>rpc('decpro_client_expenses_page'));assert.equal(page.rows.find(r=>r.id===id).registered_by,'client');
+ await as(customer,()=>assert.rejects(rpc('decpro_accept_contract',[id]),/Invalid proposal/),'the client cannot confirm its own registration');
+ await as(customer,()=>assert.rejects(rpc('decpro_contract_dispute',[id,'Não fui eu']),/registering side/));
+ await as(ub,()=>assert.rejects(rpc('decpro_contract_transition',[id,'confirmed']),/manager/));
+ await as(ua,()=>rpc('decpro_contract_transition',[id,'confirmed']));
+ assert.equal((await summary()).contracted,before+20000);
+ for(const data of [{title:'',total:'1'},{title:'X',total:'0'},{title:'X',total:'10',contract_date:'2099-01-01'}])await as(customer,()=>assert.rejects(rpc('decpro_client_register_contract',[provider,data,randomUUID()]),/Invalid contract/));
+ await as(ua,()=>assert.rejects(rpc('decpro_client_register_contract',[provider,{title:'X',total:'10'},randomUUID()]),/Client required/));
+});
+test('the professional answers "não reconheço" to a pending client registration: it is cancelled with the reason kept',async()=>{
+ const id=await as(customer,()=>rpc('decpro_client_register_contract',[provider,{title:'Decoração',total:'5000'},randomUUID()]));
+ await as(ub,()=>assert.rejects(rpc('decpro_contract_dispute',[id,'Outra empresa']),/access denied/));
+ await as(ua,()=>assert.rejects(rpc('decpro_contract_dispute',[id,'']),/reason required/));
+ await as(ua,()=>rpc('decpro_contract_dispute',[id,'Não fechamos este contrato']));
+ const r=await row(id);assert.equal(r.status,'cancelled');assert.equal(r.disputed_by,'provider');assert.equal(r.cancellation_reason,'Não reconhecido pelo profissional');assert.equal(r.dispute_reason,'Não fechamos este contrato');
+});
+test('the client disputes an active contract registered by the professional; it leaves the budget until withdrawn',async()=>{
+ const id=(await db.query("insert into client_contracts(client_id,provider_id,organization_id,title,description,total,deposit_type,deposit_value,deposit_amount,final_due_date,status) values($1,$2,$3,'Buffet','Buffet',3000,'fixed',0,0,'2035-11-01','confirmed') returning id",[customer,provider,a])).rows[0].id;
+ const withContract=(await summary()).contracted;
+ await as(customer,()=>rpc('decpro_contract_dispute',[id,'Não contratei este buffet']));
+ let r=await row(id);assert.equal(r.status,'confirmed','history and status are kept');
+ assert.equal((await db.query('select count(*)::int n from planning_reminders where source_record_id=$1',[id])).rows[0].n,1,'the professional is notified');assert.equal(r.disputed_by,'client');
+ assert.equal((await summary()).contracted,withContract-3000);
+ const page=await as(customer,()=>rpc('decpro_client_expenses_page'));assert.equal(page.rows.find(x=>x.id===id).disputed_by,'client');
+ await as(ua,()=>assert.rejects(rpc('decpro_contract_dispute',[id,null,true]),/Only who disputed/));
+ await as(customer,()=>rpc('decpro_contract_dispute',[id,null,true]));
+ r=await row(id);assert.equal(r.disputed_by,null);assert.equal((await summary()).contracted,withContract);
+ assert.ok((await db.query("select count(*)::int n from contract_history where contract_id=$1 and action in ('disputed','dispute_withdrawn')",[id])).rows[0].n>=2);
+});
+const providers=user=>as(user,()=>db.query('select * from decpro_client_contract_providers()')).then(r=>r.rows);
+test('the client picks only professionals already contacted, saved or quoted',async()=>{
+ assert.deepEqual(await providers(customer),[]);
+ await as(customer,()=>rpc('decpro_toggle_favorite',[provider]));
+ assert.deepEqual((await providers(customer)).map(p=>p.id),[provider]);
+ assert.deepEqual(await providers(ua),[]);
+});
