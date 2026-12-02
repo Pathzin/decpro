@@ -7,7 +7,7 @@ try{
  from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.prokind='f' and (p.proname like 'decpro_%' or p.proname like 'admin_%' or p.proname in ('create_organization','select_subscription_plan','is_platform_admin','is_organization_member')) order by p.proname,p.oid`)).rows;
  const rows=functions.map(f=>{
   const validations=[...new Set([...f.body.matchAll(/(?:public\.|decpro_private\.)(decpro_[a-z_]+|admin_[a-z_]+|is_organization_member|is_platform_admin)\s*\(/g)].map(m=>m[1]))];
-  const explicitAuth=/auth\.uid\(\)|auth\.jwt\(\)|decpro_assert_platform_admin|decpro_private\.admin_|decpro_can_operate|decpro_manage_provider|decpro_planning_|decpro_contract_|decpro_assist_|decpro_notice_access|decpro_visible_provider/.test(f.body);
+  const explicitAuth=/auth\.uid\(\)|auth\.jwt\(\)|decpro_assert_platform_admin|decpro_private\.admin_|decpro_can_operate|decpro_manage_provider|decpro_planning_|decpro_contract_|decpro_notice_access|decpro_visible_provider/.test(f.body);
   return {signature:f.signature,security:f.security_definer?'DEFINER':'INVOKER',search_path:f.config||[],execute:{anon:f.anon,authenticated:f.authenticated,service_role:f.service_role},validations,explicitIdentityOrDelegation:explicitAuth,review:f.anon?'Anonymous narrow DTO/boolean/quota; manual family review':f.authenticated?'Authenticated; relationship guards and RLS reviewed by family tests':'Internal/SQL owner only',privilegeEscalationRisk:f.security_definer?'Owner privileges; authorization/delegation must remain explicit':'Invoker privileges and RLS'};
  });
  const insecure=functions.filter(f=>f.security_definer&&(f.anon||f.authenticated)&&!(f.config||[]).some(c=>/^search_path=(?:""|)$/.test(c)));

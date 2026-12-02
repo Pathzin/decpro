@@ -46,7 +46,6 @@
   "src/app/conversas/page.tsx": "src/app/(workspace)/conversas/page.tsx",
   "src/app/conversas/[id]/page.tsx": "src/app/(workspace)/conversas/[id]/page.tsx",
   "src/app/perfil-publico/page.tsx": "src/app/(workspace)/perfil-publico/page.tsx",
-  "src/app/assistente/page.tsx": "src/app/(workspace)/assistente/page.tsx",
   "src/app/notificacoes/page.tsx": "src/app/(workspace)/notificacoes/page.tsx",
   "src/app/profissional/contratos/page.tsx": "src/app/(workspace)/profissional/contratos/page.tsx",
   "src/app/profissional/contratos/[id]/page.tsx": "src/app/(workspace)/profissional/contratos/[id]/page.tsx",

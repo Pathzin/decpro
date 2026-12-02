@@ -25,7 +25,5 @@ export function validateEnvironment(env: Environment): void {
     }
     if (!env.ADMIN_SECURITY_QUESTION || !/^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/.test(env.ADMIN_SECURITY_ANSWER_HASH || "") || Buffer.byteLength(env.ADMIN_CHALLENGE_SECRET || "") < 32 || !env.SUPABASE_SERVICE_ROLE_KEY) fail("configuração administrativa server-only");
   }
-  if (env.AI_PROVIDER && env.AI_PROVIDER !== "openai") fail("AI_PROVIDER");
-  if (env.AI_PROVIDER && (!env.AI_MODEL || !/^[a-zA-Z0-9._-]{1,100}$/.test(env.AI_MODEL) || !env.AI_API_KEY)) fail("AI_MODEL / AI_API_KEY");
   if (env.VAPID_PRIVATE_KEY && !env.VAPID_PUBLIC_KEY) fail("VAPID_PUBLIC_KEY");
 }
