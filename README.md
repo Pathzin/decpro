@@ -1,48 +1,42 @@
-# DecPro
+# Romam
 
-SaaS multiempresa para gestão de eventos. O contrato dos módulos operacionais, a migration que deve ser aplicada no Supabase e as instruções de validação estão em [docs/MVP.md](docs/MVP.md).
+SaaS multiempresa para eventos (antes DecPro). Reúne marketplace de profissionais, portal do cliente, gestão para empresas e profissionais independentes e um console administrativo. Usa Next.js (App Router), React, TypeScript e Supabase.
 
-Validação: `npm run lint`, `npm run build` e `npm test`.
+**Status de produção: NOT READY.** A validação local não substitui staging de Auth/Storage/Realtime, revisão jurídica, backups/restore, domínio, limites de infraestrutura e monitoramento.
 
-Macrofase 4 + 5: operação avançada, site do evento/RSVP, SEO, comparação, PWA e notificações estão documentados em [docs/PHASE-4-5.md](docs/PHASE-4-5.md). O responsável informou que as migrations até `202610110005_decpro_notifications.sql` foram aplicadas.
+## Desenvolvimento local
 
-Macrofase final 6 + 7: [DecPro Assist e validações](docs/PHASE-6-7.md), [auditoria de segurança](docs/SECURITY-AUDIT.md), [mapa de privacidade](docs/PRIVACY-DATA-MAP.md), [runbook de produção](docs/PRODUCTION-RUNBOOK.md) e [staging/deployment](docs/DEPLOYMENT.md). Há cinco novas migrations `202610120001`–`202610120005`, para aplicação manual em ordem; nenhuma foi executada remotamente. Assist é opcional, server-only e somente leitura; não há histórico de conversas ou processamento de pagamentos.
+Requer Node 24.
 
-**Status de produção: NOT READY.** Validação local não substitui staging Auth/Storage/Realtime, revisão jurídica, backups/restore, domínio/Auth, limites de infraestrutura e agendamento/monitoramento manual. Evidências em [docs/audits/phase-6-7](docs/audits/phase-6-7/README.md). Node 24 foi usado; copie somente os nomes de `.env.example` para configurar o ambiente protegido, sem commitar valores.
-
-As instruções abaixo descrevem o desenvolvimento local com Next.js.
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+npm ci
+cp .env.example .env.local   # preencha somente os valores do seu ambiente
+npm run dev -- --port 3001 --hostname 127.0.0.1
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Use a mesma origem de `DECPRO_SITE_URL` no navegador (por exemplo, `http://127.0.0.1:3001`). Os cookies de sessão são por host: `localhost` e `127.0.0.1` não compartilham login.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Sem `ADMIN_*` e `SUPABASE_SERVICE_ROLE_KEY`, o console administrativo e os convites não funcionam. O produto não utiliza Assist ou serviço de IA. Fora de `development`, a aplicação recusa iniciar se a configuração obrigatória estiver ausente (`src/lib/environment.ts`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Validação
 
-## Learn More
+```sh
+npm run check
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Banco de dados
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+As migrations em `supabase/migrations/` são aplicadas manualmente, em ordem, no Supabase. Confira no projeto remoto quais já foram aplicadas antes de testar uma funcionalidade nova. O contrato inicial está em [docs/MVP.md](docs/MVP.md).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Documentação
 
-## Deploy on Vercel
+- Escopo atual: [PRODUCT.md](PRODUCT.md)
+- Estrutura e fronteiras: [arquitetura](docs/architecture.md)
+- Identidade e acessibilidade: [design](docs/design.md)
+- Preparação local: [onboarding](docs/onboarding.md)
+- Comandos e dívida de regras: [qualidade](docs/quality.md)
+- Ferramentas, evidências e migrations pendentes: [setup](docs/setup.md)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fases e módulos: [docs/PHASE-4-5.md](docs/PHASE-4-5.md), [docs/PHASE-6-7.md](docs/PHASE-6-7.md)
+- Segurança e privacidade: [docs/SECURITY-AUDIT.md](docs/SECURITY-AUDIT.md), [docs/PRIVACY-DATA-MAP.md](docs/PRIVACY-DATA-MAP.md)
+- Produção: [docs/PRODUCTION-RUNBOOK.md](docs/PRODUCTION-RUNBOOK.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
