@@ -17,6 +17,7 @@ function load(file, dependencies = {}) {
     if (name === "@/lib/workspace/validation") return validation;
     if (name === "@/lib/workspace/pagination") return load("src/lib/workspace/pagination.ts");
     if (name === "@/lib/organization-input") return load("src/lib/organization-input.ts");
+    if (name === "@/lib/marketplace/profile-options") return load("src/lib/marketplace/profile-options.ts");
     if (name === "@/lib/workspace/images") return load("src/lib/workspace/images.ts");
     return nativeRequire(name);
   } }, { filename: file });
