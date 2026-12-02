@@ -1,3 +1,7 @@
+// shortcut: paid plans stay off during the free launch; every provider goes to manual review.
+// Set to true to bring back plan choice and payment once plans are launched.
+export const PLANS_ENABLED = false;
+
 export const plans = [
   { id: "monthly", name: "Mensal", price: "R$ 49,90", amount: "49,90", duration: "1 mês", billing: "por mês", subtitle: "Para começar", description: "Ideal para conhecer a plataforma e organizar seus eventos com mais praticidade." },
   { id: "quarterly", name: "Trimestral", price: "R$ 139,99", amount: "139,99", duration: "3 meses", billing: "por trimestre", subtitle: "Mais escolhido", description: "Equilíbrio entre recursos e investimento para ganhar tempo e profissionalizar sua gestão." },

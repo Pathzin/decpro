@@ -6,8 +6,11 @@ import { logout } from "@/app/auth/actions";
 import { readSubscription, requirePendingWorkspace, workspaceWhatsapp } from "@/lib/subscription";
 import { PlanPicker } from "./plan-picker";
 import styles from "./plans.module.css";
+import { redirect } from "next/navigation";
+import { PLANS_ENABLED } from "@/lib/plans";
 
 export default async function PlansPage() {
+  if (!PLANS_ENABLED) redirect("/aguardando-liberacao");
   const workspace = await requirePendingWorkspace();
   const subscription = await readSubscription(workspace.supabase, workspace.organization.id);
   return <SessionBoundary key={workspace.user.id} userId={workspace.user.id}><div className={styles.page}>

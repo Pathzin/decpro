@@ -20,7 +20,7 @@
 .form legend { width: 100%; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 16px; text-transform: uppercase; }
 .fieldGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 18px; }
 .fieldGrid label { min-width: 0; }
-.fieldGrid input { min-width: 0; height: 49px; padding: 12px 13px; background: rgba(255,255,255,.7); }
+.fieldGrid input, .fieldGrid select { width: 100%; min-width: 0; height: 49px; padding: 12px 13px; background-color: rgba(255,255,255,.7); }
 .form > :global(.primary-button) { min-height: 51px; }
 .accessNote { color: var(--muted); font-size: 10px; line-height: 1.8; margin-top: 18px; text-align: center; }
 @media (max-width: 1100px) { .signupPage { grid-template-columns: 35fr 65fr; } .photoPanel { padding-inline: 30px; } .story h2 { font-size: 42px; } .story > p:last-child { font-size: 12px; } .formPanel { padding-inline: 30px; } }
@@ -30,7 +30,7 @@
 .brand { background: rgba(248,246,241,.92); padding: 14px 18px; border-radius: var(--radius-sm); }
 .formBrand :global(.brand-image) { width: 108px; }
 .fieldGrid label { font-size: 12px; }
-.fieldGrid input { font-size: 14px; }
+.fieldGrid input, .fieldGrid select { font-size: 14px; }
 .form legend { font-size: 11px; letter-spacing: .12em; color: var(--accent-dark); }
 .story > p:last-child { font-size: 14px; line-height: 1.9; }
 @media(max-width:1100px) { .story h2 { font-size: 34px; } }
@@ -38,7 +38,7 @@
 @media(max-width:480px) { .formContent h1 { font-size: 30px; } }
 
 
-@media(max-width:800px){.fieldGrid{grid-template-columns:minmax(0,1fr)}.formContent{max-width:540px}.formPanel{padding-bottom:max(32px,env(safe-area-inset-bottom))}.fieldGrid input{font-size:16px}.loginPrompt a{min-height:44px;display:inline-flex;align-items:center}.loginPrompt{flex-wrap:wrap}}
+@media(max-width:800px){.fieldGrid{grid-template-columns:minmax(0,1fr)}.formContent{max-width:540px}.formPanel{padding-bottom:max(32px,env(safe-area-inset-bottom))}.fieldGrid input,.fieldGrid select{font-size:16px}.loginPrompt a{min-height:44px;display:inline-flex;align-items:center}.loginPrompt{flex-wrap:wrap}}
 
 
 /* Garden Editorial: legible story over the photograph */
@@ -49,3 +49,9 @@
 .formPanel{background:var(--ivory)}
 .formContent{background:#fff;border:1px solid var(--rule);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);padding:clamp(24px,3vw,40px)}
 .form legend{color:var(--moss);font-weight:600}
+.fieldGrid label:has(> select[name="category_id"]) { grid-column: 1 / -1; }
+.fieldGrid label > small { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.5; }
+.fieldGrid label > small:empty { display: none; }
+/* Custom chevron so every select matches the inputs (Safari ignores height on native selects).
+   !important only because the global .mono-public field reset clears backgrounds with !important. */
+.fieldGrid label > select { -webkit-appearance: none; appearance: none; padding-right: 34px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5 8l5 5 5-5' fill='none' stroke='%236F6B63' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") right 12px center / 16px no-repeat, #fff !important; }

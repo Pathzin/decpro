@@ -42,8 +42,8 @@ test('A: actual signup action validates live Fotografia, creates workspace and p
     '@/lib/admin': { ADMIN_COOKIE: 'fixture' }, '@/lib/auth': {},
   })('src/app/auth/actions.ts');
   const form = new FormData();
-  Object.entries({ full_name: 'João Fotografia', email: 'signup@example.test', password: 'example-password', confirm_password: 'example-password', name: 'João Fotografia', document_number: '52998224725', phone: '18999999999', office_address: 'Endereço apenas para teste', category_id: 'photographer' }).forEach(([key, value]) => form.set(key, value));
-  await assert.rejects(async () => { const response = await actions.signup({}, form); throw Error(JSON.stringify(response)); }, /REDIRECT:\/planos/);
+  Object.entries({ full_name: 'João Fotografia', email: 'signup@example.test', password: 'example-password', confirm_password: 'example-password', name: 'João Fotografia', document_number: '52998224725', phone: '18999999999', office_address: 'Endereço apenas para teste', category_id: 'photographer', legal_accept: 'on' }).forEach(([key, value]) => form.set(key, value));
+  await assert.rejects(async () => { const response = await actions.signup({}, form); throw Error(JSON.stringify(response)); }, /REDIRECT:\/aguardando-liberacao/);
   const saved = (await db.query('select p.*,o.status from provider_profiles p join organizations o on o.id=p.organization_id join organization_members m on m.organization_id=o.id where m.user_id=$1', [owner])).rows;
   assert.equal(saved.length, 1); profile = saved[0].id; org = saved[0].organization_id;
   assert.equal(saved[0].category_id, 'photographer'); assert.equal(saved[0].active, false); assert.equal(saved[0].public_discovery, false); assert.equal(saved[0].city, null); assert.equal(saved[0].status, 'pending');
@@ -172,7 +172,7 @@ test('missing, inactive or invented registration category never changes the prev
       '@/lib/supabase/server': { createClient: async () => supabase }, '@/lib/admin': {}, '@/lib/auth': {},
     })('src/app/auth/actions.ts');
     const form = new FormData();
-    Object.entries({ full_name: 'Pessoa do Teste', email: 'test@example.test', password: 'example-password', confirm_password: 'example-password', name: 'Empresa do Teste', document_number: '52998224725', phone: '11999999999', office_address: 'Endereço de teste', category_id: category }).forEach(([key, value]) => form.set(key, value));
+    Object.entries({ full_name: 'Pessoa do Teste', email: 'test@example.test', password: 'example-password', confirm_password: 'example-password', name: 'Empresa do Teste', document_number: '52998224725', phone: '11999999999', office_address: 'Endereço de teste', category_id: category, legal_accept: 'on' }).forEach(([key, value]) => form.set(key, value));
     assert.ok((await actions.signup({}, form)).error); assert.deepEqual(mutations, []);
     assert.deepEqual(reads, category ? ['decpro_public_category_page'] : []);
   }

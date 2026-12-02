@@ -18,7 +18,8 @@ test('security: production CSP blocks framing, objects and untrusted scripts wit
  assert.ok(!policy.includes('unsafe-eval'));assert.match(policy,/frame-ancestors 'none'/);assert.match(policy,/object-src 'none'/);
  assert.match(policy,/connect-src 'self' https:\/\/backend.example.test wss:\/\/backend.example.test/);
  assert.ok(!contentSecurityPolicy('fixture','javascript:unsafe',false).includes('javascript:'));
- assert.ok(contentSecurityPolicy('fixture','https://backend.example.test',false,true).includes('https://fonts.googleapis.com'));
+ // Print documents use system fonts, so no third-party font host is allowed (no reader IP sent to Google).
+ assert.ok(!policy.includes('fonts.gstatic.com'));
  assert.ok(!policy.includes('fonts.googleapis.com'));
 });
 test('security: service-role grant issuance follows verified identity and binds to that session only',async()=>{

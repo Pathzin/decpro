@@ -1,3 +1,4 @@
+import { PasswordInput } from "@/components/password-input";
 import {SessionBoundary} from "@/components/session-boundary";
 import { redirect } from "next/navigation";
 import { hasAdminChallenge, hasAdminLogin, hasDatabaseChallenge, requirePlatformAdmin } from "@/lib/admin";
@@ -12,7 +13,7 @@ export default async function VerificationPage() {
   if (!await hasAdminLogin(user.id, sessionId)) redirect("/daniel/olimbo@@/decpro22/entrar");
   const question = process.env.ADMIN_SECURITY_QUESTION;
   return <SessionBoundary key={user.id} userId={user.id}><AuthShell admin title="Uma segunda verificação" description="Responda à pergunta de segurança para continuar.">
-    {question ? <ActionForm action={verifyAdmin} submitLabel="Verificar acesso"><label>{question}<input name="answer" type="password" autoComplete="off" required maxLength={72} placeholder="Sua resposta" /></label></ActionForm> : <p className="form-error" role="alert">A pergunta de segurança ainda não foi configurada.</p>}
+    {question ? <ActionForm action={verifyAdmin} submitLabel="Verificar acesso"><label>{question}<PasswordInput name="answer" autoComplete="off" required maxLength={72} placeholder="Sua resposta" /></label></ActionForm> : <p className="form-error" role="alert">A pergunta de segurança ainda não foi configurada.</p>}
     <form action={logout} className="auth-switch"><button className="text-button">Sair da conta</button></form>
   </AuthShell></SessionBoundary>;
 }

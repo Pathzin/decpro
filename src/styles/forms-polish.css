@@ -1,0 +1,14 @@
+/* Form consistency across the product.
+   A checkbox or radio placed first inside its label sits beside the text, never above it:
+   module styles give inputs width:100%, which pushed the box onto its own line. */
+label:has(> input:is([type=checkbox],[type=radio]):first-child):not([class*=Option]):not([class*=visibilityControl]):not([class*=toggle]){display:flex!important;flex-direction:row!important;align-items:center;gap:10px;min-height:44px;line-height:1.4}
+label:has(> input:is([type=checkbox],[type=radio]):first-child):not([class*=Option]):not([class*=visibilityControl]):not([class*=toggle])>input{flex:0 0 20px;width:20px!important;height:20px!important;min-height:0!important;margin:0;padding:0}
+/* Filters: every control in a filter row shares one height and baseline. */
+.collection-filter{align-items:end}
+.collection-filter :is(input:not([type=checkbox]):not([type=radio]),select),.collection-filter button{min-height:48px;box-sizing:border-box}
+.collection-filter select{padding-inline:12px;font-size:15px}
+.collection-filter>a,.collection-filter .text-button{display:inline-flex;align-items:center;min-height:48px}
+/* A secondary button that follows a group of fields keeps breathing room. */
+:is(div,fieldset)+.outline-button{margin-top:12px}
+/* Totals read as a compact 2-column grid on phones instead of one long column. */
+@media(max-width:700px){.financial-summary{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 12px!important}.financial-summary>div{padding:0!important;border:0!important}.financial-summary dd{font-size:18px}}

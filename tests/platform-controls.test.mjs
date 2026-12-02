@@ -145,7 +145,7 @@ test('manual waiting screen omits billing; direct plans and actions redirect, er
   const workspace = { organization: { id: randomUUID(), name: 'Empresa', status: 'pending' }, user: { id: randomUUID() }, supabase: { rpc: async () => ({ data: 'manual' }) } };
   const load = categoryLoader({ '@/lib/auth': { requireWorkspacePage: async () => workspace, getWorkspace: async () => workspace, workspacePath: () => '/aguardando-liberacao' }, 'next/navigation': { redirect } });
   const html = renderToStaticMarkup(await load('src/app/aguardando-liberacao/page.tsx').default());
-  assert.match(html, /Seu acesso ao Romam está aguardando liberação/); assert.doesNotMatch(html, /Escolher plano|WhatsApp|Pagamento confirmado/);
+  assert.match(html, /Obrigado por se cadastrar no Romam!/); assert.match(html, /Por que analisamos cada fornecedor/); assert.match(html, /LGPD/); assert.doesNotMatch(html, /Escolher plano|WhatsApp|Pagamento confirmado/);
   await assert.rejects(load('src/lib/subscription.ts').requirePendingWorkspace(), /REDIRECT:\/aguardando-liberacao/);
   const { registrationAccess } = categoryLoader()('src/lib/registration-access.ts');
   await assert.rejects(registrationAccess({ rpc: async () => ({ data: null, error: { code: '42501' } }) }, a), /Não foi possível/);
@@ -168,8 +168,8 @@ test('actual signup action follows saved manual/SaaS mode, never a browser flag 
     };
     const load = categoryLoader({ 'next/headers': { cookies: async () => ({ delete() {} }) }, 'next/navigation': { redirect: path => { throw Error('REDIRECT:' + path); } }, '@/lib/supabase/server': { createClient: async () => supabase }, '@/lib/admin': { ADMIN_COOKIE: 'test' }, '@/lib/auth': {} });
     const form = new FormData();
-    Object.entries({ full_name: 'Pessoa de Teste', email, password: 'test-password', confirm_password: 'test-password', name: 'Empresa de Teste '+id, document_number: '52998224725', phone: '18999999999', office_address: 'Endereço de teste', category_id: 'photographer', manual_access_mode: String(!manual) }).forEach(([key, value]) => form.set(key, value));
-    await assert.rejects(load('src/app/auth/actions.ts').signup({}, form), new RegExp('REDIRECT:' + (manual ? '/aguardando-liberacao' : '/planos')));
+    Object.entries({ full_name: 'Pessoa de Teste', email, password: 'test-password', confirm_password: 'test-password', name: 'Empresa de Teste '+id, document_number: '52998224725', phone: '18999999999', office_address: 'Endereço de teste', category_id: 'photographer', manual_access_mode: String(!manual), legal_accept: 'on' }).forEach(([key, value]) => form.set(key, value));
+    await assert.rejects(load('src/app/auth/actions.ts').signup({}, form), /REDIRECT:\/aguardando-liberacao$/ /* paid plans are off during the beta (PLANS_ENABLED) */);
     assert.equal(await as(id, () => rpc('decpro_registration_access')), manual ? 'manual' : 'saas');
     const workspace = (await db.query('select o.status from organizations o join organization_members m on m.organization_id=o.id where m.user_id=$1', [id])).rows[0];
     assert.equal(workspace.status, 'pending');

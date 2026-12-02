@@ -9,6 +9,9 @@
 .auth-form input { width: 100%; border: 1px solid var(--border); border-radius: 5px; background: var(--card); padding: 12px 13px; font: inherit; color: var(--foreground); }
 .auth-form input::placeholder { color: var(--muted); }
 .auth-form input:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+.auth-form .legal-accept { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.55; }
+.auth-form .legal-accept input { flex: 0 0 20px; width: 20px; height: 20px; min-height: 20px; margin: 1px 0 0; padding: 0; }
+.legal-accept a { text-decoration: underline; text-underline-offset: 3px; }
 button { font: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
 .primary-button { border: 0; border-radius: 5px; background: var(--champagne); color: #fff; padding: 13px 18px; font-size: 12px; font-weight: 500; text-align: center; }

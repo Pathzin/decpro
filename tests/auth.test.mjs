@@ -25,6 +25,9 @@ function load(file, dependencies, env = {}) {
       if (name === "@/lib/admin-path") return load("src/lib/admin-path.ts", {});
       if (name === "@/lib/landing-destination") return load("src/lib/landing-destination.ts", {});
       if (name === "@/lib/registration-access") return load("src/lib/registration-access.ts", {});
+      if (name === "@/lib/legal") return load("src/lib/legal.ts", {});
+      if (name === "@/lib/marketplace/profile-options") return load("src/lib/marketplace/profile-options.ts", {});
+      if (name === "@/lib/plans") return load("src/lib/plans.ts", {});
       if (name in dependencies) return dependencies[name];
       if (name === "@/lib/admin-challenge") return { registerAdminChallenge: async () => false };
       if (name === "@/lib/marketplace/account") return load("src/lib/marketplace/account.ts", dependencies, env);
@@ -344,12 +347,13 @@ function signupHarness({ mismatch = false, wrongEmail = false, noSession = false
   form.set("document_number", "529.982.247-25");
   form.set("phone", "(11) 99999-9999");
   form.set("office_address", "Endereço fictício de teste");
+  form.set("legal_accept", "on");
   return { actions, form, events };
 }
 
 test("signup replaces the prior session and creates a pending organization from submitted data", async () => {
   const { actions, form, events } = signupHarness();
-  await assert.rejects(actions.signup({}, form), /REDIRECT:\/planos$/);
+  await assert.rejects(actions.signup({}, form), /REDIRECT:\/aguardando-liberacao$/);
   assert.ok(events.findIndex(([event]) => event === "signout") < events.findIndex(([event]) => event === "signup"));
   const signupInput = events.find(([event]) => event === "signup")[1];
   assert.equal(signupInput.email, form.get("email"));
@@ -370,13 +374,13 @@ test("signup never calls the organization RPC with a prior admin identity or wro
   for (const options of [{ mismatch: true }, { wrongEmail: true }, { noSession: true }]) {
     const { actions, form, events } = signupHarness(options);
     assert.match((await actions.signup({}, form)).error, /validar a sessão da nova conta/);
-    assert.equal(events.some(([event, name]) => event === "rpc" && name !== "decpro_public_category_page"), false);
+    assert.equal(events.some(([event, name]) => event === "rpc" && !["decpro_public_category_page", "decpro_company_name_available"].includes(name)), false);
     assert.equal(events.filter(([event]) => event === "signout").length, 2);
   }
 });
 
 test("invalid signup inputs fail before modifying the previous session", async () => {
-  for (const [field, value] of [["confirm_password", "different"], ["phone", ""], ["document_number", ""], ["office_address", ""]]) {
+  for (const [field, value] of [["confirm_password", "different"], ["phone", ""], ["document_number", ""], ["office_address", ""], ["legal_accept", ""]]) {
     const { actions, form, events } = signupHarness();
     form.set(field, value);
     assert.ok((await actions.signup({}, form)).error);
@@ -387,7 +391,7 @@ test("invalid signup inputs fail before modifying the previous session", async (
 test("signup errors never create an organization; RPC failures keep the new account for fallback", async () => {
   const rejected = signupHarness({ signupError: true });
   assert.ok((await rejected.actions.signup({}, rejected.form)).error);
-  assert.equal(rejected.events.some(([event, name]) => event === "rpc" && name !== "decpro_public_category_page"), false);
+  assert.equal(rejected.events.some(([event, name]) => event === "rpc" && !["decpro_public_category_page", "decpro_company_name_available"].includes(name)), false);
   const failedRpc = signupHarness({ rpcError: true });
   assert.match((await failedRpc.actions.signup({}, failedRpc.form)).error, /Sua conta foi criada/);
   assert.equal(failedRpc.events.filter(([event]) => event === "signout").length, 1);
@@ -406,7 +410,7 @@ test("onboarding uses the same four business parameters and keeps existing works
     },
   });
   const { form } = signupHarness();
-  await assert.rejects(actions.createOrganization({}, form), /REDIRECT:\/planos$/);
+  await assert.rejects(actions.createOrganization({}, form), /REDIRECT:\/aguardando-liberacao$/);
   const creation = calls.find(([name]) => name === "create_organization");
   assert.ok(creation);
   assert.deepEqual(Object.keys(creation[1]).sort(), ["p_document_number", "p_name", "p_office_address", "p_phone"]);
@@ -453,6 +457,7 @@ test("real SSR signup replaces administrative cookies and uses the decorator tok
     if (url.pathname.endsWith('/decpro_registration_access')) return Response.json('saas');
     if (url.pathname.endsWith("/decpro_initialize_workspace_provider")) { assert.equal(bearer, `Bearer ${decoratorSession.access_token}`); assert.equal(JSON.parse(init.body).p_category, "photographer"); return Response.json("fixture-profile"); }
     if (url.pathname.endsWith("/decpro_save_identity")) {assert.equal(bearer, `Bearer ${decoratorSession.access_token}`);assert.equal(JSON.parse(init.body).p_full_name,"Decoradora de Teste");return Response.json(null);}
+    if (url.pathname.endsWith("/decpro_record_legal_acceptance")) { assert.equal(bearer, `Bearer ${decoratorSession.access_token}`); assert.equal(JSON.parse(init.body).p_channel, "provider_signup"); return Response.json(null); }
     if (url.pathname.endsWith("/create_organization")) {
       assert.equal(bearer, `Bearer ${decoratorSession.access_token}`);
       assert.deepEqual(Object.keys(JSON.parse(init.body)).sort(), ["p_document_number", "p_name", "p_office_address", "p_phone"]);
@@ -478,7 +483,7 @@ test("real SSR signup replaces administrative cookies and uses the decorator tok
     "@/lib/supabase/server": server, "@/lib/organization-input": load("src/lib/organization-input.ts", {}),
   });
   const { form } = signupHarness();
-  await assert.rejects(actions.signup({}, form), /REDIRECT:\/planos$/);
+  await assert.rejects(actions.signup({}, form), /REDIRECT:\/aguardando-liberacao$/);
   assert.equal(rpcCalled, true);
   assert.equal(jar.has("decpro-admin-challenge"), false);
   const { data } = await (await server.createClient()).auth.getUser();

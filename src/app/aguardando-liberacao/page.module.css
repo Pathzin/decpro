@@ -1,0 +1,16 @@
+/* Thank-you / review status for providers awaiting approval. */
+.steps { display: grid; gap: 0; margin: 22px 0 8px; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; display: grid; gap: 4px; padding: 0 0 20px 44px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border: 1.5px solid #C7D0BE; border-radius: 50%; background: #fff; font-size: 13px; font-weight: 600; color: #4F5A41; }
+.steps li::after { content: ""; position: absolute; left: 15px; top: 32px; bottom: 2px; width: 1.5px; background: #D8D2C8; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li:last-child::after { display: none; }
+.steps li[data-state="done"]::before { content: "✓"; border-color: #667255; background: #667255; color: #fff; }
+.steps li[data-state="current"]::before { border-color: #667255; box-shadow: 0 0 0 4px rgba(102,114,85,.16); }
+.steps strong { font-size: 15px; font-weight: 600; color: #2E3128; }
+.steps span { font-size: 13.5px; line-height: 1.55; color: #6F6B63; overflow-wrap: anywhere; }
+.steps b { font-weight: 600; color: #2E3128; }
+.why { display: grid; gap: 10px; margin-top: 18px; padding: 18px; border: 1px solid #D8D2C8; border-radius: 12px; background: #F7F5EF; }
+.why h2 { margin: 0; font-size: 15px; font-weight: 600; color: #2E3128; }
+.why p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #6F6B63; }
+.free { margin: 16px 0 0; font-size: 13px; color: #4F5A41; }

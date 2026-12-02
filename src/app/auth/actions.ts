@@ -10,6 +10,8 @@ import { organizationInput } from "@/lib/organization-input";
 import { accountType } from "@/lib/marketplace/account";
 import { landingDestination } from "@/lib/landing-destination";
 import { registrationAccess } from "@/lib/registration-access";
+import { PLANS_ENABLED } from "@/lib/plans";
+import { LEGAL_VERSIONS, LEGAL_ACCEPT_ERROR, acceptedLegal } from "@/lib/legal";
 
 import { validPersonName, normalizeText } from "@/lib/registration-fields";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -52,9 +54,13 @@ export async function signup(_state: FormState, data: FormData): Promise<FormSta
   const business = organizationInput(data);
   if (!business.values) return { error: business.error };
   if (!String(data.get("category_id") || "").trim()) return { error: "Selecione sua área de atuação principal." };
+  if (!acceptedLegal(data)) return { error: LEGAL_ACCEPT_ERROR };
   const supabase = await createClient({ requireCookieWrites: true });
   const category = await selectedProfessionalCategory(supabase, data);
   if (!category) return { error: "Selecione uma categoria ativa do catálogo. Se a lista não carregar, tente novamente." };
+  // Checked before the account exists, so a taken name never leaves an account without a company.
+  const { data: nameAvailable } = await supabase.rpc("decpro_company_name_available", { p_name: business.values.p_name, p_organization: null, p_provider: null });
+  if (nameAvailable === false) return { error: "Já existe uma empresa cadastrada com esse nome. Escolha outro nome para continuar." };
   (await cookies()).delete(ADMIN_COOKIE);
   // End only this browser's previous session before creating the independent account.
   const { error: signOutError } = await supabase.auth.signOut({ scope: "local" });
@@ -71,6 +77,8 @@ export async function signup(_state: FormState, data: FormData): Promise<FormSta
     await supabase.auth.signOut({ scope: "local" });
     return { error: "Não foi possível validar a sessão da nova conta. Entre com o e-mail e senha que você cadastrou." };
   }
+  const { error: legalError } = await supabase.rpc("decpro_record_legal_acceptance", { p_terms_version: LEGAL_VERSIONS.terms, p_privacy_version: LEGAL_VERSIONS.privacy, p_channel: "provider_signup" });
+  if (legalError) return { error: "Sua conta foi criada, mas não foi possível registrar o aceite dos termos. Entre com seu e-mail e senha para concluir o cadastro." };
   const { data: organizationId, error: organizationError } = await supabase.rpc("create_organization", business.values);
   if (organizationError?.code === "23505") return {error:"Já existe uma empresa cadastrada com esse nome. Escolha outro nome para continuar."};
   if (organizationError) return { error: "Sua conta foi criada, mas não foi possível cadastrar a empresa. Entre com seu e-mail e senha para concluir os dados empresariais." };
@@ -78,7 +86,7 @@ export async function signup(_state: FormState, data: FormData): Promise<FormSta
   if (nameError) return {error: "Sua conta foi criada, mas o nome não pôde ser salvo. Entre para concluir seu perfil."};
   const { error: profileError } = await supabase.rpc("decpro_initialize_workspace_provider", { p_category: category });
   if (profileError) return { error: "Sua conta e empresa foram criadas, mas a categoria não pôde ser vinculada ao rascunho. Entre para concluir o Perfil público após a liberação da empresa. Nenhum perfil foi publicado." };
-  redirect(await registrationAccess(supabase, organizationId) === 'manual' ? '/aguardando-liberacao' : '/planos');
+  redirect(!PLANS_ENABLED || await registrationAccess(supabase, organizationId) === 'manual' ? '/aguardando-liberacao' : '/planos');
 }
 
 export async function createOrganization(_state: FormState, data: FormData): Promise<FormState> {
@@ -95,7 +103,7 @@ export async function createOrganization(_state: FormState, data: FormData): Pro
   const { error: profileError } = await supabase.rpc("decpro_initialize_workspace_provider", { p_category: category });
   if (profileError) return { error: "A empresa foi cadastrada, mas o rascunho profissional não pôde ser preparado. Conclua o Perfil público após a liberação de acesso." };
   const workspace = await getWorkspaceFresh();
-  if (workspace.organization?.status === "pending") redirect(await registrationAccess(supabase, workspace.organization.id) === 'manual' ? '/aguardando-liberacao' : '/planos');
+  if (workspace.organization?.status === "pending") redirect(!PLANS_ENABLED || await registrationAccess(supabase, workspace.organization.id) === 'manual' ? '/aguardando-liberacao' : '/planos');
   redirect(workspacePath(workspace.organization));
 }
 

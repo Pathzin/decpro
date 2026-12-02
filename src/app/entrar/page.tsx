@@ -14,7 +14,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const destination = landingDestination((await searchParams).next);
   const { user, supabase } = await getIdentity();
   if (user && destination && await accountType(supabase, user.id) === "client") redirect(destination);
-  if (user) redirect(workspacePath((await getWorkspace()).organization));
+  const pending = user ? workspacePath((await getWorkspace()).organization) : null;
+  // An unfinished decorator signup keeps its session; send it back to its step, except /onboarding.
+  if (pending && pending !== "/onboarding") redirect(pending);
   const signupHref = destination ? `/cadastro/cliente?${new URLSearchParams({next:destination})}` : "/cadastro";
   return <main className={`${styles.loginPage}`}><SessionBoundary userId={null}/>
     <div className={styles.backdrop} aria-hidden="true"/>

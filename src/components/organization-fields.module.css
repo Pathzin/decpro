@@ -1,0 +1,25 @@
+/* Office address. Laid out by the width of the form itself (container query),
+   so it fits the wide signup page, the narrow /onboarding card and any phone. */
+.address { grid-column: 1 / -1; container-type: inline-size; min-width: 0; margin: 4px 0 0; padding: 0; border: 0; }
+.address legend { padding: 0; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.grid label { min-width: 0; }
+.address .grid input:not([type="checkbox"]), .address .grid select { width: 100%; min-width: 0; height: 49px; }
+/* !important only because the global .mono-public field reset clears select backgrounds with !important. */
+.address .grid select { -webkit-appearance: none; appearance: none; padding-right: 32px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5 8l5 5 5-5' fill='none' stroke='%236F6B63' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") right 10px center / 16px no-repeat, #fff !important; }
+.zip, .cepStatus, .street, .complement, .district { grid-column: 1 / -1; }
+.cepStatus { margin: -6px 0 0; font-size: 12.5px; line-height: 1.45; color: #6F6B63; }
+.cepStatus[data-tone="found"] { color: #4F5A41; }
+.cepStatus[data-tone="missing"], .cepStatus[data-tone="error"] { color: #8A4B3C; }
+.address .noNumber { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 49px; font-size: 13.5px; white-space: nowrap; cursor: pointer; }
+.address .noNumber > input { flex: none; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; border-radius: 4px; accent-color: #667255; }
+/* Wider forms: CEP beside its status, number beside "Sem número", city beside UF. */
+@container (min-width: 460px) {
+  .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .zip { grid-column: span 2; }
+  .cepStatus { grid-column: span 4; align-self: center; margin: 22px 0 0; }
+  .number, .noNumber { grid-column: span 3; }
+  .complement, .district { grid-column: span 3; }
+  .city { grid-column: span 4; }
+  .state { grid-column: span 2; }
+}
