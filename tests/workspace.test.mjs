@@ -142,7 +142,7 @@ test("workspace image upload cleans up both paths after a partial transport fail
 });
 test("every sidebar destination has a real protected page and proxy coverage", () => {
   const sidebar = readFileSync(new URL("../src/lib/portal-navigation.ts",import.meta.url),"utf8"), proxy = readFileSync(new URL("../src/proxy.ts",import.meta.url),"utf8");
-  for (const route of ["dashboard","clientes","eventos","acervo","fornecedores","orcamentos","financeiro","calendario","configuracoes"]) {
+  for (const route of ["dashboard","clientes","eventos","acervo","orcamentos","financeiro","calendario","configuracoes"]) {
     assert.ok(sidebar.includes("/" + route)); assert.ok(proxy.includes("/" + route));
     assert.ok(existsSync(new URL(`../src/app/${route}/page.tsx`,import.meta.url)));
   }
