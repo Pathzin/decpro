@@ -12,7 +12,7 @@ const load = categoryLoader({ './catalog-snapshot.json': snapshot });
 const { landingDestination, landingAccess } = load('src/lib/landing-destination.ts');
 
 test('landing login intentions accept only existing client routes and preserve marketplace filters', () => {
-  for (const path of ['/cliente/explorar', '/cliente/explorar/fotografos?city=Assis&state=SP', '/cliente/planejamento', '/cliente/sites', '/cliente/assistente']) {
+  for (const path of ['/cliente/explorar', '/cliente/explorar/fotografos?city=Assis&state=SP', '/cliente/planejamento', '/cliente/sites']) {
     assert.equal(landingDestination(path), path);
     assert.equal(new URL(landingAccess(path), 'https://decpro.test').searchParams.get('next'), path);
   }
@@ -21,10 +21,12 @@ test('landing login intentions accept only existing client routes and preserve m
 
 test('all resource destinations exist, are auth gated, and correspond to actual client tools', () => {
   const { clientResources } = load('src/components/landing/continuation.tsx');
-  assert.equal(clientResources.length, 17);
+  assert.equal(clientResources.length, 16);
   for (const [, , path] of clientResources) {
     assert.ok(existsSync('src/app' + path + '/page.tsx'), path);
-    assert.equal(landingDestination(path), path);
+    // Public specialty pages open directly; client tools stay behind login.
+    if (path.startsWith('/especialidades')) assert.equal(landingAccess(path), path);
+    else assert.equal(landingDestination(path), path);
   }
 });
 
@@ -54,23 +56,23 @@ test('resource search uses the real category route with structured city/UF and r
   function submit(data) { const tree = exports.ResourceSearch({ categories: snapshot }); tree.props.onSubmit({ preventDefault() {}, currentTarget: data }); }
   const category = snapshot.find(c => c.id === 'photographer');
   submit({ category: category.slug, city: ' Assis ', state: 'SP' });
-  const target = new URL(new URL(pushes[0], 'https://decpro.test').searchParams.get('next'), 'https://decpro.test');
-  assert.equal(target.pathname, '/cliente/explorar/' + category.slug);
+  const target = new URL(pushes[0], 'https://decpro.test');
+  assert.equal(target.pathname, '/especialidades/' + category.slug);
   assert.equal(target.searchParams.get('city'), 'Assis'); assert.equal(target.searchParams.get('state'), 'SP');
   for (const invalid of [{ city: '' }, { state: '' }, { state: 'ZZ' }, { category: 'fake' }]) submit({ category: category.slug, city: 'Assis', state: 'SP', ...invalid });
   assert.equal(pushes.length, 1); assert.equal(errors.filter(Boolean).length, 4);
 });
 import * as loadRuntime from 'react/jsx-runtime';
 
-test('editorial home keeps discovery first, real search and the closing invitation before the footer', () => {
+test('editorial home introduces Romam before discovery and preserves search and footer flows', () => {
  const source=readFileSync('src/app/page.tsx','utf8');
- const sequence=['HomeHeader','HomeHero','HomeCategories','HomeSuppliers','HomeSteps','HomePanel','HomeApp','HomeInspiration','HomeEcosystem','HomeForProfessionals','HomeFaq','LandingFooter'];
+ const sequence=['HomeHeader','HomeHero','HomeCategories','HomePanel','HomeSteps','HomeEcosystem','HomeForProfessionals','HomeFaq','HomeApp','LandingFooter'];
  let previous=-1;for(const name of sequence){const index=source.indexOf('<'+name);assert.ok(index>previous,name);previous=index;}
  assert.match(source,/<LandingSearch [^>]*skin=\{searchSkin\}/);
- assert.match(source,/<HomeFaq\/>\s*<\/main>\s*<LandingFooter\/>/);
+ assert.match(source,/<HomeFaq\/>\s*<HomeApp\/>\s*<\/main>\s*<LandingFooter\/>/);
  assert.doesNotMatch(source,/Pricing|Plans|DashboardPreview|<DarkFinalCTA/);
- const sections=readFileSync('src/components/home/sections.tsx','utf8');
- for(const id of ['busca','categorias','ecossistema','inspiracao','como-funciona','profissionais','duvidas'])assert.ok(sections.includes(`id="${id}"`),id);
+ const sections=readFileSync('src/components/home/sections.tsx','utf8')+readFileSync('src/components/home/how-it-works.tsx','utf8');
+ for(const id of ['busca','categorias','ecossistema','como-funciona','profissionais','duvidas'])assert.ok(sections.includes(`id="${id}"`),id);
  assert.doesNotMatch(sections,/R\$|\+500|10\.000|href="#"/);
  const panel=readFileSync('src/components/home/panel-showcase.tsx','utf8');
  assert.match(panel,/className=\{s\.laptop\} aria-hidden="true"/);assert.match(panel,/className=\{s\.phone\} aria-hidden="true"/);

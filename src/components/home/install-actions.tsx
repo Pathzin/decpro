@@ -7,7 +7,7 @@ type Mode = "unknown" | "installed" | "prompt" | "ios" | "android" | "desktop";
 
 /* Install the Romam web app (PWA). Chrome/Edge/Android offer a native prompt;
    iPhone needs the Share → "Adicionar à Tela de Início" steps; on a computer the
-   QR code beside this block opens the site on the phone. Server render shows a
+   QR code below this block opens the site on the phone. Server render shows a
    neutral line so hydration never mismatches. */
 export function InstallActions() {
   const [mode, setMode] = useState<Mode>("unknown");
@@ -53,7 +53,6 @@ export function InstallActions() {
       <li><span>Abra o menu do navegador, nos <strong>três pontinhos</strong> do canto.</span></li>
       <li><span>Toque em <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</span></li>
     </ol>}
-    {mode === "desktop" && <p className={s.appNote}>Aponte a câmera do celular para o código QR e instale o app pelo navegador do telefone.</p>}
     {mode === "unknown" && <p className={s.appNote}>Disponível para iPhone e Android, direto pelo navegador.</p>}
     {message && <p className={s.appNote} role="status">{message}</p>}
   </div>;

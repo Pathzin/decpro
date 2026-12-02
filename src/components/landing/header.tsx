@@ -6,7 +6,6 @@ import s from "@/app/landing.module.css";
 export const landingLinks = [
   { label: "Fornecedores", href: "#categorias" },
   { label: "Como funciona", href: "#como-funciona" },
-  { label: "Inspiração", href: "#inspiracao" },
 ];
 
 export function LandingHeader() {

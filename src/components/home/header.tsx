@@ -1,67 +1,67 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { browserClient } from "@/lib/supabase/browser";
 import { Arrow } from "./icons";
 import s from "./home.module.css";
 
-export type HomeNavCategory = { label: string; href: string; photo: string };
-
 const links = [
-  { label: "Inspiração", href: "#inspiracao" },
-  { label: "Como funciona", href: "#como-funciona" },
-  { label: "Planejamento", href: "#ecossistema" },
-  { label: "Para profissionais", href: "#profissionais" },
+  { label: "Fornecedores", href: "/especialidades" },
+  { label: "Como funciona", href: "/como-funciona" },
+  { label: "Planejamento", href: "/planejamento" },
 ];
+const proLink = { label: "Para fornecedores", href: "/para-fornecedores" };
 
-/* Announcement bar + centred brand header with a second navigation row.
-   The suppliers menu opens a category panel; Esc closes and returns focus. */
-export function HomeHeader({ categories }: { categories: HomeNavCategory[] }) {
-  const [menu, setMenu] = useState(false), [sheet, setSheet] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null), sheetButton = useRef<HTMLButtonElement>(null), panel = useRef<HTMLDivElement>(null);
+/* Announcement bar + one-row header: brand, section navigation, actions.
+   Search goes to the real results page (/buscar). "Fornecedores" opens the
+   page with every specialty; the mobile sheet closes on Esc. */
+export function HomeHeader() {
+  const [sheet, setSheet] = useState(false), pathname = usePathname();
+  // Public pages are static: the signed-in name comes from the local session, no server round trip.
+  const [account, setAccount] = useState<string | null>(null);
   useEffect(() => {
-    if (!menu && !sheet) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      if (menu) { setMenu(false); menuButton.current?.focus(); }
-      if (sheet) { setSheet(false); sheetButton.current?.focus(); }
-    };
-    const onDown = (event: MouseEvent) => { if (menu && !panel.current?.contains(event.target as Node) && !menuButton.current?.contains(event.target as Node)) setMenu(false); };
-    document.addEventListener("keydown", onKey); document.addEventListener("mousedown", onDown);
-    if (sheet) document.documentElement.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onDown); document.documentElement.style.overflow = ""; };
-  }, [menu, sheet]);
+    let live = true;
+    browserClient().auth.getSession().then(({ data }) => {
+      const user = data.session?.user;
+      if (live && user) setAccount(String(user.user_metadata?.full_name || "").trim().split(/\s+/)[0] || "Minha conta");
+    }).catch(() => undefined);
+    return () => { live = false; };
+  }, []);
+  const sheetButton = useRef<HTMLButtonElement>(null);
+  const current = (href: string) => pathname === href || pathname?.startsWith(`${href}/`) ? "page" : undefined;
+  useEffect(() => {
+    if (!sheet) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setSheet(false); sheetButton.current?.focus(); } };
+    document.addEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.documentElement.style.overflow = ""; };
+  }, [sheet]);
 
   return <>
-    <p className={s.announce}>Profissionais para casamentos, aniversários e eventos · <a href="#busca">Busque na sua cidade</a></p>
+    <p className={s.announce}>Profissionais verificados para casamentos, aniversários e eventos</p>
     <header className={s.header}>
       <div className={s.container}>
         <div className={s.headerTop}>
-          <a href="#busca" className={s.headerSearch}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar fornecedores</a>
           <Link href="/" className={s.brand} aria-label="Romam — início">
             <Image src="/branding/logo-romam-monogram.png" alt="" width={434} height={287} className={s.brandMark}/>
             <Image src="/branding/logo-romam-wordmark.png" alt="Romam" width={1104} height={198} className={s.brandWord}/>
           </Link>
+          <nav className={s.nav} aria-label="Navegação do site">
+            {links.map(link => <Link key={link.href} href={link.href} aria-current={current(link.href)}>{link.label}</Link>)}
+          </nav>
           <div className={s.headerActions}>
-            <Link href="/entrar" className={s.textAction}>Entrar</Link>
-            <Link href="/cadastro" className={s.button}>Criar conta</Link>
+            <Link href="/buscar" prefetch={false} className={s.headerSearch} aria-label="Buscar fornecedores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></Link>
+            <a href={proLink.href} className={s.proLink}>{proLink.label}</a>
+            <span className={s.actionsRule} aria-hidden="true"/>
+            {account
+              ? <Link href="/painel" prefetch={false} className={s.accountChip}><span className={s.accountAvatar} aria-hidden="true">{account[0].toUpperCase()}</span><span>Olá, {account}<small>Meu painel</small></span></Link>
+              : <><Link href="/entrar" className={s.textAction}>Entrar</Link><Link href="/cadastro" className={s.button}>Criar conta</Link></>}
           </div>
           <button ref={sheetButton} type="button" className={s.menuButton} aria-expanded={sheet} aria-controls="menu-mobile" onClick={() => setSheet(true)}>Menu</button>
         </div>
-        <nav className={s.nav} aria-label="Navegação do site">
-          <button ref={menuButton} type="button" aria-expanded={menu} aria-controls="menu-fornecedores" onClick={() => setMenu(open => !open)}>Fornecedores <span className={s.caret} aria-hidden="true"/></button>
-          {links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
-        </nav>
       </div>
-
-      {menu && <div ref={panel} id="menu-fornecedores" className={s.dropdown} role="region" aria-label="Fornecedores por categoria">
-        <div className={s.container}>
-          <ul className={s.dropdownGrid}>{categories.map(category => <li key={category.href}>
-            <Link href={category.href} prefetch={false} onClick={() => setMenu(false)}><span className={s.photo}><Image src={`/images/home/${category.photo}.webp`} alt="" fill sizes="44px"/></span>{category.label}</Link>
-          </li>)}</ul>
-          <div className={s.dropdownFoot}><span>Todos os profissionais, com portfólio e avaliações.</span><Link href="/cliente/explorar" prefetch={false} className={s.link} onClick={() => setMenu(false)}>Explorar fornecedores<Arrow/></Link></div>
-        </div>
-      </div>}
 
       {sheet && <div id="menu-mobile" className={s.sheet} role="dialog" aria-modal="true" aria-label="Menu">
         <div className={s.sheetTop}>
@@ -69,11 +69,13 @@ export function HomeHeader({ categories }: { categories: HomeNavCategory[] }) {
           <button type="button" className={s.menuButton} style={{ display: "inline-flex" }} autoFocus onClick={() => { setSheet(false); sheetButton.current?.focus(); }}>Fechar</button>
         </div>
         <nav className={s.sheetNav} aria-label="Navegação móvel">
-          {[{ label: "Fornecedores", href: "#categorias" }, ...links, { label: "Dúvidas", href: "#duvidas" }].map(link => <a key={link.href} href={link.href} onClick={() => setSheet(false)}>{link.label}<Arrow/></a>)}
+          {[...links, proLink, { label: "Dúvidas", href: "/#duvidas" }].map(link => <a key={link.href} href={link.href} onClick={() => setSheet(false)}>{link.label}<Arrow/></a>)}
         </nav>
         <div className={s.sheetActions}>
-          <Link href="/cadastro" className={s.button} onClick={() => setSheet(false)}>Criar conta</Link>
-          <Link href="/entrar" className={`${s.button} ${s.buttonOutline}`} onClick={() => setSheet(false)}>Entrar</Link>
+          {account
+            ? <Link href="/painel" prefetch={false} className={s.button} onClick={() => setSheet(false)}>Ir para o meu painel</Link>
+            : <><Link href="/cadastro" className={s.button} onClick={() => setSheet(false)}>Criar conta</Link>
+              <Link href="/entrar" className={`${s.button} ${s.buttonOutline}`} onClick={() => setSheet(false)}>Entrar</Link></>}
         </div>
       </div>}
     </header>

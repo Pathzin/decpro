@@ -44,13 +44,22 @@ test('municipality resolution handles accents, unique cities and ambiguous names
   assert.equal(catalog.resolveLandingRegion('Assis - ZZ', cities), null);
   assert.equal(catalog.resolveLandingRegion('Assis - PR', cities), null);
   assert.equal(catalog.resolveLandingRegion('javascript:alert(1)', cities), null);
+  const suggest = value => catalog.suggestLandingCities(value, cities).map(([city, state]) => `${city} - ${state}`);
+  assert.ok(suggest('assis')[0].startsWith('Assis - '));
+  assert.ok(suggest('Assis, SP').includes('Assis - SP'));
+  assert.ok(suggest('santo antonio de leverger').includes('Santo Antônio de Leverger - MT'));
+  assert.ok(suggest('leverger').includes('Santo Antônio de Leverger - MT'));
+  assert.ok(suggest('olho dagua').some(city => city.startsWith('Olho d')));
+  assert.equal(suggest('a').length, 0);
+  for (const [city, state] of [['Campo Grande', 'RN'], ['Lauro Müller', 'SC'], ['Quixaba', 'PB'], ['São Caitano', 'PE'], ['Assú', 'RN']]) assert.ok(cities.some(item => item[0] === city && item[1] === state), city);
 });
 
 test('category shortcuts resolve existing public regional routes and preserve grouped services', () => {
-  assert.equal(catalog.landingCategoryHref('venues', snapshot, { city: 'Assis', state: 'SP' }), '/chacaras-saloes/assis-sp');
-  assert.equal(catalog.landingCategoryHref('buffet', snapshot, { city: 'Cândido Mota', state: 'SP' }), '/buffet/candido-mota-sp');
-  assert.match(catalog.landingCategoryHref('photography', snapshot, { city: 'Assis', state: 'SP' }), /^\/\?service=Foto\+e\+V%C3%ADdeo&city=Assis&state=SP#resultados$/);
-  assert.match(catalog.landingCategoryHref('music', snapshot), /^\/\?service=M%C3%BAsica#busca$/);
+  assert.equal(catalog.landingCategoryHref('venues', snapshot, { city: 'Assis', state: 'SP' }), '/especialidades/venues?city=Assis&state=SP');
+  assert.equal(catalog.landingCategoryHref('buffet', snapshot, { city: 'Cândido Mota', state: 'SP' }), '/especialidades/buffet?city=C%C3%A2ndido+Mota&state=SP');
+  assert.equal(catalog.landingCategoryHref('photography', snapshot, { city: 'Assis', state: 'SP' }), '/especialidades/photography?city=Assis&state=SP');
+  assert.equal(catalog.landingCategoryHref('music', snapshot), '/especialidades/music');
+  assert.match(catalog.landingCategoryHref('unknown', snapshot), /^\/\?service=unknown#busca$/);
 });
 
 test('public search uses the existing anonymous RPC and publication rule without revealing marketplace-only or private fields', async () => {
@@ -72,7 +81,7 @@ test('grouped public results render real DTOs, keep pagination destinations and 
   assert.match(html, /Empresa Publicada/); assert.doesNotMatch(html, /Empresa Restrita|private@example/);
   assert.equal(calls.length, 2); assert.deepEqual(calls.map(c => c.slug), ['fotografos', 'filmmakers']);
   const empty = renderToStaticMarkup(await LandingSearchResults({ categories: catalog.findLandingCategories('Buffet', snapshot), region }));
-  assert.match(empty, /Ainda não encontramos perfis públicos/); assert.match(empty, /href="\/cliente\/explorar"/);
+  assert.match(empty, /Ainda não encontramos perfis públicos/); assert.match(empty, /href="\/especialidades"/);
   const failing = categoryLoader({ './catalog-snapshot.json': snapshot, '@/lib/growth/data': { localProviders: async () => { throw Error('private remote diagnostic'); } } })('src/components/landing/search-results.tsx');
   const error = renderToStaticMarkup(await failing.LandingSearchResults({ categories: snapshot.slice(0, 1), region }));
   assert.match(error, /role="alert"/); assert.doesNotMatch(error, /private remote diagnostic/);
@@ -80,13 +89,13 @@ test('grouped public results render real DTOs, keep pagination destinations and 
 
 test('landing composition keeps semantic working destinations, no fabricated metrics and deterministic server markup', () => {
   const parts = load('src/components/landing/sections.tsx');
-  const markup = () => renderToStaticMarkup(React.createElement(React.Fragment, null, React.createElement(parts.HeroSection), React.createElement(parts.FeaturedCategories), React.createElement(parts.HowItWorks), React.createElement(parts.Inspiration), React.createElement(parts.FinalCTA), React.createElement(parts.LandingFooter)));
+  const markup = () => renderToStaticMarkup(React.createElement(React.Fragment, null, React.createElement(parts.HeroSection), React.createElement(parts.FeaturedCategories), React.createElement(parts.HowItWorks), React.createElement(parts.FinalCTA), React.createElement(parts.LandingFooter)));
   const html = markup(); assert.equal(html, markup());
   assert.match(html, /Os melhores<br\/>fornecedores para<br\/>o seu evento/);
-  for (const anchor of ['busca', 'categorias', 'como-funciona', 'inspiracao']) assert.match(html, new RegExp('id="' + anchor + '"'));
-  for (const href of ['/cadastro', '/cadastro/decoradora', '/cliente/explorar', '/privacidade', '/termos']) assert.ok(html.includes('href="' + href + '"'), href);
+  for (const anchor of ['busca', 'categorias', 'como-funciona']) assert.match(html, new RegExp('id="' + anchor + '"'));
+  for (const href of ['/cadastro', '/cadastro/decoradora', '/especialidades', '/privacidade', '/termos']) assert.ok(html.includes('href="' + href + '"'), href);
   assert.doesNotMatch(html, /\+500|10\.000|4\.9 estrelas|href="#"|href="\/blog"|aria-disabled/);
-  assert.match(html, /href="\/cliente\/explorar\?verified=on"/);
+  assert.match(html, /href="\/especialidades"/);
   assert.equal((html.match(/class="market_number"/g) || []).length, 4);
 });
 

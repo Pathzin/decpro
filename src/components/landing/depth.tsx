@@ -20,7 +20,7 @@ export function OrganizedEvent() {
 }
 
 const connections = [
-  { title: "Encontre", icon: "search", text: "Descubra profissionais por categoria e região. Veja o perfil e conheça seu portfólio.", link: "Explorar profissionais", path: "/cliente/explorar" },
+  { title: "Encontre", icon: "search", text: "Descubra profissionais por categoria e região. Veja o perfil e conheça seu portfólio.", link: "Explorar profissionais", path: "/especialidades" },
   { title: "Converse", icon: "chat", text: "Abra uma conversa com o profissional para alinhar os detalhes e solicitar um orçamento.", link: "Ir para conversas", path: "/cliente/conversas" },
   { title: "Receba propostas", icon: "quotes", text: "Consulte os serviços, valores e condições enviados pelo profissional, com o histórico das versões.", link: "Consultar propostas", path: "/cliente/propostas" },
   { title: "Formalize", icon: "quotes", text: "Acompanhe a proposta aceita e o contrato vinculado, preservando o que foi combinado.", link: "Acompanhar a contratação", path: "/cliente/propostas" },

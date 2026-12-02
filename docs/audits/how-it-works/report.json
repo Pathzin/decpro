@@ -1,0 +1,123 @@
+{
+  "scope": "Visual home onboarding summary plus dedicated public how-it-works guide",
+  "routes": [
+    "/",
+    "#como-funciona",
+    "/como-funciona",
+    "/como-funciona#passo-1",
+    "/como-funciona#passo-2",
+    "/como-funciona#passo-3",
+    "/como-funciona#passo-4"
+  ],
+  "changes": [
+    "Short illustrated home overview directly after the hero, before categories and featured professionals",
+    "First-fold hero anchor plus site navigation to the detailed guide",
+    "Four numbered steps explain account setup, professional discovery, proposals/budget and planning",
+    "Eight generated editorial photographs for the specialty cards, shared icons and native CSS step illustrations",
+    "Guide/footer/signup links, public-route middleware and sitemap integrated",
+    "Independent review aligned account-choice instructions with direct client-form shortcuts"
+  ],
+  "specialtyImages": {
+    "source": "Built-in image generation, photorealistic-natural; eight separate category prompts",
+    "direction": "Premium Brazilian event editorial photography with ivory, sage, warm gold and blush, central subjects and no embedded text",
+    "format": "WebP, 768 × 960 px, quality 82",
+    "cards": ["decoration", "buffet", "photography", "venue", "ceremonial", "music", "flowers", "sweets"],
+    "browserScreenshots": ["specialties-viewport-1440.png", "specialties-390.png"]
+  },
+  "checks": {
+    "tests": {
+      "passed": 765,
+      "failed": 7,
+      "command": "npm test",
+      "note": "Three sitemap expectations were updated for the new public guide and passed the focused rerun; four failures in privacy preview, contract preview and two scheduler cursor fixtures remain outside this UI change. The full suite was not rerun after those three test updates."
+    },
+    "finalFocusedTests": {
+      "passed": 35,
+      "failed": 0
+    },
+    "lint": {
+      "errors": 0,
+      "existingWarnings": 4
+    },
+    "typedLint": {
+      "errors": 0,
+      "existingWarnings": 17
+    },
+    "types": "passed",
+    "productionBuild": {
+      "status": "passed",
+      "command": "DECPRO_AUDIT_DIST=development npm run build",
+      "originalTsconfigPreserved": true
+    },
+    "ruleSelfChecks": "passed",
+    "browser": {
+      "viewports": [
+        320,
+        390,
+        768,
+        1440
+      ],
+      "cases": 8,
+      "globalOverflow": 0,
+      "firstFoldHeroLink": "visible at every tested width",
+      "homeSectionOrder": "before featured professionals",
+      "deepLinkNavigation": "passed",
+      "clientSignupNavigation": "passed, no submission",
+      "reducedMotion": "passed",
+      "keyboardFocus": "passed",
+      "runtimeErrors": 0
+    },
+    "nextMCP": {
+      "tools": [
+        "get_project_metadata",
+        "get_errors",
+        "get_page_metadata",
+        "get_logs",
+        "get_server_action_by_id",
+        "get_routes",
+        "get_request_insights",
+        "get_compilation_issues",
+        "compile_route"
+      ],
+      "guideRoutePresent": true,
+      "compilation": "{\"issues\":[]}"
+    }
+  },
+  "files": [
+    "src/components/home/how-it-works.tsx",
+    "src/components/home/how-it-works.module.css",
+    "public/images/home/specialties/decoration.webp",
+    "public/images/home/specialties/buffet.webp",
+    "public/images/home/specialties/photography.webp",
+    "public/images/home/specialties/venue.webp",
+    "public/images/home/specialties/ceremonial.webp",
+    "public/images/home/specialties/music.webp",
+    "public/images/home/specialties/flowers.webp",
+    "public/images/home/specialties/sweets.webp",
+    "src/app/como-funciona/page.tsx",
+    "src/app/page.tsx",
+    "src/components/home/sections.tsx",
+    "src/components/home/home.module.css",
+    "src/components/home/header.tsx",
+    "src/components/landing/footer.tsx",
+    "src/proxy.ts",
+    "src/app/sitemap.ts",
+    "tests/home-how-it-works.test.mjs",
+    "tests/landing-continuation.test.mjs",
+    "tests/landing-resources-footer.test.mjs",
+    "tests/launch-readiness-v2.test.mjs",
+    "tests/macrophase-ui.test.mjs",
+    "docs/design.md"
+  ],
+  "preserved": [
+    "Existing Romam identity and shared components",
+    "Existing worktree changes, including concurrent navigation edits",
+    "Authentication, registration actions, dependencies and lockfile",
+    "Development server on port 3001"
+  ],
+  "limits": [
+    "No account created or form submitted",
+    "No remote migrations or deployment",
+    "Earlier proposal-expense SQL migrations still need their separately authorized remote application"
+  ]
+}

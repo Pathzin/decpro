@@ -18,7 +18,7 @@ export function ResourceSearch({ categories, initialCategory, initialRegion }: {
     if (!category || !city || !states.includes(state)) { setError("Escolha a categoria, informe a cidade e selecione a UF."); return; }
     setError("");
     const query = new URLSearchParams({ city, state });
-    const target = `/cliente/explorar/${category.slug}?${query}`;
+    const target = `/especialidades/${category.slug}?${query}`;
     start(() => router.push(landingAccess(target)));
   }}>
     <h3><Icon name="search"/>Buscar profissionais</h3>

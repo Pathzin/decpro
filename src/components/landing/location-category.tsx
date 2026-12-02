@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, type ComponentProps } from "react";
-import { categoryVisuals } from "./category-visuals";
 import { landingCategoryHref, resolveLandingRegion, type LandingCity, type LandingRegion } from "./catalog";
 import type { MarketplaceCategory } from "@/lib/marketplace/category-types";
 
@@ -19,20 +18,13 @@ export function LocationCategory({ categoryKey, categories, region, ...props }: 
   const router = useRouter(), busy = useRef(false), [pending, setPending] = useState(false);
   const href = landingCategoryHref(categoryKey, categories, region || null);
   return <Link {...props} href={href} prefetch={false} aria-busy={pending} onClick={async event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || region) return;
-    event.preventDefault(); if (busy.current) return; busy.current = true; setPending(true);
-    // Respect a manually entered region before requesting browser permission.
     const input = document.querySelector<HTMLInputElement>('#busca input[name="location"]');
-    if (input?.value.trim()) {
-      const service = categoryVisuals.find(item => item.key === categoryKey)?.label || categoryKey;
-      let selected: LandingRegion | null = null;
-      try { const response = await fetch("/data/landing-cities.json"); if (response.ok) selected = resolveLandingRegion(input.value, await response.json() as LandingCity[]); } catch { /* Preserve manual entry. */ }
-      router.push(selected ? landingCategoryHref(categoryKey, categories, selected) : `/?${new URLSearchParams({ service, location: input.value.trim() })}#busca`);
-    } else {
-      const located = await locateCity();
-      router.push(landingCategoryHref(categoryKey, categories, located));
-    }
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || region || !input?.value.trim()) return;
+    // A city typed in the hero search filters the feed; an invalid one is ignored.
+    event.preventDefault(); if (busy.current) return; busy.current = true; setPending(true);
+    let selected: LandingRegion | null = null;
+    try { const response = await fetch("/data/landing-cities.json"); if (response.ok) selected = resolveLandingRegion(input.value, await response.json() as LandingCity[]); } catch { /* Open the feed without a region. */ }
+    router.push(landingCategoryHref(categoryKey, categories, selected));
     busy.current = false; setPending(false);
-    if (!region) document.querySelector<HTMLInputElement>('#busca input[name="location"]')?.focus();
   }}/>;
 }

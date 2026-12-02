@@ -35,32 +35,19 @@ export function HeroSection({ search, categoryHref = () => "#busca", categoryKey
       <div className={s.heroActions}><Link className={s.primaryCta} href="/cadastro/cliente">Quero organizar meu evento →</Link><Link className={s.secondaryCta} href="/cadastro/decoradora">Quero divulgar meus serviços →</Link></div>
       <p className={s.heroBenefits}>Mais eventos incríveis · Mais conexões reais · Gestão para profissionais · Uma comunidade que celebra</p>
     </div>
-    <Link className={s.trustCard} href="/cliente/explorar?verified=on" prefetch={false} title="Explorar perfis verificados — é necessário entrar"><span className={s.trustIcon}><Icon name="shield"/></span><strong>Profissionais<br/>verificados</strong><p>Encontre especialistas<br/>no Romam <span aria-hidden="true">→</span></p></Link>
+    <Link className={s.trustCard} href="/especialidades" prefetch={false} title="Explorar perfis verificados — é necessário entrar"><span className={s.trustIcon}><Icon name="shield"/></span><strong>Profissionais<br/>verificados</strong><p>Encontre especialistas<br/>no Romam <span aria-hidden="true">→</span></p></Link>
   </section>;
 }
 
 export function FeaturedCategories({ categoryHref = () => "#busca", categoryKeys, categories = [], region, compact=false }: CategoryProps & {compact?:boolean}) {
   if(compact)return <details><summary>Explore todas as categorias</summary><FeaturedCategories categories={categories} region={region} categoryKeys={categoryKeys} categoryHref={categoryHref}/></details>;
   return <section className={`${s.container} ${s.featuredCategories}`} id="categorias" aria-labelledby="categories-title">
-    <header className={s.sectionHeader}><h2 id="categories-title">Categorias em destaque</h2><Link href="/cliente/explorar" prefetch={false} className={s.textCta} title="Ver todas as categorias no Explorar — é necessário entrar">Ver todas <span aria-hidden="true">→</span></Link></header>
+    <header className={s.sectionHeader}><h2 id="categories-title">Categorias em destaque</h2><Link href="/especialidades" prefetch={false} className={s.textCta} title="Ver todas as categorias no Explorar — é necessário entrar">Ver todas <span aria-hidden="true">→</span></Link></header>
     {categoryKeys?.length === 0 && <p className={s.photoNote} role="status">As categorias estão sendo preparadas. Explore o Romam para conhecer as opções disponíveis.</p>}
     <div className={s.categoryGrid}>{categoryVisuals.filter(category => !categoryKeys || categoryKeys.includes(category.key)).map(category => <LocationCategory key={category.key} categoryKey={category.key} categories={categories} region={region} title={categoryHref(category.key)} className={s.categoryCard} aria-label={`Explorar ${category.label}`}><Image src={`/images/landing/${category.image}.webp`} alt={category.alt} fill sizes="(max-width: 700px) 47vw, (max-width: 1024px) 30vw, 16vw"/><span className={s.categoryOverlay}/><span className={s.categoryLabel}><CategoryIcon kind={category.key}/>{category.label}</span><span className={s.roundArrow} aria-hidden="true">→</span></LocationCategory>)}</div>
   </section>;
 }
 
 export { EventJourneys as HowItWorks, DarkFinalCTA as FinalCTA } from "./continuation";
-
-const inspiration = [
-  { image: "decoration", label: "Mesas que acolhem", alt: "Mesa de casamento com flores claras, taças e velas" },
-  { image: "flowers", label: "A delicadeza das flores", alt: "Flores rosadas em um arranjo de recepção" },
-  { image: "ceremony", label: "O cenário do seu sim", alt: "Arco floral preparado para cerimônia à beira-mar" },
-  { image: "cake", label: "Detalhes para celebrar", alt: "Bolo de casamento com detalhes delicados" },
-  { image: "lighting", label: "Luz para os bons encontros", alt: "Recepção de casamento à noite sob cordões de luz" },
-  { image: "hero-bride", label: "O seu grande momento", alt: "Noiva com buquê durante a celebração do casamento" },
-];
-export function Inspiration({compact=false}:{compact?:boolean}={}) {
-  if(compact)return <details><summary>Inspirações para o seu grande dia</summary><Inspiration/></details>;
-  return <section className={`${s.container} ${s.inspiration}`} id="inspiracao" aria-labelledby="inspiration-title"><header className={s.sectionHeader}><div><p className={s.eyebrow}>INSPIRAÇÃO PARA O SEU GRANDE DIA</p><h2 id="inspiration-title">Pequenos detalhes. Grandes memórias.</h2></div><a href="#busca" className={s.textCta}>Encontre quem faz acontecer <span aria-hidden="true">↗</span></a></header><div className={s.inspirationGrid}>{inspiration.map(item => <figure key={item.image}><div><Image src={`/images/landing/${item.image}.webp`} alt={item.alt} fill sizes="(max-width: 700px) 47vw, 32vw"/></div><figcaption>{item.label}</figcaption></figure>)}</div><p className={s.photoNote}>Imagens de inspiração. Conheça os trabalhos de cada profissional em seu perfil.</p></section>;
-}
 
 export { LandingFooter } from "./footer";

@@ -57,30 +57,12 @@ export function PlanningTools() {
 export function CategoryShowcase({ categories = [], region, categoryKeys }: { categories?: MarketplaceCategory[]; region?: LandingRegion | null; categoryKeys?: string[] }) {
   const visible = categoryVisuals.filter(category => !categoryKeys || categoryKeys.includes(category.key));
   return <section className={s.section} id="categorias" aria-labelledby="categories-title">
-    <SectionHead id="categories-title" title="Fornecedores por categoria" link={<Link href="/cliente/explorar" prefetch={false} className={s.more} title="Ver todas as categorias no Explorar — é necessário entrar">Ver todas <span aria-hidden="true">→</span></Link>}/>
+    <SectionHead id="categories-title" title="Fornecedores por categoria" link={<Link href="/especialidades" prefetch={false} className={s.more} title="Ver todas as categorias no Explorar — é necessário entrar">Ver todas <span aria-hidden="true">→</span></Link>}/>
     {visible.length === 0 ? <p className={s.status} role="status">As categorias estão sendo preparadas. Explore o Romam para conhecer as opções disponíveis.</p>
       : <div className={s.categories}>{visible.map(category => <LocationCategory key={category.key} categoryKey={category.key} categories={categories} region={region} className={s.category} aria-label={`Explorar ${category.label}`}>
         <span className={s.categoryPhoto}><Image src={`/images/landing/${category.image}.webp`} alt="" fill sizes="(max-width: 700px) 45vw, (max-width: 1100px) 30vw, 16vw"/><span className={s.categoryIcon}><CategoryIcon kind={category.key}/></span></span>
         <strong>{category.label}</strong>
       </LocationCategory>)}</div>}
-  </section>;
-}
-
-const celebrations = [
-  { image: "garden-ceremony", title: "Casamentos", alt: "Cerimônia de casamento montada em um jardim" },
-  { image: "events/sparkler-cake", title: "Aniversários", alt: "Bolo de aniversário com velas faísca" },
-  { image: "events/kids-candles", title: "Festas infantis", alt: "Crianças apagando as velas de um bolo de aniversário" },
-  { image: "events/reception-toast", title: "Festas e confraternizações", alt: "Convidados brindando em uma recepção iluminada" },
-] as const;
-
-export function CelebrationIdeas() {
-  return <section className={s.section} id="inspiracao" aria-labelledby="ideas-title">
-    <SectionHead id="ideas-title" title="Para cada celebração" text="Profissionais para o seu tipo de evento." link={<a href="#busca" className={s.more}>Buscar fornecedores <span aria-hidden="true">→</span></a>}/>
-    <div className={s.ideas}>{celebrations.map((item, index) => <a key={item.title} href="#busca" className={s.idea} style={{ "--i": index } as CSSProperties}>
-      <Image src={`/images/landing/${item.image}.webp`} alt={item.alt} fill sizes="(max-width: 700px) 85vw, (max-width: 1100px) 45vw, 25vw"/>
-      <span className={s.ideaTitle}>{item.title}</span>
-    </a>)}</div>
-    <p className={s.note}>Imagens ilustrativas. Os trabalhos de cada profissional estão no perfil dele.</p>
   </section>;
 }
 

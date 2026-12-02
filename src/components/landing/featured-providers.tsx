@@ -49,7 +49,7 @@ export function FeaturedProvidersContent({ providers, unavailable = false }: { p
   return <section className={s.section} id="fornecedores" aria-labelledby="featured-title"><LandingBotanicalBackground placement="featured"/><div className={s.inner}>
     <header className={s.header}><div>
       <h2 id="featured-title">Profissionais em destaque</h2>
-    </div><Link href="/cliente/explorar" className={s.more} prefetch={false}>Ver todos <span aria-hidden="true">→</span></Link></header>
+    </div><Link href="/especialidades" className={s.more} prefetch={false}>Ver todos <span aria-hidden="true">→</span></Link></header>
     {providers.length ? <div className={s.grid}>{providers.slice(0, FEATURED_LIMIT).map(provider => <FeaturedProviderCard key={provider.id} provider={provider}/>)}</div> : <div className={s.empty} role="status"><Icon name="flower"/><div><h3>{unavailable ? "Os perfis estão indisponíveis no momento." : "Boas conexões começam aqui."}</h3><p>{unavailable ? "Tente novamente em instantes ou continue no Explorar." : "Novos perfis públicos aparecerão aqui conforme forem publicados. Explore as categorias para planejar seu evento."}</p></div></div>}
   </div></section>;
 }

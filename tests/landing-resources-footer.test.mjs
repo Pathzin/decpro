@@ -8,9 +8,9 @@ import { categoryLoader } from '../scripts/category-preview.mjs';
 const categories = JSON.parse(readFileSync('src/components/landing/catalog-snapshot.json', 'utf8'));
 const load = categoryLoader();
 
-test('new resources render six real tools in reference order, with Convidados and no fake provider claims', () => {
+test('new resources render five real tools in reference order, with Convidados and no fake provider claims', () => {
   const { ClientResources, resourceShortcuts } = load('src/components/landing/client-resources.tsx');
-  assert.deepEqual(Array.from(resourceShortcuts, item => item.title), ['Portfólio', 'Convidados', 'Mesas', 'Site do evento', 'Controle de gastos', 'Romam Assist']);
+  assert.deepEqual(Array.from(resourceShortcuts, item => item.title), ['Portfólio', 'Convidados', 'Mesas', 'Site do evento', 'Controle de gastos']);
   const html = renderToStaticMarkup(React.createElement(ClientResources, { categories }));
   assert.match(html, /Planeje seu evento/);
   assert.match(html, /facilidade/);
@@ -18,7 +18,8 @@ test('new resources render six real tools in reference order, with Convidados an
   for (const item of resourceShortcuts) {
     const path = new URL(item.path, 'https://decpro.test');
     assert.ok(existsSync('src/app' + path.pathname + '/page.tsx'), item.path);
-    assert.ok(html.includes(encodeURIComponent(item.path)), item.path);
+    // Public specialty pages link directly; client tools go through login.
+    assert.ok(html.includes(item.path.startsWith('/especialidades') ? `href="${item.path}"` : encodeURIComponent(item.path)), item.path);
   }
   assert.doesNotMatch(html, /Contratados|Contratos|Rafael|Profissionais verificados|<button[^>]*aria-label=".*favorit/i);
   assert.doesNotMatch(html, /href="#"|<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<a\b/);
@@ -39,13 +40,13 @@ test('resource search retains selected category and structured location from the
 test('footer has only the confirmed Instagram/WhatsApp and working internal anchors/legal destinations', () => {
   const { LandingFooter } = load('src/components/landing/footer.tsx');
   const html = renderToStaticMarkup(React.createElement(LandingFooter));
-  for (const href of ['#categorias', '#como-funciona', '#inspiracao', '/privacidade', '/termos', 'https://www.instagram.com/danizin07._/', 'https://wa.me/5518996716753']) assert.ok(html.includes(`href="${href}"`), href);
+  for (const href of ['/#categorias', '/como-funciona', '/privacidade', '/termos', 'https://www.instagram.com/danizin07._/', 'https://wa.me/5518996716753']) assert.ok(html.includes(`href="${href}"`), href);
   assert.equal((html.match(/target="_blank"/g) || []).length, 2);
   assert.equal((html.match(/rel="noopener noreferrer"/g) || []).length, 2);
   assert.doesNotMatch(html, /facebook|pinterest|youtube|href="#"/i);
   for (const path of ['privacidade', 'termos']) assert.ok(existsSync(`src/app/${path}/page.tsx`));
   const source = readFileSync('src/components/landing/sections.tsx', 'utf8') + readFileSync('src/components/landing/editorial.tsx', 'utf8');
-  for (const id of ['categorias', 'como-funciona', 'inspiracao']) assert.ok(source.includes(`id="${id}"`));
+  for (const id of ['categorias', 'como-funciona']) assert.ok(source.includes(`id="${id}"`));
 });
 
 test('event selection preserves Guests/Tables intent, while unknown tabs retain the original checklist flow', async () => {

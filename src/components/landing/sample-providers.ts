@@ -44,5 +44,6 @@ export function sampleProviders(): PublicProvider[] {
 /* Legacy landing component: previews only, never in production builds. */
 export const showSampleProviders = process.env.NODE_ENV === "development";
 /* Home showcase: completes the grid with demo profiles (labelled "Perfil
-   demonstrativo") after the real ones, unless the marketplace is unavailable. */
-export const fillHomeWithDemoProfiles = true;
+   demonstrativo") after the real ones, in development only and unless the
+   marketplace is unavailable. Production shows real profiles only. */
+export const fillHomeWithDemoProfiles = process.env.NODE_ENV === "development";

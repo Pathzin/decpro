@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "./icons";
@@ -7,19 +7,38 @@ import s from "./home.module.css";
 /* Product demonstration of the client panel. The figures are sample values
    inside the illustrated interface (aria-hidden); they are not claims about
    Romam's business. */
-function SectionHead({ id, title, text, link }: { id: string; title: string; text?: string; link?: ReactNode }) {
-  return <header className={s.sectionHead}><div><h2 id={id} className={s.h2}>{title}</h2>{text && <p>{text}</p>}</div>{link}</header>;
-}
 
 /* ================= Panel showcase (desktop + phone) ================= */
-const panelNav = ["Início", "Explorar", "Conversas", "Planejamento", "Gastos", "Favoritos", "Site do evento", "Orçamentos"];
+const panelNav = ["Início", "Conversas", "Planejamento", "Gastos", "Favoritos", "Site do evento", "Orçamentos"];
 const panelTiles = [["Orçamento total", "R$ 45.000"], ["Contratado", "R$ 28.400"], ["Pago", "R$ 12.600"], ["A pagar", "R$ 15.800"], ["Restante", "R$ 16.600"]] as const;
 const panelSteps = [["Confirmar o cardápio com o buffet", "12/05"], ["Enviar o site aos convidados", "18/05"], ["Definir a disposição das mesas", "02/06"]] as const;
+
+/* Client panel as seen on the phone; also used by the app install section. */
+export function PhoneAppScreen() {
+  return <div className={s.phoneScreen}>
+    <div className={s.phoneTop}><Image src="/branding/logo-romam-monogram.png" alt="" width={434} height={287}/><span>Menu</span></div>
+    <p className={s.appHello}>Olá, Mariana</p>
+    <div className={s.appEvent}><div><small>Seu evento</small><strong>Casamento · 14/09</strong></div></div>
+    <div className={s.phoneTile}><small>Orçamento restante</small><strong>R$ 16.600</strong><div className={s.appProgress}><i style={{ "--p": .63 } as CSSProperties}/></div></div>
+    <div className={s.appCard}><b>Próximos passos</b>{panelSteps.slice(0, 2).map(([task, date]) => <p key={task}><span>{task}</span><em>{date}</em></p>)}</div>
+    <div className={s.phoneTabs}><span data-active>Início</span><span>Plano</span><span>Propostas</span><span>Mais</span></div>
+  </div>;
+}
 
 export function HomePanel() {
   return <section className={s.section} id="painel" aria-labelledby="panel-title">
     <div className={s.container}>
-      <SectionHead id="panel-title" title="Seu evento inteiro em um painel" text="Orçamento, fornecedores, convidados e próximos passos sempre à mão, no computador e no celular." link={<Link href="/cadastro/cliente" className={s.link}>Criar meu painel<Arrow/></Link>}/>
+      <header className={s.panelHead}>
+        <div className={s.panelHeadCopy}>
+          <p className={s.panelBadge}>Painel do cliente · gratuito</p>
+          <h2 id="panel-title" className={s.panelTitle}>Seu evento inteiro, <em>em um só painel</em>.</h2>
+        </div>
+        <div className={s.panelHeadSide}>
+          <p>Veja quanto já gastou, quem já foi contratado e o que fazer agora. Orçamento, fornecedores, convidados e próximos passos sempre à mão, no computador e no celular.</p>
+          <ul className={s.panelPerks}>{["Orçamento em tempo real", "Fornecedores contratados", "Lista de convidados", "Próximos passos"].map(item => <li key={item}>{item}</li>)}</ul>
+          <div className={s.panelActions}><Link href="/cadastro/cliente" className={`${s.button} ${s.buttonLight}`}>Criar meu painel grátis<Arrow/></Link><Link href="/como-funciona" className={s.link}>Ver como funciona<Arrow/></Link></div>
+        </div>
+      </header>
       <div className={s.panelStage} data-reveal-group role="img" aria-label="Painel do Romam no computador e no celular, com orçamento do evento, fornecedores contratados e próximos passos">
         <div className={s.laptop} aria-hidden="true">
           <div className={s.browserBar}><i/><i/><i/><span>romam.com.br/cliente</span></div>
@@ -41,14 +60,7 @@ export function HomePanel() {
           </div>
         </div>
         <div className={s.phone} aria-hidden="true">
-          <div className={s.phoneScreen}>
-            <div className={s.phoneTop}><Image src="/branding/logo-romam-monogram.png" alt="" width={434} height={287}/><span>Menu</span></div>
-            <p className={s.appHello}>Olá, Mariana</p>
-            <div className={s.appEvent}><div><small>Seu evento</small><strong>Casamento · 14/09</strong></div></div>
-            <div className={s.phoneTile}><small>Orçamento restante</small><strong>R$ 16.600</strong><div className={s.appProgress}><i style={{ "--p": .63 } as CSSProperties}/></div></div>
-            <div className={s.appCard}><b>Próximos passos</b>{panelSteps.slice(0, 2).map(([task, date]) => <p key={task}><span>{task}</span><em>{date}</em></p>)}</div>
-            <div className={s.phoneTabs}><span data-active>Início</span><span>Plano</span><span>Explorar</span><span>Mais</span></div>
-          </div>
+          <PhoneAppScreen/>
         </div>
       </div>
     </div>

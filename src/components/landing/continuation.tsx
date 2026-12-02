@@ -8,12 +8,12 @@ import { publicRegionSlug, type LandingRegion } from "./catalog";
 import s from "./continuation.module.css";
 
 export const clientResources = [
-  ["Explorar profissionais", "camera", "/cliente/explorar"],
-  ["Busca por cidade e região", "pin", "/cliente/explorar"],
-  ["Categorias de fornecedores", "dashboard", "/cliente/explorar"],
+  ["Explorar profissionais", "camera", "/especialidades"],
+  ["Busca por cidade e região", "pin", "/especialidades"],
+  ["Categorias de fornecedores", "dashboard", "/especialidades"],
   ["Favoritos", "heart", "/cliente/favoritos"],
   ["Comparação de profissionais", "shield", "/cliente/comparar"],
-  ["Portfólio dos profissionais", "camera", "/cliente/explorar"],
+  ["Portfólio dos profissionais", "camera", "/especialidades"],
   ["Conversas", "chat", "/cliente/conversas"],
   ["Solicitação e acompanhamento de propostas", "quotes", "/cliente/propostas"],
   ["Contratos", "quotes", "/cliente/gastos"],
@@ -24,7 +24,6 @@ export const clientResources = [
   ["Mesas", "chair", "/cliente/planejamento"],
   ["Site do evento", "events", "/cliente/sites"],
   ["RSVP", "envelope", "/cliente/sites"],
-  ["Romam Assist", "light", "/cliente/assistente"],
 ] as const;
 
 function ProviderPlaceholder({ message = "Escolha um serviço e uma cidade na busca principal para conhecer perfis públicos reais." }: { message?: string }) {

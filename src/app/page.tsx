@@ -10,7 +10,7 @@ import { LandingSearchResults } from "@/components/landing/search-results";
 import { loadLandingCatalog } from "@/components/landing/catalog-data";
 import { findLandingCategories, resolveLandingRegion, type LandingCity } from "@/components/landing/catalog";
 import { HomeHeader } from "@/components/home/header";
-import { HomeHero, HomeCategories, HomeSuppliers, HomeEcosystem, HomeInspiration, HomeSteps, HomeForProfessionals, HomeFaq, homeCategories, homeFaq } from "@/components/home/sections";
+import { HomeHero, HomeCategories, HomeEcosystem, HomeSteps, HomeForProfessionals, HomeFaq, homeFaq } from "@/components/home/sections";
 import { HomePanel } from "@/components/home/panel-showcase";
 import { HomeApp } from "@/components/home/app-download";
 import { RevealOnScroll } from "@/components/home/reveal";
@@ -32,26 +32,23 @@ export default async function Home({ searchParams }: { searchParams: Promise<Sea
   const service = value("service"), city = value("city"), state = value("state");
   const region = city && state ? resolveLandingRegion(`${city} - ${state}`, cities as LandingCity[]) : null;
   const matches = service ? findLandingCategories(service, categories) : [];
-  const navCategories = homeCategories(categories, region).map(({ label, href, photo }) => ({ label, href, photo }));
   const origin = siteOrigin(), nonce = (await headers()).get("x-nonce") || undefined;
   return <div className={`${home.home}`} data-reveal-root>
     <RevealOnScroll/>
     <a href="#conteudo" className={styles.skipLink}>Ir para o conteúdo</a>
-    <HomeHeader categories={navCategories}/>
+    <HomeHeader/>
     <main id="conteudo">
       <HomeHero search={<LandingSearch key={`${service}:${region?.city}:${region?.state}`} categories={categories} initialService={service} initialLocation={region ? `${region.city} - ${region.state}` : value("location")} skin={searchSkin}/>}/>
       {region && !service && <p className={home.notice} role="status">Escolha uma categoria abaixo para encontrar profissionais que atendem {region.city} – {region.state}.</p>}
       {region && matches.length > 0 && matches.length <= 2 && <Suspense fallback={<p className={home.notice} role="status">Consultando perfis públicos…</p>}><LandingSearchResults categories={matches} region={region}/></Suspense>}
       {region && matches.length > 2 && <p className={home.notice} id="resultados" role="status">Escolha um serviço mais específico na busca para consultar os perfis públicos.</p>}
       <HomeCategories categories={categories} region={region}/>
-      <HomeSuppliers/>
-      <HomeSteps/>
       <HomePanel/>
-      <HomeApp/>
-      <HomeInspiration categories={categories}/>
+      <HomeSteps/>
       <HomeEcosystem/>
       <HomeForProfessionals/>
       <HomeFaq/>
+      <HomeApp/>
     </main>
     <LandingFooter/>
     <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: serializeSchema({ "@context": "https://schema.org", "@type": "WebSite", name: "Romam", url: origin, inLanguage: "pt-BR" }) }}/>

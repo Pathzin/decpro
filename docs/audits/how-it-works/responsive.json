@@ -1,0 +1,115 @@
+{
+  "scope": "Actual anonymous next dev pages: global page overflow and changed hero/guide content bounds; existing horizontal carousels are not treated as clipping.",
+  "checks": [
+    {
+      "path": "/",
+      "width": 320,
+      "scroll": 320,
+      "h1s": 1,
+      "firstFoldLink": true,
+      "guideBeforeSuppliers": true,
+      "steps": [],
+      "outside": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "scroll": 390,
+      "h1s": 1,
+      "firstFoldLink": true,
+      "guideBeforeSuppliers": true,
+      "steps": [],
+      "outside": []
+    },
+    {
+      "path": "/",
+      "width": 768,
+      "scroll": 768,
+      "h1s": 1,
+      "firstFoldLink": true,
+      "guideBeforeSuppliers": true,
+      "steps": [],
+      "outside": []
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "scroll": 1440,
+      "h1s": 1,
+      "firstFoldLink": true,
+      "guideBeforeSuppliers": true,
+      "steps": [],
+      "outside": []
+    },
+    {
+      "path": "/como-funciona",
+      "width": 320,
+      "scroll": 320,
+      "h1s": 1,
+      "firstFoldLink": null,
+      "guideBeforeSuppliers": null,
+      "steps": [
+        "passo-1",
+        "passo-2",
+        "passo-3",
+        "passo-4"
+      ],
+      "outside": []
+    },
+    {
+      "path": "/como-funciona",
+      "width": 390,
+      "scroll": 390,
+      "h1s": 1,
+      "firstFoldLink": null,
+      "guideBeforeSuppliers": null,
+      "steps": [
+        "passo-1",
+        "passo-2",
+        "passo-3",
+        "passo-4"
+      ],
+      "outside": []
+    },
+    {
+      "path": "/como-funciona",
+      "width": 768,
+      "scroll": 768,
+      "h1s": 1,
+      "firstFoldLink": null,
+      "guideBeforeSuppliers": null,
+      "steps": [
+        "passo-1",
+        "passo-2",
+        "passo-3",
+        "passo-4"
+      ],
+      "outside": []
+    },
+    {
+      "path": "/como-funciona",
+      "width": 1440,
+      "scroll": 1440,
+      "h1s": 1,
+      "firstFoldLink": null,
+      "guideBeforeSuppliers": null,
+      "steps": [
+        "passo-1",
+        "passo-2",
+        "passo-3",
+        "passo-4"
+      ],
+      "outside": []
+    }
+  ],
+  "deepLink": "passed",
+  "signupNavigation": "passed without submitting",
+  "reducedMotion": {
+    "reduced": true,
+    "animation": "none"
+  },
+  "keyboardFocus": {
+    "text": "Ir para o conteúdo",
+    "outline": "solid"
+  }
+}
