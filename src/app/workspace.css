@@ -39,7 +39,7 @@
 .operational-empty p { color: var(--foreground); font-family: var(--font-display),Georgia,serif; font-size: 27px; }
 .operational-empty span { display: block; font-size: 12px; margin-top: 10px; line-height: 1.7; }
 .pagination { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0; }
-.pagination a { padding: 9px 13px; border: 1px solid var(--border); border-radius: 5px; }
+.pagination a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 9px 13px; border: 1px solid var(--border); border-radius: 5px; }
 .pagination a[aria-current] { color: white; background: var(--champagne); }
 .back-link { display: inline-block; margin-bottom: 22px; color: var(--muted); font-size: 12px; }
 .event-cover { padding: 36px; border: 1px solid var(--border); border-radius: 8px; background-color: #fff; min-height: 180px; display: flex; flex-direction: column; justify-content: end; background-size: cover; background-position: center; }

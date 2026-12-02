@@ -6,6 +6,9 @@
  .mobile-portal-header nav a{display:flex;align-items:center;gap:14px;min-height:48px;padding:10px 12px;border-bottom:1px solid var(--border-inverse)}
  .mobile-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 24px}.mobile-quick-grid a{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:120px;padding:18px 16px;border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-card);background:var(--surface);color:var(--brown-dark);overflow-wrap:anywhere}.mobile-quick-grid strong{font-size:14px;line-height:1.35}.mobile-quick-grid a>svg{width:25px;height:25px;color:var(--brown)}.mobile-quick-grid a>span:last-child{position:absolute;right:14px;top:18px}.mobile-quick-grid a:nth-child(4n+1){background:var(--brown-dark);color:var(--text-on-dark)}.mobile-quick-grid a:nth-child(4n+1)>svg{color:var(--gold-soft)}.mobile-quick-grid a:nth-child(4n+2){background:var(--green-soft);color:var(--green-dark)}
  .dashboard-shell>.sidebar{display:none}.dashboard-body>.topbar{display:none}.dashboard-content{padding-top:20px!important}
- .context-navigation{display:none}
+ /* In-page area links and tabs stay reachable on phones as one scrollable row. */
+ .context-navigation{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 6px;scroll-padding-inline:16px}
+ .context-navigation::-webkit-scrollbar{display:none}
+ .context-navigation a{flex:none;white-space:nowrap}
  .mobile-quick-grid .message-count{position:static!important;align-self:flex-end;margin-top:-8px}
 }
