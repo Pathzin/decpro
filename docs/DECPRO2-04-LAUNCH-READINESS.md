@@ -1,5 +1,7 @@
 # DecPro 2.0 — preparação para lançamento regional
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 Auditoria local em **21/10/2026**, após leitura dos relatórios 01, 02 e 03. Estado remoto informado: migrations **202610200001–202610200004 pendentes**. Não houve aplicação remota, alteração de `.env`, instalação de dependências, commit, push ou deploy.
 
 **Situação: A) pronto para homologação controlada do pacote local. B) ainda não está pronto para lançamento. GO de produção: NÃO.** A aplicação das migrations, contas reais, serviços, backup/restore e revisão jurídica ainda precisam das evidências descritas abaixo. A classificação A não significa que um ambiente remoto já esteja preparado ou aprovado.

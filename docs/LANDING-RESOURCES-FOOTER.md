@@ -1,5 +1,7 @@
 # Landing: Recursos e footer
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 Alteração limitada à seção Para clientes, ao rodapé e aos ajustes de navegação necessários aos seus destinos. Hero, demais seções, autenticação, RPCs, banco e migrations foram preservados. Não há deploy nem execução no Supabase remoto.
 
 ## Arquivos de implementação

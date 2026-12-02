@@ -1,5 +1,7 @@
 # Cadastro, identidade, perfil, parcerias e sessão — 13/10/2026
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 ## Escopo e limites
 
 Inspecionados Auth/SSR cookies, proxy, layouts, ações de cadastro/login/convites/liberação, `profiles`, `decpro_accounts`, organizações/membros, providers, imagens, descoberta, parcerias, notificações e testes locais. Não houve deploy nem aplicação remota. Migrations anteriores foram preservadas.

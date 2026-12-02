@@ -1,5 +1,7 @@
 # Marketplace: catálogo dinâmico de categorias
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 Implementação local de 12/10/2026. Nenhuma migration foi aplicada ao Supabase remoto e nenhum deploy foi feito.
 
 ## Aplicação manual

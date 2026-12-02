@@ -19,12 +19,11 @@ Desenvolvimento: `.env.local` fora do Git e banco local/fictício ou ambiente ex
 | ADMIN_SECURITY_QUESTION | Desafio administrativo; servidor |
 | ADMIN_SECURITY_ANSWER_HASH | Hash bcrypt; servidor; não usar resposta em claro |
 | ADMIN_CHALLENGE_SECRET | HMAC, mínimo 32 bytes; servidor |
-| SUPABASE_SERVICE_ROLE_KEY | Servidor administrativo existente; nunca cliente ou Assist |
-| AI_PROVIDER / AI_MODEL / AI_API_KEY | Opcionais, servidor; configurar juntos; openai é o adaptador disponível |
+| SUPABASE_SERVICE_ROLE_KEY | Servidor administrativo existente; nunca cliente |
 | VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT | Reservados; preencher não ativa transporte push |
 | WHATSAPP_PROVIDER | Reservado; nenhum envio automático nesta entrega |
 
-Novas nesta fase: DECPRO_ENV, DECPRO_SUPABASE_HOST e as três AI_*. `.env.example` contém valores vazios. `instrumentation.ts` verifica ambiente no boot, rejeita segredos com prefixo público, origens indevidas, backend diferente do host esperado, configuração administrativa incompleta em staging/produção e adapter/modelo inválido. Não imprime valores.
+Novas nesta fase: DECPRO_ENV, DECPRO_SUPABASE_HOST. `.env.example` contém valores vazios. `instrumentation.ts` verifica ambiente no boot, rejeita segredos com prefixo público, origens indevidas, backend diferente do host esperado, configuração administrativa incompleta em staging/produção. Não imprime valores.
 
 Preparar secrets no painel protegido do ambiente; não enviá-los em chat nem guardá-los em docs. Em caso de rotação de desafio, invalidar grants/sessões conforme fluxo existente. Não estabelecer ADMIN_SECRET público ou fallback para pular o desafio.
 
@@ -62,7 +61,6 @@ Criar dados fictícios e contas por fluxos Auth reais em staging, com aprovaçã
 | Cliente | Cadastro/login, busca com orçamento/data, favorito/comparação, conversa, aceite/rejeição/revisão de proposta, contrato, pagamento informado, planejamento/convidados e avaliação elegível |
 | Operação | Reserva conflitante, separação parcial, load, scanner, etapas, devolução, incidente/manutenção/descarte, conferência e histórico |
 | Site/RSVP | Rascunho/publicação/privado/público, imagens, convite individual, acompanhantes, resposta/repetição, expirado/revogado, impossibilidade de listar terceiros |
-| Assist | Sem keys: estado amigável. Com fornecedor de teste autorizado: consentimento, todos os assuntos por papel, contexto mínimo, limites, timeout/erro, ranking preservado e pergunta com instrução maliciosa |
 | Privacidade | Pedido próprio, export seção/página, bloqueio de IDOR e notas internas, desafio admin para resposta, não excluir automaticamente, revogação efetiva |
 | A/B e adversarial | Forjar org/event/quote/contract/task/guest/scan IDs, RPC params e path Storage; negar acesso e não produzir efeito em B |
 | Admin | /admin 404; sem sessão/role/desafio bloqueia; senha/desafio inválido, quota, expiração, revogação, cookie de outro usuário/sessão e metadados forjados |
@@ -75,7 +73,7 @@ Guardar evidência sanitizada e resultado por caso, sem secrets/token do convite
 
 ## Vercel e domínio
 
-Escolher projeto/root corretos, framework Next.js, Node **24.x**, instalação `npm ci`, build `npm run build`, lockfile presente e `.env.local` excluído. Configurar variáveis distintas para Development, Preview e Production; preview deve apontar exclusivamente ao staging. Revisar região próxima do backend e duração disponível para a sequência Assist (quota + contexto + IA pode chegar a cerca de 33 s). Não abrir provider sem orçamento/limite de cobrança.
+Escolher projeto/root corretos, framework Next.js, Node **24.x**, instalação `npm ci`, build `npm run build`, lockfile presente e `.env.local` excluído. Configurar variáveis distintas para Development, Preview e Production; preview deve apontar exclusivamente ao staging. Revisar região próxima do backend e duração disponível para as operações do sistema.
 
 Vercel suporta a versão Node escolhida e separa os ambientes; confirmar esses settings no projeto efetivo antes da publicação. [Node na Vercel](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions), [ambientes](https://vercel.com/docs/deployments/environments).
 
@@ -87,6 +85,6 @@ Não incluir CRON_SECRET em URL nem criar endpoint HTTP de manutenção. Agendam
 
 Inbox interna funciona com os registros existentes. Transporte push e WhatsApp permanecem deliberadamente inativos; ter VAPID/WHATSAPP_PROVIDER no painel não cria adapter ou envio. Futuro envio requer serviço, consentimento/opt-out, contrato, templates, autenticação, retry/idempotência, quota e teste separados. Nenhum pagamento é processado pelo DecPro.
 
-Para liberar: concluir migrations/staging, backups e restore, texto jurídico e contato do controlador, domínio/Auth/TLS, rate limiting/borda, monitoring/cron/backlog, revisão de dependências e credentials. Assist é opcional e deve ficar desabilitado até validar o fornecedor. Só então preparar release e solicitar autorização específica do deploy; não publicar automaticamente por causa desta documentação.
+Para liberar: concluir migrations/staging, backups e restore, texto jurídico e contato do controlador, domínio/Auth/TLS, rate limiting/borda, monitoring/cron/backlog, revisão de dependências e credentials. Só então preparar release e solicitar autorização específica do deploy; não publicar automaticamente por causa desta documentação.
 
 A varredura local não encontrou um commit HEAD neste workspace. Antes da release, revisar e versionar o código/lockfile e guardar os checksums das migrations; não incluir env, exports pessoais ou dumps. Esta entrega não criou commit, tag ou push. `audits/phase-6-7/migration-checksums.json` permite conferir os cinco arquivos preparados para aplicação manual.

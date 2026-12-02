@@ -1,5 +1,7 @@
 # DecPro — evolução funcional, identidade e mobile
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 Revisão posterior das migrations ainda não aplicadas: [relatório de imutabilidade, assinaturas, suporte e RLS](PENDING-MIGRATIONS-REVIEW.md). Essa revisão substitui os detalhes anteriores correspondentes; a validação atual tem 668 testes aprovados.
 
 Implementação local em 17/10/2026. Sem commit, push, deploy ou aplicação remota de SQL. O workspace já continha alterações anteriores; elas foram preservadas. As evidências usam Next de produção, Chrome com emulação de toque e PostgreSQL isolado; a autenticação do transporte é simulada.

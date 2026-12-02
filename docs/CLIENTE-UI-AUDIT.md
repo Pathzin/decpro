@@ -1,5 +1,7 @@
 Correção visual e estrutural do portal da cliente — 12/10/2026
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 A Home foi separada da descoberta do marketplace. O Explorar usa um catálogo dinâmico e cards responsivos com estilos próprios. Não houve deploy, alteração de migrations ou escrita no Supabase remoto.
 
 As capturas são de Chrome real, usando as páginas/componentes React do projeto e o CSS/fontes compilados pelo Next. Os dados e os adapters de autenticação são sintéticos e somente de leitura. Não houve uma sessão autenticada de cliente no Supabase para esta auditoria. A galeria mostra o render inicial do servidor, que intencionalmente ainda não marca o item ativo; a hidratação e o item ativo foram validados separadamente com React DOM no navegador.

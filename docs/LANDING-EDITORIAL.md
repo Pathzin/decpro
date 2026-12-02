@@ -1,5 +1,7 @@
 # Landing DecPro — revisão editorial
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 Implementação na landing Next.js existente. Sem commit, push, deploy, alteração de ambiente, Auth, regras de negócio, API/RPC, banco, RLS ou aplicação de migrations no Supabase. Os testes existentes usam seu PostgreSQL efêmero local; nenhum Supabase real foi alterado.
 
 1. **Arquivos analisados:** `src/app/page.tsx`, `src/app/landing.module.css`, componentes `header`, `menu`, `sections`, `search`, `search-results`, `resource-search`, `catalog`, `catalog-data`, `client-resources`, `continuation`, `dashboard-preview` e `footer`; `src/lib/landing-destination.ts`, fontes do layout e tokens existentes; assets em `public/images`/`public/branding`; testes e auditoria anteriores. Consultados também os guias locais de CSS e imagens do Next instalado. As três referências visuais e os arquivos de Desktop `index.html`, `styles.css`, `config.json`, `README.txt` e `app.js` foram usados para entender composição/medidas. O JavaScript demonstrativo, as rotas fictícias e as fontes adicionais do protótipo não foram importados.

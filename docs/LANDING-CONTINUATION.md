@@ -1,5 +1,7 @@
 # Continuação da landing pública — 14/10/2026
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 Implementação da referência anexada, abaixo do conteúdo público existente.
 Ordem: header/hero → categorias/resultados → inspiração existente → Recursos →
 Como funciona → Diferenciais → CTA final escuro → rodapé existente.

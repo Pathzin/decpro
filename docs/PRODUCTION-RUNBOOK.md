@@ -6,13 +6,13 @@ Documento preparado; nenhuma configuração remota foi executada. Aplicar soment
 
 ## Sinais de saúde e falhas
 
-`GET /api/health` retorna somente `{"status":"ok"}`, sem cache e sem informações de configuração. É liveness do processo, não prova de conectividade com Supabase, saúde do cron, Storage ou fornecedor de IA. Complementar com monitoramento privado de autenticação e consultas de leitura de fixture em staging, alertas do Supabase/Vercel e health administrativo do job.
+`GET /api/health` retorna somente `{"status":"ok"}`, sem cache e sem informações de configuração. É liveness do processo, não prova de conectividade com Supabase, saúde do cron ou Storage. Complementar com monitoramento privado de autenticação e consultas de leitura de fixture em staging, alertas do Supabase/Vercel e health administrativo do job.
 
-`instrumentation.register` valida ambiente na inicialização Node; falhas emitem nomes de variáveis, nunca valores. `onRequestError` produz apenas código de evento e categoria de rota. Não registrar pergunta/contexto/resposta de IA, documentos, emails, CPF, cookies, Authorization, URLs assinadas ou tokens RSVP. Configurar redaction de query strings e headers nos logs de infraestrutura; o código não controla logs externos da Vercel/Supabase. Não habilitar logging de bodies do provider.
+`instrumentation.register` valida ambiente na inicialização Node; falhas emitem nomes de variáveis, nunca valores. `onRequestError` produz apenas código de evento e categoria de rota. Não registrar documentos, emails, CPF, cookies, Authorization, URLs assinadas ou tokens RSVP. Configurar redaction de query strings e headers nos logs de infraestrutura; o código não controla logs externos da Vercel/Supabase.
 
-Assist: erro amigável e sem retry automático; quota 5 s, contexto 8 s, fornecedor 20 s. Limites de resposta impedem buffering ilimitado. Export e solicitações têm timeout de 8 s. Recebimentos, propostas, convidados e movimentações preservam seus operation/request keys existentes. Em falha de rede após escrita, repetir com a mesma chave; não gerar chave nova cegamente. Confirmar o registro na tela antes de repetir pagamento ou movimento físico.
+Export e solicitações têm timeout de 8 s. Recebimentos, propostas, convidados e movimentações preservam seus operation/request keys existentes. Em falha de rede após escrita, repetir com a mesma chave; não gerar chave nova cegamente. Confirmar o registro na tela antes de repetir pagamento ou movimento físico.
 
-Se o fornecedor de IA falhar: manter os módulos principais disponíveis, retirar `AI_PROVIDER`/demais configurações do ambiente na próxima release autorizada e confirmar estado “ainda não configurado”. Não oferecer fallback com dados inventados. Para falha geral de banco, mostrar indisponibilidade sem ampliar permissões; investigar região, quotas, migrations e pool de conexões.
+Para falha geral de banco, mostrar indisponibilidade sem ampliar permissões; investigar região, quotas, migrations e pool de conexões.
 
 ## Jobs definitivos, configuração separada
 

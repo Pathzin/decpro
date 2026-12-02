@@ -1,5 +1,7 @@
 # Auditoria defensiva — Fases 6 + 7
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 Escopo local, não destrutivo, em 11/10/2026. Código, migrations completas em PostgreSQL isolado, catálogo de funções/policies, build, navegador local, lockfile e busca de segredos. Sem pentest de produção, cadastro remoto, reset, upload real, alteração de dados reais ou execução de migrations remotas. As definições de alguns RPCs comerciais anteriores à primeira migration local são modelos de fixture: comparar obrigatoriamente essas funções com o projeto real em staging.
 
 ## Auth e administração

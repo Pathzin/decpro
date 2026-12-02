@@ -1,5 +1,7 @@
 # DecPro — Macrofase final 6 + 7
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 Implementação local em 11/10/2026. As migrations anteriores, até `202610110005`, foram informadas como aplicadas pelo responsável. Nenhum SQL desta entrega foi executado remotamente, nenhum deploy foi realizado e nenhum dado real foi criado, removido ou alterado.
 
 ## Assist: arquitetura e autorização

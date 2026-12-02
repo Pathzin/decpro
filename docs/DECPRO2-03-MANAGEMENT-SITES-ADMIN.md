@@ -1,5 +1,7 @@
 # DecPro 2.0 — etapa 03/04
 
+> Referências ao Assist neste relatório são históricas. O módulo foi removido do produto; consulte o [escopo atual](../PRODUCT.md) e o [setup](setup.md).
+
 Implementação e validação locais em 20/10/2026. Foram lidos os relatórios das etapas 01 e 02 e conferidos `git status`, os diffs e os módulos existentes. O trabalho anterior de marketplace, perfis, conversão e landing foi preservado. Não houve acesso de escrita ao Supabase remoto, alteração de `.env` ou de produção, commit, push ou deploy.
 
 ## 1. Funcionalidades existentes reaproveitadas
