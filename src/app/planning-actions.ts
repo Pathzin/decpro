@@ -6,6 +6,7 @@ import {requireAdmin} from "@/lib/admin";
 import {requireActiveWorkspace} from "@/lib/workspace/access";
 import {optimizeImage} from "@/lib/workspace/images";
 import type {FormState} from "@/components/action-form";
+import {normalizePhone,normalizeText,formatField} from "@/lib/registration-fields";
 const value=(f:FormData,k:string)=>String(f.get(k)||"");
 const nullable=(f:FormData,k:string)=>value(f,k)||null;
 function fields(f:FormData,keys:string[]){return Object.fromEntries(keys.map(k=>[k,value(f,k)]));}
@@ -16,7 +17,13 @@ export async function setTaskStatus(_:FormState,f:FormData){return run("decpro_s
 export async function commentTask(_:FormState,f:FormData){return run("decpro_comment_planning_task",{p_task:value(f,"id"),p_content:value(f,"content")},"Comentário publicado.");}
 export async function saveDayItem(_:FormState,f:FormData){return run("decpro_save_event_schedule",{p_event:value(f,"event_id"),p_id:nullable(f,"id"),p_data:fields(f,["activity","time","day_offset","assigned_user_id","provider_id","responsible","venue","notes","visibility","status"])},"Cronograma atualizado.");}
 export async function setDayStatus(_:FormState,f:FormData){return run("decpro_set_event_schedule_status",{p_id:value(f,"id"),p_status:value(f,"status")},"Atividade atualizada.");}
-export async function saveGuest(_:FormState,f:FormData){return run("decpro_save_event_guest",{p_event:value(f,"event_id"),p_id:nullable(f,"id"),p_key:nullable(f,"request_key"),p_data:fields(f,["full_name","phone","email","group_id","table_id","rsvp","companions","age_group","dietary","notes"])},"Convidado salvo.");}
+export async function saveGuest(_:FormState,f:FormData){const data=fields(f,["full_name","phone","email","group_id","table_id","rsvp","companions","age_group","dietary","notes"]);
+ if(data.phone){const phone=normalizePhone(data.phone);if(!phone)return {error:"Celular inválido. Use DDD e número, por exemplo (18) 99999-9999."};data.phone=formatField(phone,"phone");}
+ // Family typed by name: reuse the event's group with that name or create it.
+ if(f.has("group_name")){const name=normalizeText(value(f,"group_name"));if(name.length>200)return {error:"Use até 200 caracteres no nome da família."};let groups:{id:string;name:string}[]=[];try{groups=JSON.parse(value(f,"groups")||"[]");}catch{groups=[];}
+  const known=groups.find(g=>typeof g?.name==="string"&&g.name.localeCompare(name,"pt-BR",{sensitivity:"base"})===0);
+  if(!name)data.group_id="";else if(known)data.group_id=String(known.id);else{const w=await requireIdentity();const {data:id,error}=await w.supabase.rpc("decpro_save_event_seating",{p_event:value(f,"event_id"),p_kind:"group",p_name:name});if(error||!id)return {error:"Não foi possível criar a família. Tente novamente."};data.group_id=String(id);}}
+ return run("decpro_save_event_guest",{p_event:value(f,"event_id"),p_id:nullable(f,"id"),p_key:nullable(f,"request_key"),p_data:data},"Convidado salvo.");}
 export async function moveGuest(_:FormState,f:FormData){return run("decpro_move_event_guest",{p_guest:value(f,"id"),p_table:nullable(f,"table_id")},"Mesa atualizada.");}
 export async function saveSeating(_:FormState,f:FormData){return run("decpro_save_event_seating",{p_event:value(f,"event_id"),p_kind:value(f,"kind"),p_id:nullable(f,"id"),p_name:value(f,"name"),p_capacity:value(f,"capacity")?Number(f.get("capacity")):null},"Grupo ou mesa salvo.");}
 export async function removeRecord(_:FormState,f:FormData){if(f.get("confirm")!=="yes")return {error:"Confirme a remoção."};return run("decpro_remove_planning_record",{p_event:value(f,"event_id"),p_kind:value(f,"kind"),p_id:value(f,"id")},"Registro removido.");}

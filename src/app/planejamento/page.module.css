@@ -1,0 +1,42 @@
+/* Scoped under .page to win over the .home typography reset. */
+.page .title, .page .title em, .page .toolTitle, .page .closingTitle, .page .closingTitle em { font-family: var(--font-serif), Georgia, "Times New Roman", serif; }
+
+.hero { padding-block: clamp(36px, 5vw, 80px) clamp(40px, 5vw, 64px); background: radial-gradient(50% 75% at 50% 0%, rgba(199,208,190,.55) 0, rgba(199,208,190,0) 70%), var(--ivory); }
+.heroInner { display: grid; justify-items: center; gap: 18px; text-align: center; }
+.page .badge { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 14px; border-radius: 999px; background: #E9EDE3; color: var(--moss-deep); font-size: 13px; font-weight: 600; }
+.page .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--moss); }
+.page .title { max-width: 15ch; font-size: clamp(42px, 6vw, 82px); font-weight: 500; line-height: .98; letter-spacing: -.015em; color: var(--forest); text-wrap: balance; }
+.page .title em { font-style: italic; color: var(--moss); }
+.page .lead { max-width: 56ch; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 24px; }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.page .jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 16px 6px 12px; border: 1px solid var(--rule-2); border-radius: 999px; background: var(--white); font-size: 13.5px; font-weight: 500; color: var(--forest); transition: border-color .2s; }
+.page .jump a:hover { border-color: var(--moss); }
+.jump svg { width: 17px; height: 17px; color: var(--moss); }
+
+.tool { padding-block: clamp(48px, 6vw, 88px); scroll-margin-top: 90px; }
+.tool:nth-of-type(even) { background: linear-gradient(180deg, #EEF1E8 0%, #E9EDE2 100%); }
+.tool:nth-of-type(odd) { background: var(--ivory); }
+.toolGrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.tool:nth-of-type(odd) .toolPreview { order: -1; }
+.toolCopy { display: grid; gap: 16px; justify-items: start; }
+.toolIcon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--moss); color: var(--ivory); }
+.toolIcon svg { width: 24px; height: 24px; }
+.page .toolTitle { font-size: clamp(32px, 3.6vw, 50px); font-weight: 500; line-height: 1.05; letter-spacing: -.01em; color: var(--forest); }
+.page .toolCopy > p { max-width: 46ch; font-size: 16.5px; line-height: 1.65; color: var(--ink-2); }
+.toolCopy ul { display: grid; gap: 10px; }
+.page .toolCopy li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--forest); }
+.page .toolCopy li::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--willow) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%234F5A41' stroke-width='2'/></svg>") center / 13px no-repeat; }
+.toolPreview { display: grid; gap: 10px; min-width: 0; }
+.toolPreview > :first-child { border-radius: 16px; box-shadow: 0 30px 60px rgba(46,49,40,.14); }
+.page .toolPreview small { font-size: 12px; color: var(--ink-2); }
+
+.closing { padding-block: clamp(56px, 7vw, 104px); background: radial-gradient(55% 70% at 85% 0%, rgba(141,151,126,.45) 0, rgba(141,151,126,0) 70%), var(--forest); }
+.closingInner { display: grid; justify-items: center; gap: 18px; text-align: center; }
+.page .closingTitle { max-width: 18ch; font-size: clamp(34px, 4.4vw, 60px); font-weight: 500; line-height: 1.04; color: var(--ivory); text-wrap: balance; }
+.page .closingTitle em { font-style: italic; color: var(--willow); }
+.page .closingInner > p { max-width: 52ch; font-size: 16px; color: rgba(247,245,239,.78); }
+.page .closingLink { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--willow); }
+
+@media (max-width: 900px) { .toolGrid { grid-template-columns: 1fr; } .tool:nth-of-type(odd) .toolPreview { order: 0; } }
+@media (max-width: 560px) { .actions { flex-direction: column; align-items: stretch; width: 100%; } .page .jump a { flex: 1 1 calc(50% - 8px); justify-content: center; } }

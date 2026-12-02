@@ -1,7 +1,7 @@
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import {fixture,a,b,ua,ub,customer} from './macrophase-fixture.mjs';
 let db,rpc,as,client,event,provider,peer;
 const admin=randomUUID(),outsider=randomUUID();
@@ -33,80 +33,35 @@ const changes={
  deposit_type:"'percent'",deposit_value:'deposit_value+1',accepted_total:'accepted_total+1',payment_model:"'flexible'",due_days_before:'1',service_date:"date '2035-11-15'",
  external_client_id:'null',commercial_lead_id:'null',category_id:"'florist'",source_kind:"'portal'",supplier_id:`'${randomUUID()}'::uuid`,creation_key:`'${randomUUID()}'::uuid`
 };
-test('each contractual field is individually frozen after send, signature and review',async t=>{
+test('accepted-proposal contracts are plain records: no document flow, online signature retired',async()=>{
  const {id,doc}=await acceptedContract();
- assert.equal(doc.snapshot.deposit_amount,200);assert.equal(doc.snapshot.payment_model,'deposit_balance');assert.equal(doc.snapshot.installments.length,2);
- assert.equal(doc.snapshot.installments.reduce((n,i)=>n+i.amount,0),2000);
- const computed=(await db.query("select encode(sha256(convert_to(document_snapshot::text,'UTF8')),'hex') hash from client_contracts where id=$1",[id])).rows[0].hash;
- assert.equal(computed,doc.hash);
- await as(ua,()=>rpc('decpro_contract_signature_action',[id,'send',doc.hash,true]));
- for(const state of ['awaiting_signature','signed','reviewed']){
-  if(state==='signed')await as(customer,()=>rpc('decpro_contract_signature_action',[id,'sign',doc.hash,true]));
-  if(state==='reviewed')await as(ua,()=>rpc('decpro_contract_signature_action',[id,'review',doc.hash,true]));
-  for(const [column,value] of Object.entries(changes))await t.test(`${state}: ${column}`,async()=>{
-   // Owner SQL intentionally exercises triggers even beyond browser ACLs/RLS.
-   await assert.rejects(db.query(`update client_contracts set ${column}=${value} where id=$1`,[id]),/immutable|identity|recipient|snapshot|access denied|mismatch/i);
-  });
-  await assert.rejects(db.query("update client_contracts set signature_state='legacy' where id=$1",[id]),/Invalid signature transition|Use signature actions/);
-  const installment=doc.snapshot.installments[0].id;
-  for(const update of ["amount=amount+1","due_date=due_date+1","description='Changed installment'","sequence=99"])await t.test(`${state}: installment ${update}`,()=>assert.rejects(db.query(`update contract_installments set ${update} where id=$1`,[installment]),/immutable/));
-  await assert.rejects(db.query('delete from contract_installments where id=$1',[installment]),/immutable/);
-  await as(ua,()=>assert.rejects(rpc('decpro_change_contract_due',[id,installment,'2035-10-31',null,'Changed deadline']),/immutable/));
-  assert.deepEqual((await as(customer,()=>rpc('decpro_contract_document',[id]))).snapshot,doc.snapshot);
- }
+ assert.equal(doc.state,'legacy');
+ const row=(await db.query('select total,terms,signature_state from client_contracts where id=$1',[id])).rows[0];
+ assert.equal(Number(row.total),2000);assert.equal(row.terms,'Condições aceitas');assert.equal(row.signature_state,'legacy');
+ for(const [who,op] of [[ua,'send'],[customer,'sign'],[ua,'physical'],[ua,'review']])await as(who,()=>assert.rejects(rpc('decpro_contract_signature_action',[id,op,doc.hash,true,'2026-01-01','Ana Silva']),/permission denied/));
+ await as(customer,()=>assert.rejects(rpc('decpro_contract_transition',[id,'confirmed']),/manager/));
+ await as(ua,()=>rpc('decpro_contract_transition',[id,'confirmed']));
+ assert.equal((await db.query('select status from client_contracts where id=$1',[id])).rows[0].status,'confirmed');
+ assert.equal((await db.query('select count(*)::int n from contract_signatures where contract_id=$1',[id])).rows[0].n,0);
 });
-test('only a manager can change a draft plan and every such change recomputes the server snapshot/hash',async()=>{
- const {id,doc}=await acceptedContract();const installment=doc.snapshot.installments[0].id;
- await as(customer,()=>assert.rejects(rpc('decpro_change_contract_due',[id,installment,'2030-01-01',null,'Draft change']),/manager/));
- await as(ua,()=>rpc('decpro_change_contract_due',[id,installment,'2030-01-01',null,'Draft change']));
- const next=await as(ua,()=>rpc('decpro_contract_document',[id]));assert.notEqual(next.hash,doc.hash);assert.equal(next.snapshot.installments.find(i=>i.id===installment).due_date,'2030-01-01');
- await as(ua,()=>assert.rejects(rpc('decpro_contract_signature_action',[id,'send',doc.hash,true]),/Current document/));
- await as(ua,()=>rpc('decpro_contract_signature_action',[id,'send',next.hash,true]));
+test('contracts left in the retired signature flow become records; reviewed ones stay frozen history',async t=>{
+ const pending=await acceptedContract(),reviewed=await acceptedContract();
+ // Owner SQL recreates the states that existed before the registry migration.
+ await db.query("update client_contracts set signature_state='awaiting_signature' where id=$1",[pending.id]);
+ await db.query("update client_contracts set signature_state='reviewed' where id=$1",[reviewed.id]);
+ const migration=readFileSync('supabase/migrations/202611280008_romam_contracts_registry.sql','utf8');
+ await db.exec(migration.match(/alter table public\.client_contracts disable[\s\S]*?enable trigger signature_contract_guard;/)[0]);
+ assert.equal((await db.query('select signature_state from client_contracts where id=$1',[pending.id])).rows[0].signature_state,'legacy');
+ assert.equal((await db.query('select signature_state from client_contracts where id=$1',[reviewed.id])).rows[0].signature_state,'reviewed');
+ for(const [column,value] of Object.entries(changes))await t.test(`reviewed: ${column}`,async()=>{
+  await assert.rejects(db.query(`update client_contracts set ${column}=${value} where id=$1`,[reviewed.id]),/immutable|identity|recipient|snapshot|access denied|mismatch/i);
+ });
+ const installment=(await db.query('select id from contract_installments where contract_id=$1 limit 1',[reviewed.id])).rows[0].id;
+ await assert.rejects(db.query('update contract_installments set amount=amount+1 where id=$1',[installment]),/immutable/);
 });
-test('signature hash A never signs document B; evidence and review audit retain canonical actor/hash',async()=>{
- const first=await acceptedContract(),second=await acceptedContract();assert.notEqual(first.doc.hash,second.doc.hash);
- await as(ua,()=>rpc('decpro_contract_signature_action',[first.id,'send',first.doc.hash,true]));
- await as(ua,()=>rpc('decpro_contract_signature_action',[second.id,'send',second.doc.hash,true]));
- await as(customer,()=>assert.rejects(rpc('decpro_contract_signature_action',[second.id,'sign',first.doc.hash,true]),/Current document/));
- await as(customer,()=>rpc('decpro_contract_signature_action',[first.id,'sign',first.doc.hash,true]));
- const evidence=(await db.query('select * from contract_signatures where contract_id=$1',[first.id])).rows[0];
- assert.equal(evidence.signer_user_id,customer);assert.equal(evidence.signer_name,null);assert.equal(evidence.consent,true);assert.equal(evidence.document_hash,first.doc.hash);
- await assert.rejects(db.query("update contract_signatures set document_hash=repeat('b',64) where contract_id=$1",[first.id]),/immutable/);
- assert.equal((await db.query('select count(*)::int n from contract_payments where contract_id=$1',[first.id])).rows[0].n,0);
- assert.equal((await db.query('select count(*)::int n from transactions where source_contract_id=$1',[first.id])).rows[0].n,0);
- await as(ua,()=>rpc('decpro_contract_signature_action',[first.id,'review',first.doc.hash,true]));
- const count=(await db.query('select count(*)::int n from transactions where source_contract_id=$1',[first.id])).rows[0].n;assert.ok(count>0);
- await as(ua,()=>rpc('decpro_contract_signature_action',[first.id,'review',first.doc.hash,true]));
- assert.equal((await db.query('select count(*)::int n from transactions where source_contract_id=$1',[first.id])).rows[0].n,count);
- assert.equal((await db.query("select count(*)::int n from transactions where source_contract_id=$1 and (status='pago' or source_payment_id is not null)",[first.id])).rows[0].n,0);
- const audit=(await db.query("select actor_id,details from contract_history where contract_id=$1 and action='signature_review'",[first.id])).rows;
- assert.equal(audit.length,1);assert.equal(audit[0].actor_id,ua);assert.equal(audit[0].details.reviewer,ua);assert.equal(audit[0].details.hash,first.doc.hash);assert.ok(audit[0].details.timestamp);
-});
-test('physical signature requires an actual signer name and date; it never impersonates a Romam customer or self-notifies',async()=>{
- const {id,doc}=await acceptedContract();
- for(const name of [null,'','A','123','A'.repeat(151)])await as(ua,()=>assert.rejects(rpc('decpro_contract_signature_action',[id,'physical',doc.hash,true,'2026-01-01',name]),/signer name/));
- await as(ua,()=>assert.rejects(rpc('decpro_contract_signature_action',[id,'physical',doc.hash,true,null,'Ana Silva']),/date/));
- await as(customer,()=>assert.rejects(rpc('decpro_contract_signature_action',[id,'physical',doc.hash,true,'2026-01-01','Ana Silva']),/manager/));
- await as(ua,()=>rpc('decpro_contract_signature_action',[id,'physical',doc.hash,true,'2026-01-01','Ana Silva']));
- await as(ua,()=>rpc('decpro_contract_signature_action',[id,'physical',doc.hash,true,'2026-01-01','Ana Silva']));
- const s=(await db.query('select * from contract_signatures where contract_id=$1',[id])).rows;assert.equal(s.length,1);assert.equal(s[0].signer_name,'Ana Silva');assert.equal(s[0].signer_user_id,null);assert.equal(s[0].recorded_by,ua);assert.equal(s[0].method,'physical');assert.equal(s[0].document_hash,doc.hash);
- const notices=(await db.query("select title,recipient_user_id from planning_reminders where source_kind='contract_signature' and source_record_id=$1",[id])).rows;
- assert.deepEqual(notices,[{title:'Assinatura física registrada',recipient_user_id:customer}]);
- const audit=(await db.query("select details from contract_history where contract_id=$1 and action='signature_physical'",[id])).rows[0].details;
- assert.equal(audit.method,'physical');assert.equal(audit.signer_name,'Ana Silva');assert.equal(audit.recorded_by,ua);assert.equal(audit.signed_date,'2026-01-01');assert.equal(audit.hash,doc.hash);
-});
-test('signature screen and PDF use only the frozen DTO after names, event and category config change',async()=>{
- const {id,doc}=await acceptedContract();await as(ua,()=>rpc('decpro_contract_signature_action',[id,'send',doc.hash,true]));
- await db.query("update provider_profiles set professional_name='New name' where id=$1",[provider]);
- await db.query("update clients set full_name='Changed client' where id=$1",[client]);
- await db.query("update events set name='Changed event' where id=$1",[event]);
- const original=(await db.query("select fields from provider_category_capabilities where category_id='photographer'")).rows[0].fields;
- await db.query("update provider_category_capabilities set fields='[{\"key\":\"detail_1\",\"label\":\"Changed semantics\",\"type\":\"text\"}]' where category_id='photographer'");
- const after=await as(customer,()=>rpc('decpro_contract_document',[id]));assert.deepEqual(after.snapshot,doc.snapshot);assert.equal(after.hash,doc.hash);
- await db.query("update provider_category_capabilities set fields=$1 where category_id='photographer'",[original]);
- for(const path of ['src/components/contracts/signature-panel.tsx','src/app/contratos/[id]/imprimir/route.ts']){
-  const source=readFileSync(path,'utf8');assert.match(source,/decpro_contract_document/);assert.match(source,/doc\.snapshot/);assert.doesNotMatch(source,/\.from\(["'](?:provider_profiles|clients|events|contract_installments)/);
- }
+test('the platform no longer renders contract documents or signature screens',()=>{
+ for(const path of ['src/components/contracts/signature-panel.tsx','src/app/contratos/[id]/imprimir/route.ts'])assert.equal(existsSync(path),false,path);
+ const detail=readFileSync('src/components/contracts/contract-detail.tsx','utf8');assert.doesNotMatch(detail,/Signature|assinatura online|Assinar/);
 });
 test('finalized service schema retains its meaning; future active categories get only the safe fallback',async()=>{
  const data={request_id:randomUUID(),client:{id:client},event:{name:'Frozen service',event_type:'Casamento',event_date:'2039-11-15'},services:{},palette:[],service_details:{detail_1:'8'}};
