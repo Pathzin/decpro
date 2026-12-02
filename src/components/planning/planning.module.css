@@ -240,3 +240,28 @@
 .eventTools a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:14px;font-weight:500}
 .eventTools a:hover,.eventTools a[aria-current]{border-color:var(--accent);background:var(--accent-soft)}
 @media(max-width:420px){.eventCard{padding:16px}.eventTools a{flex:1 1 calc(50% - 8px);justify-content:center}}
+
+/* Follow-ups: room between the stacked modules, rules as a divided list and the final action set apart. */
+.module{margin:0 0 var(--space-6)}
+.module>.card:last-child,.module>.pager:last-child{margin-bottom:0}
+.rules>h2+.muted{max-width:72ch}
+.ruleList{list-style:none;margin:var(--space-4) 0 0;padding:0;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface)}
+.ruleList>li{padding:var(--space-2) var(--space-3);min-width:0}
+.ruleList>li+li{border-top:1px solid var(--border)}
+.rules .ruleList .details{margin:0}
+.rules .ruleList .details>summary{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-2) var(--space-3);width:100%;min-height:52px;padding:var(--space-2) var(--space-3);border:0;border-radius:var(--radius-md);background:transparent;color:var(--text);font-size:14px;line-height:1.45}
+.rules .ruleList .details>summary:hover,.rules .ruleList .details[open]>summary{background:var(--surface-soft)}
+.ruleName{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.ruleState{flex:none;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--background);color:var(--text-secondary);border:1px solid var(--border)}
+.ruleState[data-on]{background:var(--accent-soft);color:var(--accent-dark);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.rules .ruleList .details>.form{margin:var(--space-2) var(--space-3) var(--space-3)}
+.rulesApply{display:grid;gap:var(--space-1);margin-top:var(--space-5);padding:var(--space-5);border-radius:var(--radius-lg);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent)}
+.rulesApply h3{font-size:20px}
+.rulesApply .muted{margin:0 0 var(--space-3);max-width:60ch}
+@media(max-width:600px){
+ .module{margin-bottom:var(--space-5)}
+ .ruleList>li{padding:var(--space-1) var(--space-2)}
+ .rules .ruleList .details>summary{padding:var(--space-2)}
+ .rules .ruleList .details>.form{margin:var(--space-2) var(--space-1) var(--space-2)}
+ .rulesApply{padding:var(--space-4)}
+}

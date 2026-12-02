@@ -24,3 +24,16 @@
 .eventEmpty p:last-child{font-weight:400;color:var(--text-secondary)}
 @media(max-width:1100px){.eventEmpty>div:last-child{grid-column:auto}}
 @media(max-width:700px){.eventEmpty{grid-template-columns:1fr}}
+/* Planning card: only the most urgent open task, or a clear empty state. */
+.nextTask{display:grid;gap:6px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--background);color:var(--text);text-decoration:none;min-width:0;transition:border-color var(--transition)}
+.nextTask:hover{border-color:var(--accent)}
+.nextTask:hover strong{text-decoration:underline;text-underline-offset:3px}
+.nextTask:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nextTask strong{font-size:16px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.nextTask small{font-size:13px;color:var(--accent-dark)}
+.nextTaskDue{font-size:13px;color:var(--text-secondary)}
+.nextTaskDue[data-late]{color:var(--danger);font-weight:600}
+.nextTaskEmpty{display:grid;gap:4px}
+.nextTaskEmpty strong{font-size:15px;font-weight:600}
+.nextTaskEmpty p{margin:0}
+@media(prefers-reduced-motion:reduce){.nextTask{transition:none}}

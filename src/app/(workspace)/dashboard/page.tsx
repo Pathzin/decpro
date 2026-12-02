@@ -29,6 +29,9 @@ async function Overview({workspace}: {workspace: Workspace}) {
   ]);
   if ([events, payments, nextEvents, commercial].some(result => result.error)) throw new Error("Não foi possível carregar o resumo do seu negócio.");
   const metrics = commercial.data as Metrics, upcoming = nextEvents.data || [], next = upcoming[0];
+  // The RPC orders open tasks by due date (overdue first), so the first one is the most urgent.
+  const nextTask = planning.upcoming[0], nextLate = Boolean(nextTask?.due_date && nextTask.due_date < today);
+  const planningHref = (event: string) => `/eventos/${event}/planejamento`;
   const indicators: [string, string, number, string, IconName][] = [
     ["/eventos", "Eventos ativos", events.count || 0, count(events.count || 0, "em andamento", "em andamento", "Nenhum em andamento"), "events"],
     ["/comercial", "Novos leads", metrics.unread || 0, count(metrics.unread || 0, "aguardando resposta", "aguardando resposta", "Nenhum aguardando"), "clients"],
@@ -65,11 +68,12 @@ async function Overview({workspace}: {workspace: Workspace}) {
           </Link></li>)}</ul> : <p className={s.empty}>Nenhum evento agendado. <Link href="/eventos/novo">Criar o primeiro evento</Link>.</p>}
         </section>
         <section className={s.card} aria-labelledby="tasks-title">
-          <header><h2 id="tasks-title">Tarefas do planejamento</h2>{planning.overdue_tasks > 0 && <span className={w.alert}>{count(planning.overdue_tasks, "atrasada", "atrasadas", "")}</span>}</header>
-          {planning.upcoming.length ? <ul className={w.list}>{planning.upcoming.map(task => <li key={task.id}><Link href={`/eventos/${task.event_id}/planejamento?tab=tasks&task=${task.id}`}>
-            <time dateTime={task.due_date || undefined}>{date(task.due_date)}</time>
-            <span><strong>{task.title || task.description}</strong></span>
-          </Link></li>)}</ul> : <p className={s.empty}>Nenhuma tarefa com prazo próximo.</p>}
+          <header><h2 id="tasks-title">Próxima pendência</h2><Link href={nextTask ? planningHref(nextTask.event_id) : "/eventos"}>{nextTask ? "Ver planejamento" : "Ver eventos"}</Link></header>
+          {nextTask ? <Link className={w.nextTask} href={`${planningHref(nextTask.event_id)}?tab=tasks&task=${nextTask.id}`}>
+            <span className={w.nextTaskDue} data-late={nextLate || undefined}>{nextTask.due_date ? `${nextLate ? "Atrasada desde" : "Prazo"} ${date(nextTask.due_date)}` : "Sem prazo definido"}</span>
+            <strong>{nextTask.title || nextTask.description}</strong>
+            <small>Abrir a tarefa no planejamento do evento</small>
+          </Link> : <div className={w.nextTaskEmpty}><strong>Nenhuma pendência no planejamento</strong><p className={s.empty}>As tarefas em aberto dos seus eventos aparecem aqui, começando pela mais urgente.</p></div>}
         </section>
       </div>
       <aside className={s.side} aria-label="Recebimentos">
