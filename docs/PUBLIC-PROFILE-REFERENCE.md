@@ -30,7 +30,7 @@ Cinco abas reais, com `tablist`, `tab`, `tabpanel`, `aria-selected`, relação d
 
 Informações principais mantêm nome, empresa, categoria dinâmica do banco, cidade, UF, telefone/WhatsApp com máscaras, experiência e preço. Categoria inativa já usada permanece como opção de edição. Tipos de evento usam o array existente: opções usuais, preservação de valores antigos/plurais e tipos personalizados; selecionar Outros permite adicionar outro tipo. Os valores de tipos são enviados como array, preservando nomes que contêm vírgulas. Mais de 20 tipos ou regiões malformadas retornam erro em vez de serem descartados silenciosamente. Não existe tabela duplicada de tipos ou categorias.
 
-Disponibilidade declarada oferece Disponível, Agenda limitada e Indisponível, com uma seleção. Horário e opção de não informar continuam acessíveis nas opções do card. Essa declaração não altera capacidade diária, bloqueios ou disponibilidade calculada por data. O perfil de marketplace informa o estado declarado separadamente da consulta de data.
+Disponibilidade declarada oferece Disponível e Indisponível, com uma seleção. O valor antigo `limited` é tratado como Disponível no editor e não exibe selo no perfil visto pelo cliente. Horário e opção de não informar continuam acessíveis nas opções do card. Essa declaração não altera capacidade diária, bloqueios ou disponibilidade calculada por data. O perfil de marketplace informa o estado declarado separadamente da consulta de data.
 
 Apresentação tem contador e limite de 1000 caracteres para textos novos. Textos antigos maiores não são cortados: conservam limite de 4000. Regiões continuam em `provider_service_areas`, até 100, no formato Cidade | UF. Cidade base exibida na região acompanha os campos de informações, sem segunda fonte de verdade. O toggle `active` controla o marketplace autenticado; descoberta anônima/telefone/WhatsApp públicos continuam opt-in na seção existente de permissões.
 
@@ -89,3 +89,7 @@ Nova migration: `supabase/migrations/202610140001_decpro_profile_availability.sq
 25. Lint: aprovado sem erros/avisos.
 26. Build: aprovado; aviso de fonte separado.
 27. SQL: constraint nova/aditiva para limited, aplicação manual, nada remoto.
+
+## Perfil visto pelo cliente
+
+`ProviderProfile` organiza a página em blocos: trilha (Especialidades › Categoria › Nome), faixa de prévia para o próprio fornecedor, topo com capa, avatar sobreposto, categoria, nome, cidade e selo de verificado (só quando `trust.verified`), barra de ação (Solicitar orçamento, Conversar, WhatsApp e Favoritar para o cliente; Conversar e Fazer parceria para o profissional), resumo com preço inicial, disponibilidade, horário, experiência e consulta por data, contatos públicos, parceiros, sobre e regiões, portfólio e avaliações. Até 768 px a barra de ação fica presa ao rodapé, acima da navegação inferior. A galeria abre em `<dialog>` modal com foco preso, Esc, setas e contador anunciado; a animação respeita movimento reduzido. Consultas, ações e regras de visibilidade são as mesmas de antes.

@@ -4,10 +4,10 @@ import { date } from "@/lib/marketplace/data";
 import { availabilityLabel, type Review, type Trust } from "@/lib/marketplace/trust-types";
 import s from "./portal.module.css";
 
-export function TrustSummary({ trust: t, compact = false }: { trust: Trust; compact?: boolean }) {
+export function TrustSummary({ trust: t, compact = false, hideVerified = false }: { trust: Trust; compact?: boolean; hideVerified?: boolean }) {
   return <div className={s.trust}>
     {t.review_count > 0 && t.rating !== null ? <p>★ {Number(t.rating).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} <span>· {t.review_count} avaliações verificadas</span></p> : <p>Ainda não possui avaliações</p>}
-    {t.verified && <p>✓ Perfil verificado</p>}
+    {t.verified && !hideVerified && <p>✓ Perfil verificado</p>}
     {t.date && <p>{availabilityLabel(t.availability)} · {date(t.date)}</p>}
     {!compact && <>
       {t.document_verified && <p>✓ Documento verificado</p>}

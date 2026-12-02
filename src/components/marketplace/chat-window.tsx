@@ -113,7 +113,7 @@ export function ChatWindow({ id, userId, name, initial }: { id: string; userId: 
       {older && <button type="button" disabled={loadingHistory} onClick={loadOlder}>{loadingHistory ? "Carregando…" : "Mensagens anteriores"}</button>}
       {!messages.length && <p className={s.muted}>Comece a conversa. Suas mensagens são privadas.</p>}
       {messages.map(m => <div className={s.bubble} key={m.id} data-own={m.sender_user_id === userId}>
-        {m.content}<small>{new Date(m.created_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}{m.sender_user_id === userId && m.read_at ? " · Lida" : ""}</small>
+        <span className="sr-only">{m.sender_user_id === userId ? "Você" : name}: </span>{m.content}<small>{new Date(m.created_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}{m.sender_user_id === userId && m.read_at ? " · Lida" : ""}</small>
       </div>)}
       <div ref={bottom} />
     </div>
