@@ -62,3 +62,6 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Generated local code graph; reproducible, not application source.
+graphify-out/

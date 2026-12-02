@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   // Isolated local QA cannot share the user's running next dev lock/cache.
   distDir: process.env.DECPRO_AUDIT_DIST === "development" ? ".next-audit-dev" : ".next",
   poweredByHeader: false,
+  devIndicators: false,
   productionBrowserSourceMaps: false,
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
   async headers() {
