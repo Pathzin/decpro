@@ -38,7 +38,7 @@ test('empty or unavailable landing keeps the real marketplace link and never fab
  for(const response of [{data:{rows:[]},error:null},{data:null,error:{message:'private diagnostic'}}]){
  const {FeaturedProviders}=categoryLoader({'@/lib/public-data':{anonymousClient:()=>({rpc:async()=>response})}})('src/components/landing/featured-providers.tsx');
  const html=renderToStaticMarkup(await FeaturedProviders());
- assert.match(html,/role="status"/);assert.match(html,/href="\/cliente\/explorar"/);assert.doesNotMatch(html,/<article|private diagnostic/);
+ assert.match(html,/role="status"/);assert.match(html,/href="\/especialidades"/);assert.doesNotMatch(html,/<article|private diagnostic/);
  }
 });
 

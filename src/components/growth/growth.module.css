@@ -7,3 +7,39 @@
 .searchForm label{min-width:0}.searchForm label:nth-of-type(5){grid-column:1 / 3}.clearSearch{display:inline-flex;align-items:center;justify-content:center;min-height:48px;color:var(--accent-dark);text-underline-offset:4px}
 @media(max-width:900px){.searchForm{grid-template-columns:repeat(2,minmax(0,1fr))}.searchForm label:nth-of-type(5){grid-column:auto}.searchForm button{grid-column:auto}}
 @media(max-width:520px){.hero{padding:2rem 1rem}.searchForm{grid-template-columns:minmax(0,1fr)}.searchForm label:nth-of-type(5){grid-column:auto}.searchForm label{width:100%}}
+
+/* ===== Notification center ===== */
+.inbox{display:grid;gap:20px;max-width:880px;margin-inline:auto;width:100%}
+.inboxHead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.inboxHead h1{font:400 clamp(32px,3.4vw,44px)/1.1 var(--font-display),serif;margin:0 0 6px}
+.inboxHead p{margin:0;color:var(--text-secondary)}
+.inboxCounts{display:flex;gap:8px}
+.inboxCounts span{padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface,#fff);font-size:13px;color:var(--text-secondary)}
+.inboxCounts span[data-tone=new]{border-color:var(--accent);background:var(--accent);color:#fff}
+.inboxList{display:grid;margin:0;padding:0;list-style:none;border:1px solid var(--border);border-radius:var(--radius-lg,14px);background:var(--surface,#fff);overflow:hidden;box-shadow:var(--shadow-card)}
+.inboxList li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 20px;border-top:1px solid var(--border)}
+.inboxList li:first-child{border-top:0}
+.inboxList li[data-unread]{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.inboxDot{width:8px;height:8px;border-radius:50%;background:transparent}
+.inboxList li[data-unread] .inboxDot{background:var(--accent)}
+.inboxBody{display:grid;gap:4px;min-width:0}
+.inboxBody h2{margin:0;font-size:15px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.inboxList li:not([data-unread]) .inboxBody h2{font-weight:500;color:var(--text-secondary)}
+.inboxMeta{margin:0;font-size:12px;color:var(--text-secondary)}
+.inboxActions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}
+.inboxOpen{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:600}
+.inboxRead{display:contents}
+.inboxRead button{min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--text-secondary);font:inherit;font-size:12.5px;cursor:pointer}
+.inboxRead button:hover{color:var(--text);border-color:var(--text-secondary)}
+.inboxEmpty{display:grid;justify-items:center;gap:8px;padding:48px 24px;border:1px dashed var(--border);border-radius:var(--radius-lg,14px);text-align:center;color:var(--text-secondary)}
+.inboxEmpty span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-size:20px;font-weight:700}
+.inboxEmpty h2{margin:4px 0 0;font:400 24px var(--font-display),serif;color:var(--text)}
+.inboxEmpty p{max-width:44ch;margin:0;line-height:1.6}
+.inboxPrefs{padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius-lg,14px);background:var(--surface,#fff)}
+.inboxPrefs summary{cursor:pointer;font-weight:600}
+.inboxPrefs>p{margin:8px 0 0;font-size:13px;color:var(--text-secondary)}
+.inboxPrefsForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-top:14px}
+.inboxPrefsForm label{display:flex;align-items:center;gap:10px;font-size:14px}
+.inboxPrefsForm button[type=submit]{grid-column:1/-1;justify-self:start;min-height:42px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+@media(max-width:640px){.inboxList li{grid-template-columns:10px minmax(0,1fr);padding:14px 16px}.inboxActions{grid-column:2;justify-content:flex-start}.inboxPrefsForm{grid-template-columns:1fr}}
+.form label>span{display:grid;gap:2px}.form label small{font-size:.8rem;color:var(--text-secondary);font-weight:400}.form label strong{font-weight:500}

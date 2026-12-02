@@ -56,11 +56,11 @@ test('card thumbnail helper preserves demo and legacy assets and leaves full-siz
 });
 function sitemapLoader(reply){return categoryLoader({'@/lib/public-data':{siteOrigin:()=>origin,anonymousClient:()=>({rpc:async(_name,args)=>reply(args.p_page)})}})('src/app/sitemap.ts').default;}
 test('sitemap pages all published URLs in bounded 500-entry batches without duplicates',async()=>{
- const calls=[];const result=await sitemapLoader(page=>{calls.push(page);return {data:{total:501,rows:page===1?Array.from({length:500},(_,i)=>'/p/qa-'+i):['/fotografos/assis-sp']},error:null};})();assert.deepEqual(calls,[1,2]);assert.equal(result.length,502);assert.equal(result[501].url,origin+'/fotografos/assis-sp');
+ const calls=[];const result=await sitemapLoader(page=>{calls.push(page);return {data:{total:501,rows:page===1?Array.from({length:500},(_,i)=>'/p/qa-'+i):['/fotografos/assis-sp']},error:null};})();assert.deepEqual(calls,[1,2]);assert.equal(result.length,503);assert.equal(result[1].url,origin+'/como-funciona');assert.equal(result[502].url,origin+'/fotografos/assis-sp');
 });
 test('sitemap rejects external/private paths, malformed transport, partial pages and overflow',async()=>{
  for(const data of [{total:1,rows:['//external.test/path']},{total:1,rows:['/cliente/assis-sp']},{total:1,rows:['/p/../../private']},{total:1,rows:[]},{total:501,rows:['/p/qa']},{total:50000,rows:[]},null])await assert.rejects(sitemapLoader(()=>({data,error:null}))());
- assert.equal((await sitemapLoader(()=>({data:{total:0,rows:[]},error:null}))()).length,1);
+ assert.equal((await sitemapLoader(()=>({data:{total:0,rows:[]},error:null}))()).length,2);
  await assert.rejects(sitemapLoader(()=>({data:null,error:{code:'42501'}}))());
 });
 test('robots protects the real admin path and keeps public regional/profile crawling possible',()=>{

@@ -71,3 +71,87 @@
 .publicationActions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.publicationActions button:disabled{cursor:not-allowed;opacity:.55}
 .offeringFields{min-width:0;border:0;margin:1rem 0;padding:0;gap:1rem}
 .uploadForm{position:relative}
+
+/* Clean layout: one ordered column of cards, readable type and steady spacing.
+   Overrides the earlier two-column offsets that pushed cards out of line. */
+.editor{max-width:1040px;font-size:14px}
+.editor .card{padding:22px 24px;border-radius:var(--radius-lg);background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-card)}
+.mainGrid{display:grid!important;grid-template-columns:1fr;gap:16px}
+.mainGrid>.card{grid-column:auto!important;grid-row:auto!important;width:auto!important;margin-left:0!important;order:0!important}
+.mediaGrid{gap:16px;margin-bottom:16px}
+.cardHeading{gap:14px;margin-bottom:18px}
+.cardHeading h2{font-size:22px}
+.cardHeading p,.editor .cardHeading p{font-size:13px;line-height:1.5}
+.editor label{font-size:13px;gap:6px}
+.editor label small,.optional{font-size:12px}
+.editor input:not([type=checkbox]):not([type=radio]):not([type=file]),.editor select,.editor textarea{font-size:14px;min-height:42px!important;padding:9px 12px}
+.editor .inputIcon input:not([type=checkbox]):not([type=radio]):not([type=file]){padding-left:38px}
+.editor .inputIcon svg{top:13px!important}
+.fields{gap:16px 20px!important}
+.presentation textarea{min-height:120px!important}
+.counter{font-size:12px;bottom:28px;right:34px}
+.eventOption>span{font-size:13px;min-height:52px}
+.availabilityOption strong{font-size:14px!important}
+.availabilityOption small{font-size:12px!important}
+.availability>.extra{position:static!important;width:auto!important;margin-top:12px!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+.availability>.extra>summary{font-size:13px!important;width:auto!important;height:auto!important;display:list-item!important;list-style:revert!important}
+.availability>.extra>summary:after{content:none!important}
+.extra{font-size:13px}
+.regionNote{position:static!important;width:auto!important;height:auto!important;clip:auto!important;font-size:12px!important;margin:6px 0 12px!important;overflow:visible!important}
+.regionTitle,.regionAdd,.regionChips li{font-size:13px}
+.publicationHead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.publicationHead .cardHeading{margin-bottom:12px}
+.publicationStatus{font-weight:600;color:var(--accent-dark);margin-bottom:6px}
+.publication ul{margin:6px 0 0 18px;list-style:disc}
+.publication p,.publication li{font-size:14px;line-height:1.6}
+.publication .note{font-size:13px;margin-top:12px}
+.visibilityControl strong{font-size:13px}.visibilityControl small{font-size:12px}
+.saveFooter{position:sticky;bottom:0;z-index:4;margin-top:16px;padding:14px 0;background:var(--background,#f7f5ef);border-top:1px solid var(--border)}
+.saveStatus{font-size:13px}
+.goldButton{font-size:14px;min-height:44px;min-width:180px}
+.services{margin-top:16px;display:grid;gap:12px}
+.services p{font-size:14px;line-height:1.6}
+.preview{font-size:14px}
+.tabs button{font-size:13px;min-height:40px}
+.tip strong{font-size:14px}.tip p{font-size:12px!important}
+:global(.dashboard-content):has(.heading):before{display:none}
+@media(min-width:1024px){:global(.dashboard-content):has(.heading){padding:32px 48px}}
+@media(max-width:767px){.editor .card{padding:16px}.saveFooter{padding:12px 0}}
+@media(max-width:767px){.saveFooter{position:static}}
+
+.editorHeader{display:flex;justify-content:flex-end;margin-bottom:12px}
+.preview{margin:0;display:inline-flex;min-height:44px;align-items:center}
+.preview:hover{text-decoration:underline}
+.mediaGrid,.cover{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:12px;overflow:visible}
+.gallery .photo,.gallery .uploadForm{width:100%;min-width:0}
+.gallery .photoImage,.gallery .portfolioAdd{height:auto;aspect-ratio:4/3}
+.gallery .photoOptions summary{min-height:44px;font-size:12px;align-items:center}
+.gallery .photoOptions button{min-height:44px;font-size:12px}
+.galleryEmpty{font-size:13px}
+
+/* Centered column with a soft branded backdrop, from small phones to wide monitors. */
+.heading,.editor{max-width:1040px;margin-inline:auto}
+.heading{margin-bottom:20px}
+.heading .eyebrow{display:none}
+.heading h1{font-size:clamp(30px,4vw,40px)}
+:global(.dashboard-content):has(.heading){background:radial-gradient(900px 420px at 85% -5%,var(--accent-soft),transparent 70%),radial-gradient(700px 380px at -10% 30%,var(--background-secondary),transparent 70%),var(--background)}
+@media(min-width:1024px){:global(.dashboard-content):has(.heading){padding:36px 40px 48px}}
+@media(max-width:767px){:global(.dashboard-content):has(.heading){padding:20px 14px 28px}}
+.tabsRow{position:sticky;top:0;z-index:5;margin:0 0 16px;padding:8px 0;background:linear-gradient(var(--background) 70%,transparent)}
+/* Opening hours: one row per weekday; ranges wrap under the day on phones. */
+.hours{display:grid;gap:4px;margin:16px 0 0;padding:16px 0 0;border:0;border-top:1px solid var(--border)}
+.hours>legend{float:left;width:100%;margin-bottom:4px;font-size:15px;font-weight:600}
+.hoursDay{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.editor .hoursToggle{font-size:14px;font-weight:500}
+.hoursRanges{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.hoursRange{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary)}
+.editor .hoursRange input[type=time]{width:120px;min-height:44px!important}
+.hoursAdd,.hoursRemove,.clearAvailability{min-height:44px;padding:0 4px;font-size:13px;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer}
+.clearAvailability{margin-top:6px}
+.hoursClosed{font-size:13px;color:var(--text-secondary)}
+@media(max-width:560px){.hoursDay{grid-template-columns:1fr}.editor .hoursRange input[type=time]{width:108px}}
+.scheduleLimits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:16px}
+.scheduleLimits small{line-height:1.4}
+@media(max-width:560px){.scheduleLimits{grid-template-columns:1fr}}
+@media(max-width:560px){.hoursDay:has(.hoursClosed){grid-template-columns:1fr auto}}

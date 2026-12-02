@@ -6,14 +6,13 @@ import { portalMarkup } from '../scripts/portal-hydration-fixture.mjs';
 const { isActivePortalRoute, portalMenu } = categoryLoader()('src/lib/marketplace/portal-navigation.ts');
 export const portalCases = [
   ['/cliente', 'Início'], ['/cliente/', 'Início'],
-  ['/cliente/explorar', 'Explorar'], ['/cliente/explorar/fotografos', 'Explorar'],
-  ['/cliente/fotografos', 'Explorar'], ['/cliente/categoria-futura', 'Explorar'],
-  ['/cliente/profissionais/profissional/solicitar-orcamento', 'Explorar'], ['/cliente/comparar', 'Explorar'],
+  ['/cliente/fotografos', 'Favoritos'], ['/cliente/categoria-futura', 'Favoritos'],
+  ['/cliente/profissionais/profissional/solicitar-orcamento', 'Favoritos'], ['/cliente/comparar', 'Favoritos'],
   ['/cliente/conversas', 'Conversas'], ['/cliente/conversas/conversa', 'Conversas'],
   ['/cliente/planejamento', 'Planejamento'], ['/cliente/planejamento/evento', 'Planejamento'],
   ['/cliente/gastos', 'Gastos'], ['/cliente/gastos/contrato', 'Gastos'],
   ['/cliente/favoritos', 'Favoritos'], ['/cliente/configuracoes', 'Configurações'],
-  ['/cliente/assistente', 'Romam Assist'], ['/cliente/sites/evento/preview', 'Site do evento'],
+  ['/cliente/sites/evento/preview', 'Convites e presentes'],
   ['/cliente/propostas/proposta', 'Orçamentos e propostas'], ['/cliente/privacidade', 'Seus dados'],
 ];
 
@@ -37,8 +36,8 @@ test('server markup is identical across different router snapshots, including re
 
 test('sidebar retains generic sections and never adds a category-specific menu', () => {
   const labels = portalMenu.map(([, label]) => label);
-  for (const label of ['Início', 'Explorar', 'Planejamento', 'Conversas', 'Favoritos', 'Gastos', 'Configurações']) assert.ok(labels.includes(label));
-  for (const label of ['Decoradoras', 'Fotógrafos', 'Filmmakers', 'Floriculturas']) assert.ok(!labels.includes(label));
+  for (const label of ['Início', 'Planejamento', 'Conversas', 'Favoritos', 'Gastos', 'Configurações']) assert.ok(labels.includes(label));
+  for (const label of ['Explorar', 'Decoradoras', 'Fotógrafos', 'Filmmakers', 'Floriculturas']) assert.ok(!labels.includes(label));
 });
 
 test('chat timestamps have identical SSR output in different machine timezones', () => {

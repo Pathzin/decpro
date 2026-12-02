@@ -17,6 +17,13 @@ input[type=number],time,.stat-value,.financial-summary dd,.proposal-page dd,.pro
 .ui-button-danger { color: var(--danger); background: var(--danger-soft); border: 1px solid var(--danger-soft); }
 .text-button { min-height: 44px; padding: 8px; font-size: 12px; }
 a,button,input,select,textarea,summary { -webkit-tap-highlight-color: transparent; }
+/* No browser triangle anywhere: open/close rows use the Romam chevron in a soft circle. */
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+:where(details:not([class]), .service-step, .progressive-section, .edit-panel, .creation-panel) > summary { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 500; }
+:where(details:not([class]), .service-step, .progressive-section, .edit-panel, .creation-panel) > summary::after { content: ""; flex: none; width: 30px; height: 30px; margin-left: auto; border-radius: 50%; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667255' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 15px no-repeat; transition: transform .2s; }
+:where(details:not([class]), .service-step, .progressive-section, .edit-panel, .creation-panel)[open] > summary::after { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { summary::after { transition: none !important; } }
 :focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 4px; }
 input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea { font-size: 14px; border-color: var(--border); border-radius: var(--radius-sm); color: var(--text); background-color: var(--surface); transition: border-color var(--transition),box-shadow var(--transition); }
 input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select { min-height: var(--control-height); }

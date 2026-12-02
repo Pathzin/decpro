@@ -2,7 +2,7 @@ import type {IconName} from "@/components/icon";
 import {hasCapability,type Capability,type CategoryCapabilities} from "@/lib/category-capabilities";
 export type NavigationItem={href:string;label:string;icon:IconName;capability?:Capability;roots?:string[];quick?:number;badge?:"messages"|"proposals"|"notifications"};
 export const workspaceNavigation:NavigationItem[]=[
- {href:"/dashboard",label:"Início",icon:"dashboard",quick:9,roots:["/dashboard","/assistente"]},
+ {href:"/dashboard",label:"Início",icon:"dashboard",quick:9,roots:["/dashboard"]},
  {href:"/comercial/propostas",label:"Orçamentos",icon:"quotes",quick:1,badge:"proposals"},
  {href:"/conversas",label:"Mensagens",icon:"chat",quick:2,badge:"messages"},
  {href:"/eventos",label:"Serviços e eventos",icon:"events",quick:3,capability:"services"},
@@ -12,22 +12,15 @@ export const workspaceNavigation:NavigationItem[]=[
  {href:"/perfil-publico",label:"Perfil público",icon:"suppliers",quick:7},
  {href:"/notificacoes",label:"Notificações",icon:"envelope",quick:8,badge:"notifications"},
  {href:"/comercial",label:"Comercial e clientes",icon:"clients",roots:["/comercial","/clientes","/orcamentos"]},
- {href:"/clientes",label:"Clientes",icon:"clients"},
- {href:"/orcamentos",label:"Orçamentos anteriores",icon:"quotes"},
- {href:"/assistente",label:"Romam Assist",icon:"light"},
  {href:"/acervo",label:"Estoque e reservas",icon:"inventory",capability:"inventory",quick:10},
- {href:"/fornecedores",label:"Fornecedores",icon:"suppliers",capability:"global_planning"},
  {href:"/profissional/planejamento",label:"Planejamento global",icon:"calendar",capability:"global_planning",quick:3.5},
- {href:"/profissional/navegar",label:"Navegar",icon:"suppliers"},
  {href:"/profissional/parcerias",label:"Parcerias",icon:"clients",capability:"partnerships"},
  {href:"/configuracoes",label:"Configurações",icon:"settings",roots:["/configuracoes","/conta"]},
- {href:"/conta/privacidade",label:"Seus dados e privacidade",icon:"shield"},
 ];
 export const independentNavigation:NavigationItem[]=[
  {href:"/profissional",label:"Início",icon:"dashboard",quick:8},
  {href:"/profissional/perfil",label:"Perfil público",icon:"suppliers",quick:6},
  {href:"/profissional/planejamento",label:"Eventos e planejamento",icon:"calendar",capability:"global_planning",quick:3},
- {href:"/profissional/navegar",label:"Navegar",icon:"suppliers",quick:5},
  {href:"/profissional/parcerias",label:"Parcerias",icon:"clients",capability:"partnerships",quick:7},
  {href:"/profissional/conversas",label:"Mensagens",icon:"chat",quick:1,badge:"messages"},
  {href:"/notificacoes",label:"Notificações",icon:"envelope",quick:2,badge:"notifications"},

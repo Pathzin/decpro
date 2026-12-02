@@ -32,11 +32,11 @@ export function LocationSelector({ city, state }: { city: string; state: string 
   const discovery = isClientDiscoveryRoute(pathname);
   const selectedCity = (discovery && query?.get("city")) || city;
   const selectedState = (discovery && query?.get("state")) || state;
-  return <Form action={discovery ? pathname || "/cliente/explorar" : "/cliente/explorar"} prefetch={false} scroll={false} className={s.location}>
+  return <Form action={discovery ? pathname || "/especialidades" : "/especialidades"} prefetch={false} scroll={false} className={s.location}>
     {discovery && discoveryRegionFields.map(key => query?.get(key) ? <input key={key} type="hidden" name={key} value={query.get(key)!}/> : null)}
-    <input name="city" key={`city:${selectedCity}`} defaultValue={selectedCity} maxLength={100} required aria-label="Cidade para pesquisar"/>
+    <Icon name="pin"/><input name="city" key={`city:${selectedCity}`} defaultValue={selectedCity} maxLength={100} required aria-label="Cidade para pesquisar"/>
     <input name="state" key={`state:${selectedState}`} defaultValue={selectedState} pattern="[A-Za-z]{2}" maxLength={2} required aria-label="UF para pesquisar"/>
-    <button type="submit">Pesquisar região</button>
+    <button type="submit" aria-label="Pesquisar região" title="Pesquisar região">→</button>
   </Form>;
 }
 
@@ -44,11 +44,11 @@ export function PortalShell({ name, city, state, children }: { name: string; cit
   const { pathname, query } = usePortalLocation();
   const regionCity = isClientDiscoveryRoute(pathname) ? query?.get("city") || null : null;
   const regionHref = (href: string) => clientRegionHref(href, regionCity, query?.get("state") || state);
-  const priorities=["/cliente/planejamento","/cliente/explorar","/cliente/propostas","/cliente/conversas","/notificacoes","/cliente/gastos","/cliente/sites","/cliente/favoritos"];
-  const items:NavigationItem[]=portalMenu.map(([href,label,icon])=>({href,label,icon,quick:priorities.includes(href)?priorities.indexOf(href)+1:undefined,badge:href==="/cliente/conversas"?"messages":href==="/notificacoes"?"notifications":undefined}));
+  const priorities=["/cliente/planejamento","/cliente/propostas","/cliente/conversas","/cliente/notificacoes","/cliente/gastos","/cliente/sites","/cliente/favoritos"];
+  const items:NavigationItem[]=portalMenu.map(([href,label,icon])=>({href,label,icon,quick:priorities.includes(href)?priorities.indexOf(href)+1:undefined,badge:href==="/cliente/conversas"?"messages":href==="/cliente/notificacoes"?"notifications":undefined}));
   const nav = <nav className={s.nav} aria-label="Portal da cliente">
     {portalMenu.map(([href, label, icon]) => <Link title={label} key={href} href={regionHref(href)} aria-current={isActivePortalRoute(pathname, href) ? "page" : undefined}>
-      <Icon name={icon}/><span>{label}</span>{href==="/notificacoes"&&<PortalBadge kind="notifications"/>}{href==="/cliente/conversas"&&<PortalBadge kind="messages"/>}
+      <Icon name={icon}/><span>{label}</span>{href==="/cliente/notificacoes"&&<PortalBadge kind="notifications"/>}{href==="/cliente/conversas"&&<PortalBadge kind="messages"/>}
     </Link>)}
   </nav>;
   return <CompareProvider><div className={s.shell} data-chat={pathname && /^\/cliente\/conversas\/[^/]+$/.test(pathname) ? true : undefined}>
@@ -57,11 +57,11 @@ export function PortalShell({ name, city, state, children }: { name: string; cit
       <header className={s.top}>
         <details className={s.mobile}><summary>☰ Menu</summary>{nav}</details>
         <Link className={s.mobileBrand} href="/cliente" aria-label="Romam"><Brand size="compact"/></Link>
-        <Link className={s.notifications} href="/notificacoes" aria-label="Notificações"><Icon name="bell"/><span>Notificações</span></Link>
+        <Link className={s.notifications} href="/cliente/notificacoes" aria-label="Notificações"><Icon name="bell"/><span>Notificações</span></Link>
         <LocationSelector city={city} state={state}/>
         <div className={s.profile}><span className={s.avatar}>{name[0]?.toUpperCase()}</span><strong title={name}>{name}</strong><form action={logout}><button className={s.logout}>Sair</button></form></div>
       </header>
-      <nav className={s.primaryNav} aria-label="Acesso rápido">{["/cliente","/cliente/explorar","/cliente/planejamento","/cliente/conversas"].map(href=>{const item=portalMenu.find(([path])=>path===href)!;return <Link key={href} title={item[1]} href={regionHref(href)} aria-current={isActivePortalRoute(pathname,href)?"page":undefined}><Icon name={item[2]}/><span>{item[1]}</span></Link>;})}</nav>
+      <nav className={s.primaryNav} aria-label="Acesso rápido">{["/cliente","/cliente/planejamento","/cliente/propostas","/cliente/conversas"].map(href=>{const item=portalMenu.find(([path])=>path===href)!;return <Link key={href} title={item[1]} href={regionHref(href)} aria-current={isActivePortalRoute(pathname,href)?"page":undefined}><Icon name={item[2]}/><span>{item[1]}</span></Link>;})}</nav>
       {children}
     </main>
   </div></CompareProvider>;

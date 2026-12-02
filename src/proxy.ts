@@ -6,20 +6,27 @@ export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname === "/admin" || request.nextUrl.pathname.startsWith("/admin/")) {
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "private, no-store" } });
   }
+  // Supplier discovery left the client portal; old links open the public specialty pages for anyone.
+  const moved = /^\/cliente\/explorar(?:\/([a-z0-9]+(?:-[a-z0-9]+)*))?\/?$/.exec(request.nextUrl.pathname);
+  if (moved) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/especialidades${moved[1] ? `/${moved[1]}` : ""}`;
+    return NextResponse.redirect(url, 308);
+  }
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
-  const policy = contentSecurityPolicy(nonce, process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NODE_ENV !== "production", /^\/orcamentos\/[^/]+\/imprimir$/.test(request.nextUrl.pathname));
+  const policy = contentSecurityPolicy(nonce, process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NODE_ENV !== "production");
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", policy);
   const next = () => NextResponse.next({ request: { headers: requestHeaders } });
   let response = next();
   const path = request.nextUrl.pathname;
-  const privateRoots = ["/assistente", "/conta", "/notificacoes", "/dashboard", "/comercial", "/contratos", "/clientes", "/eventos", "/acervo", "/fornecedores", "/orcamentos", "/financeiro", "/calendario", "/configuracoes", "/cliente", "/conversas", "/perfil-publico", "/profissional", "/planos", "/onboarding", "/aguardando-liberacao", "/acesso-bloqueado"];
+  const privateRoots = ["/conta", "/notificacoes", "/dashboard", "/comercial", "/contratos", "/clientes", "/eventos", "/acervo", "/fornecedores", "/orcamentos", "/financeiro", "/calendario", "/configuracoes", "/cliente", "/conversas", "/perfil-publico", "/profissional", "/planos", "/onboarding", "/aguardando-liberacao", "/acesso-bloqueado"];
   const protectedRoot = privateRoots.some(root => path === root || path.startsWith(root + "/"));
   const adminPage = path === "/daniel/olimbo@@/decpro22" || path.startsWith("/daniel/olimbo@@/decpro22/");
   const publicRegion = !protectedRoot && !adminPage && /^\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*-[a-z]{2}$/.test(path);
   // The public site has no session refresh/authentication requirement.
-  const publicPage = publicRegion || /^\/cadastro(\/|$)/.test(path) || path === "/" || /^\/(e|p)(\/|$)/.test(path) || ["/buscar","/offline","/offline.html","/sw.js","/manifest.webmanifest","/sitemap.xml","/robots.txt","/privacidade","/termos","/api/health","/api/location"].includes(path);
+  const publicPage = publicRegion || /^\/cadastro(\/|$)/.test(path) || path === "/" || /^\/(e|p|c)(\/|$)/.test(path) || ["/buscar","/como-funciona","/offline","/offline.html","/sw.js","/manifest.webmanifest","/sitemap.xml","/robots.txt","/privacidade","/termos","/api/health","/api/location"].includes(path);
   if (!publicPage) {
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -58,8 +65,8 @@ export async function proxy(request: NextRequest) {
   response.headers.set("Content-Security-Policy", policy);
   // A nonce must never be reused by a shared cache, including the public landing.
   response.headers.set("Cache-Control", "private, no-store");
-  if (/^\/(assistente|conta|daniel|cliente|dashboard|comercial|eventos|acervo|contratos|financeiro|fornecedores|clientes|orcamentos|calendario|configuracoes|conversas|profissional|perfil-publico|auth|onboarding|planos|notificacoes|acesso-bloqueado|aguardando-liberacao)(\/|$)/.test(request.nextUrl.pathname)) response.headers.set("X-Robots-Tag","noindex, nofollow");
-  if (request.nextUrl.pathname.startsWith("/e/")) response.headers.set("Referrer-Policy","no-referrer");
+  if (/^\/(conta|daniel|cliente|dashboard|comercial|eventos|acervo|contratos|financeiro|fornecedores|clientes|orcamentos|calendario|configuracoes|conversas|profissional|perfil-publico|auth|onboarding|planos|notificacoes|acesso-bloqueado|aguardando-liberacao)(\/|$)/.test(request.nextUrl.pathname)) response.headers.set("X-Robots-Tag","noindex, nofollow");
+  if (/^\/(e|c)\//.test(request.nextUrl.pathname)) response.headers.set("Referrer-Policy","no-referrer");
   return response;
 }
 

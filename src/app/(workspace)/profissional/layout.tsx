@@ -18,7 +18,7 @@ export default async function ProfessionalLayout({ children }: { children: React
  const navigation = <div><ProfessionalNavigation config={config}/>
   <form action={logout}><button className={s.logout}>Sair</button></form>
  </div>;
- if(w.organization)return <WorkspaceShell workspace={{...w,organization:w.organization}} title="Rede profissional" description="Seu perfil e conexões no Romam.">{children}</WorkspaceShell>;
+ if(w.organization)return <WorkspaceShell workspace={{...w,organization:w.organization}} title="Rede profissional" description="Seu perfil e conexões no Romam." hideHeader>{children}</WorkspaceShell>;
  return <SessionBoundary key={w.user.id} userId={w.user.id}><MessageInboxLive key={w.user.id} userId={w.user.id}><main className={s.main}>
   <MobilePortalHeader home="/profissional" items={items}/><MobileQuickGrid home="/profissional" items={items}/><header className={s.professionalHeader}>
    <Link href="/profissional" aria-label="Romam — área profissional"><Brand size="compact"/></Link><strong>{w.fullName}</strong>

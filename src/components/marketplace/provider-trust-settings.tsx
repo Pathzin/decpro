@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ActionForm } from "@/components/action-form";
-import { requestVerification, saveSchedule, setDateBlock } from "@/app/trust-actions";
+import { requestVerification, setDateBlock } from "@/app/trust-actions";
 import { rpc, date, page, text, type Search } from "@/lib/marketplace/data";
 import { availabilityLabel, verificationLabels, type Review, type Trust } from "@/lib/marketplace/trust-types";
 import { PortalPager } from "./providers";
@@ -23,16 +23,12 @@ export async function ProviderTrustSettings({ supabase, id, search = {}, path }:
   }
   const hidden = <input name="provider_id" type="hidden" value={id}/>;
   return <>
-    <section className={s.card}><h2>Confiança e verificação</h2><TrustSummary trust={t}/><p className={s.muted}>Verificação: {verificationLabels[t.verification_status]}. Experiência declarada no perfil não equivale a trabalhos comprovados.</p>
+    <section className={s.card}><h2>Confiança e verificação</h2><p className={s.muted}>Envie os documentos da sua empresa para a equipe Romam analisar. Com a análise aprovada, seu perfil ganha o selo de verificado, que passa mais segurança aos clientes.</p><TrustSummary trust={t}/><p className={s.muted}>Verificação: {verificationLabels[t.verification_status]}. Experiência declarada no perfil não equivale a trabalhos comprovados.</p>
       {verification && <p>Última solicitação: {date(verification.created_at)}{verification.review_note && ` · ${verification.review_note}`}</p>}
       {documentUrl && <p><a href={documentUrl} target="_blank" rel="noopener noreferrer">Ver meu documento privado ↗</a></p>}
-      {verification?.status !== "pending" && <ActionForm action={requestVerification} className={s.form} submitLabel="Solicitar verificação">{hidden}<label>Documento de identidade / empresa · imagem opcional<input name="document" type="file" accept="image/jpeg,image/png,image/webp"/></label><label>Observação para a administração<textarea name="note" maxLength={1000}/></label><p className={s.muted}>JPG, PNG ou WebP até 3 MB. Documento privado, acessível somente ao responsável e à administração. Sem documento, somente o perfil poderá ser analisado.</p></ActionForm>}
+      {verification?.status !== "pending" && <ActionForm action={requestVerification} className={s.form} submitLabel="Solicitar verificação">{hidden}<label>Documento da empresa (CNPJ, contrato social ou documento do responsável)<input name="document" type="file" accept="image/jpeg,image/png,image/webp"/></label><label>Observação para a equipe Romam (opcional)<textarea name="note" maxLength={1000}/></label><p className={s.muted}>Foto ou imagem do documento em JPG, PNG ou WebP, até 3 MB. Só você e a equipe Romam podem ver. Sem documento, a análise considera apenas o perfil.</p></ActionForm>}
     </section>
-    <section className={s.card}><h2>Disponibilidade por data</h2><p className={s.muted}>Eventos confirmados e contratos ativos usam sua agenda existente. Uma data sem configuração permanece não informada. Contratos ativos sem evento precisam de uma data de serviço para informar datas livres.</p><ActionForm action={saveSchedule} className={s.form} submitLabel="Salvar disponibilidade">{hidden}
-      <label className={s.check}><input type="checkbox" name="enabled" defaultChecked={profile.schedule_enabled}/>Informar disponibilidade das datas livres</label>
-      <div className={s.row}><label>Capacidade diária<input type="number" name="capacity" min={1} max={100} required defaultValue={profile.daily_capacity}/></label><label>Antecedência mínima · dias<input type="number" name="notice" min={0} max={365} required defaultValue={profile.minimum_notice_days}/></label></div>
-      <fieldset className={s.weekdays}><legend>Dias da semana sem atendimento</legend>{["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"].map((label,n) => <label className={s.check} key={n}><input type="checkbox" name="off" value={n} defaultChecked={profile.off_weekdays.includes(n)}/>{label}</label>)}</fieldset>
-    </ActionForm>{profile.organization_id ? <p><Link href="/calendario">Ver agenda e bloquear uma data →</Link></p> : <ProviderCalendar supabase={supabase} id={id} search={search} path={path}/>}</section>
+    {!profile.organization_id&&<section className={s.card}><h2>Bloquear datas</h2><p className={s.muted}>Dias, horários e eventos por dia ficam em Apresentação e serviços. Aqui você bloqueia datas específicas.</p><ProviderCalendar supabase={supabase} id={id} search={search} path={path}/></section>}
     <section className={s.card}><Reviews rows={reviews as Review[] || []} owner/><PortalPager total={count || 0} search={search} path={path} param="reviews_page"/></section>
   </>;
 }

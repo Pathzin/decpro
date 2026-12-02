@@ -8,5 +8,5 @@ import { ReceivablesSummary } from "@/components/contracts/receivables";
 export default async function Page({ searchParams }: { searchParams: Promise<Search> }) {
   const workspace = await requireActiveWorkspace();
   const [rows,receipts] = await Promise.all([financialTotals(workspace),receivables(workspace.supabase,workspace.organization.id)]);
-  return <WorkspaceShell workspace={workspace} title="Financeiro" description="Clareza sobre os valores da sua operação."><FinancialSummary totals={rows} /><ReceivablesSummary data={receipts}/><Collection workspace={workspace} resource="transactions" search={await searchParams} hideHeading /></WorkspaceShell>;
+  return <WorkspaceShell workspace={workspace} title="Financeiro" description="Clareza sobre os valores da sua operação."><section className="detail-section"><h2>Seus lançamentos</h2><p className="subtle-note">Receitas e despesas que você registra aqui no Financeiro.</p><FinancialSummary totals={rows} /></section><ReceivablesSummary data={receipts}/><Collection workspace={workspace} resource="transactions" search={await searchParams} hideHeading /></WorkspaceShell>;
 }

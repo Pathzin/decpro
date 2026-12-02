@@ -156,7 +156,8 @@ test('request cards and contract notices show actual statuses and existing desti
   const html = renderToStaticMarkup(React.createElement(List, { data: { total: 1, rows: [row] } }));
   for (const destination of ['conversas', 'propostas', 'gastos']) assert.ok(html.includes('/cliente/' + destination)); assert.match(html, /Em revisão/);
   const Notice = load('src/components/commercial/proposal-contract-link.tsx').ProposalContractLink;
-  const contractHTML = renderToStaticMarkup(React.createElement(Notice, { id: key(4) })); assert.match(contractHTML, /Ver contrato e pagamentos/); assert.doesNotMatch(contractHTML, /Contrato pendente/);
+  const contractHTML = renderToStaticMarkup(React.createElement(Notice, { id: key(4) })); assert.match(contractHTML, /Ver registro e pagamentos/); assert.doesNotMatch(contractHTML, /Contrato pendente/);
+  const acceptedHTML = renderToStaticMarkup(React.createElement(Notice)); assert.match(acceptedHTML, /já compromete seu orçamento/); assert.match(acceptedHTML, /href="\/cliente\/gastos"/); assert.doesNotMatch(acceptedHTML, /Contrato pendente|assinar|Gerar contrato/);
 });
 test('region changes preserve discovery fields and never turn a UF into a proposal status', () => {
   const { isClientDiscoveryRoute, clientRegionHref, discoveryRegionFields } = pure('src/lib/marketplace/portal-navigation.ts');
@@ -185,8 +186,8 @@ test('client proposal contract lookup is bounded and explicitly scoped to the cl
 test('client signup and completion resume only an allowlisted supplier intent', async () => {
   const user = { id: key(77), email: 'signup-qa@example.test' }, target = '/cliente/profissionais/' + key(8) + '/solicitar-orcamento';
   const supabase = { auth: { signOut: async () => ({ error: null }), signUp: async () => ({ data: { user, session: { user } }, error: null }), getUser: async () => ({ data: { user }, error: null }) }, rpc: async () => ({ error: null }) };
-  const actions = loadCode('src/app/cadastro/cliente/actions.ts', { '@/lib/registration-fields': pure('src/lib/registration-fields.ts'), '@/lib/landing-destination': pure('src/lib/landing-destination.ts'), 'next/headers': { cookies: async () => ({ delete() {} }) }, 'next/navigation': { redirect: path => { throw Error('REDIRECT ' + path); } }, '@/lib/supabase/server': { createClient: async () => supabase }, '@/lib/admin': { ADMIN_COOKIE: 'qa' }, '@/lib/auth': { requireIdentity: async () => ({ supabase, user }) }, '@/lib/marketplace/account': { accountRecord: async () => 'client' } });
-  const fields = form({ full_name: 'Ana Silva', phone: '11999999999', email: user.email, password: 'synthetic-pass', confirm_password: 'synthetic-pass', next: target });
+  const actions = loadCode('src/app/cadastro/cliente/actions.ts', { '@/lib/registration-fields': pure('src/lib/registration-fields.ts'), '@/lib/legal': pure('src/lib/legal.ts'), '@/lib/landing-destination': pure('src/lib/landing-destination.ts'), 'next/headers': { cookies: async () => ({ delete() {} }) }, 'next/navigation': { redirect: path => { throw Error('REDIRECT ' + path); } }, '@/lib/supabase/server': { createClient: async () => supabase }, '@/lib/admin': { ADMIN_COOKIE: 'qa' }, '@/lib/auth': { requireIdentity: async () => ({ supabase, user }) }, '@/lib/marketplace/account': { accountRecord: async () => 'client' } });
+  const fields = form({ full_name: 'Ana Silva', phone: '11999999999', email: user.email, password: 'synthetic-pass', confirm_password: 'synthetic-pass', legal_accept: 'on', next: target });
   await assert.rejects(actions.signupClient({}, fields), error => error.message === 'REDIRECT ' + target);
   await assert.rejects(actions.finishClientRegistration({}, fields), error => error.message === 'REDIRECT ' + target);
   fields.set('next', 'https://outside.test'); await assert.rejects(actions.finishClientRegistration({}, fields), error => error.message === 'REDIRECT /cliente');

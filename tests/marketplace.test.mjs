@@ -103,7 +103,7 @@ test('client signup replaces prior identity and keeps budget in the guarded norm
     '@/lib/admin': { ADMIN_COOKIE: 'test-admin-cookie' }, '@/lib/auth': {}, '@/lib/marketplace/account': {},
   });
   const form = new FormData();
-  for (const [key, value] of Object.entries({ full_name: 'Client fixture', email: user.email, password: 'password-fixture', confirm_password: 'password-fixture', phone: '11999999999', city: 'Assis', state: 'SP', budget: '1000.50' })) form.set(key, value);
+  for (const [key, value] of Object.entries({ full_name: 'Client fixture', email: user.email, password: 'password-fixture', confirm_password: 'password-fixture', phone: '11999999999', city: 'Assis', state: 'SP', budget: '1000.50', legal_accept: 'on' })) form.set(key, value);
   await assert.rejects(actions.signupClient({}, form), /REDIRECT:\/cliente$/);
   assert.equal(events[1][0], 'signOut');
   const input = events.find(e => e[0] === 'signUp')[1];
@@ -120,7 +120,7 @@ test('client signup refuses stale administrative identity before profile writes'
   const supabase = { auth: { signOut: async () => { signouts++; return { error: null }; }, signUp: async () => ({ data: { user: newUser, session: { user: newUser } }, error: null }), getUser: async () => ({ data: { user: { id: 'old-admin', email: 'admin@example.test' } }, error: null }) }, rpc: async () => { mutations++; return { error: null }; } };
   const actions = load('src/app/cadastro/cliente/actions.ts', { 'next/navigation': { redirect }, 'next/headers': { cookies: async () => ({ delete() {} }) }, '@/lib/supabase/server': { createClient: async () => supabase }, '@/lib/admin': {}, '@/lib/auth': {}, '@/lib/marketplace/account': {} });
   const form = new FormData();
-  for (const [k, v] of Object.entries({ full_name: 'Client fixture', email: newUser.email, password: 'fixture-password', confirm_password: 'fixture-password', phone: '11999999999', city: 'Assis', state: 'SP', budget: '1000' })) form.set(k, v);
+  for (const [k, v] of Object.entries({ full_name: 'Client fixture', email: newUser.email, password: 'fixture-password', confirm_password: 'fixture-password', phone: '11999999999', city: 'Assis', state: 'SP', budget: '1000', legal_accept: 'on' })) form.set(k, v);
   assert.match((await actions.signupClient({}, form)).error, /validar a nova conta/);
   assert.equal(mutations, 0); assert.equal(signouts, 2);
 });
@@ -132,13 +132,13 @@ test('an interrupted client registration resumes only the verified identity with
     '@/lib/auth': { requireIdentity: async () => ({ user: { id: 'unfinished-user' }, supabase }) },
     '@/lib/marketplace/account': { accountRecord: async () => undefined },
   };
-  const form = new FormData(); form.set('budget', '25.000,50');form.set('full_name','João da Silva');form.set('phone','11999999999');form.set('city','Assis');form.set('state','SP');
+  const form = new FormData(); form.set('budget', '25.000,50');form.set('full_name','João da Silva');form.set('phone','11999999999');form.set('city','Assis');form.set('state','SP');form.set('legal_accept','on');
   const actions = load('src/app/cadastro/cliente/actions.ts', dependencies);
   await assert.rejects(actions.finishClientRegistration({}, form), /REDIRECT:\/cliente$/);
-  assert.deepEqual(calls, ['decpro_save_identity','decpro_register_client_account', 'decpro_save_client']);
+  assert.deepEqual(calls, ['decpro_record_legal_acceptance','decpro_save_identity','decpro_register_client_account', 'decpro_save_client']);
   const decorator = load('src/app/cadastro/cliente/actions.ts', { ...dependencies, '@/lib/marketplace/account': { accountRecord: async () => 'decorator' } });
   assert.match((await decorator.finishClientRegistration({}, form)).error, /conta de cliente/);
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, 4);
 });
 
 test('message cursor is bounded, stable for equal timestamps and rejects filter injection', async () => {
@@ -195,7 +195,7 @@ test('partners link to stored provider identifiers; expenses distinguish paid an
   const partner = renderToStaticMarkup(React.createElement(PartnerList, { partners: [provider], urls: new Map() }));
   assert.ok(partner.includes(`/cliente/profissionais/${provider.id}`));
   const expenses = renderToStaticMarkup(React.createElement(ExpenseSummary, { summary: { budget: 2000, contracted: 1200, paid: 200, due: 1000, remaining: 800 } }));
-  assert.ok(expenses.includes('Orçamento restante')); assert.ok(expenses.includes('800,00'));
+  assert.ok(expenses.includes('Orçamento disponível')); assert.ok(expenses.includes('800,00'));
   const detail = renderToStaticMarkup(React.createElement(ContractCard, { contract, client: false, base: '/profissional/contratos' }));
   assert.ok(detail.includes(`/profissional/contratos/${contract.id}`)); assert.ok(detail.includes('Aguardando confirmação'));
   assert.ok(detail.includes('1.000,00'));

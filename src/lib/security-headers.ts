@@ -1,4 +1,4 @@
-export function contentSecurityPolicy(nonce: string, supabaseUrl: string | undefined, development: boolean, printDocument = false) {
+export function contentSecurityPolicy(nonce: string, supabaseUrl: string | undefined, development: boolean) {
   let backend = "";
   let realtime = "";
   try {
@@ -12,9 +12,9 @@ export function contentSecurityPolicy(nonce: string, supabaseUrl: string | undef
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${development ? " 'unsafe-eval'" : ""}`,
     // React uses style attributes for event photos, palettes and progress.
-    `style-src 'self' 'unsafe-inline'${printDocument ? " https://fonts.googleapis.com" : ""}`,
+    "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${backend}`.trim(),
-    `font-src 'self'${printDocument ? " https://fonts.gstatic.com" : ""}`, `connect-src 'self' ${backend} ${realtime}${development ? " ws://localhost:*" : ""}`.trim(),
+    "font-src 'self'", `connect-src 'self' ${backend} ${realtime}${development ? " ws://localhost:*" : ""}`.trim(),
     "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
   ].join("; ");
 }
