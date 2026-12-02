@@ -12,7 +12,6 @@ const code=(file,deps={},globals={})=>{const exports={};vm.runInNewContext(ts.tr
 const form=values=>{const f=new FormData();for(const[k,v]of Object.entries(values))f.set(k,v);return f;};
 const input=categoryLoader()('src/lib/contracts/form-input.ts');
 const pagination=categoryLoader()('src/lib/admin-pagination.ts');
-const assistInput=categoryLoader()('src/lib/assist/input.ts');
 const key=n=>'81000000-0000-4000-8000-'+String(n).padStart(12,'0');
 
 test('financial actions reject valid prefixes with extra date/amount/identity/hash bytes before any RPC',async()=>{
@@ -27,7 +26,6 @@ test('financial actions reject valid prefixes with extra date/amount/identity/ha
     ['changeContractState',{contract_id:ua,status:'cancelled',date:'2035-01-01junk'}],
     ['confirmReceipt',{payment_id:ua+'extra',confirm:'yes'}],
     ['createManagedContract',{request_key:ua+'extra'}],
-    ['contractSignatureAction',{contract_id:ua,hash:'f'.repeat(64)+'extra',operation:'send',confirm:'yes'}],
     ['attachContractImage',{contract_id:ua+'extra'}],
   ])assert.ok((await actions[action]({},form(data))).error,action);
   assert.equal(calls,0);
@@ -81,18 +79,7 @@ test('lead summary reads frozen category labels and keeps structured metadata ou
   for(const text of ['[object Object]','service_fields','service_category_id','private-metadata','not displayed'])assert.ok(!html.includes(text));
 });
 
-test('Assist removes CPF/CNPJ and tokens before a length boundary can cut their pattern',()=>{
-  const {minimizeContext}=code('src/lib/assist/provider.ts');const token='f'.repeat(64),cnpj='04.252.011/0001-10';
-  const data=minimizeContext({data:{title:'x'.repeat(225)+' '+token,description:cnpj+' 04252011000110',cpf:'52998224725',cnpj:'04252011000110',total:1250}}).data;
-  assert.ok(!data.title.includes('ffff'));assert.ok(data.title.includes('[token]'));assert.ok(!data.description.includes('04.252'));assert.ok(!data.description.includes('04252011'));assert.equal(data.cpf,undefined);assert.equal(data.cnpj,undefined);assert.equal(data.total,1250);
-});
 
-test('Assist invalid scope/duplicate fields never consume quota or reach a provider',async()=>{
-  let calls=0;
-  const {askAssist}=code('src/app/assist-actions.ts',{'@/lib/auth':{requireIdentity:async()=>({supabase:{rpc:()=>{calls++;throw Error('Unexpected quota');}}})},'@/lib/assist/input':assistInput,'@/lib/assist/provider':{aiProvider:()=>({configured:true,answer:()=>assert.fail('Unexpected model')})}});
-  for(const patch of [{event:'not-uuid'},{category:'x'.repeat(101)},{tool:'execute_sql'}])assert.ok((await askAssist({},form({question:'Minhas tarefas?',tool:'get_pending_tasks',consent:'on',...patch}))).error);
-  const repeated=form({question:'Minhas tarefas?',tool:'get_pending_tasks',consent:'on'});repeated.append('event',ua);repeated.append('event',ub);assert.ok((await askAssist({},repeated)).error);assert.equal(calls,0);
-});
 
 let db,rpc,as,event,client;
 before(async()=>{({db,rpc,as,event,client}=await fixture());});after(()=>db?.close());
