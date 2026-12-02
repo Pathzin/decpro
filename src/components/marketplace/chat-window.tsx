@@ -69,12 +69,14 @@ export function ChatWindow({ id, userId, name, initial }: { id: string; userId: 
         if (state === "SUBSCRIBED") void refresh();
       });
     const timer = setInterval(() => { if (document.visibilityState === "visible") void refresh(); }, 15000);
-    const focus = () => { void refresh(); };
+    const focus = () => { if (document.visibilityState === "visible") void refresh(); };
     window.addEventListener("focus", focus);
-    void markMessagesRead(id).catch(() => {});
+    document.addEventListener("visibilitychange", focus);
+    if (document.visibilityState === "visible") void markMessagesRead(id).catch(() => {});
     return () => {
       clearInterval(timer);
       window.removeEventListener("focus", focus);
+      document.removeEventListener("visibilitychange", focus);
       authListener.subscription.unsubscribe();
       void supabase.removeChannel(channel);
     };
