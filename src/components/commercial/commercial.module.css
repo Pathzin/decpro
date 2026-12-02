@@ -7,3 +7,22 @@
 .board{scroll-snap-type:x proximity;overscroll-behavior-inline:contain}.column{scroll-snap-align:start}.leadCard select{min-height:44px}
 @media(max-width:700px){.board{display:flex;overflow-x:auto;padding:4px 0 24px}.column{flex:0 0 min(280px,86vw);width:auto}.column[data-selected="false"]{display:block}.mobileStage{display:none}.metrics{grid-template-columns:minmax(0,1fr)}.quoteTotal{flex-wrap:wrap}.quoteItem{grid-template-columns:minmax(0,1fr)}.filters label{flex-basis:100%}.nav a{min-height:44px;display:inline-flex;align-items:center}.tableWrap{overflow:visible;border:0}.table tr{border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:16px}.panel :is(input,select,textarea),.filters :is(input,select){font-size:16px}}
 
+.panel>.quoteItem:first-child{padding-top:0}
+.panel>.quoteItem:last-child{padding-bottom:0;border-bottom:0}
+
+/* Simpler CRM: one-line tabs that scroll on phones, a sentence explaining each tab,
+   collapsible filters and soft gradients that match the client panel. */
+.nav{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:16px 0 8px;padding-bottom:4px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--surface);white-space:nowrap}
+.help{margin:0 0 8px;max-width:70ch;font-size:14px;line-height:1.6;color:var(--text-secondary)}
+.metric{border-radius:var(--radius-lg);background:linear-gradient(150deg,var(--background-secondary) 0%,var(--surface) 70%);box-shadow:var(--shadow-card)}
+.metric strong{font-family:var(--font-display),serif}
+.panel{box-shadow:var(--shadow-card)}
+.panel:first-of-type:has(> h2:only-child){background:linear-gradient(150deg,var(--background-secondary) 0%,var(--surface) 70%)}
+.search{flex:2 1 260px!important}
+.moreFilters{flex:1 1 100%}
+.moreFilters>summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-size:14px;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
+.moreFilters>.filters{margin-top:12px}
+.leadCard{border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+@media(max-width:700px){.nav a{padding:0 14px;font-size:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:22px}.filters>button,.filters>a{flex:1 1 auto}}

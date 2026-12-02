@@ -9,7 +9,7 @@ import { clientIdentity } from "@/lib/marketplace/data";
 import { uuid,validDate } from "@/lib/workspace/validation";
 import { validateIntake } from "@/lib/events/intake";
 import type { FormState } from "@/components/action-form";
-const refresh=()=>{for(const path of ["/comercial","/dashboard","/eventos","/orcamentos","/cliente/propostas"])revalidatePath(path,"layout");};
+const refresh=()=>{for(const path of ["/comercial","/dashboard","/eventos","/orcamentos","/cliente/propostas","/cliente/gastos","/cliente"])revalidatePath(path,"layout");};
 const when=(value:string)=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)?value+":00-03:00":value;
 const failure={error:"Não foi possível concluir. Confira os dados, a versão atual e as permissões deste atendimento."};
 const field=(form:FormData,name:string,max=4000)=>String(form.get(name)||"").trim().slice(0,max);
