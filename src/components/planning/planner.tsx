@@ -27,7 +27,7 @@ function Empty({icon,title,children}:{icon:string;title:string;children:ReactNod
 
 async function Thread({supabase,id,org,base,search}:{supabase:SupabaseClient;id:string;org:string;base:string;search:Search}){const current=page(search);const data=await rpc<{total:number;rows:{id:string;content:string;author:string;created_at:string}[];attachments:{id:string;path:string}[]}>(supabase,"decpro_planning_task_thread",{p_task:id,p_page:current});const paths=data.attachments.map(a=>a.path);const signed=paths.length?await supabase.storage.from("decpro-planning").createSignedUrls(paths,300):null;if(signed?.error)throw new Error("Não foi possível carregar os anexos privados.");return <section className={s.card} id="comentarios"><h2>Comentários da tarefa</h2><p className={s.muted}>Combine detalhes desta tarefa com quem participa do evento. Para outros assuntos, use Conversas.</p><div className={s.thread}>{data.rows.map(c=><article key={c.id}><span className={s.muted}>{c.author} · {date(c.created_at)}</span><p>{c.content}</p></article>)}{!data.rows.length&&<p className={s.muted}>Nenhum comentário ainda.</p>}</div><Pager total={data.total} current={current} size={20} base={base} search={search}/><ActionForm action={commentTask} className={s.form} submitLabel="Comentar"><input type="hidden" name="id" value={id}/><label>Comentário<textarea name="content" required maxLength={2000}/></label></ActionForm><div className={s.images}>{signed?.data?.map(a=><a key={a.path} href={a.signedUrl||undefined} target="_blank" rel="noopener noreferrer" className={s.link}>Abrir imagem privada</a>)}</div><More label="Anexar imagem privada"><ActionForm action={attachTaskImage} className={s.form} submitLabel="Anexar imagem"><input type="hidden" name="id" value={id}/><input type="hidden" name="organization_id" value={org}/><label>Imagem de até 3 MB<input type="file" name="image" accept="image/jpeg,image/png,image/webp" required/></label><p className={s.muted}>Referências e documentos fotografados. Imagens ficam disponíveis somente para participantes desta tarefa.</p></ActionForm></More></section>;}
 
-const tabs:[string,string][]=[["overview","Visão geral"],["checklist","Checklist"],["timeline","Prazos"],["day","Cronograma do dia"],["guests","Convidados"],["groups","Famílias"],["tables","Mesas"],["suppliers","Fornecedores"],["tasks","Tarefas"],["templates","Templates"],["history","Histórico"]];
+const tabs:[string,string][]=[["overview","Visão geral"],["checklist","Checklist"],["timeline","Prazos"],["day","Cronograma do dia"],["guests","Convidados"],["groups","Famílias"],["tables","Mesas"],["gifts","Presentes"],["suppliers","Fornecedores"],["tasks","Tarefas"],["templates","Templates"],["history","Histórico"]];
 type Supplier={id:string;title:string;description:string;service_state:string|null;company_name:string|null;contract_id:string|null;source:string;status:string};
 type History={id:string;action:string;system:boolean;created_at:string};
 const origins:Record<string,string>={manual:"Manual",intake:"Novo Evento",template:"Template",automation:"Automação",contract:"Contrato"};
@@ -42,6 +42,7 @@ function guide(kind:string,manage:boolean,role:Role):{title:string;text:string;w
   case "checklist":case "tasks":return {title:"Checklist",text:"Tudo o que precisa ser feito até o dia do evento, com prazo. Marque cada tarefa quando terminar e o progresso é atualizado.",who:owner?"Você monta a lista: comece por um modelo pronto ou adicione suas próprias tarefas.":manage?undefined:`${team} cria as tarefas. Você acompanha e conclui as que estiverem com você.`};
   case "timeline":return {title:"Prazos",text:"As tarefas do checklist em ordem de data, para ver o que vem primeiro. Tarefas sem data aparecem no fim."};
   case "day":return {title:"Cronograma do dia",text:"O roteiro, hora a hora, do dia do evento: montagem, chegada dos convidados, momentos especiais e encerramento. Costuma ser montado de 15 a 30 dias antes.",who:owner?"Você mesmo pode montar. Se contratar cerimonial, combine os horários com ele e registre aqui para ter tudo em um lugar só.":manage?"Compartilhe com o cliente e os profissionais os itens que eles precisam ver.":`${team} monta o cronograma. Você acompanha os horários aqui.`};
+  case "gifts":return {title:"Presentes",text:"Acompanhe a lista de presentes do cliente e quantos itens os convidados já reservaram. A lista é editada pelo cliente."};
   case "guests":return {title:"Convidados",text:"Cadastre cada pessoa pelo nome. Coloque quem vem junto na mesma família (ex.: Família Alexandre): um convite só vale para todos, e cada um confirma se vai. Envie pelo WhatsApp, ou marque a resposta você mesmo aqui.",who:"Lista privada: só você e quem organiza o evento veem."};
   case "groups":return {title:"Famílias e grupos",text:"Junte quem vem junto, como \"Família Silva\". Quem está na mesma família recebe um convite só e cada um confirma a própria presença. Isso facilita encontrar convidados e montar as mesas."};
   case "tables":return {title:"Mesas",text:"Crie as mesas da recepção com a quantidade de lugares e depois coloque cada convidado na mesa dele. Só é preciso se o evento tiver lugares marcados."};
@@ -59,17 +60,27 @@ async function Starters({supabase,eventId,kind}:{supabase:SupabaseClient;eventId
  return <div className={s.starters}>{rows.map(t=><article key={t.id} className={s.starter}><h4>{t.name}</h4><p className={s.muted}>{t.items.length} {kind==="checklist"?"tarefas":"horários"}: {t.items.slice(0,3).map(i=>i.title).join(", ")}{t.items.length>3?"…":""}</p><ActionForm action={applyTemplate} className={s.quick} submitLabel="Usar este modelo" pendingLabel="Aplicando…"><input type="hidden" name="event_id" value={eventId}/><input type="hidden" name="id" value={t.id}/></ActionForm></article>)}</div>;
 }
 
+// Contracted providers follow the client's gift list without editing it.
+async function GiftFollowUp({supabase,eventId}:{supabase:SupabaseClient;eventId:string}){
+ const gifts=await rpc<{id:string;title:string;quantity:number;reserved:number;price?:number|null}[]>(supabase,"decpro_event_gifts_manage",{p_event:eventId}).catch(()=>null);
+ if(!gifts)return <p className={s.muted}>A lista de presentes não pôde ser carregada agora.</p>;
+ if(!gifts.length)return <p className={s.muted}>O cliente ainda não cadastrou presentes.</p>;
+ const units=gifts.reduce((n,g)=>n+g.quantity,0),reserved=gifts.reduce((n,g)=>n+Math.min(g.reserved,g.quantity),0);
+ return <section className={s.card}><h2>Lista de presentes</h2><p className={s.muted}>Somente leitura. {reserved} de {units} {units===1?"item reservado":"itens reservados"} pelos convidados. Quem edita a lista é o cliente.</p>
+  <ul className={s.upcoming}>{gifts.map(g=><li key={g.id}><span>{g.title}</span><time>{Math.min(g.reserved,g.quantity)} de {g.quantity} reservados</time></li>)}</ul></section>;
+}
+
 function late(t:Task){if(!t.due_date||!["pendente","em_andamento"].includes(t.status))return false;return t.due_date<new Date().toISOString().slice(0,10);}
 
 export async function Planner({supabase,eventId,base,search,userId,role}:{supabase:SupabaseClient;eventId:string;base:string;search:Search;userId:string;role:Role}){
  // Clients start on the checklist: the overview repeated the same numbers and felt cluttered.
  const home=role==="client"?"checklist":"overview",requested=text(search,"tab")||home,kind=tabs.some(([k])=>k===requested)&&!(role==="client"&&requested==="overview")?requested:home;
- const data=await rpc<PlanningPage<Task|DayItem|Guest|Seating|Template|Supplier|History>>(supabase,"decpro_planning_page",{p_event:eventId,p_kind:kind==="overview"?"checklist":kind,p_page:page(search),p_search:text(search,"q"),p_status:text(search,"status")});
+ const data=await rpc<PlanningPage<Task|DayItem|Guest|Seating|Template|Supplier|History>>(supabase,"decpro_planning_page",{p_event:eventId,p_kind:kind==="overview"||kind==="gifts"?"checklist":kind,p_page:page(search),p_search:text(search,"q"),p_status:text(search,"status")});
  const header=data.event,manage=header.can_manage,privateAllowed=header.private_allowed,client=role==="client";
  const summary=await rpc<PlanningSummary>(supabase,"decpro_planning_summary",{p_event:eventId});
  const options=(manage||privateAllowed&&["guests","tables","groups"].includes(kind))?await rpc<PlanningOptions>(supabase,"decpro_planning_options",{p_event:eventId}):{members:[],providers:[],groups:[],tables:[],categories:[],contracts:[]};
  // Clients see one task list (Checklist); "Tarefas" repeats it for teams.
- const visibleTabs=tabs.filter(([k])=>(privateAllowed||!["guests","groups","tables","suppliers"].includes(k))&&(manage||!["templates","history"].includes(k))&&!(client&&["tasks","overview"].includes(k))).map(([k,l])=>[k,k==="templates"&&client?"Modelos prontos":l] as [string,string]);
+ const visibleTabs=tabs.filter(([k])=>(k!=="gifts"||role==="provider"&&privateAllowed)&&(privateAllowed||!["guests","groups","tables","suppliers"].includes(k))&&(manage||!["templates","history"].includes(k))&&!(client&&["tasks","overview"].includes(k))).map(([k,l])=>[k,k==="templates"&&client?"Modelos prontos":l] as [string,string]);
  const link=(tab:string,task?:string)=>`${base}?tab=${tab}${task?`&task=${task}`:""}`;
  const rows=data.rows,emptyList=!rows.length,filtered=Boolean(text(search,"q")||text(search,"status"));
  const info=guide(kind,manage,role);
@@ -98,6 +109,7 @@ export async function Planner({supabase,eventId,base,search,userId,role}:{supaba
    <section className={s.card}><h2>Por onde começar</h2><p className={s.muted}>Siga estes passos na ordem. Você pode voltar a qualquer um quando quiser.</p><ol className={s.steps}>{steps.map(step=><li key={step.tab} data-done={step.done||undefined}><Link href={step.href||link(step.tab)}><span className={s.stepMark} aria-hidden="true">{step.done?"✓":""}</span><span><strong>{step.title}</strong><small>{step.text}</small></span><span className={s.go} aria-hidden="true">→</span></Link></li>)}</ol></section>
   </>}
 
+  {kind==="gifts"&&role==="provider"&&privateAllowed&&<GiftFollowUp supabase={supabase} eventId={eventId}/>}
   {["checklist","tasks","timeline"].includes(kind)&&<>
    {kind!=="timeline"&&<Progress summary={summary}/>}
    {manage&&<Adder label="Adicionar tarefa" open={emptyList&&!filtered&&!client}><TaskForm eventId={eventId} options={options} simple={client}/></Adder>}

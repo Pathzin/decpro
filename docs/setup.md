@@ -43,11 +43,14 @@ Pendente de aplicação: `202611300001` (registro de aceite dos Termos e da Pol�
 
 A `202611290011_romam_shared_invite_volatile.sql` também foi aplicada (conferida em 29/11/2026: `decpro_public_share_event` responde sem erro de transação somente leitura).
 
+Conferido em 01/12/2026: `202611300012` (`event_guests.guest_message`) e `202611300013` (`decpro_client_event_place`) já respondem no banco remoto; os itens 1 e 2 abaixo ficam só como registro.
+
 Ainda não aplicada remotamente:
 
 1. `202611300012_romam_rsvp_message.sql`: recado opcional do convidado para o anfitrião (`event_guests.guest_message`, até 500 caracteres) no lugar da pergunta de restrição alimentar; o convite devolve o recado para o convidado editar.
 2. `202611300013_romam_client_event_place.sql`: o cliente informa nome do local, endereço e horário do próprio evento (Convites e presentes → Local e horário). Uma edição sem uma chave mantém o valor atual (antes, editar zerava orçamento e convidados). Cria `decpro_client_event_place` para preencher o formulário; sem ela o formulário fica oculto.
 3. `202611300014_romam_family_invite.sql`: convite por família (convidados no mesmo grupo compartilham o convite e cada um responde se vai) com `decpro_public_family` e `decpro_public_rsvp_family`. Também volta os convites de eventos pessoais para a página padrão (seções, cores e capa); os textos continuam guardados.
+4. `202612010001_romam_contract_planning_access.sql`: com contrato confirmado, o profissional contratado vê o evento pessoal do cliente no Planejamento (checklist e cronograma sempre; convidados e mesas somente depois que o cliente compartilhar naquele contrato, `client_contracts.share_planning`, padrão não) e acompanha a lista de presentes sem editar. O cliente liga ou desliga o compartilhamento no contrato (`decpro_client_share_planning`). Teste: `tests/contract-planning-access.test.mjs`.
 
 Confira as migrations anteriores, incluindo o rebrand `202611280001`, antes de aplicar estas no ambiente autorizado. Use transações e revise backup/recuperação conforme o runbook. O CLI Supabase não estava instalado; os arquivos seguem a convenção existente e não houve instalação global ou comando remoto como efeito colateral.
 

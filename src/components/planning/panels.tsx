@@ -13,7 +13,7 @@ const countdown=(days:number|null)=>days==null?"":days>1?`Faltam ${days} dias`:d
 // One card per event: what the organizer needs at a glance, then a shortcut to each tool.
 function EventCard({event:e,base,suffix,tab}:{event:PlanningEvent&{summary:PlanningSummary};base:string;suffix:string;tab:string}){
  const sum=e.summary,g=sum.guests,href=`${base}/${e.id}`;
- const tools:[string,string][]=[...(g?[["guests","Convidados"],["tables","Mesas"]] as [string,string][]:[]),["checklist","Checklist"],["day","Cronograma do dia"]];
+ const tools:[string,string][]=[...(g?[["guests","Convidados"],["tables","Mesas"],...(base.startsWith("/profissional")?[["gifts","Presentes"]]:[])] as [string,string][]:[]),["checklist","Checklist"],["day","Cronograma do dia"]];
  return <article className={s.eventCard}>
   <header><span className={s.eventMeta}>{e.event_type} · {date(e.event_date)}</span>{countdown(sum.days_to_event)&&<span className={s.eventCountdown}>{countdown(sum.days_to_event)}</span>}</header>
   <h2><Link href={`${href}${suffix}`}>{e.name}</Link></h2>
