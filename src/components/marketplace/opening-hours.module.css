@@ -1,0 +1,50 @@
+/* Opening hours: pick days, set one schedule, adjust exceptions, read the summary.
+   Sized for thumbs on phones and kept to a readable width on large screens. */
+.hours{display:grid;gap:22px;max-width:760px;margin-top:20px;padding:22px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(160deg,var(--background-secondary) 0%,var(--surface) 55%)}
+.step{display:grid;gap:14px;margin:0;padding:0;border:0;min-width:0}
+.step>legend{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:0;font-size:16px;font-weight:600;color:var(--text)}
+.number{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700}
+.hint{font-size:13px;line-height:1.5;color:var(--text-secondary)}
+
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.days button{min-height:52px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font-size:15px;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.days button:hover{border-color:var(--accent)}
+.days button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.days button:focus-visible,.link:focus-visible,.remove:focus-visible{outline:2px solid var(--accent-dark);outline-offset:2px}
+
+.periods{display:grid;gap:10px}
+.period{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.period label{flex:0 1 140px}
+.periodName{flex:0 0 86px;font-size:13px;color:var(--text-secondary)}
+.until{font-size:14px;color:var(--text-secondary)}
+.period label{display:block;min-width:0}
+.hours .period input[type=time]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.hours .period input[type=time]{width:100%!important;min-height:48px!important;padding:0 12px!important;border:1px solid var(--border)!important;border-radius:12px!important;background:var(--surface)!important;font-size:16px!important;font-variant-numeric:tabular-nums;color:var(--text)}
+.remove{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text-secondary);font-size:22px;line-height:1;cursor:pointer}
+.remove:hover{border-color:var(--danger);color:var(--danger)}
+.link{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--accent-dark);font-size:14px;font-weight:500;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+.dayList{display:grid}
+.dayRow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 16px;align-items:start;padding:14px 0;border-top:1px solid var(--border)}
+.dayRow:first-child{border-top:0;padding-top:0}
+.dayRow>strong{padding-top:13px;font-size:15px}
+.dayRow .periodName{display:none}
+
+.summary{display:grid;gap:6px;padding:14px 16px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--surface)}
+.summary strong{font-size:13px;color:var(--text-secondary);font-weight:500}
+.summary ul{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.summary li,.summary p{font-size:15px;line-height:1.5;color:var(--text)}
+
+@media(max-width:600px){
+ .hours{padding:16px;gap:18px;border-radius:14px}
+ .days{gap:5px}
+ .days button{min-height:48px;border-radius:12px;font-size:13px}
+ .period{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 44px;gap:8px}
+ .periodName{grid-column:1/-1}
+ .hours .period input[type=time]{padding:0 8px!important}
+ .hours .period input[type=time]::-webkit-calendar-picker-indicator{display:none}
+ .dayRow{grid-template-columns:1fr}
+ .dayRow>strong{padding-top:0}
+}
+@media(max-width:340px){.days button{font-size:12px}.period{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 40px}.remove{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.days button{transition:none}}

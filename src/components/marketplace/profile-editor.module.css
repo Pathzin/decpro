@@ -139,19 +139,10 @@
 @media(min-width:1024px){:global(.dashboard-content):has(.heading){padding:36px 40px 48px}}
 @media(max-width:767px){:global(.dashboard-content):has(.heading){padding:20px 14px 28px}}
 .tabsRow{position:sticky;top:0;z-index:5;margin:0 0 16px;padding:8px 0;background:linear-gradient(var(--background) 70%,transparent)}
-/* Opening hours: one row per weekday; ranges wrap under the day on phones. */
-.hours{display:grid;gap:4px;margin:16px 0 0;padding:16px 0 0;border:0;border-top:1px solid var(--border)}
-.hours>legend{float:left;width:100%;margin-bottom:4px;font-size:15px;font-weight:600}
-.hoursDay{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
-.editor .hoursToggle{font-size:14px;font-weight:500}
-.hoursRanges{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
-.hoursRange{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary)}
-.editor .hoursRange input[type=time]{width:120px;min-height:44px!important}
-.hoursAdd,.hoursRemove,.clearAvailability{min-height:44px;padding:0 4px;font-size:13px;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer}
-.clearAvailability{margin-top:6px}
-.hoursClosed{font-size:13px;color:var(--text-secondary)}
-@media(max-width:560px){.hoursDay{grid-template-columns:1fr}.editor .hoursRange input[type=time]{width:108px}}
+.clearAvailability{margin-top:6px;min-height:44px;padding:0;border:0;background:none;font-size:13px;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .scheduleLimits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:16px}
 .scheduleLimits small{line-height:1.4}
 @media(max-width:560px){.scheduleLimits{grid-template-columns:1fr}}
-@media(max-width:560px){.hoursDay:has(.hoursClosed){grid-template-columns:1fr auto}}
+/* Two availability choices side by side; schedule limits match the hours panel width. */
+.editor .availabilityGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:760px}
+.scheduleLimits{max-width:760px}

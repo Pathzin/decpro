@@ -17,7 +17,6 @@ export function eventOptionsFor(values:string[]){
 }
 export const profileAvailabilityOptions=[
  {value:"available",label:"Disponível",description:"Aceitando novos eventos",symbol:"✓"},
- {value:"limited",label:"Agenda limitada",description:"Poucas datas disponíveis",symbol:"◷"},
  {value:"unavailable",label:"Indisponível",description:"Agenda temporariamente fechada",symbol:"−"},
 ];
 export const brazilianStates=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
