@@ -157,17 +157,6 @@
 
 /* ================= Suppliers (4-column grid) ================= */
 .supplierGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
-.supplier{min-width:0}
-.supplierLink{display:grid;gap:10px}
-.supplierPhoto{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:var(--radius);background:var(--linen)}
-.supplierPhoto :global(.provider-photo){position:absolute;inset:0;aspect-ratio:auto;height:100%}
-.supplierPhoto :global(.provider-photo>img){transition:transform .8s var(--ease)}
-.supplierLink:hover :global(.provider-photo>img){transform:scale(1.04)}
-.badge{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;background:var(--white);font-size:11.5px;font-weight:600;color:var(--moss-deep)}
-.supplierMeta{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--moss)}
-.supplierName{font-size:17px;font-weight:600;line-height:1.25;color:var(--forest);overflow-wrap:anywhere}
-.supplierInfo{font-size:13.5px;color:var(--ink-2)}
-.supplierStars{color:var(--wood)}
 .emptyState{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:28px;border:1px dashed var(--rule-2);border-radius:var(--radius);background:var(--white)}
 
 /* ================= Ecosystem (light) ================= */
@@ -344,26 +333,18 @@
 .feedGo:hover{background:var(--moss-deep);transform:translateX(2px)}
 .feedPhoto{aspect-ratio:4/5;max-height:520px;box-shadow:0 26px 54px rgba(46,49,40,.16)}
 .feedPhoto img{object-fit:cover}
-.feedTabs{display:flex;gap:8px;margin-top:clamp(28px,3vw,40px);padding-block:16px;border-top:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
-.feedTabs::-webkit-scrollbar{display:none}
-.feedTabs a{flex:none;padding:8px 16px;border:1px solid var(--rule-2);border-radius:999px;font-size:13.5px;color:var(--forest);transition:background .2s,border-color .2s}
-.feedTabs a:hover{background:var(--white);border-color:var(--moss)}
-.feedTabs a[aria-current=page]{background:var(--forest);border-color:var(--forest);color:var(--ivory)}
 .feedStatus{margin-bottom:24px;font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:-.01em;color:var(--forest)}
-.feedGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
 .feedPager{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
 .feedCta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:clamp(28px,4vw,44px);border-radius:var(--radius);background:var(--linen)}
 .feedCta>div{display:grid;gap:8px;max-width:56ch}
 .feedCta p{color:var(--ink-2)}
-@media(max-width:1100px){.feedGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:900px){.feedHead{grid-template-columns:1fr}.feedPhoto{order:-1;max-width:420px;width:100%;margin-inline:auto}.feedGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
+@media(max-width:900px){.feedHead{grid-template-columns:1fr}.feedPhoto{order:-1;max-width:420px;width:100%;margin-inline:auto}}
 
 /* ================= Responsive ================= */
 @media(max-width:1100px){
   .categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .categoryGrid>li:nth-child(even){margin-top:0}
   .supplierGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .supplierGrid>.supplier:nth-child(n+7){display:none}
   .ecoBody{grid-template-columns:1fr}
   .footerGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr)}
   .footerBrand{grid-column:1/-1}
@@ -385,7 +366,6 @@
   .heroMedia{aspect-ratio:16/10}
   .heroPill{display:none}
   .supplierGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
-  .supplierGrid>.supplier:nth-child(n+5){display:none}
 }
 @media(max-width:640px){
   .home{font-size:14.5px}
@@ -403,9 +383,6 @@
   .searchField{border-right:0;border-bottom:1px solid var(--rule);min-height:58px}
   .searchField:nth-of-type(2){border-bottom:0}
   .searchSubmit{min-height:52px;margin-top:4px}
-  .supplierName{font-size:15px}
-  .supplierMeta{font-size:11px}
-  .supplierInfo{font-size:12.5px}
   .faq summary{padding:12px 16px;font-size:15px}
   .faq p{padding:0 16px 16px}
   .ui{min-height:0;padding:16px;font-size:12.5px}

@@ -14,7 +14,7 @@ export function publicSearchParams(params: Record<string, unknown>): { query: Pu
     if (typeof value !== "string" || value.length > max || /[\u0000-\u001f]/.test(value)) { error = "Confira os filtros informados e tente novamente."; return ""; }
     return value.normalize("NFC").trim().replace(/\s+/g, " ");
   };
-  const q = text("q", 150), category = text("category", 100), city = text("city", 100), state = text("state", 2).toUpperCase();
+  const q = text("q", 150), category = text("category", 100) || text("categoria", 100), city = text("city", 100), state = text("state", 2).toUpperCase();
   const sort = text("sort", 20) || "name", rawPage = text("page", 10);
   if (state && !brazilianStates.includes(state)) error = "Selecione uma UF válida.";
   if (!publicSorts.some(([key]) => key === sort)) error = "Selecione uma ordenação válida.";
