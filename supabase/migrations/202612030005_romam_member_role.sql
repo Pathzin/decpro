@@ -28,10 +28,17 @@ create or replace function public.decpro_org_manager(p_org uuid) returns boolean
 language sql stable security definer set search_path='' as $$
  select public.decpro_can_operate(p_org) and not exists(select 1 from public.organization_members m where m.organization_id=p_org and m.user_id=auth.uid() and m.role='member');
 $$;
+-- A plain member of this organization (the only case the wrappers below refuse;
+-- outsiders keep the original tenant error).
+create or replace function decpro_private.plain_member(p_org uuid) returns boolean
+language sql stable security definer set search_path='' as $$
+ select exists(select 1 from public.organization_members m where m.organization_id=p_org and m.user_id=auth.uid() and m.role='member');
+$$;
+revoke all on function decpro_private.plain_member(uuid) from public,anon,authenticated,service_role;
 revoke all on function public.decpro_org_manager(uuid) from public,anon;
 grant execute on function public.decpro_org_manager(uuid) to authenticated;
 
--- Finance and settings RPCs: same function behind a manager check. The original
+-- Finance and settings RPCs: same function behind a plain-member check. The original
 -- moves to decpro_private unchanged; its first argument is the organization.
 do $$ declare f record;begin
  for f in select p.oid,p.proname,pg_get_function_arguments(p.oid) a,pg_get_function_identity_arguments(p.oid) ia,pg_get_function_result(p.oid) r,
@@ -41,7 +48,7 @@ do $$ declare f record;begin
   execute format('alter function decpro_private.%I(%s) rename to %I',f.proname,f.ia,'manager_only_'||f.proname);
   execute format('revoke all on function decpro_private.%I(%s) from public,anon,authenticated',('manager_only_'||f.proname),f.ia);
   execute format('create function public.%I(%s) returns %s language plpgsql security definer set search_path='''' as $fn$ begin
-   if not public.decpro_org_manager(%I) then raise exception ''Organization manager required'' using errcode=''42501'';end if;
+   if decpro_private.plain_member(%I) then raise exception ''Organization manager required'' using errcode=''42501'';end if;
    %s decpro_private.%I(%s);
   end $fn$',f.proname,f.a,f.r,f.first,case when f.r='void' then 'perform' else 'return' end,'manager_only_'||f.proname,f.names);
   execute format('revoke all on function public.%I(%s) from public,anon',f.proname,f.ia);
