@@ -6,11 +6,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { browserClient } from "@/lib/supabase/browser";
 import { messagePage, sendMessage, markMessagesRead, type ChatMessage } from "@/app/conversation-actions";
 import { ownMessage } from "@/lib/chat-side";
+import { useInboxRefresh } from "./message-inbox-live";
 import s from "./portal.module.css";
 
 export function ChatWindow({ id, userId, side, name, initial }: { id: string; userId: string; side: string | null; name: string; initial: ChatMessage[] }) {
   const path = usePathname();
   const router = useRouter();
+  const refreshInbox = useInboxRefresh();
   const back = path.startsWith("/cliente") ? "/cliente/conversas" : path.startsWith("/profissional") ? "/profissional/conversas" : "/conversas";
   const [messages, setMessages] = useState(initial);
   const [content, setContent] = useState("");
@@ -47,12 +49,12 @@ export function ChatWindow({ id, userId, side, name, initial }: { id: string; us
         if (!historyMode.current) {
           setMessages([...latest].reverse());
           setOlder(latest.length === 40);
-          if (document.visibilityState === "visible") await markMessagesRead(id);
+          if (document.visibilityState === "visible") { await markMessagesRead(id); refreshInbox?.(); }
         }
       } while (refreshAgain.current && !historyMode.current);
     } catch { setError("Não foi possível atualizar a conversa."); }
     finally { refreshRunning.current = false; }
-  }, [id]);
+  }, [id, refreshInbox]);
 
   useEffect(() => {
     const supabase = browserClient();
@@ -73,7 +75,7 @@ export function ChatWindow({ id, userId, side, name, initial }: { id: string; us
     const focus = () => { if (document.visibilityState === "visible") void refresh(); };
     window.addEventListener("focus", focus);
     document.addEventListener("visibilitychange", focus);
-    if (document.visibilityState === "visible") void markMessagesRead(id).catch(() => {});
+    if (document.visibilityState === "visible") void markMessagesRead(id).then(() => refreshInbox?.(), () => {});
     return () => {
       clearInterval(timer);
       window.removeEventListener("focus", focus);
@@ -81,7 +83,7 @@ export function ChatWindow({ id, userId, side, name, initial }: { id: string; us
       authListener.subscription.unsubscribe();
       void supabase.removeChannel(channel);
     };
-  }, [id, userId, refresh, router]);
+  }, [id, userId, refresh, router, refreshInbox]);
 
   useEffect(() => { if (!historyMode.current) bottom.current?.scrollIntoView({ block: "nearest" }); }, [messages]);
 

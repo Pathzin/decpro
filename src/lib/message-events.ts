@@ -19,7 +19,8 @@ export function messageEventTracker() {
 /**
  * Realtime sources of the inbox badge. Each one is filtered to the viewer: every new message,
  * proposal or contract notice is a planning_reminders row addressed to its recipient, so the
- * panel never listens to other people's conversations. Reads by a teammate arrive by the poll.
+ * panel never listens to other people's conversations. The chat refreshes the badge after its own
+ * reads (useInboxRefresh); reads by a teammate arrive by the poll.
  */
 export const inboxChanges = (userId: string) => [
   { event: "*", schema: "public", table: "planning_reminders", filter: `recipient_user_id=eq.${userId}` },
