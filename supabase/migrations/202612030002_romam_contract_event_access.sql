@@ -15,6 +15,7 @@ create index if not exists client_contracts_client_event on public.client_contra
 -- the confirmation trigger below on every signed contract.
 do $$ declare original text;body text;begin
  select pg_get_functiondef('public.decpro_contract_signature_guard()'::regprocedure) into original;
+ if position('''client_event_id''' in original)>0 then return;end if;
  body=replace(original,'''service_completed_at''];','''service_completed_at'',''share_planning'',''client_event_id''];');
  if body=original then raise exception 'Signature guard patch failed';end if;
  execute body;
@@ -68,12 +69,13 @@ language plpgsql security definer set search_path='' as $$ begin
 end $$;
 
 -- The caller's active personal events, to choose the one a contract serves.
+-- Same events the access rule accepts (a concluded event keeps the contract's access).
 create or replace function public.decpro_client_personal_events() returns jsonb
 language sql stable security definer set search_path='' as $$
  select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'name',e.name,'event_date',e.event_date) order by e.event_date,e.id),'[]'::jsonb)
  from public.events e join public.clients c on c.id=e.client_id and c.organization_id=e.organization_id
  where public.decpro_is_client() and e.organization_id=public.decpro_personal_organization() and c.linked_user_id=auth.uid()
-  and not e.is_draft and e.status not in ('cancelado','concluido');
+  and not e.is_draft and e.status<>'cancelado';
 $$;
 
 revoke all on function decpro_private.client_single_event(uuid),decpro_private.contract_client_event() from public,anon,authenticated,service_role;

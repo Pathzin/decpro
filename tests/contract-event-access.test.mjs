@@ -1,6 +1,6 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { fixture, b, ua, ub, customer } from './macrophase-fixture.mjs';
+import { fixture, a, b, ua, ub, customer } from './macrophase-fixture.mjs';
 
 // Contracted provider (team b) reaches only the client's event named on the contract, while it is in force.
 let db, rpc, as, provider, contract, wedding, birthday;
@@ -56,4 +56,17 @@ test('signed contracts accept the event link and guest sharing as operational ch
   await as(customer, () => rpc('decpro_client_contract_event', [contract, wedding]));
   await as(customer, () => rpc('decpro_client_share_planning', [contract, false]));
   assert.equal((await db.query('select client_event_id from client_contracts where id=$1', [contract])).rows[0].client_event_id, wedding);
+});
+
+test('confirming a signed contract fills the event link without tripping the immutability guard', async () => {
+  // Another provider (team a), so the first contract's date capacity is not involved.
+  const second = (await db.query("insert into provider_profiles(organization_id,category_id,professional_name,company_name,city,state,active) values($1,'dj','Team A','Team A','Assis','SP',true) returning id", [a])).rows[0].id;
+  const other = (await db.query("insert into client_contracts(client_id,provider_id,organization_id,description,total,deposit_type,deposit_value,deposit_amount,final_due_date,source_kind,status) values($1,$2,$3,'Segundo',500,'fixed',0,0,'2036-05-01','portal','proposed') returning id", [customer, second, a])).rows[0].id;
+  await db.query("update client_contracts set signature_state='reviewed' where id=$1", [other]);
+  // With two events there is nothing to link automatically; with one event the trigger fills it.
+  await db.query("update events set status='cancelado' where id=$1", [birthday]);
+  try {
+    await as(customer, () => rpc('decpro_accept_contract', [other]));
+    assert.equal((await db.query('select client_event_id from client_contracts where id=$1', [other])).rows[0].client_event_id, wedding);
+  } finally { await db.query("update events set status='planejamento' where id=$1", [birthday]).catch(() => {}); }
 });
