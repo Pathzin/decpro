@@ -615,4 +615,4 @@ div.empty{display:grid;justify-items:center;gap:10px}div.empty strong{color:var(
 /* "Ver detalhes" is a text link, not the generic chevron circle of .main details. */
 .budgetDetails>summary::after{width:auto;height:auto;margin-left:0;border-radius:0;background:none;transform:none}
 /* The chat main has no padding, so the mobile header must not pull outward. */
-@media(max-width:768px){.shell[data-chat=true] .main>:global(.mobile-portal-header){margin-inline:0}}
+@media(max-width:700px){.shell[data-chat=true] .main>:global(.mobile-portal-header){margin-inline:0}}

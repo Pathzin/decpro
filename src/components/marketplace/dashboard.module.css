@@ -82,4 +82,4 @@
 }
 @media(max-width:420px){.facts>div:nth-child(2){grid-column:1/-1;order:3}}
 /* Text links in the dashboard keep a 24px target (WCAG 2.5.8). */
-.secondaryAction,.main header>a{display:inline-flex;align-items:center;min-height:24px}
+.secondaryAction,.main header>a{display:inline-flex;align-items:center;justify-content:center;min-height:24px}
