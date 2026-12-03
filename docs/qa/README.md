@@ -1,6 +1,6 @@
 # Rodar o QA do Romam
 
-Os agentes de QA avaliam a interface, os fluxos, os painéis por categoria, a segurança, o desempenho e o código sem uso, usando dados fictícios no projeto Supabase de teste. Este documento explica a preparação, os dois modos de execução e as regras comuns dos agentes.
+Os agentes de QA avaliam a interface, os fluxos, os painéis por categoria, a segurança, o desempenho e o código sem uso, usando dados fictícios no projeto Supabase de teste. Este documento explica a preparação, os modos de execução e as regras comuns dos agentes.
 
 ## Pré-requisitos
 
@@ -23,7 +23,9 @@ Os dois arquivos `.env*` são ignorados pelo git. Não imprima nem comite o cont
 
 O seed é idempotente: uma segunda execução não cria nada novo. `node scripts/qa/reset.mjs` apaga somente as contas `@qa.test`, as empresas em que todos os membros são de QA, os registros que apontam para elas e os arquivos no Storage. Ele dispara erro em vez de apagar quando uma conta de QA aparece como autora de uma ação em dados reais.
 
-Para entrar no navegador com uma persona sem expor a senha, use `node scripts/qa/browser-login.mjs <email> <sessão>`.
+Para entrar no navegador com uma persona sem expor a senha, use `node scripts/qa/browser-login.mjs <email> <sessão>`. Com `admin@qa.test`, o script também responde à pergunta de segurança (`QA_ADMIN_ANSWER`) e libera a área sensível (`QA_ADMIN_SENSITIVE`) por 5 minutos, lendo os valores de `.env.qa` sem imprimi-los.
+
+Os dados de QA permanecem no banco de teste depois de qualquer execução, para o dono inspecioná-los. Somente o modo limpar os apaga.
 
 ## Executar o modo teste
 
@@ -33,7 +35,7 @@ O modo teste prova que conexões, permissões e agentes funcionam, em poucos min
 /QA MODO=teste
 ```
 
-O orquestrador sobe o servidor na porta 3001, roda o seed, executa `qa-visual` e `qa-cliente-vitrine` com a persona cliente em `/`, `/buscar` e no perfil público de um fornecedor, em 390 e 1440 px. Em seguida, grava `docs/qa/teste-AAAA-MM-DD.md`, derruba o servidor e roda o reset.
+O orquestrador sobe o servidor na porta 3001, roda o seed, executa `qa-visual` e `qa-cliente-vitrine` com a persona cliente em `/`, `/buscar` e no perfil público de um fornecedor, em 390 e 1440 px. Em seguida, grava `docs/qa/teste-AAAA-MM-DD.md` e derruba o servidor. Os dados de QA continuam no banco.
 
 ## Executar o modo completo
 
@@ -47,11 +49,19 @@ O modo completo executa os sete agentes em todas as personas, rotas e viewports,
 2. Execute o comando acima. O orquestrador roda no máximo três agentes ao mesmo tempo.
 3. Acompanhe os relatórios parciais em `docs/qa/AAAA-MM-DD/<agente>/`.
 4. Ao final, leia `docs/qa/relatorio-AAAA-MM-DD.md` e `docs/qa/matriz-paineis.md`.
-5. Confira que o servidor foi derrubado e que o reset terminou com `restantes: 0`.
+5. Confira que o servidor foi derrubado. Os dados de QA continuam no banco de teste.
 
 O modo completo não corrige nada. As correções acontecem depois, em uma branch `qa/*`, e cada remoção entra no relatório diário com print antes e depois.
 
-O modo completo não automatiza o login do administrador, porque o desafio exige a resposta de `QA_ADMIN_ANSWER`. Faça esse passo à mão ou acrescente-o ao `browser-login.mjs` antes da execução.
+O login do administrador é automatizado pelo `browser-login.mjs`. A área sensível fica liberada por 5 minutos; repita o login quando ela expirar.
+
+## Executar o modo limpar
+
+O modo limpar é o único que apaga dados. Ele roda `node scripts/qa/reset.mjs` e confirma `restantes: 0`, sem subir servidor nem rodar agentes:
+
+```
+/QA MODO=limpar
+```
 
 ## Regras comuns dos agentes
 
