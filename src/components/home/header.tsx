@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { browserClient } from "@/lib/supabase/browser";
 import { Arrow } from "./icons";
 import s from "./home.module.css";
 
@@ -23,7 +22,8 @@ export function HomeHeader() {
   const [account, setAccount] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
-    browserClient().auth.getSession().then(({ data }) => {
+    // Loaded on demand so the Supabase client stays out of the home's initial JS.
+    import("@/lib/supabase/browser").then(({ browserClient }) => browserClient().auth.getSession()).then(({ data }) => {
       const user = data.session?.user;
       if (live && user) setAccount(String(user.user_metadata?.full_name || "").trim().split(/\s+/)[0] || "Minha conta");
     }).catch(() => undefined);

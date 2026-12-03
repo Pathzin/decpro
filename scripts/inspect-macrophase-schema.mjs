@@ -1,2 +1,0 @@
-import {fixture} from '../tests/macrophase-fixture.mjs';
-const{db}=await fixture();try{const{rows}=await db.query("select table_name,string_agg(column_name||':'||data_type,', ' order by ordinal_position) as columns from information_schema.columns where table_schema='public' group by table_name order by table_name");for(const r of rows)console.log(r.table_name+': '+r.columns);}finally{await db.close();}

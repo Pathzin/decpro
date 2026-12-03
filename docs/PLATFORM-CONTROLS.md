@@ -32,7 +32,7 @@ Apresentação dos demos nas consultas já existentes:
 - `src/lib/growth/types.ts`.
 - `src/components/growth/public-provider.tsx`.
 - `src/components/growth/demo-profile.tsx`.
-- `src/components/landing/continuation.tsx`.
+- `src/components/landing/continuation.tsx` (removido em 03/12/2026, landing antiga sem uso).
 - `src/app/p/[slug]/page.tsx`.
 
 Validação:

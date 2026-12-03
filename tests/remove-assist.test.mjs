@@ -18,5 +18,5 @@ test('upgrade removes Assist with existing usage and preserves invite retention 
 });
 test('Assist routes, actions and navigation are absent',()=>{
  for(const path of ['src/app/(workspace)/assistente/page.tsx','src/app/cliente/assistente/page.tsx','src/app/assist-actions.ts','src/lib/assist','src/components/assist'])assert.equal(existsSync(new URL('../'+path,import.meta.url)),false,path);
- for(const path of ['src/lib/portal-navigation.ts','src/lib/marketplace/portal-navigation.ts','src/lib/landing-destination.ts','src/components/landing/client-resources.tsx','src/components/landing/continuation.tsx','src/components/home/sections.tsx','src/proxy.ts','src/app/robots.ts'])assert.doesNotMatch(readFileSync(new URL('../'+path,import.meta.url),'utf8'),/\/assistente|Romam Assist|AssistPreview/);
+ for(const path of ['src/lib/portal-navigation.ts','src/lib/marketplace/portal-navigation.ts','src/lib/landing-destination.ts','src/components/landing/client-resources.tsx','src/components/home/sections.tsx','src/proxy.ts','src/app/robots.ts'])assert.doesNotMatch(readFileSync(new URL('../'+path,import.meta.url),'utf8'),/\/assistente|Romam Assist|AssistPreview/);
 });
