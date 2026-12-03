@@ -5,3 +5,4 @@ Comandos negados ou que pediram confirmação durante as execuções do QA, com 
 | Data | Comando | Trilha afetada | Contorno |
 | --- | --- | --- | --- |
 | 02/12/2026 | Consultas ao banco de teste do agente `qa-fluxos` (definição de funções e contagens) | Diagnóstico, fluxos | Pontos confirmados pela interface e pelas migrations |
+| 03/12/2026 | `cut` em `.env.qa` (leitura de variável do arquivo de segredos) | g (consulta ao banco de teste) | Negado como esperado; acesso pelo `scripts/qa/lib.mjs` sem imprimir segredos |
