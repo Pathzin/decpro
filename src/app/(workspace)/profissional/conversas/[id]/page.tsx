@@ -2,8 +2,9 @@ import { rpc } from "@/lib/marketplace/data";
 import { providerIdentity } from "@/lib/marketplace/provider-access";
 
 import { ChatWindow } from "@/components/marketplace/chat-window";
+import { providerSide } from "@/lib/chat-side";
 import { messagePage } from "@/app/conversation-actions";
 import { ContractList } from "@/components/marketplace/contracts";
 import type { Search } from "@/lib/marketplace/data";
 import Link from "next/link";
-export default async function ProviderChat({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<Search>}){const w=await providerIdentity(),{id}=await params;const contact=await rpc<{company_name:string;full_name:string;peer_provider_id?:string|null}>(w.supabase,"decpro_conversation_detail",{p_id:id});return <><ChatWindow key={id} id={id} userId={w.user.id} name={contact.full_name} initial={(await messagePage(id)).reverse()}/>{!contact.peer_provider_id&&<Link className="outline-button" href={w.organization?"/comercial/propostas":"/profissional/contratos"}>Acompanhar propostas e contratos →</Link>}{!contact.peer_provider_id&&<ContractList supabase={w.supabase} search={await searchParams} conversation={id} client={false} path={`/profissional/conversas/${id}`}/>}</>;}
+export default async function ProviderChat({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<Search>}){const w=await providerIdentity(),{id}=await params;const contact=await rpc<{company_name:string;full_name:string;peer_provider_id?:string|null}>(w.supabase,"decpro_conversation_detail",{p_id:id});return <><ChatWindow key={id} id={id} userId={w.user.id} side={await providerSide(w.supabase,id)} name={contact.full_name} initial={(await messagePage(id)).reverse()}/>{!contact.peer_provider_id&&<Link className="outline-button" href={w.organization?"/comercial/propostas":"/profissional/contratos"}>Acompanhar propostas e contratos →</Link>}{!contact.peer_provider_id&&<ContractList supabase={w.supabase} search={await searchParams} conversation={id} client={false} path={`/profissional/conversas/${id}`}/>}</>;}

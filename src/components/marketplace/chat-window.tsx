@@ -5,9 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { browserClient } from "@/lib/supabase/browser";
 import { messagePage, sendMessage, markMessagesRead, type ChatMessage } from "@/app/conversation-actions";
+import { ownMessage } from "@/lib/chat-side";
 import s from "./portal.module.css";
 
-export function ChatWindow({ id, userId, name, initial }: { id: string; userId: string; name: string; initial: ChatMessage[] }) {
+export function ChatWindow({ id, userId, side, name, initial }: { id: string; userId: string; side: string | null; name: string; initial: ChatMessage[] }) {
   const path = usePathname();
   const router = useRouter();
   const back = path.startsWith("/cliente") ? "/cliente/conversas" : path.startsWith("/profissional") ? "/profissional/conversas" : "/conversas";
@@ -112,9 +113,9 @@ export function ChatWindow({ id, userId, name, initial }: { id: string; userId: 
       {inHistory && <button type="button" disabled={loadingHistory} onClick={showRecent}>Voltar às mensagens recentes</button>}
       {older && <button type="button" disabled={loadingHistory} onClick={loadOlder}>{loadingHistory ? "Carregando…" : "Mensagens anteriores"}</button>}
       {!messages.length && <p className={s.muted}>Comece a conversa. Suas mensagens são privadas.</p>}
-      {messages.map(m => <div className={s.bubble} key={m.id} data-own={m.sender_user_id === userId}>
-        <span className="sr-only">{m.sender_user_id === userId ? "Você" : name}: </span>{m.content}<small>{new Date(m.created_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}{m.sender_user_id === userId && m.read_at ? " · Lida" : ""}</small>
-      </div>)}
+      {messages.map(m => { const own = ownMessage(m, userId, side); return <div className={s.bubble} key={m.id} data-own={own}>
+        <span className="sr-only">{!own ? name : m.sender_user_id === userId ? "Você" : "Sua equipe"}: </span>{m.content}<small>{new Date(m.created_at).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}{own && m.read_at ? " · Lida" : ""}</small>
+      </div>; })}
       <div ref={bottom} />
     </div>
     {error && <p role="alert">{error}</p>}
