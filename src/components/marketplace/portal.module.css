@@ -567,28 +567,6 @@ div.empty{display:grid;justify-items:center;gap:10px}div.empty strong{color:var(
 .profileText{margin:0 0 18px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
 .regionList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin:0;padding:0;list-style:none}
 .regionList li{padding:12px 14px;border:1px solid var(--rule);border-radius:var(--radius-md);background:linear-gradient(135deg,var(--background-secondary),var(--surface));font-size:14px;overflow-wrap:anywhere}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
-.gallery figure{margin:0}
-.gallery figcaption{margin-top:6px;font-size:12px;color:var(--text-secondary);overflow-wrap:anywhere}
-.galleryButton{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--surface-soft);cursor:zoom-in}
-.galleryButton img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.galleryButton:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.galleryButton img{transition:transform .4s var(--ease-out)}.galleryButton:hover img{transform:scale(1.04)}}
-.lightbox{position:fixed;inset:0;margin:auto;height:fit-content;width:min(1100px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:clamp(12px,2vw,20px);border:0;border-radius:var(--radius-lg);background:var(--forest);color:var(--ivory);overflow:auto;overscroll-behavior:contain}
-.lightbox[open]{display:grid;gap:12px}
-.lightbox::backdrop{background:rgba(30,32,26,.82)}
-.lightboxBar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.lightboxBar p{margin:0;font-size:13px;color:var(--muted-on-dark)}
-.lightbox button{min-height:44px;padding:0 16px;border:1px solid rgba(247,245,239,.4);border-radius:999px;background:transparent;color:var(--ivory);font:inherit;font-size:14px;cursor:pointer}
-.lightbox button:hover{background:rgba(247,245,239,.12)}
-.lightbox button:focus-visible{outline:3px solid var(--willow);outline-offset:2px}
-.lightboxFigure{display:grid;justify-items:center;gap:8px;min-height:0;margin:0}
-.lightboxFigure img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 190px);object-fit:contain;border-radius:var(--radius-md)}
-.lightboxFigure figcaption{font-size:14px;color:var(--muted-on-dark);text-align:center;overflow-wrap:anywhere}
-.lightboxNav{display:flex;justify-content:space-between;gap:12px}
-@media(prefers-reduced-motion:no-preference){.lightbox[open]{animation:profileZoom .22s var(--ease-out)}.lightbox[open]::backdrop{animation:profileFade .22s ease-out}}
-@keyframes profileZoom{from{opacity:0;transform:scale(.97)}}
-@keyframes profileFade{from{opacity:0}}
 .distribution{display:grid;gap:8px;max-width:420px;margin:0 0 8px;padding:0;list-style:none}
 .distribution li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:13px;color:var(--text-secondary)}
 .distributionBar{height:8px;border-radius:999px;background:var(--surface-soft);overflow:hidden}
@@ -602,10 +580,8 @@ div.empty{display:grid;justify-items:center;gap:10px}div.empty strong{color:var(
  .heroBody{flex-direction:column;gap:0}
  .heroBody .providerAvatar{width:88px;height:88px;margin-top:-44px;font-size:32px}
  .heroText{padding-top:10px}
- .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .priceLead{padding:14px}
 }
-@media(prefers-reduced-motion:reduce){.galleryButton img{transition:none}}
 
 /* ===== Chat: mensagens próprias e do outro lado com cores distintas ===== */
 .bubble{background:var(--ivory);border:1px solid var(--rule);color:var(--forest);border-bottom-left-radius:4px}

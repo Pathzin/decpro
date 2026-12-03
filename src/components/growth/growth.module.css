@@ -43,3 +43,20 @@
 .inboxPrefsForm button[type=submit]{grid-column:1/-1;justify-self:start;min-height:42px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
 @media(max-width:640px){.inboxList li{grid-template-columns:10px minmax(0,1fr);padding:14px 16px}.inboxActions{grid-column:2;justify-content:flex-start}.inboxPrefsForm{grid-template-columns:1fr}}
 .form label>span{display:grid;gap:2px}.form label small{font-size:.8rem;color:var(--text-secondary);font-weight:400}.form label strong{font-weight:500}
+
+/* ===== Public profile feed and viewer ===== */
+.summary{max-width:60ch;margin-top:.75rem;color:var(--text-secondary);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.cover{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:360px;object-fit:cover;border-radius:var(--radius-lg);margin:1.25rem 0}
+.section{margin:2.5rem 0}.sectionTitle{font-size:1.4rem;margin-bottom:1rem}
+.feed{columns:1;column-gap:1.25rem;margin:0;padding:0;list-style:none}.feed li{break-inside:avoid;margin-bottom:1.25rem}.feed figure{margin:0}
+.feed a{display:block;border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-soft);cursor:zoom-in}.feed a:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
+.feed img{display:block;width:100%;height:auto}.feed figcaption{margin-top:.5rem;color:var(--text-secondary);font-size:.9rem;overflow-wrap:anywhere}
+@media(min-width:700px){.feed{columns:2}}@media(min-width:1100px){.feed{columns:3}}
+.viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(30,32,26,.94);color:var(--text-on-dark);overscroll-behavior:contain}
+.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}.viewer::backdrop{background:transparent}
+.viewerBar,.viewerNav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+.viewer button{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer}.viewer button:focus-visible{outline:3px solid var(--text-on-dark);outline-offset:2px}
+.viewerFigure{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;min-height:0;margin:0;padding:0 16px;touch-action:pan-y;user-select:none}
+.viewerFigure img{align-self:center;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:var(--radius-md)}
+.viewerFigure figcaption{padding-top:8px;text-align:center;max-width:70ch;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.viewer[open] img{animation:viewer-in .2s ease-out}}@keyframes viewer-in{from{opacity:0}}
