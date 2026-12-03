@@ -1,0 +1,594 @@
+{
+  "date": "2026-12-03",
+  "branch": "qa/desempenho-poda",
+  "base": "qa/setup (dc9921d)",
+  "db": "Supabase de teste; EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) em begin read only, 1 aquecimento + 3 medicoes; seqscanOff = mesma consulta com enable_seqscan=off (mostra se o indice e utilizavel)",
+  "migration": {
+    "file": "supabase/migrations/202612030001_romam_qa_performance_indexes.sql",
+    "appliedToTest": true,
+    "appliedToProduction": false
+  },
+  "explain": {
+    "antes": {
+      "inbox_latest_cliente1": {
+        "query": "select r.id,r.created_at from public.planning_reminders r where r.recipient_user_id=auth.uid() and r.source_kind in ('message','proposal_received','proposal_accepted','event_site_support','contract_signature') and public.decpro_notice_access(r.id) order by r.created_at desc,r.id desc limit 50",
+        "role": "postgres + jwt claims (como SECURITY DEFINER)",
+        "execMs": [
+          8.548,
+          9.079,
+          8.485
+        ],
+        "blocks": 167,
+        "indexes": [
+          "notice_source_lookup"
+        ],
+        "nodes": [
+          "Limit",
+          "Sort",
+          "Index Scan"
+        ],
+        "seqscanOff": {
+          "ms": 8.381,
+          "blocks": 178,
+          "indexes": [
+            "notice_source_lookup"
+          ],
+          "nodes": [
+            "Limit",
+            "Sort",
+            "Index Scan"
+          ]
+        }
+      },
+      "inbox_latest_fornecedor": {
+        "query": "select r.id,r.created_at from public.planning_reminders r where r.recipient_user_id=auth.uid() and r.source_kind in ('message','proposal_received','proposal_accepted','event_site_support','contract_signature') and public.decpro_notice_access(r.id) order by r.created_at desc,r.id desc limit 50",
+        "role": "postgres + jwt claims (como SECURITY DEFINER)",
+        "execMs": [
+          5.536,
+          5.708,
+          5.689
+        ],
+        "blocks": 135,
+        "indexes": [
+          "notice_source_lookup"
+        ],
+        "nodes": [
+          "Limit",
+          "Sort",
+          "Index Scan"
+        ],
+        "seqscanOff": {
+          "ms": 5.502,
+          "blocks": 142,
+          "indexes": [
+            "notice_source_lookup"
+          ],
+          "nodes": [
+            "Limit",
+            "Sort",
+            "Index Scan"
+          ]
+        }
+      },
+      "tarefas_evento_cliente1": {
+        "query": "select id,title,due_date from public.event_tasks where event_id='e37d4d15-dcef-491c-b5ea-151094588d22' and status in ('pendente','em_andamento') order by due_date nulls last,id limit 3",
+        "role": "postgres",
+        "execMs": [
+          0.048,
+          0.046,
+          0.079
+        ],
+        "blocks": 2,
+        "indexes": [
+          "event_tasks_organization_id_event_id_due_date_idx"
+        ],
+        "nodes": [
+          "Limit",
+          "Sort",
+          "Index Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.07,
+          "blocks": 2,
+          "indexes": [
+            "event_tasks_organization_id_event_id_due_date_idx"
+          ],
+          "nodes": [
+            "Limit",
+            "Sort",
+            "Index Scan"
+          ]
+        }
+      },
+      "fk_conversations_peer_provider": {
+        "query": "select id from public.conversations where peer_provider_id='886d168a-26ed-4b3d-b932-80e41862e31f'",
+        "role": "postgres",
+        "execMs": [
+          0.033,
+          0.031,
+          0.033
+        ],
+        "blocks": 1,
+        "indexes": [],
+        "nodes": [
+          "Seq Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.026,
+          "blocks": 1,
+          "indexes": [
+            "professional_conversation_pair"
+          ],
+          "nodes": [
+            "Index Scan"
+          ]
+        }
+      },
+      "fk_commercial_leads_provider": {
+        "query": "select id from public.commercial_leads where provider_id='88a2061a-47a9-4913-97ae-eed0885cea4b'",
+        "role": "postgres",
+        "execMs": [
+          0.031,
+          0.041,
+          0.031
+        ],
+        "blocks": 1,
+        "indexes": [],
+        "nodes": [
+          "Seq Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.031,
+          "blocks": 1,
+          "indexes": [],
+          "nodes": [
+            "Seq Scan"
+          ]
+        }
+      },
+      "fk_commercial_leads_conversation": {
+        "query": "select id from public.commercial_leads where conversation_id='592d39ed-5611-4d0f-b9c9-95b1e473d87c'",
+        "role": "postgres",
+        "execMs": [
+          0.033,
+          0.032,
+          0.037
+        ],
+        "blocks": 1,
+        "indexes": [],
+        "nodes": [
+          "Seq Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.03,
+          "blocks": 1,
+          "indexes": [],
+          "nodes": [
+            "Seq Scan"
+          ]
+        }
+      },
+      "fk_messages_sender_provider": {
+        "query": "select id from public.messages where sender_provider_id='886d168a-26ed-4b3d-b932-80e41862e31f'",
+        "role": "postgres",
+        "execMs": [
+          0.037,
+          0.032,
+          0.033
+        ],
+        "blocks": 1,
+        "indexes": [],
+        "nodes": [
+          "Seq Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.033,
+          "blocks": 1,
+          "indexes": [],
+          "nodes": [
+            "Seq Scan"
+          ]
+        }
+      },
+      "fk_quotes_provider": {
+        "query": "select id from public.quotes where provider_id='886d168a-26ed-4b3d-b932-80e41862e31f'",
+        "role": "postgres",
+        "execMs": [
+          0.043,
+          0.044,
+          0.039
+        ],
+        "blocks": 11,
+        "indexes": [],
+        "nodes": [
+          "Seq Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.043,
+          "blocks": 11,
+          "indexes": [],
+          "nodes": [
+            "Seq Scan"
+          ]
+        }
+      },
+      "fk_planning_reminders_org_event": {
+        "query": "select id from public.planning_reminders where organization_id='ffffffff-ffff-4fff-8fff-0000000e7e17' and event_id='e37d4d15-dcef-491c-b5ea-151094588d22'",
+        "role": "postgres",
+        "execMs": [
+          0.028,
+          0.03,
+          0.032
+        ],
+        "blocks": 2,
+        "indexes": [
+          "planning_reminders_organization_id_identity_key_key"
+        ],
+        "nodes": [
+          "Index Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.028,
+          "blocks": 2,
+          "indexes": [
+            "planning_reminders_organization_id_identity_key_key"
+          ],
+          "nodes": [
+            "Index Scan"
+          ]
+        }
+      },
+      "fk_planning_reminders_org_task": {
+        "query": "select id from public.planning_reminders where organization_id='ffffffff-ffff-4fff-8fff-0000000e7e17' and task_id=(select id from public.event_tasks where event_id='e37d4d15-dcef-491c-b5ea-151094588d22' limit 1)",
+        "role": "postgres",
+        "execMs": [
+          0.045,
+          0.046,
+          0.054
+        ],
+        "blocks": 4,
+        "indexes": [
+          "planning_reminders_organization_id_identity_key_key",
+          "planning_task_deadline"
+        ],
+        "nodes": [
+          "Index Scan",
+          "Limit",
+          "Index Only Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.066,
+          "blocks": 4,
+          "indexes": [
+            "planning_reminders_organization_id_identity_key_key",
+            "planning_task_deadline"
+          ],
+          "nodes": [
+            "Index Scan",
+            "Limit",
+            "Index Only Scan"
+          ]
+        }
+      }
+    },
+    "depois": {
+      "inbox_latest_cliente1": {
+        "query": "select r.id,r.created_at from public.planning_reminders r where r.recipient_user_id=auth.uid() and r.source_kind in ('message','proposal_received','proposal_accepted','event_site_support','contract_signature') and public.decpro_notice_access(r.id) order by r.created_at desc,r.id desc limit 50",
+        "role": "postgres + jwt claims (como SECURITY DEFINER)",
+        "execMs": [
+          8.513,
+          8.464,
+          8.586
+        ],
+        "blocks": 174,
+        "indexes": [
+          "planning_reminders_inbox_latest"
+        ],
+        "nodes": [
+          "Limit",
+          "Index Only Scan"
+        ],
+        "seqscanOff": {
+          "ms": 8.297,
+          "blocks": 185,
+          "indexes": [
+            "planning_reminders_inbox_latest"
+          ],
+          "nodes": [
+            "Limit",
+            "Index Only Scan"
+          ]
+        }
+      },
+      "inbox_latest_fornecedor": {
+        "query": "select r.id,r.created_at from public.planning_reminders r where r.recipient_user_id=auth.uid() and r.source_kind in ('message','proposal_received','proposal_accepted','event_site_support','contract_signature') and public.decpro_notice_access(r.id) order by r.created_at desc,r.id desc limit 50",
+        "role": "postgres + jwt claims (como SECURITY DEFINER)",
+        "execMs": [
+          10.007,
+          5.674,
+          5.761
+        ],
+        "blocks": 140,
+        "indexes": [
+          "planning_reminders_inbox_latest"
+        ],
+        "nodes": [
+          "Limit",
+          "Index Only Scan"
+        ],
+        "seqscanOff": {
+          "ms": 5.91,
+          "blocks": 147,
+          "indexes": [
+            "planning_reminders_inbox_latest"
+          ],
+          "nodes": [
+            "Limit",
+            "Index Only Scan"
+          ]
+        }
+      },
+      "tarefas_evento_cliente1": {
+        "query": "select id,title,due_date from public.event_tasks where event_id='e37d4d15-dcef-491c-b5ea-151094588d22' and status in ('pendente','em_andamento') order by due_date nulls last,id limit 3",
+        "role": "postgres",
+        "execMs": [
+          0.052,
+          0.078,
+          0.057
+        ],
+        "blocks": 2,
+        "indexes": [
+          "event_tasks_event_status_due"
+        ],
+        "nodes": [
+          "Limit",
+          "Sort",
+          "Index Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.077,
+          "blocks": 2,
+          "indexes": [
+            "event_tasks_event_status_due"
+          ],
+          "nodes": [
+            "Limit",
+            "Sort",
+            "Index Scan"
+          ]
+        }
+      },
+      "fk_conversations_peer_provider": {
+        "query": "select id from public.conversations where peer_provider_id='886d168a-26ed-4b3d-b932-80e41862e31f'",
+        "role": "postgres",
+        "execMs": [
+          0.032,
+          0.032,
+          0.033
+        ],
+        "blocks": 1,
+        "indexes": [],
+        "nodes": [
+          "Seq Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.05,
+          "blocks": 2,
+          "indexes": [
+            "conversations_peer_provider"
+          ],
+          "nodes": [
+            "Index Scan"
+          ]
+        }
+      },
+      "fk_commercial_leads_provider": {
+        "query": "select id from public.commercial_leads where provider_id='88a2061a-47a9-4913-97ae-eed0885cea4b'",
+        "role": "postgres",
+        "execMs": [
+          0.031,
+          0.033,
+          0.032
+        ],
+        "blocks": 1,
+        "indexes": [],
+        "nodes": [
+          "Seq Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.06,
+          "blocks": 2,
+          "indexes": [
+            "commercial_leads_provider"
+          ],
+          "nodes": [
+            "Index Scan"
+          ]
+        }
+      },
+      "fk_commercial_leads_conversation": {
+        "query": "select id from public.commercial_leads where conversation_id='592d39ed-5611-4d0f-b9c9-95b1e473d87c'",
+        "role": "postgres",
+        "execMs": [
+          0.032,
+          0.031,
+          0.033
+        ],
+        "blocks": 1,
+        "indexes": [],
+        "nodes": [
+          "Seq Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.094,
+          "blocks": 2,
+          "indexes": [
+            "commercial_leads_conversation"
+          ],
+          "nodes": [
+            "Index Scan"
+          ]
+        }
+      },
+      "fk_messages_sender_provider": {
+        "query": "select id from public.messages where sender_provider_id='886d168a-26ed-4b3d-b932-80e41862e31f'",
+        "role": "postgres",
+        "execMs": [
+          0.044,
+          0.054,
+          0.034
+        ],
+        "blocks": 1,
+        "indexes": [],
+        "nodes": [
+          "Seq Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.109,
+          "blocks": 2,
+          "indexes": [
+            "messages_sender_provider"
+          ],
+          "nodes": [
+            "Index Scan"
+          ]
+        }
+      },
+      "fk_quotes_provider": {
+        "query": "select id from public.quotes where provider_id='886d168a-26ed-4b3d-b932-80e41862e31f'",
+        "role": "postgres",
+        "execMs": [
+          0.034,
+          0.033,
+          0.035
+        ],
+        "blocks": 2,
+        "indexes": [
+          "quotes_provider"
+        ],
+        "nodes": [
+          "Bitmap Heap Scan",
+          "Bitmap Index Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.042,
+          "blocks": 2,
+          "indexes": [
+            "quotes_provider"
+          ],
+          "nodes": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan"
+          ]
+        }
+      },
+      "fk_planning_reminders_org_event": {
+        "query": "select id from public.planning_reminders where organization_id='ffffffff-ffff-4fff-8fff-0000000e7e17' and event_id='e37d4d15-dcef-491c-b5ea-151094588d22'",
+        "role": "postgres",
+        "execMs": [
+          0.024,
+          0.024,
+          0.027
+        ],
+        "blocks": 2,
+        "indexes": [
+          "planning_reminders_org_event"
+        ],
+        "nodes": [
+          "Index Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.027,
+          "blocks": 2,
+          "indexes": [
+            "planning_reminders_org_event"
+          ],
+          "nodes": [
+            "Index Scan"
+          ]
+        }
+      },
+      "fk_planning_reminders_org_task": {
+        "query": "select id from public.planning_reminders where organization_id='ffffffff-ffff-4fff-8fff-0000000e7e17' and task_id=(select id from public.event_tasks where event_id='e37d4d15-dcef-491c-b5ea-151094588d22' limit 1)",
+        "role": "postgres",
+        "execMs": [
+          0.043,
+          0.044,
+          0.058
+        ],
+        "blocks": 4,
+        "indexes": [
+          "planning_reminders_org_task",
+          "event_tasks_event_status_due"
+        ],
+        "nodes": [
+          "Index Scan",
+          "Limit",
+          "Index Only Scan"
+        ],
+        "seqscanOff": {
+          "ms": 0.046,
+          "blocks": 4,
+          "indexes": [
+            "planning_reminders_org_task",
+            "event_tasks_event_status_due"
+          ],
+          "nodes": [
+            "Index Scan",
+            "Limit",
+            "Index Only Scan"
+          ]
+        }
+      }
+    }
+  },
+  "bundleHome": {
+    "method": "DECPRO_AUDIT_DIST=development npx next analyze --output --snapshot <nome>; next analyze export --route /; soma dos parts em static/*.js por grupo (async = import dinamico)",
+    "antes": {
+      "snapshot": "qa-e-antes",
+      "initial": {
+        "bytes": 901580,
+        "gzBytes": 321732,
+        "chunks": 11
+      },
+      "async": {
+        "bytes": 0,
+        "gzBytes": 0,
+        "chunks": 0
+      },
+      "supabaseInitial": {
+        "bytes": 233900,
+        "gzBytes": 68974,
+        "chunks": 1
+      },
+      "supabaseAsync": {
+        "bytes": 0,
+        "gzBytes": 0,
+        "chunks": 0
+      }
+    },
+    "depois": {
+      "snapshot": "qa-e-depois",
+      "initial": {
+        "bytes": 644354,
+        "gzBytes": 245244,
+        "chunks": 10
+      },
+      "async": {
+        "bytes": 257359,
+        "gzBytes": 76583,
+        "chunks": 1
+      },
+      "supabaseInitial": {
+        "bytes": 0,
+        "gzBytes": 0,
+        "chunks": 0
+      },
+      "supabaseAsync": {
+        "bytes": 233912,
+        "gzBytes": 68982,
+        "chunks": 1
+      }
+    }
+  }
+}
