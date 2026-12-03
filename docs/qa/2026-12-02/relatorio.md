@@ -1,6 +1,6 @@
 # Relatório de QA — 02/12/2026
 
-Este relatório consolida o diagnóstico completo (`/QA MODO=completo`) e, mais abaixo, a correção em trilhas. O diagnóstico rodou na branch `qa/setup` (commit `106e02c`), servidor `next dev` em `http://127.0.0.1:3001` e projeto Supabase de **teste**, com os dados do seed de QA. Os dados de QA continuam no banco para inspeção; nenhum reset foi executado.
+Este relatório consolida o diagnóstico completo (`/QA MODO=completo`) e a correção em trilhas, feita entre 23:10 de 02/12 e 00:15 de 03/12. O diagnóstico rodou na branch `qa/setup` (commit `106e02c`), servidor `next dev` em `http://127.0.0.1:3001` e projeto Supabase de **teste**, com os dados do seed de QA. Os dados de QA continuam no banco para inspeção; nenhum reset foi executado.
 
 ## Resumo executivo
 
@@ -164,3 +164,136 @@ Fora das trilhas desta noite e recomendados a seguir: a dupla contagem em `/clie
 - O servidor de desenvolvimento de outra worktree (`main`) estava ativo em outra porta e foi preservado; a porta 3001 estava livre.
 - Não cobertos: estados de erro e carregamento em todas as rotas, leitor de tela, cadastro de conta nova, server actions com IDs de outra empresa, `scripts/audit-security.mjs` e `audit-global-performance.mjs`, presentes com itens (o seed não cria), 14 categorias só pelo código.
 - Os prints foram reduzidos com sharp (paleta PNG) de 41,1 MB para 12,5 MB.
+
+
+# Parte 2: correção em trilhas
+
+Cinco trilhas, cada uma em sua branch e seu PR com base em `qa/setup`. As trilhas d0 e d formam um único PR por causa do limite de 5 PRs. Cada trilha passou pelo `qa-corretor`, pela revisão somente leitura do `qa-revisor` e por `npm run check` antes do commit. Os prints de cada trilha estão na branch da trilha e aparecem em `qa/setup` depois do merge do PR correspondente; os links abaixo usam o caminho relativo final.
+
+## PRs abertos
+
+| Trilha | Branch | PR | `npm run check` | Revisão |
+| --- | --- | --- | --- | --- |
+| a. Fundo e linguagem visual dos painéis | `qa/visual-paineis` | [#1](https://github.com/Pathzin/decpro/pull/1) | exit 0; 739/739; 0 erros | rejeitada na 1ª rodada, aprovada na 2ª |
+| b. Painel por tipo de fornecedor | `qa/painel-por-tipo` | [#2](https://github.com/Pathzin/decpro/pull/2) | exit 0; 741/741 (2 testes novos); 0 erros | aprovada; 2 baixos corrigidos |
+| c. Portfólio e perfil em feed | `qa/perfil-feed` | [#3](https://github.com/Pathzin/decpro/pull/3) | exit 0; 0 erros | aprovada; ordem dos commits ajustada |
+| d0 + d. Cards e categorias no celular | `qa/busca-categorias` | [#4](https://github.com/Pathzin/decpro/pull/4) | exit 0; 739/739; 0 erros | aprovada; 3 baixos corrigidos |
+| e. Desempenho, banco e remoções | `qa/desempenho-poda` | [#5](https://github.com/Pathzin/decpro/pull/5) | exit 0; 728/728 (testes da landing antiga removidos); avisos 4→3 e 19→18 | aprovada; 2 baixos corrigidos |
+
+Os avisos de lint restantes (4 e 19 antes da trilha e) já existiam no baseline. Em todas as trilhas o check rodou com `DECPRO_AUDIT_DIST=development` e `performance.json` e `tsconfig.json` foram restaurados antes do commit.
+
+## O que foi melhorado
+
+### a. Painéis com a linguagem da landing
+Fundo com degradê sage até o rodapé, cabeçalhos de seção em faixa de destaque, cards arejados, botões de card com 44 px e 16 px de distância do texto, data do evento sem quebra e atalhos do celular em faixa compacta (a saudação volta à primeira dobra). Tokens novos em `src/styles/tokens.css`: `--panel-bg`, `--panel-hero`, `--panel-hero-border`, `--panel-card`, `--action-gap` e `--touch-target`, documentados em `docs/design.md`. `--ink-2` passou de `#6F6B63` para `#65615A` para atingir contraste AA.
+
+| Tela | Antes | Depois |
+| --- | --- | --- |
+| /cliente, 390 px | ![antes](a-visual-paineis/antes-cliente-390.png) | ![depois](a-visual-paineis/depois-cliente-390.png) |
+| /cliente, 1440 px | ![antes](a-visual-paineis/antes-cliente-1440.png) | ![depois](a-visual-paineis/depois-cliente-1440.png) |
+| /profissional, 1440 px | ![antes](a-visual-paineis/antes-profissional-1440.png) | ![depois](a-visual-paineis/depois-profissional-1440.png) |
+| /profissional/contratos, 390 px | ![antes](a-visual-paineis/antes-profissional-contratos-390.png) | ![depois](a-visual-paineis/depois-profissional-contratos-390.png) |
+
+Os 768 px e `/cliente/gastos` estão na mesma pasta, além de `depois-home-*` e `depois-para-fornecedores-*` para conferir o efeito de `--ink-2` no site público.
+
+### b. Painel por tipo de fornecedor
+`src/lib/panel-archetypes.ts` mapeia as 21 categorias em 8 arquétipos e decide os módulos do menu; as capacidades continuam decidindo o acesso. Contratados que não são cerimonial ganharam "Eventos dos clientes"; beleza e demais perderam o "Comercial e clientes" duplicado; locação vê "Itens reservados" no lugar de "Decoração". Sem `share_planning`, as abas de convidados e presentes mostram "O cliente não compartilhou…" em vez de erro técnico. A cerimonialista continua vendo convidados, presentes e planejamento do cliente1 (8 convidados), com textos dirigidos ao fornecedor.
+
+| Tela | Antes | Depois |
+| --- | --- | --- |
+| DJ, /profissional, 390 px (menu aberto) | ![antes](b-painel-por-tipo/antes-dj-profissional-390.png) | ![depois](b-painel-por-tipo/depois-dj-profissional-390.png) |
+| Maquiagem, /dashboard, 1440 px | ![antes](b-painel-por-tipo/antes-makeup-dashboard-1440.png) | ![depois](b-painel-por-tipo/depois-makeup-dashboard-1440.png) |
+| Locação, /dashboard, 390 px | ![antes](b-painel-por-tipo/antes-furniture-rental-dashboard-390.png) | ![depois](b-painel-por-tipo/depois-furniture-rental-dashboard-390.png) |
+| DJ sem compartilhamento, aba convidados | ![antes](completo/fluxos/dj-c2-guests-url-direta-390.png) | ![depois](b-painel-por-tipo/depois-dj-planejamento-guests-390.png) |
+
+Os prints antes e depois do menu da cerimonialista são iguais por design (o menu dela não mudou); a diferença está em `depois-ceremonial-planejamento-guests-1440.png`.
+
+### c. Portfólio e perfil em feed
+Portfólio logo após o cabeçalho, fotos inteiras em 1 coluna no celular e 2 a 3 colunas no desktop, visualizador em tela cheia (`<dialog>`, Esc, setas, gesto de deslizar, foco preso e devolvido), carregamento preguiçoso com `srcset`, esqueleto em `src/app/p/[slug]/loading.tsx` e prévia fiel no envio de fotos. O perfil visto pelo cliente com login usa o mesmo feed. Em 390 px o portfólio começa em y=781 (antes 1087).
+
+Desvio do pedido: o dono pediu `next/image`. A rota `/p/[slug]/imagem` responde `no-store` e consulta o perfil a cada pedido; o otimizador do Next guardaria a cópia e continuaria servindo fotos removidas. Por isso a trilha usa `<img>` com `srcset` das variantes 640/1600 e `loading="lazy"`. O revisor confirmou a justificativa.
+
+| Tela | Antes | Depois |
+| --- | --- | --- |
+| Perfil do fotógrafo, 390 px | ![antes](c-perfil-feed/antes-perfil-390.png) | ![depois](c-perfil-feed/depois-perfil-390.png) |
+| Perfil do fotógrafo, 1440 px | ![antes](c-perfil-feed/antes-perfil-1440.png) | ![depois](c-perfil-feed/depois-perfil-1440.png) |
+| Ampliar foto, 390 px | ![antes](completo/vitrine/16-ampliar-nova-aba-390.png) | ![depois](c-perfil-feed/depois-visualizador-390.png) |
+| Prévia do envio, 390 px | ![antes](c-perfil-feed/antes-editor-fotos-390.png) | ![depois](c-perfil-feed/depois-editor-fotos-390.png) |
+
+### d0 + d. Cards e categorias
+Um único card nas três listas: foto sem recorte, categoria, empresa, cidade, descrição de até 2 linhas e um botão "Ver perfil". Preço, avaliações, selo e responsável ficaram só no perfil. Faixa horizontal de categorias com "Ver todas" em segundo lugar, abrindo uma folha com as 21 categorias e busca. Cidade opcional em `/especialidades/[group]` e alias `?categoria=`.
+
+| Métrica (390 px) | Antes | Depois |
+| --- | --- | --- |
+| Toques de `/buscar` até a lista de Bartender | 3 + 1 rolagem | 2 |
+| Itens por card | 7 (categoria, empresa, responsável, cidade, avaliações, preço, botão) | 5 (categoria, empresa, cidade, descrição, botão) |
+| Primeiro card em `/buscar` | y=922 | y=781 |
+| `/especialidades/fotografos` sem cidade | 0 cards | 4 cards |
+
+| Tela | Antes | Depois |
+| --- | --- | --- |
+| /buscar, 390 px | ![antes](d-busca-categorias/antes-buscar-390.png) | ![depois](d-busca-categorias/depois-buscar-390.png) |
+| /buscar, 1440 px | ![antes](d-busca-categorias/antes-buscar-1440.png) | ![depois](d-busca-categorias/depois-buscar-1440.png) |
+| /especialidades/fotografos, 390 px | ![antes](d-busca-categorias/antes-especialidades-fotografos-390.png) | ![depois](d-busca-categorias/depois-especialidades-fotografos-390.png) |
+| Folha de categorias, 390 px | ![antes](d-busca-categorias/antes-buscar-390.png) | ![depois](d-busca-categorias/depois-buscar-folha-categorias-390.png) |
+
+O índice `/especialidades` não mudou: o arquivo dele ficou fora do escopo da trilha.
+
+### e. Desempenho e banco
+Índices novos e import dinâmico do Supabase no cabeçalho da home. Tabela completa em [e-desempenho-poda/medicoes.md](e-desempenho-poda/medicoes.md).
+
+| Medida | Antes | Depois |
+| --- | --- | --- |
+| JS inicial de `/` | 880,4 KiB (314,2 gzip) | 629,3 KiB (239,5 gzip) |
+| `latest` do inbox, cliente1 | 8,5 ms; Index Scan + Sort | 8,5 ms; Index Only Scan `planning_reminders_inbox_latest`, sem Sort |
+| `quotes.provider_id = X` | Seq Scan, 11 blocos | Bitmap Index Scan `quotes_provider`, 2 blocos |
+| Buscas por 7 chaves estrangeiras | sem índice utilizável | todas com índice |
+
+Com o seed atual (tabelas de 7 a 52 linhas), o tempo não muda; o ganho é de plano e aparece quando as tabelas crescem. Os dois maiores custos do diagnóstico (`decpro_planning_dashboard(null)` com 150 a 310 ms e o Realtime sem filtro do inbox) exigem reescrever funções de acesso e assinaturas, e ficaram fora desta noite.
+
+## O que foi removido
+
+Todas as remoções estão em commits separados, com evidência de não uso por grep em `src`, `tests`, `scripts`, `package.json` e documentação ativa. Nenhuma toca registros financeiros, contratos, propostas ou dados de usuários.
+
+| Commit | Removido | Print do que existia |
+| --- | --- | --- |
+| `eb682e1` (#3) | `PortfolioGallery` e estilos de lightbox, substituídos pelo novo visualizador | [antes-perfil-cliente-390.png](c-perfil-feed/antes-perfil-cliente-390.png) |
+| `ce92628` (#4) | `SupplierCard` e seus estilos, substituídos pelo card único | [antes-especialidades-fotografos-390.png](d-busca-categorias/antes-especialidades-fotografos-390.png) |
+| `3f127a0` (#5) | `src/components/dashboard.tsx`, `src/components/landing/footer.module.css` e 4 scripts sem referência | sem tela (código sem rota) |
+| `4aba50b` (#5) | Landing antiga: 16 arquivos em `src/components/landing/` e `ui/tilt*.tsx`; teste que só lia esses arquivos | sem tela (nenhuma página importava) |
+
+Não removidos por falta de evidência ou por decisão do dono: `category-discovery.*` e `scripts/category-preview.mjs` (usados por cerca de 30 testes e 8 scripts), "Instalar Romam", capacidade `logistics`, `/cadastro/decoradora`, funções SQL sem chamada e `src/lib/notifications/delivery.ts`.
+
+## Migrations pendentes para produção
+
+| Migration | Situação |
+| --- | --- |
+| `supabase/migrations/202612030001_romam_qa_performance_indexes.sql` (#5) | Aplicada só no banco de teste. Pendente para produção. |
+| `supabase/migrations/202611300001_romam_legal_acceptances.sql` | Aplicada no teste durante o teste curto (ver baseline). Confirmar em produção. |
+
+## Falhas e decisões
+
+- Trilha a: a 1ª revisão rejeitou a grade de atalhos escondida em todo tamanho (inclusive no admin), a troca global de `--ink-2` sem prints do site público e o corte do degradê. Os três pontos foram corrigidos e a 2ª revisão aprovou.
+- Trilha b: o check falhou na 1ª tentativa por reatribuição de variável em função async (`planner.tsx`); corrigido na 2ª.
+- Trilha e: o check falhou na 1ª tentativa por 2 imports sem uso criados na trilha; corrigido na 2ª.
+- Nenhuma trilha foi descartada. O limite de 5 PRs foi atingido; o de 4 horas não (cerca de 1h40 de diagnóstico e correção).
+- Nenhum comando foi negado na sessão principal; push e `gh pr create` funcionaram.
+- O servidor de desenvolvimento da worktree `main` estava ativo em outra porta e foi preservado.
+
+## Recomendado para a próxima noite
+
+1. Dupla contagem em `/cliente/gastos` (alta; registro financeiro, precisa de decisão do dono sobre o vínculo contrato ↔ proposta).
+2. Lado das mensagens no chat da equipe (`chat-window.tsx:115-116`, alta).
+3. Escopo do acesso do contratado por `client_contracts.event_id` e expiração em `completed`/`breached`.
+4. `decpro_planning_dashboard(null)` e filtros do Realtime do inbox.
+5. Papel `member` com o mesmo acesso de `owner` (decisão de produto).
+6. Telas de acesso negado com `notFound()` em vez de "confira sua conexão".
+
+## O que não foi verificado
+
+- Gesto real de deslizar em aparelho, Safari/iOS, leitor de tela e navegação por teclado completa nas telas alteradas.
+- 320 px nas trilhas c e d; estados de erro e carregamento ao vivo (o esqueleto de `/p/[slug]` não foi visto em tela).
+- Aba "Itens reservados" da locação no navegador (nenhum fornecedor de QA tem evento próprio) e menu de profissional sem empresa.
+- Uso com volume de produção para os índices; `pg_stat_statements` depois das mudanças.
+- O filtro "Valor máximo" em `/especialidades/[group]` continua, mas o card não mostra mais preço: decisão do dono.
+- Os dados de QA continuam no banco de teste, incluindo o que os agentes criaram (uma solicitação, uma proposta aceita de R$ 4.000 e 3 mensagens de cliente1 com a floricultura). Para apagar, use `/QA MODO=limpar`.
