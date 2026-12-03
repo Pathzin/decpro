@@ -163,3 +163,18 @@ input[type=checkbox],input[type=radio]{accent-color:var(--moss)}
   .mobile-quick-grid a{border-radius:var(--radius-md);background:#fff;border:1px solid var(--rule)}
   .mobile-quick-grid a:nth-child(4n+1){background:var(--forest);border-color:var(--forest)}
 }
+
+/* Panel surface (provider workspace): sage gradient ground down to the page end and a hero page header. */
+body:has(.dashboard-body){background:var(--panel-bg)}
+.topbar{background:rgba(247,245,239,.78)}
+.workspace-content .welcome.ui-header{padding:clamp(24px,3.5vw,44px);border:1px solid var(--panel-hero-border);border-radius:calc(var(--radius-lg) + 10px);background:var(--panel-hero);margin-bottom:var(--space-6)}
+.workspace-content .welcome.ui-header h1{margin-top:8px;font-size:clamp(32px,4vw,52px);line-height:1.08}
+.sidebar :focus-visible{outline:2px solid var(--willow);outline-offset:2px}
+/* Client and provider shortcuts become one compact row on phones so the greeting stays in the first fold (admin keeps its tiles). */
+@media(max-width:768px){
+  .mobile-quick-grid:not(:has(a[href^="/daniel"])){display:flex;gap:var(--action-gap);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:8px -16px 20px;padding:2px 16px 6px}
+  .mobile-quick-grid:not(:has(a[href^="/daniel"]))::-webkit-scrollbar{display:none}
+  .mobile-quick-grid:not(:has(a[href^="/daniel"])) a{flex:none;flex-direction:row;align-items:center;gap:8px;min-height:var(--touch-target);padding:10px 16px;border-radius:999px;box-shadow:none}
+  .mobile-quick-grid:not(:has(a[href^="/daniel"])) a>svg{width:18px;height:18px}
+  .mobile-quick-grid:not(:has(a[href^="/daniel"])) a>span:last-child{display:none}
+}
