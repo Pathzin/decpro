@@ -612,3 +612,18 @@ div.empty{display:grid;justify-items:center;gap:10px}div.empty strong{color:var(
 .bubble small{color:var(--ink-2)}
 .bubble[data-own=true]{background:var(--moss-deep);border-color:var(--moss-deep);color:#fff;border-radius:10px;border-bottom-right-radius:4px}
 .bubble[data-own=true] small{color:var(--accent-soft)}
+
+/* Panel surface: landing sage gradients, hero heading and spaced actions.
+   Scoped to the client shell and the provider workspace body. */
+:global(body):has(.shell){background:var(--panel-bg)}
+:is(.shell,:global(.dashboard-body)) .heading{display:grid;gap:12px;margin:0 0 var(--space-6);padding:clamp(24px,3.5vw,44px);border:1px solid var(--panel-hero-border);border-radius:calc(var(--radius-lg) + 10px);background:var(--panel-hero)}
+:is(.shell,:global(.dashboard-body)) .heading h1{margin:0;font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-.035em}
+:is(.shell,:global(.dashboard-body)) .heading p{max-width:58ch}
+:is(.shell,:global(.dashboard-body)) .card{padding:clamp(20px,2.4vw,32px);border-radius:calc(var(--radius-lg) + 4px);background:var(--panel-card)}
+:is(.shell,:global(.dashboard-body)) .card>.tag{display:inline-block;margin-bottom:var(--space-3)}
+:is(.shell,:global(.dashboard-body)) .card>.button{margin-top:var(--space-4)}
+:is(.shell,:global(.dashboard-body)) .button{min-height:var(--touch-target);padding:12px 22px;background:var(--accent);box-shadow:none;font-weight:600}
+:is(.shell,:global(.dashboard-body)) .button:hover{background:var(--accent-dark);box-shadow:var(--shadow-card)}
+:is(.shell,:global(.dashboard-body)) .empty{background:var(--panel-card)}
+@media(prefers-reduced-motion:reduce){:is(.shell,:global(.dashboard-body)) .button:hover{transform:none}}
+.sidebar :focus-visible{outline:2px solid var(--willow);outline-offset:2px}

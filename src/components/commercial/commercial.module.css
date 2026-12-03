@@ -26,3 +26,11 @@
 .moreFilters>.filters{margin-top:12px}
 .leadCard{border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
 @media(max-width:700px){.nav a{padding:0 14px;font-size:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:22px}.filters>button,.filters>a{flex:1 1 auto}}
+
+/* Request items: compact heading and actions that read as buttons (44 px targets). */
+.quoteItem h3{margin:0 0 6px}
+.quoteItem p{margin:0}
+.quoteItem .actions{margin:14px 0 0}
+.quoteItem .actions a{display:inline-flex;align-items:center;min-height:var(--touch-target);padding:0 16px;border:1px solid var(--panel-hero-border);border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-size:13px;font-weight:600;text-decoration:none}
+.quoteItem .actions a:hover{background:var(--willow)}
+.panel>.actions a{display:inline-flex;align-items:center;min-height:var(--touch-target)}

@@ -30,3 +30,14 @@ No editor de perfil do fornecedor, a aba “Fotos e portfólio” reúne avatar,
 A seção pública “Inspiração para o seu evento” foi retirada da home, junto dos links no cabeçalho desktop/mobile e no rodapé. A âncora `/#inspiracao` não tem mais uma seção de destino. A organização de referências visuais dos eventos privados e as fotografias usadas em outras seções continuam disponíveis.
 
 Validação desta remoção: `npm run check` concluído com build isolado; navegação verificada no servidor de desenvolvimento em 320, 390, 768 e 1440 px, sem seção ou links de inspiração e sem overflow. Menu mobile e Escape conferidos; ferramentas do Next não reportaram erros de compilação.
+
+## Superfície dos painéis
+
+Os painéis da cliente (`/cliente`) e do fornecedor (`/profissional`, `/dashboard` e demais rotas do espaço de trabalho) usam os degradês sage da landing. Os tokens ficam em `src/styles/tokens.css`:
+
+- `--panel-bg`: fundo da área de conteúdo, com brilho sage no topo direito e na base esquerda sobre ivory. Aplicado no `body` quando a página tem o portal da cliente (`.shell`) ou o espaço de trabalho (`.dashboard-body`), para o degradê chegar ao rodapé.
+- `--panel-hero` e `--panel-hero-border`: faixa de destaque do cabeçalho de seção (`PortalHeading`, `PageHeader` no espaço de trabalho) e do card "Seu evento"/"Seu perfil".
+- `--panel-card`: branco levemente translúcido para cards sobre o degradê.
+- `--action-gap` (12 px) e `--touch-target` (44 px): espaço mínimo entre ações e altura mínima de links de ação.
+
+O botão primário dos painéis é `var(--accent)` com hover `var(--accent-dark)`. `--ink-2` passou a #65615A para manter contraste AA (≥ 4,5:1) sobre linen, verde-suave e os degradês. No celular, os atalhos da página inicial da cliente e do fornecedor viram uma faixa horizontal de pílulas de 44 px, para a saudação ficar na primeira dobra. O painel administrativo mantém a grade.
