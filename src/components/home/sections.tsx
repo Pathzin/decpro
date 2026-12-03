@@ -1,11 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { PublicProvider } from "@/lib/growth/types";
 import type { MarketplaceCategory } from "@/lib/marketplace/category-types";
-import { publicProviderThumbnail } from "@/lib/marketplace/demo";
 import { landingAccess } from "@/lib/landing-destination";
-import { ProviderPhoto } from "@/components/ui/provider-photo";
 import { categoryVisuals } from "@/components/landing/category-visuals";
 import { landingCategoryHref, type LandingRegion } from "@/components/landing/catalog";
 import { LocationCategory } from "@/components/landing/location-category";
@@ -90,19 +87,6 @@ export function HomeCategories({ categories, region }: { categories: Marketplace
       </div>}
     </div>
   </section>;
-}
-
-/* ================= Supplier card (specialty feed) ================= */
-export function SupplierCard({ provider: p }: { provider: PublicProvider }) {
-  const reviews = p.trust.review_count > 0 && p.trust.rating !== null;
-  return <article className={s.supplier}>
-    <Link href={`/p/${p.slug}`} prefetch={false} className={s.supplierLink} aria-label={`Conhecer o perfil de ${p.company}`}>
-      <span className={s.supplierPhoto}><ProviderPhoto src={publicProviderThumbnail(p, p.cover || p.avatar)} name={p.company}/>{p.trust.verified && <span className={s.badge}>Verificado</span>}</span>
-      <span className={s.supplierMeta}>{p.category}</span>
-      <span className={s.supplierName}>{p.company}</span>
-      <span className={s.supplierInfo}>{p.city}, {p.state} · {reviews ? <><span className={s.supplierStars} aria-hidden="true">★</span> {p.trust.rating!.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ({p.trust.review_count})</> : "Novo no Romam"}{p.is_demo ? " · Ilustrativo" : ""}</span>
-    </Link>
-  </article>;
 }
 
 export { HomeSteps } from "./how-it-works";
