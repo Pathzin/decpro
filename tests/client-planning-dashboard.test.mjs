@@ -14,6 +14,9 @@ async function scenario({ through } = {}) {
   const foreign = (await db.query("insert into events(organization_id,client_id,name,principal_name,event_type,event_date,venue) values($1,$2,'Other client','X','Casamento',current_date+5,'V') returning id", [b, other])).rows[0].id;
   const task = (org, ev, title, visibility, due) => db.query("insert into event_tasks(organization_id,event_id,title,description,status,visibility,due_date) values($1,$2,$3,$3,'pendente',$4,$5)", [org, ev, title, visibility, due]);
   const day = (org, ev, activity, visibility) => db.query("insert into event_day_schedule(organization_id,event_id,activity,start_time,visibility) values($1,$2,$3,'10:00',$4)", [org, ev, activity, visibility]);
+  // Template tasks share due dates and tie-break by random ids: keep only the scenario's own rows.
+  await db.query('delete from event_tasks');
+  await db.query('delete from event_day_schedule');
   await task(a, event, 'Linked internal', 'internal', '2020-01-01');
   await task(a, event, 'Linked shared', 'client', '2020-01-02');
   await task(personal, own, 'Own internal', 'internal', null);
