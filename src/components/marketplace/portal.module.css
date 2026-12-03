@@ -603,3 +603,7 @@ div.empty{display:grid;justify-items:center;gap:10px}div.empty strong{color:var(
 :is(.shell,:global(.dashboard-body)) .empty{background:var(--panel-card)}
 @media(prefers-reduced-motion:reduce){:is(.shell,:global(.dashboard-body)) .button:hover{transform:none}}
 .sidebar :focus-visible{outline:2px solid var(--willow);outline-offset:2px}
+/* "Ver detalhes" is a text link, not the generic chevron circle of .main details. */
+.budgetDetails>summary::after{width:auto;height:auto;margin-left:0;border-radius:0;background:none;transform:none}
+/* The chat main has no padding, so the mobile header must not pull outward. */
+@media(max-width:700px){.shell[data-chat=true] .main>:global(.mobile-portal-header){margin-inline:0}}

@@ -85,3 +85,5 @@
 /* Wide screens: title and action share the first row, facts get the full width below. */
 @media(min-width:1101px){.event{grid-template-columns:minmax(0,1fr) auto;row-gap:28px}.eventActions{grid-column:2;grid-row:1}.facts{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.tools a{transition:none}.tools a:hover{transform:none}}
+/* Text links in the dashboard keep at least a 24px target (WCAG 2.5.8); the panel touch target (44px) is larger and wins. */
+.secondaryAction,.main header>a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--touch-target)}
