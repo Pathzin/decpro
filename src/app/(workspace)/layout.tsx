@@ -14,5 +14,5 @@ export default async function WorkspaceLayout({children}:{children:ReactNode}){
  // Organization users share one header/sidebar across all workspace modules.
  if(!w.organization||w.organization.status!=="active")return <SessionBoundary userId={identity.user.id}>{children}</SessionBoundary>;
  const categoryConfig=await resolveCategoryCapabilities(w.supabase,w.organization.id);
- return <WorkspaceFrame categoryConfig={categoryConfig} userId={w.user.id} fullName={w.fullName} organizationName={w.organization.name}>{children}</WorkspaceFrame>;
+ return <WorkspaceFrame categoryConfig={categoryConfig} userId={w.user.id} fullName={w.fullName} organizationName={w.organization.name} manager={w.manager}>{children}</WorkspaceFrame>;
 }
