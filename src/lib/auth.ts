@@ -32,7 +32,7 @@ async function readWorkspace() {
   const type=await accountType(supabase,user.id);
   if(type==="client") redirect("/cliente");
   if(type==="provider") redirect("/profissional");
-  const [membership, profileResult] = await Promise.all([supabase.from("organization_members").select("organization_id").eq("user_id", user.id).order("organization_id").limit(1), supabase.from("profiles").select("full_name").eq("id",user.id).maybeSingle()]);
+  const [membership, profileResult] = await Promise.all([supabase.from("organization_members").select("organization_id,role").eq("user_id", user.id).order("organization_id").limit(1), supabase.from("profiles").select("full_name").eq("id",user.id).maybeSingle()]);
   const {data:members,error} = membership;
   if (error) throw new Error("Não foi possível consultar seu vínculo com a empresa.");
 
@@ -47,7 +47,9 @@ async function readWorkspace() {
   const { data: profile, error: profileError } = profileResult;
   if (profileError) throw new Error("Não foi possível consultar seu perfil.");
   const fullName = profile?.full_name || user.user_metadata.full_name || "Complete seu nome";
-  return { supabase, user, organization, fullName: String(fullName) };
+  // Plain members do not see finances, company settings or team management.
+  const manager = members?.[0]?.role !== "member";
+  return { supabase, user, organization, fullName: String(fullName), manager };
 }
 
 export const getWorkspace = cache(readWorkspace);

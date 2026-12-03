@@ -24,7 +24,7 @@ async function Overview({workspace}: {workspace: Workspace}) {
     base("transactions").in("status", ["pendente", "atrasado"]),
     supabase.from("events").select("id,name,principal_name,event_date,venue,event_type").eq("organization_id", org).eq("is_draft", false).not("status", "in", "(concluido,cancelado)").gte("event_date", today).order("event_date").order("id").limit(4),
     supabase.rpc("decpro_commercial_metrics", {p_organization: org}),
-    receivables(supabase, org),
+    workspace.manager ? receivables(supabase, org) : null,
     rpc<PlanningDashboard>(supabase, "decpro_planning_dashboard", {p_org: org}),
   ]);
   if ([events, payments, nextEvents, commercial].some(result => result.error)) throw new Error("Não foi possível carregar o resumo do seu negócio.");
@@ -32,12 +32,12 @@ async function Overview({workspace}: {workspace: Workspace}) {
   // The RPC orders open tasks by due date (overdue first), so the first one is the most urgent.
   const nextTask = planning.upcoming[0], nextLate = Boolean(nextTask?.due_date && nextTask.due_date < today);
   const planningHref = (event: string) => `/eventos/${event}/planejamento`;
-  const indicators: [string, string, number, string, IconName][] = [
+  const indicators = ([
     ["/eventos", "Eventos ativos", events.count || 0, count(events.count || 0, "em andamento", "em andamento", "Nenhum em andamento"), "events"],
     ["/comercial", "Novos leads", metrics.unread || 0, count(metrics.unread || 0, "aguardando resposta", "aguardando resposta", "Nenhum aguardando"), "clients"],
     ["/comercial/followups", "Follow-ups de hoje", metrics.followups || 0, count(metrics.followups || 0, "contato para hoje", "contatos para hoje", "Nenhum para hoje"), "chat"],
     ["/financeiro", "Pagamentos pendentes", payments.count || 0, count(payments.count || 0, "lançamento em aberto", "lançamentos em aberto", "Tudo em dia"), "finance"],
-  ];
+  ] as [string, string, number, string, IconName][]).filter(([href]) => workspace.manager || href !== "/financeiro");
   return <>
     <section className={next ? s.event : `${s.event} ${w.eventEmpty}`} aria-labelledby="next-event-title">
       <div className={s.eventIntro}>
@@ -58,7 +58,7 @@ async function Overview({workspace}: {workspace: Workspace}) {
     <nav className={`${s.tools} ${w.indicators}`} aria-label="Resumo do seu negócio">
       {indicators.map(([href, label, value, hint, icon]) => <Link key={href} href={href}><Icon name={icon}/><span><small>{label}</small><strong>{value}</strong><small>{hint}</small></span></Link>)}
     </nav>
-    <div className={s.main}>
+    <div className={money_ ? s.main : `${s.main} ${w.solo}`}>
       <div className={`${s.mainColumn} ${w.stack}`}>
         <section className={s.card} aria-labelledby="upcoming-title">
           <header><h2 id="upcoming-title">Próximos eventos</h2><Link href="/eventos">Ver todos</Link></header>
@@ -76,7 +76,7 @@ async function Overview({workspace}: {workspace: Workspace}) {
           </Link> : <div className={w.nextTaskEmpty}><strong>Nenhuma pendência no planejamento</strong><p className={s.empty}>As tarefas em aberto dos seus eventos aparecem aqui, começando pela mais urgente.</p></div>}
         </section>
       </div>
-      <aside className={s.side} aria-label="Recebimentos">
+      {money_ && <aside className={s.side} aria-label="Recebimentos">
         <section className={s.card} aria-labelledby="receipts-title">
           <header><h2 id="receipts-title">Recebimentos</h2><Link href="/contratos">Ver contratos</Link></header>
           <p className={s.budgetBig}>{money(money_.receivable)}</p>
@@ -88,7 +88,7 @@ async function Overview({workspace}: {workspace: Workspace}) {
             {money_.pending_confirmation > 0 && <div><dt>Pagamentos para conferir</dt><dd>{money_.pending_confirmation}</dd></div>}
           </dl>
         </section>
-      </aside>
+      </aside>}
     </div>
   </>;
 }

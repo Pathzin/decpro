@@ -107,6 +107,7 @@ export async function changeRecordStatus(_state: FormState, form: FormData): Pro
 }
 export async function saveSettings(_state: FormState, form: FormData): Promise<FormState> {
   const workspace = await requireActiveWorkspace();
+  if (!workspace.manager) return { error: "Somente o responsável pela empresa altera estes dados." };
   const input = organizationInput(form);
   if ("error" in input) return { error: input.error };
   const fullName = String(form.get("full_name") || "").trim();
