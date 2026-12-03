@@ -9,6 +9,17 @@ alter table public.client_contracts add column if not exists client_event_id uui
 comment on column public.client_contracts.client_event_id is 'The client''s own (personal) event this contract serves; the only event the contracted provider can organize.';
 create index if not exists client_contracts_client_event on public.client_contracts (client_event_id) where client_event_id is not null;
 
+-- Which event the provider may organize and whether guests are shared are
+-- operational choices of the client, not contract terms: let them change on signed
+-- contracts too. Without this the guard rejected share_planning (202612010001) and
+-- the confirmation trigger below on every signed contract.
+do $$ declare original text;body text;begin
+ select pg_get_functiondef('public.decpro_contract_signature_guard()'::regprocedure) into original;
+ body=replace(original,'''service_completed_at''];','''service_completed_at'',''share_planning'',''client_event_id''];');
+ if body=original then raise exception 'Signature guard patch failed';end if;
+ execute body;
+end $$;
+
 -- The caller's single active personal event, or null when there are none or several.
 create or replace function decpro_private.client_single_event(p_client uuid) returns uuid
 language sql stable security definer set search_path='' as $$

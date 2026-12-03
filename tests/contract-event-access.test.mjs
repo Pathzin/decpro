@@ -48,3 +48,12 @@ for (const status of ['completed', 'breached', 'cancelled']) test(`access ends w
     assert.equal(await access(ub, birthday, true), false);
   } finally { await db.query("update client_contracts set status='confirmed' where id=$1", [contract]); await db.exec('set session_replication_role=default'); }
 });
+
+test('signed contracts accept the event link and guest sharing as operational changes', async () => {
+  await db.query("update client_contracts set signature_state='reviewed' where id=$1", [contract]).catch(() => {});
+  const state = (await db.query('select signature_state from client_contracts where id=$1', [contract])).rows[0].signature_state;
+  assert.notEqual(state, 'legacy');
+  await as(customer, () => rpc('decpro_client_contract_event', [contract, wedding]));
+  await as(customer, () => rpc('decpro_client_share_planning', [contract, false]));
+  assert.equal((await db.query('select client_event_id from client_contracts where id=$1', [contract])).rows[0].client_event_id, wedding);
+});
