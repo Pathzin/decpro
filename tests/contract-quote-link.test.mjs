@@ -47,3 +47,19 @@ test('another provider does not absorb the proposal', async () => {
   assert.equal((await summary()).contracted, 22650 + 5000);
   assert.equal((await db.query('select count(*)::int n from decpro_private.contract_quote_links where contract_id=$1', [djContract])).rows[0].n, 0);
 });
+
+test('a disputed or cancelled contract gives the proposal back; withdrawing the dispute counts the contract again', async () => {
+  await as(customer, () => rpc('decpro_contract_dispute', [contract, 'Não reconheço este valor', false]));
+  assert.equal((await summary()).contracted, 23000 + 5000);
+  await as(customer, () => rpc('decpro_contract_dispute', [contract, null, true]));
+  assert.equal((await summary()).contracted, 22650 + 5000);
+  await as(ua, () => rpc('decpro_contract_transition', [contract, 'cancelled', '2026-12-03T12:00:00Z', 'Cancelado pela cliente']));
+  assert.equal((await summary()).contracted, 23000 + 5000);
+});
+
+test('a later contract in force takes over a proposal whose linked contract was cancelled', async () => {
+  const conversation = (await db.query('select id from conversations where provider_id=$1', [provider])).rows[0].id;
+  const again = await as(ua, () => rpc('decpro_create_contract', [conversation, 'Novo contrato Couto', 22800, 'fixed', 0, '2036-04-23']));
+  await as(customer, () => rpc('decpro_accept_contract', [again]));
+  assert.equal((await summary()).contracted, 22800 + 5000);
+});
