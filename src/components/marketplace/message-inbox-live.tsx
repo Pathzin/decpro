@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { browserClient } from "@/lib/supabase/browser";
-import { messageEventTracker, type InboxState } from "@/lib/message-events";
+import { inboxChanges, messageEventTracker, type InboxState } from "@/lib/message-events";
 const Inbox = createContext<{ unread: number; sound: boolean;support?:number;notifications?:number;proposals?:number;contracts?:number; setSound?: (value: boolean) => Promise<void>; error: string }>({ unread: 0, sound: false, error: "" });
 export function MessageInboxLive({ userId, children }: { userId: string; children: ReactNode }) {
   const [state, setState] = useState<InboxState>({ unread: 0, sound: false, latest: [] }), [error, setError] = useState("");
@@ -43,11 +43,9 @@ export function MessageInboxLive({ userId, children }: { userId: string; childre
     const onVisible = () => { if (document.visibilityState === "visible") void refresh(); };
     window.addEventListener("pointerdown", unlock); window.addEventListener("keydown", unlock);
     window.addEventListener("focus", onVisible); document.addEventListener("visibilitychange", onVisible);
-    const channel = client.channel(`message-inbox:${userId}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "messages" }, () => { void refresh(); })
-      .on("postgres_changes", { event: "*", schema: "public", table: "planning_reminders", filter: `recipient_user_id=eq.${userId}` }, () => { void refresh(); })
-      .on("postgres_changes", { event: "*", schema: "public", table: "conversations" }, () => { void refresh(); })
-      .subscribe(() => { void refresh(); });
+    const channel = client.channel(`message-inbox:${userId}`);
+    for (const change of inboxChanges(userId)) channel.on("postgres_changes", change, () => { void refresh(); });
+    channel.subscribe(() => { void refresh(); });
     void refresh(); const timer = setInterval(onVisible, 15000);
     return () => { active = false; clearInterval(timer); clearTimeout(refreshTimer); void client.removeChannel(channel); window.removeEventListener("pointerdown", unlock); window.removeEventListener("keydown", unlock); window.removeEventListener("focus", onVisible); document.removeEventListener("visibilitychange", onVisible); void audio.current?.close().catch(() => {}); audio.current = null; };
   }, [router, userId]);
