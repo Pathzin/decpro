@@ -26,7 +26,7 @@ export default async function Page({ params, searchParams }: Props) {
     <header className={styles.header}><Link href="/">Romam</Link><Link href="/cadastro/cliente">Planejar meu evento</Link></header>
     <PublicBreadcrumbs items={[{ name: "Romam", href: "/" }, { name: `${data.category} em ${data.city} – ${data.state}` }]}/>
     <section className={styles.hero}><p>Profissionais para o seu evento</p><Link href={`/buscar?${new URLSearchParams({ category: data.category_slug, city: data.city, state: data.state })}`}>Refinar busca por nome ou serviço →</Link><h1>{data.category} em {data.city} – {data.state}</h1><p>{data.real_total ?? data.total} profissionais reais publicados que atendem a região.</p>{(data.demo_total || 0) > 0 && <p>{data.demo_total} perfis demonstrativos para conhecer os recursos do Romam.</p>}</section>
-    <div className={styles.grid}>{data.rows.map(r => <PublicProviderCard key={r.id} p={r}/>)}</div>
+    <div className={styles.cards}>{data.rows.map(r => <PublicProviderCard key={r.id} p={r}/>)}</div>
     {!data.rows.length && <p>Ainda não encontramos profissionais dessa categoria na sua região.</p>}
     <nav className={styles.actions} aria-label="Paginação dos fornecedores regionais">{p > 1 && <Link rel="prev" href={`?page=${p - 1}`}>Anterior</Link>}{p * 12 < data.total && <Link rel="next" href={`?page=${p + 1}`}>Próxima</Link>}</nav>
     <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: serializeSchema(schema) }}/>

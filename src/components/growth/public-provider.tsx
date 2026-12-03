@@ -1,5 +1,15 @@
 import { publicProviderThumbnail } from '@/lib/marketplace/demo';
 import { ProviderPhoto } from "@/components/ui/provider-photo";
 import Link from 'next/link';import type {PublicProvider} from '@/lib/growth/types';import styles from './growth.module.css';
-export function PublicProviderCard({p}:{p:PublicProvider}){return <article className={styles.card}><ProviderPhoto src={publicProviderThumbnail(p,p.cover||p.avatar)} name={p.company}/>{p.is_demo&&<p>Perfil demonstrativo</p>}<p className="eyebrow">{p.category}</p><h2>{p.company}</h2><p>{p.name} · {p.city}, {p.state}</p>{p.trust.verified&&<p>✓ Perfil verificado</p>}<p>{p.trust.review_count?`${p.trust.rating} / 5 · ${p.trust.review_count} avaliações`:'Ainda não possui avaliações'}</p><p>{p.starting_price===null?'Preço sob consulta':`A partir de ${new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(p.starting_price)}`}</p><div className={styles.actions}><Link href={`/p/${p.slug}`}>Ver perfil →</Link></div></article>;}
+/** The one public provider card: photo, company, category, city and a short description. */
+export function PublicProviderCard({p,heading:Heading='h2'}:{p:PublicProvider;heading?:'h2'|'h3'}){return <article className={styles.providerCard}>
+  <div className={styles.providerPhoto}><ProviderPhoto src={publicProviderThumbnail(p,p.cover||p.avatar)} name={p.company}/></div>
+  <div className={styles.providerBody}>
+    <p className={styles.providerMeta}>{p.category}{p.is_demo&&<span> · Perfil demonstrativo</span>}</p>
+    <Heading className={styles.providerName}>{p.company}</Heading>
+    <p className={styles.providerPlace}>{p.city}, {p.state}</p>
+    {p.description&&<p className={styles.providerText}>{p.description}</p>}
+    <Link href={`/p/${p.slug}`} prefetch={false} className={styles.providerLink} aria-label={`Ver perfil de ${p.company}`}>Ver perfil</Link>
+  </div>
+</article>;}
 export {PublicProfileView} from "./public-profile-view";
