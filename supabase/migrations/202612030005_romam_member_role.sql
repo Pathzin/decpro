@@ -38,12 +38,15 @@ revoke all on function decpro_private.plain_member(uuid) from public,anon,authen
 revoke all on function public.decpro_org_manager(uuid) from public,anon;
 grant execute on function public.decpro_org_manager(uuid) to authenticated;
 
--- Finance and settings RPCs: same function behind a plain-member check. The original
--- moves to decpro_private unchanged; its first argument is the organization.
+-- Security-definer finance and settings RPCs: same function behind a plain-member
+-- check. The original moves to decpro_private unchanged; its first argument is the
+-- organization. decpro_financial_summary is security invoker and reads through the
+-- RLS of transactions, so the restrictive policy below already returns zeros to a
+-- member; wrapping it as definer would bypass tenant isolation.
 do $$ declare f record;begin
  for f in select p.oid,p.proname,pg_get_function_arguments(p.oid) a,pg_get_function_identity_arguments(p.oid) ia,pg_get_function_result(p.oid) r,
   (select string_agg(quote_ident(n),',' order by i) from unnest(p.proargnames) with ordinality x(n,i)) names,p.proargnames[1] first
-  from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in ('decpro_financial_summary','decpro_receivables_summary','decpro_update_settings') loop
+  from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in ('decpro_receivables_summary','decpro_update_settings') and p.prosecdef loop
   execute format('alter function public.%I(%s) set schema decpro_private',f.proname,f.ia);
   execute format('alter function decpro_private.%I(%s) rename to %I',f.proname,f.ia,'manager_only_'||f.proname);
   execute format('revoke all on function decpro_private.%I(%s) from public,anon,authenticated',('manager_only_'||f.proname),f.ia);

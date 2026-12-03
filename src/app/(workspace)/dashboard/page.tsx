@@ -58,7 +58,7 @@ async function Overview({workspace}: {workspace: Workspace}) {
     <nav className={`${s.tools} ${w.indicators}`} aria-label="Resumo do seu negócio">
       {indicators.map(([href, label, value, hint, icon]) => <Link key={href} href={href}><Icon name={icon}/><span><small>{label}</small><strong>{value}</strong><small>{hint}</small></span></Link>)}
     </nav>
-    <div className={s.main}>
+    <div className={money_ ? s.main : `${s.main} ${w.solo}`}>
       <div className={`${s.mainColumn} ${w.stack}`}>
         <section className={s.card} aria-labelledby="upcoming-title">
           <header><h2 id="upcoming-title">Próximos eventos</h2><Link href="/eventos">Ver todos</Link></header>
