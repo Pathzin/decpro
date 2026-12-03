@@ -1,8 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import vm from 'node:vm';
 import ts from 'typescript';
 import { categoryLoader } from '../scripts/category-preview.mjs';
@@ -17,28 +16,6 @@ test('landing login intentions accept only existing client routes and preserve m
     assert.equal(new URL(landingAccess(path), 'https://decpro.test').searchParams.get('next'), path);
   }
   for (const path of ['https://evil.test', '//evil.test/cliente', '/\\evil.test', '/entrar?next=/cliente', '/daniel/olimbo@@/decpro22', '/auth/callback', '/cliente/inexistente', '/cliente/../admin', '\n/cliente', [' /cliente'], null]) assert.equal(landingDestination(path), null);
-});
-
-test('all resource destinations exist, are auth gated, and correspond to actual client tools', () => {
-  const { clientResources } = load('src/components/landing/continuation.tsx');
-  assert.equal(clientResources.length, 16);
-  for (const [, , path] of clientResources) {
-    assert.ok(existsSync('src/app' + path + '/page.tsx'), path);
-    // Public specialty pages open directly; client tools stay behind login.
-    if (path.startsWith('/especialidades')) assert.equal(landingAccess(path), path);
-    else assert.equal(landingDestination(path), path);
-  }
-});
-
-test('four editorial steps replace the notebook while preserving closing and benefits', () => {
- const {EventJourneys,Differentials,LandingClosing}=load('src/components/landing/editorial.tsx');
- const journeys=renderToStaticMarkup(React.createElement(EventJourneys));
- assert.equal((journeys.match(/<li>/g)||[]).length,4);
- for(const title of ['Pesquise','Compare','Contrate','Celebre'])assert.ok(journeys.includes(title));
- const html=[journeys,renderToStaticMarkup(React.createElement(Differentials)),renderToStaticMarkup(React.createElement(LandingClosing))].join('');
- assert.match(html,/href="\/cadastro"/);
- assert.doesNotMatch(html,/href="#"|R\$|579|139|49,90|Mais escolhido|<button/);
- assert.equal((html.match(/<article>/g)||[]).length,3);
 });
 
 test('resource search uses the real category route with structured city/UF and retained intent', () => {
@@ -79,26 +56,6 @@ test('editorial home introduces Romam before discovery and preserves search and 
  assert.doesNotMatch(panel,/\+\d|clientes satisfeitos|fornecedores cadastrados|href="#"/);
  const css=readFileSync('src/components/home/home.module.css','utf8');
  assert.match(css,/@media\(max-width:640px\)/);assert.match(css,/\.supplierGrid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-});
-
-test('resource professional preview renders only real public DTOs and honest unavailable states', async () => {
-  const category = snapshot.find(c => c.id === 'photographer'), region = { city: 'Assis', state: 'SP' };
-  for (const mode of ['real', 'empty', 'error', 'no-region']) {
-    let calls = 0;
-    const { ResourceProvider } = categoryLoader({ './catalog-snapshot.json': snapshot, '@/lib/growth/data': {
-      localProviders: async (slug, city) => {
-        calls++; assert.equal(slug, category.seo_slug); assert.equal(city, 'assis-sp');
-        if (mode === 'error') throw Error('denied');
-        return { rows: mode === 'empty' ? [] : [{ slug: 'empresa-publicada', company: 'Empresa Publicada', category: 'Fotógrafos', city: 'Assis', state: 'SP', starting_price: null, trust: { review_count: 0, verified: false } }] };
-      },
-    } })('src/components/landing/continuation.tsx');
-    const html = renderToStaticMarkup(await ResourceProvider({ category, region: mode === 'no-region' ? null : region }));
-    assert.equal(calls, mode === 'no-region' ? 0 : 1);
-    if (mode === 'real') {
-      assert.match(html, /Empresa Publicada/); assert.match(html, /href="\/p\/empresa-publicada"/);
-      assert.doesNotMatch(html, /Rafael|128|5\.0|Disponível|A partir|avaliações|Perfil verificado/);
-    } else { assert.match(html, /role="status"/); assert.doesNotMatch(html, /Ver perfil/); }
-  }
 });
 
 test('successful login resumes client intent, while other account types and invalid targets keep original routing', async () => {

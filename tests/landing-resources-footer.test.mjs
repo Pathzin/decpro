@@ -45,7 +45,7 @@ test('footer has only the confirmed Instagram/WhatsApp and working internal anch
   assert.equal((html.match(/rel="noopener noreferrer"/g) || []).length, 2);
   assert.doesNotMatch(html, /facebook|pinterest|youtube|href="#"/i);
   for (const path of ['privacidade', 'termos']) assert.ok(existsSync(`src/app/${path}/page.tsx`));
-  const source = readFileSync('src/components/landing/sections.tsx', 'utf8') + readFileSync('src/components/landing/editorial.tsx', 'utf8');
+  const source = readFileSync('src/components/home/sections.tsx', 'utf8') + readFileSync('src/components/home/how-it-works.tsx', 'utf8');
   for (const id of ['categorias', 'como-funciona']) assert.ok(source.includes(`id="${id}"`));
 });
 

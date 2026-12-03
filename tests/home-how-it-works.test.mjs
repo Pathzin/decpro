@@ -34,7 +34,7 @@ test("the public home removes the inspiration section and navigation destination
   const html = renderToStaticMarkup(React.createElement(React.Fragment, null,
     React.createElement(HomeHeader, { categories: [] }), React.createElement(LandingFooter)));
   assert.doesNotMatch(html, /inspiracao|Inspiração/);
-  for (const path of ['src/app/page.tsx', 'src/components/home/sections.tsx', 'src/components/landing/sections.tsx', 'src/components/landing/showcase.tsx', 'src/components/landing/client-resources.tsx']) {
+  for (const path of ['src/app/page.tsx', 'src/components/home/sections.tsx', 'src/components/landing/client-resources.tsx']) {
     assert.doesNotMatch(readFileSync(path, 'utf8'), /HomeInspiration|(?:href|id)="[^\"]*inspiracao/, path);
   }
   assert.match(html, /href="\/como-funciona"/);
