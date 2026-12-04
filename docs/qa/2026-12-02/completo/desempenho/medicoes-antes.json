@@ -1,0 +1,794 @@
+{
+ "date": "2026-12-02",
+ "commit": "eb6d3eb",
+ "branch": "qa/setup",
+ "server": "next dev 16.4.6 em http://127.0.0.1:3001 (nao producao)",
+ "db": "Supabase de teste, PostgreSQL 17.11, pg_stat_statements desde 2026-11-08",
+ "supabaseHttpRttMs": {
+  "samples": [
+   39,
+   44,
+   30,
+   28,
+   32,
+   30
+  ],
+  "median": 32
+ },
+ "publicCurl": [
+  {
+   "route": "/",
+   "status": 200,
+   "ttfbS": 0.024876,
+   "totalS": 0.296298,
+   "bytes": 217889
+  },
+  {
+   "route": "/",
+   "status": 200,
+   "ttfbS": 0.019843,
+   "totalS": 0.220297,
+   "bytes": 217889
+  },
+  {
+   "route": "/",
+   "status": 200,
+   "ttfbS": 0.021821,
+   "totalS": 0.209144,
+   "bytes": 217889
+  },
+  {
+   "route": "/buscar",
+   "status": 200,
+   "ttfbS": 0.023365,
+   "totalS": 0.230097,
+   "bytes": 55016
+  },
+  {
+   "route": "/buscar",
+   "status": 200,
+   "ttfbS": 0.021801,
+   "totalS": 0.238287,
+   "bytes": 55016
+  },
+  {
+   "route": "/buscar",
+   "status": 200,
+   "ttfbS": 0.037077,
+   "totalS": 0.289053,
+   "bytes": 55016
+  },
+  {
+   "route": "/buscar?categoria=dj",
+   "status": 200,
+   "ttfbS": 0.029196,
+   "totalS": 0.250174,
+   "bytes": 55042
+  },
+  {
+   "route": "/buscar?categoria=dj",
+   "status": 200,
+   "ttfbS": 0.038242,
+   "totalS": 0.222686,
+   "bytes": 55042
+  },
+  {
+   "route": "/buscar?categoria=dj",
+   "status": 200,
+   "ttfbS": 0.033482,
+   "totalS": 0.260631,
+   "bytes": 55042
+  },
+  {
+   "route": "/p/profissional-57413d318a354815badd",
+   "status": 200,
+   "ttfbS": 0.061869,
+   "totalS": 0.168759,
+   "bytes": 44408
+  },
+  {
+   "route": "/p/profissional-57413d318a354815badd",
+   "status": 200,
+   "ttfbS": 0.054999,
+   "totalS": 0.132739,
+   "bytes": 44408
+  },
+  {
+   "route": "/p/profissional-57413d318a354815badd",
+   "status": 200,
+   "ttfbS": 0.017935,
+   "totalS": 0.113035,
+   "bytes": 44408
+  }
+ ],
+ "authenticatedNavigation": [
+  {
+   "run": 0,
+   "warmup": true,
+   "url": "/cliente",
+   "ttfb": 90,
+   "dcl": 677,
+   "load": 677,
+   "htmlBytes": 21068,
+   "resBytes": 84772,
+   "jsBytes": 73594,
+   "requests": 46,
+   "supabase": 5
+  },
+  {
+   "run": 1,
+   "warmup": false,
+   "url": "/cliente",
+   "ttfb": 32,
+   "dcl": 641,
+   "load": 641,
+   "htmlBytes": 20699,
+   "resBytes": 16784,
+   "jsBytes": 6900,
+   "requests": 43,
+   "supabase": 5
+  },
+  {
+   "run": 2,
+   "warmup": false,
+   "url": "/cliente",
+   "ttfb": 26,
+   "dcl": 578,
+   "load": 580,
+   "htmlBytes": 21113,
+   "resBytes": 16784,
+   "jsBytes": 6900,
+   "requests": 43,
+   "supabase": 5
+  },
+  {
+   "run": 3,
+   "warmup": false,
+   "url": "/cliente",
+   "ttfb": 30,
+   "dcl": 576,
+   "load": 578,
+   "htmlBytes": 21105,
+   "resBytes": 16184,
+   "jsBytes": 6900,
+   "requests": 41,
+   "supabase": 5
+  },
+  {
+   "run": 0,
+   "warmup": true,
+   "url": "/profissional",
+   "ttfb": 63,
+   "dcl": 398,
+   "load": 404,
+   "htmlBytes": 14819,
+   "resBytes": 41321,
+   "jsBytes": 10287,
+   "requests": 40,
+   "supabase": 4
+  },
+  {
+   "run": 1,
+   "warmup": false,
+   "url": "/profissional",
+   "ttfb": 37,
+   "dcl": 429,
+   "load": 429,
+   "htmlBytes": 14824,
+   "resBytes": 15884,
+   "jsBytes": 6900,
+   "requests": 39,
+   "supabase": 4
+  },
+  {
+   "run": 2,
+   "warmup": false,
+   "url": "/profissional",
+   "ttfb": 24,
+   "dcl": 307,
+   "load": 316,
+   "htmlBytes": 14826,
+   "resBytes": 15884,
+   "jsBytes": 6900,
+   "requests": 39,
+   "supabase": 4
+  },
+  {
+   "run": 3,
+   "warmup": false,
+   "url": "/profissional",
+   "ttfb": 29,
+   "dcl": 343,
+   "load": 344,
+   "htmlBytes": 14817,
+   "resBytes": 15884,
+   "jsBytes": 6900,
+   "requests": 39,
+   "supabase": 4
+  },
+  {
+   "run": 0,
+   "warmup": true,
+   "url": "/dashboard",
+   "ttfb": 25,
+   "dcl": 326,
+   "load": 326,
+   "htmlBytes": 15525,
+   "resBytes": 16320,
+   "jsBytes": 7636,
+   "requests": 38,
+   "supabase": 4
+  },
+  {
+   "run": 1,
+   "warmup": false,
+   "url": "/dashboard",
+   "ttfb": 68,
+   "dcl": 471,
+   "load": 471,
+   "htmlBytes": 15502,
+   "resBytes": 15584,
+   "jsBytes": 6900,
+   "requests": 39,
+   "supabase": 5
+  },
+  {
+   "run": 2,
+   "warmup": false,
+   "url": "/dashboard",
+   "ttfb": 32,
+   "dcl": 366,
+   "load": 368,
+   "htmlBytes": 15516,
+   "resBytes": 15584,
+   "jsBytes": 6900,
+   "requests": 38,
+   "supabase": 4
+  },
+  {
+   "run": 3,
+   "warmup": false,
+   "url": "/dashboard",
+   "ttfb": 25,
+   "dcl": 365,
+   "load": 365,
+   "htmlBytes": 15519,
+   "resBytes": 15584,
+   "jsBytes": 6900,
+   "requests": 38,
+   "supabase": 4
+  }
+ ],
+ "pgStatStatementsTop": [
+  {
+   "fn": "SELECT wal->>$5 as type, wal->>$6 as schema, wal->>$7 as tab",
+   "calls": 83930,
+   "total_ms": 604087,
+   "mean_ms": 7.2,
+   "max_ms": 757,
+   "blks_per_call": 2585
+  },
+  {
+   "fn": "decpro_planning_dashboard",
+   "calls": 9534,
+   "total_ms": 426684,
+   "mean_ms": 44.75,
+   "max_ms": 2815,
+   "blks_per_call": 407
+  },
+  {
+   "fn": "decpro_commercial_metrics",
+   "calls": 9488,
+   "total_ms": 75074,
+   "mean_ms": 7.91,
+   "max_ms": 1341,
+   "blks_per_call": 16
+  },
+  {
+   "fn": "with f as ( -- CTE with sane arg_modes, arg_names, and arg_t",
+   "calls": 55,
+   "total_ms": 53229,
+   "mean_ms": 967.8,
+   "max_ms": 1690,
+   "blks_per_call": 2740
+  },
+  {
+   "fn": "decpro_receivables_summary",
+   "calls": 9497,
+   "total_ms": 47975,
+   "mean_ms": 5.05,
+   "max_ms": 854,
+   "blks_per_call": 15
+  },
+  {
+   "fn": "decpro_message_inbox_state",
+   "calls": 1580,
+   "total_ms": 45856,
+   "mean_ms": 29.02,
+   "max_ms": 2065,
+   "blks_per_call": 2071
+  },
+  {
+   "fn": "decpro_category_context",
+   "calls": 10479,
+   "total_ms": 33749,
+   "mean_ms": 3.22,
+   "max_ms": 648,
+   "blks_per_call": 17
+  },
+  {
+   "fn": "decpro_public_profile",
+   "calls": 290,
+   "total_ms": 29933,
+   "mean_ms": 103.22,
+   "max_ms": 2699,
+   "blks_per_call": 1406
+  },
+  {
+   "fn": "organizations",
+   "calls": 10689,
+   "total_ms": 18748,
+   "mean_ms": 1.75,
+   "max_ms": 756,
+   "blks_per_call": 16
+  },
+  {
+   "fn": "SELECT name FROM pg_timezone_names",
+   "calls": 46,
+   "total_ms": 15765,
+   "mean_ms": 342.72,
+   "max_ms": 1725,
+   "blks_per_call": 0
+  },
+  {
+   "fn": "decpro_public_search",
+   "calls": 273,
+   "total_ms": 15460,
+   "mean_ms": 56.63,
+   "max_ms": 453,
+   "blks_per_call": 3014
+  },
+  {
+   "fn": "decpro_provider_trust",
+   "calls": 962,
+   "total_ms": 12072,
+   "mean_ms": 12.55,
+   "max_ms": 418,
+   "blks_per_call": 167
+  },
+  {
+   "fn": "SELECT tbl.schemaname, tbl.tablename, tbl.quoted_name, tbl.i",
+   "calls": 55,
+   "total_ms": 11517,
+   "mean_ms": 209.39,
+   "max_ms": 443,
+   "blks_per_call": 9881
+  },
+  {
+   "fn": "WITH -- Recursively get the base types of domains base_types",
+   "calls": 94,
+   "total_ms": 10272,
+   "mean_ms": 109.27,
+   "max_ms": 714,
+   "blks_per_call": 3750
+  },
+  {
+   "fn": "decpro_public_category_page",
+   "calls": 855,
+   "total_ms": 9197,
+   "mean_ms": 10.76,
+   "max_ms": 1263,
+   "blks_per_call": 320
+  },
+  {
+   "fn": "INSERT INTO storage.objects (\"name\", \"owner\", \"owner_id\", \"b",
+   "calls": 3364,
+   "total_ms": 8953,
+   "mean_ms": 2.66,
+   "max_ms": 44,
+   "blks_per_call": 59
+  },
+  {
+   "fn": "decpro_account_access",
+   "calls": 11201,
+   "total_ms": 8564,
+   "mean_ms": 0.76,
+   "max_ms": 584,
+   "blks_per_call": 6
+  },
+  {
+   "fn": "decpro_accounts",
+   "calls": 11073,
+   "total_ms": 7847,
+   "mean_ms": 0.71,
+   "max_ms": 359,
+   "blks_per_call": 6
+  },
+  {
+   "fn": "profiles",
+   "calls": 10748,
+   "total_ms": 7153,
+   "mean_ms": 0.67,
+   "max_ms": 655,
+   "blks_per_call": 5
+  },
+  {
+   "fn": "organization_members",
+   "calls": 10729,
+   "total_ms": 7095,
+   "mean_ms": 0.66,
+   "max_ms": 339,
+   "blks_per_call": 4
+  },
+  {
+   "fn": "SELECT \"id\", \"name\", \"version\", \"bucket_id\", \"metadata\", \"us",
+   "calls": 228,
+   "total_ms": 7079,
+   "mean_ms": 31.05,
+   "max_ms": 411,
+   "blks_per_call": 637
+  },
+  {
+   "fn": "provider_profiles",
+   "calls": 2895,
+   "total_ms": 7028,
+   "mean_ms": 2.43,
+   "max_ms": 34,
+   "blks_per_call": 18
+  },
+  {
+   "fn": "select set_config('search_path', $1, true), set_config($2, $",
+   "calls": 150805,
+   "total_ms": 6634,
+   "mean_ms": 0.04,
+   "max_ms": 231,
+   "blks_per_call": 0
+  },
+  {
+   "fn": "select schemaname, tablename, format($2, schemaname, tablena",
+   "calls": 1459,
+   "total_ms": 5858,
+   "mean_ms": 4.01,
+   "max_ms": 81,
+   "blks_per_call": 1149
+  },
+  {
+   "fn": "decpro_provider_presentation",
+   "calls": 962,
+   "total_ms": 5753,
+   "mean_ms": 5.98,
+   "max_ms": 125,
+   "blks_per_call": 34
+  },
+  {
+   "fn": "decpro_public_discovery",
+   "calls": 128,
+   "total_ms": 4307,
+   "mean_ms": 33.65,
+   "max_ms": 399,
+   "blks_per_call": 1201
+  },
+  {
+   "fn": "SELECT case when pg_is_in_recovery() then $2 else (pg_walfil",
+   "calls": 16,
+   "total_ms": 3884,
+   "mean_ms": 242.72,
+   "max_ms": 425,
+   "blks_per_call": 0
+  },
+  {
+   "fn": "decpro_provider_public_services",
+   "calls": 947,
+   "total_ms": 3272,
+   "mean_ms": 3.45,
+   "max_ms": 65,
+   "blks_per_call": 23
+  },
+  {
+   "fn": "with candidates as ( select pub.schemaname, pub.tablename fr",
+   "calls": 289,
+   "total_ms": 3244,
+   "mean_ms": 11.22,
+   "max_ms": 456,
+   "blks_per_call": 274
+  },
+  {
+   "fn": "decpro_client_summary",
+   "calls": 74,
+   "total_ms": 3033,
+   "mean_ms": 40.99,
+   "max_ms": 1807,
+   "blks_per_call": 698
+  }
+ ],
+ "explain": {
+  "planning_dashboard_org": {
+   "query": "select public.decpro_planning_dashboard('1b3a801a-8f95-4bc4-abbc-5f94473ffc76')",
+   "role": "authenticated",
+   "execMs": [
+    2.69,
+    2.16,
+    2.21
+   ],
+   "sharedHitBlocks": 25
+  },
+  "planning_dashboard_client": {
+   "query": "select public.decpro_planning_dashboard(null)",
+   "role": "authenticated",
+   "execMs": [
+    147.32,
+    255.59,
+    310.72
+   ],
+   "sharedHitBlocks": 1903
+  },
+  "commercial_metrics": {
+   "query": "select public.decpro_commercial_metrics('1b3a801a-8f95-4bc4-abbc-5f94473ffc76')",
+   "role": "authenticated",
+   "execMs": [
+    3.47,
+    3.56,
+    8.55
+   ],
+   "sharedHitBlocks": 17
+  },
+  "inbox_state_provider": {
+   "query": "select public.decpro_message_inbox_state()",
+   "role": "authenticated",
+   "execMs": [
+    125.85,
+    69.72,
+    56.35
+   ],
+   "sharedHitBlocks": 840
+  },
+  "inbox_state_client": {
+   "query": "select public.decpro_message_inbox_state()",
+   "role": "authenticated",
+   "execMs": [
+    54.53,
+    32.95,
+    31.71
+   ],
+   "sharedHitBlocks": 651
+  },
+  "client_summary": {
+   "query": "select public.decpro_client_summary()",
+   "role": "authenticated",
+   "execMs": [
+    9.4,
+    8.37,
+    8.96
+   ],
+   "sharedHitBlocks": 139
+  },
+  "inbox_mine_inner": {
+   "query": "select id from public.conversations where public.decpro_conversation_member(id)",
+   "role": "authenticated",
+   "execMs": [
+    12.15,
+    12.56,
+    12.31
+   ],
+   "sharedHitBlocks": 303
+  },
+  "dashboard_tasks_inner": {
+   "query": "select id from public.event_tasks where public.decpro_planning_task_access(id)",
+   "role": "authenticated",
+   "execMs": [
+    32.04,
+    31.95,
+    32.03
+   ],
+   "sharedHitBlocks": 484
+  },
+  "inbox_notices_inner": {
+   "query": "select r.id from public.planning_reminders r where public.decpro_notice_access(r.id)",
+   "role": "authenticated",
+   "execMs": [
+    15.68,
+    63.56,
+    15.49
+   ],
+   "sharedHitBlocks": 416
+  },
+  "profile_partners": {
+   "query": "select p.id from public.provider_profiles p where p.public_discovery and public.decpro_visible_provider(p.id) and public.decpro_partners('57413d31-8a35-4815-badd-5fa38491079b',p.id) order by p.company_name,p.id limit 12",
+   "role": "postgres",
+   "execMs": [
+    19.68,
+    22.66,
+    19.68
+   ],
+   "sharedHitBlocks": 681
+  },
+  "profile_dto": {
+   "query": "select public.decpro_public_provider_dto('57413d31-8a35-4815-badd-5fa38491079b')",
+   "role": "postgres",
+   "execMs": [
+    7.44,
+    7.21,
+    6.85
+   ],
+   "sharedHitBlocks": 299
+  },
+  "visible_all": {
+   "query": "select count(*) from public.provider_profiles p where p.public_discovery and public.decpro_visible_provider(p.id)",
+   "role": "postgres",
+   "execMs": [
+    22.37,
+    27.98,
+    19.46
+   ],
+   "sharedHitBlocks": 628
+  },
+  "discovery_filtered_all": {
+   "query": "select p.id from public.provider_profiles p join public.provider_categories c on c.id=p.category_id\n where p.public_discovery and public.decpro_visible_provider(p.id) and (''='' or c.id='' or c.slug='' or c.seo_slug='' or ''=any(c.aliases))\n and (''='' or not exists(select 1 from unnest(string_to_array(public.decpro_company_key(''),' ')) word where word<>'' and strpos(public.decpro_company_key(concat_ws(' ',p.company_name,p.professional_name,p.description,c.name,c.display_name,c.slug,c.seo_slug,array_to_string(c.aliases,' '))),word)=0))\n and (''='' or public.decpro_marketplace_city(p.city)=public.decpro_marketplace_city('') or exists(select 1 from public.provider_service_areas a where a.provider_id=p.id and public.decpro_marketplace_city(a.city)=public.decpro_marketplace_city('')))",
+   "role": "postgres",
+   "execMs": [
+    24.51,
+    19.52,
+    19.48
+   ],
+   "sharedHitBlocks": 629
+  },
+  "discovery_filtered_dj": {
+   "query": "select p.id from public.provider_profiles p join public.provider_categories c on c.id=p.category_id\n where p.public_discovery and public.decpro_visible_provider(p.id) and ('dj'='' or c.id='dj' or c.slug='dj' or c.seo_slug='dj' or 'dj'=any(c.aliases))\n and (''='' or not exists(select 1 from unnest(string_to_array(public.decpro_company_key(''),' ')) word where word<>'' and strpos(public.decpro_company_key(concat_ws(' ',p.company_name,p.professional_name,p.description,c.name,c.display_name,c.slug,c.seo_slug,array_to_string(c.aliases,' '))),word)=0))\n and (''='' or public.decpro_marketplace_city(p.city)=public.decpro_marketplace_city('') or exists(select 1 from public.provider_service_areas a where a.provider_id=p.id and public.decpro_marketplace_city(a.city)=public.decpro_marketplace_city('')))",
+   "role": "postgres",
+   "execMs": [
+    1.29,
+    1.37,
+    1.64
+   ],
+   "sharedHitBlocks": 30
+  },
+  "discovery_filtered_text_city": {
+   "query": "select p.id from public.provider_profiles p join public.provider_categories c on c.id=p.category_id\n where p.public_discovery and public.decpro_visible_provider(p.id) and (''='' or c.id='' or c.slug='' or c.seo_slug='' or ''=any(c.aliases))\n and ('festa'='' or not exists(select 1 from unnest(string_to_array(public.decpro_company_key('festa'),' ')) word where word<>'' and strpos(public.decpro_company_key(concat_ws(' ',p.company_name,p.professional_name,p.description,c.name,c.display_name,c.slug,c.seo_slug,array_to_string(c.aliases,' '))),word)=0))\n and ('sao paulo'='' or public.decpro_marketplace_city(p.city)=public.decpro_marketplace_city('sao paulo') or exists(select 1 from public.provider_service_areas a where a.provider_id=p.id and public.decpro_marketplace_city(a.city)=public.decpro_marketplace_city('sao paulo')))",
+   "role": "postgres",
+   "execMs": [
+    24.52,
+    21.47,
+    32.72
+   ],
+   "sharedHitBlocks": 630
+  }
+ },
+ "bundles": {
+  "snapshot": "qa-perf-before-2026-12-02",
+  "distDir": ".next-audit-dev",
+  "note": "bytes atribuidos pelo next analyze (Turbopack, producao), soma dos parts em static/*.js; gz = soma de compressed_size por part",
+  "top": [
+   {
+    "route": "/daniel/olimbo@@/decpro22/providers/[id]",
+    "kb": 946.5,
+    "gzKb": 341.4,
+    "chunks": 14
+   },
+   {
+    "route": "/profissional/perfil",
+    "kb": 945.7,
+    "gzKb": 341.6,
+    "chunks": 15
+   },
+   {
+    "route": "/perfil-publico",
+    "kb": 944.9,
+    "gzKb": 341.2,
+    "chunks": 14
+   },
+   {
+    "route": "/eventos/novo",
+    "kb": 907.3,
+    "gzKb": 325.7,
+    "chunks": 13
+   },
+   {
+    "route": "/cliente",
+    "kb": 906.5,
+    "gzKb": 325.5,
+    "chunks": 13
+   },
+   {
+    "route": "/cliente/planejamento",
+    "kb": 900.6,
+    "gzKb": 322.9,
+    "chunks": 13
+   },
+   {
+    "route": "/cliente/planejamento/[id]",
+    "kb": 900.6,
+    "gzKb": 322.9,
+    "chunks": 13
+   },
+   {
+    "route": "/comercial/propostas/[id]",
+    "kb": 899.1,
+    "gzKb": 322.8,
+    "chunks": 13
+   },
+   {
+    "route": "/profissional/conversas/[id]",
+    "kb": 898,
+    "gzKb": 323,
+    "chunks": 14
+   },
+   {
+    "route": "/conversas/[id]",
+    "kb": 897.3,
+    "gzKb": 322.6,
+    "chunks": 13
+   },
+   {
+    "route": "/contratos/novo",
+    "kb": 896,
+    "gzKb": 320.6,
+    "chunks": 13
+   },
+   {
+    "route": "/cliente/profissionais/[id]/solicitar-orcamento",
+    "kb": 896,
+    "gzKb": 321.8,
+    "chunks": 13
+   },
+   {
+    "route": "/profissional/planejamento",
+    "kb": 895.4,
+    "gzKb": 320.8,
+    "chunks": 14
+   },
+   {
+    "route": "/profissional/planejamento/[id]",
+    "kb": 895.4,
+    "gzKb": 320.8,
+    "chunks": 14
+   },
+   {
+    "route": "/cliente/sites",
+    "kb": 895.3,
+    "gzKb": 321.6,
+    "chunks": 13
+   }
+  ],
+  "selected": [
+   {
+    "route": "/cliente",
+    "kb": 906.5,
+    "gzKb": 325.5,
+    "chunks": 13
+   },
+   {
+    "route": "/",
+    "kb": 880.4,
+    "gzKb": 314.2,
+    "chunks": 11
+   },
+   {
+    "route": "/profissional",
+    "kb": 879.5,
+    "gzKb": 314.4,
+    "chunks": 13
+   },
+   {
+    "route": "/buscar",
+    "kb": 597.3,
+    "gzKb": 227.6,
+    "chunks": 9
+   },
+   {
+    "route": "/p/[slug]",
+    "kb": 597.3,
+    "gzKb": 227.6,
+    "chunks": 9
+   }
+  ],
+  "min": {
+   "route": "/_global-error",
+   "kb": 556.3,
+   "gzKb": 206.4,
+   "chunks": 7
+  },
+  "count": 123,
+  "supabaseOnHomeRawBytes": 233900,
+  "supabaseOnHomeGzBytes": 68974
+ }
+}

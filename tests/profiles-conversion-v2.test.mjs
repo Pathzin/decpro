@@ -141,8 +141,12 @@ test('public profile renders real optional services, price, empty gallery, quote
   for (const text of ['900', 'Serviços e pacotes', 'Preço sob consulta', 'Cerimônia', 'não publicou fotos', 'Ainda não possui avaliações', 'solicitar-orcamento']) assert.ok(html.includes(text), text);
   assert.doesNotMatch(html, /✓ Perfil verificado/);
   const image = key(9) + '.optimized.webp';
-  const gallery = renderToStaticMarkup(React.createElement(View, { p: { ...p, portfolio_total: 13, portfolio: [{ image, caption: 'Foto real QA' }] } }));
+  const gallery = renderToStaticMarkup(React.createElement(View, { p: { ...p, portfolio_total: 13, portfolio: [{ image, caption: 'Foto real QA' }, { image: key(10) + '.optimized.webp' }, { image: key(11) + '.optimized.webp' }] } }));
   assert.ok(gallery.includes(image.replace('.optimized.', '.thumb.'))); assert.ok(gallery.includes('href="/p/perfil-qa/imagem/' + image)); assert.match(gallery, /loading="lazy"/); assert.match(gallery, /rel="next"/);
+  assert.match(gallery, /srcSet="[^"]+ 640w, [^"]+ 1600w"|srcset="[^"]+ 640w, [^"]+ 1600w"/); assert.match(gallery, /aria-haspopup="dialog"/); assert.doesNotMatch(gallery, /target="_blank"[^>]*Ampliar/);
+  assert.ok(gallery.indexOf('public-portfolio-title') < gallery.indexOf('>Sobre<'), 'portfolio comes right after the profile header');
+  const { wrapIndex } = load('src/components/growth/portfolio-viewer.tsx');
+  assert.equal(wrapIndex(2, 1, 3), 0); assert.equal(wrapIndex(0, -1, 3), 2); assert.equal(wrapIndex(1, 1, 3), 2); assert.equal(wrapIndex(0, 1, 0), 0);
 });
 test('quote CTA allowlist accepts only exact existing request path', () => {
   const { landingDestination } = pure('src/lib/landing-destination.ts'), path = '/cliente/profissionais/' + key(8) + '/solicitar-orcamento';

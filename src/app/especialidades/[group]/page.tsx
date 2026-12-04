@@ -13,10 +13,13 @@ import { categorySpecialties, resolveSpecialty } from "@/components/landing/cate
 import { LandingFooter } from "@/components/landing/footer";
 import { fillHomeWithDemoProfiles, sampleProviders } from "@/components/landing/sample-providers";
 import { HomeHeader } from "@/components/home/header";
-import { SupplierCard, homeCategories } from "@/components/home/sections";
+import { homeCategories } from "@/components/home/sections";
+import { PublicProviderCard } from "@/components/growth/public-provider";
+import { CategoryStrip } from "@/components/growth/category-strip";
 import { Arrow } from "@/components/home/icons";
 import { Icon } from "@/components/icon";
 import home from "@/components/home/home.module.css";
+import growth from "@/components/growth/growth.module.css";
 import styles from "@/app/landing.module.css";
 import cities from "../../../../public/data/landing-cities.json";
 
@@ -58,19 +61,20 @@ export default async function SpecialtyPage({ params, searchParams }: Props) {
   const { categories, item } = data;
   const active = categories.filter(category => item.ids.includes(category.id));
   const { region, invalid } = regionFrom(search), current = pageNumber(search), max = maxPrice(search);
-  // The city is required: without it the page asks for one instead of listing the whole country.
-  const feed = region ? await loadSpecialtyFeed(item.ids, region, current) : null;
+  // The city only narrows the list: without it the feed shows the whole country.
+  const feed = await loadSpecialtyFeed(item.ids, region, current);
   // Local development only: fictional, clearly labelled profiles fill the feed.
   const slugs = active.map(category => category.slug);
-  const demos = fillHomeWithDemoProfiles && feed && !feed.unavailable && current === 1 ? sampleProviders().filter(provider => slugs.includes(provider.category_slug)) : [];
+  const demos = fillHomeWithDemoProfiles && !feed.unavailable && current === 1 ? sampleProviders().filter(provider => slugs.includes(provider.category_slug)) : [];
   // shortcut: the price cap filters each loaded page (profiles without a price stay, as "sob consulta"); move it into decpro_public_discovery if pages start coming back sparse.
-  const rows = [...(feed?.rows || []), ...demos].filter(provider => !max || provider.starting_price === null || provider.starting_price <= max);
+  const rows = [...feed.rows, ...demos].filter(provider => !max || provider.starting_price === null || provider.starting_price <= max);
   const filters = { ...(region ? { city: region.city, state: region.state } : {}), ...(max ? { max: String(max) } : {}) };
   const href = (key: string, extra: Record<string, string> = {}) => `/especialidades/${key}${Object.keys({ ...filters, ...extra }).length ? `?${new URLSearchParams({ ...filters, ...extra })}` : ""}`;
   const money = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
   const label = item.label.toLowerCase(), plural = (count: number) => `${count} ${count === 1 ? "profissional" : "profissionais"}`;
-  const status = !feed || !region || feed.unavailable ? null
-    : max ? `${plural(rows.length)} de ${label} até ${money(max)}${feed.scope === "city" ? ` em ${region.city} – ${region.state}` : feed.scope === "state" ? ` em ${region.state}` : " em todo o Brasil"}`
+  const status = feed.unavailable ? null
+    : max ? `${plural(rows.length)} de ${label} até ${money(max)}${region && feed.scope === "city" ? ` em ${region.city} – ${region.state}` : region && feed.scope === "state" ? ` em ${region.state}` : " em todo o Brasil"}`
+    : !region ? (feed.total ? `${plural(feed.total)} de ${label} em todo o Brasil` : `Ainda não há perfis publicados de ${label}`)
     : feed.scope === "city" ? `${plural(feed.total)} de ${label} em ${region.city} – ${region.state}`
     : feed.scope === "state" ? `Ainda não há perfis de ${label} em ${region.city}. Veja quem atende em ${region.state}:`
     : feed.total ? `Ainda não há perfis de ${label} em ${region.city} nem em ${region.state}. Veja profissionais de todo o Brasil:`
@@ -85,9 +89,9 @@ export default async function SpecialtyPage({ params, searchParams }: Props) {
           <div className={home.feedIntro}>
             <nav aria-label="Você está em" className={home.crumbs}><Link href="/">Início</Link><span aria-hidden="true">/</span><Link href="/especialidades">Especialidades</Link><span aria-hidden="true">/</span><span aria-current="page">{item.label}</span></nav>
             <h1 id="feed-title" className={home.feedTitle}>{item.label}{region && <em> em {region.city}</em>}</h1>
-            <p className={home.heroText}>{item.note}. Informe a cidade do evento para ver quem atende, compare os trabalhos e fale direto com o profissional.</p>
+            <p className={home.heroText}>{item.note}. Filtre pela cidade do evento, compare os trabalhos e fale direto com o profissional.</p>
             <form action={`/especialidades/${group}`} className={home.feedFilters} role="search" aria-label={`Filtrar ${label} por cidade e valor`}>
-              <label className={home.feedFilter}><span>Cidade do evento <b aria-hidden="true">*</b></span><span className={home.feedFilterInput}><Icon name="pin"/><CityInput required defaultValue={region ? `${region.city} - ${region.state}` : typeof search.local === "string" ? search.local.slice(0, 110) : ""}/></span></label>
+              <label className={home.feedFilter}><span>Cidade do evento <small>(opcional)</small></span><span className={home.feedFilterInput}><Icon name="pin"/><CityInput defaultValue={region ? `${region.city} - ${region.state}` : typeof search.local === "string" ? search.local.slice(0, 110) : ""}/></span></label>
               <label className={home.feedFilter}><span>Valor máximo <small>(opcional)</small></span><span className={home.feedFilterInput}><span aria-hidden="true">R$</span><input name="max" inputMode="numeric" pattern="[0-9]*" maxLength={9} placeholder="Sem limite" defaultValue={max ? String(max) : ""} autoComplete="off"/></span></label>
               <button type="submit" className={home.button}>Ver profissionais<Arrow/></button>
             </form>
@@ -99,20 +103,18 @@ export default async function SpecialtyPage({ params, searchParams }: Props) {
             : <span className={`${home.feedPhoto} ${home.categoryBlank}`} aria-hidden="true"><Icon name={item.icon}/></span>}
         </div>
         <div className={home.container}>
-          <nav className={home.feedTabs} aria-label="Outras especialidades"><Link href={`/especialidades${region ? `?${new URLSearchParams({ city: region.city, state: region.state })}` : ""}`} prefetch={false}>Todas</Link>{categorySpecialties(categories).map(entry => <Link key={entry.key} href={href(entry.key)} aria-current={entry.key === group || (item.ids.length === 1 && entry.ids[0] === item.ids[0]) ? "page" : undefined} prefetch={false}>{entry.label}</Link>)}</nav>
+          <CategoryStrip label="Outras especialidades" items={[{ key: "todas", label: "Todas", href: `/especialidades${region ? `?${new URLSearchParams({ city: region.city, state: region.state })}` : ""}`, image: null, icon: "suppliers" }, ...categorySpecialties(categories).map(entry => ({ ...entry, href: href(entry.key), current: entry.key === group || (item.ids.length === 1 && entry.ids[0] === item.ids[0]) }))]}/>
         </div>
       </section>
 
       <section id="feed" className={home.section} aria-labelledby="feed-status" tabIndex={-1}>
         <div className={home.container}>
-          {!feed
-            ? <div className={home.emptyState} role="status"><p>Escolha a cidade do evento acima para ver os profissionais de {label} que atendem na sua região.</p></div>
-            : feed.unavailable
+          {feed.unavailable
             ? <div className={home.emptyState} role="status"><p>Os perfis estão indisponíveis no momento. Tente novamente em instantes.</p><Link href={href(group)} className={home.button}>Tentar de novo</Link></div>
             : <>
               <h2 id="feed-status" className={home.feedStatus} role="status">{status}</h2>
               {rows.length > 0
-                ? <div className={home.feedGrid}>{rows.map(provider => <SupplierCard key={provider.id} provider={provider}/>)}</div>
+                ? <div className={growth.cards}>{rows.map(provider => <PublicProviderCard key={provider.id} p={provider} heading="h3"/>)}</div>
                 : <div className={home.emptyState}><p>{max ? `Nenhum profissional de ${label} até ${money(max)} por aqui. Tente um valor maior ou deixe o campo em branco.` : "Novos profissionais aparecem aqui assim que publicam o perfil. Enquanto isso, veja outras especialidades."}</p><Link href="/especialidades" className={`${home.button} ${home.buttonOutline}`}>Ver outras especialidades</Link></div>}
               {demos.length > 0 && <p className={home.fine}>Perfis ilustrativos, exibidos apenas em ambiente de desenvolvimento.</p>}
               {(current > 1 || feed.more) && <nav className={home.feedPager} aria-label="Mais profissionais">

@@ -16,7 +16,7 @@ import {formatPhone} from "@/lib/formatters";
 import {startProfessionalConversation} from "@/app/provider-actions";
 import { favorite,startConversation } from "@/app/cliente/actions";
 import { PortalPager } from "./providers";
-import { PortfolioGallery } from "./portfolio-gallery";
+import { PortfolioViewer } from "@/components/growth/portfolio-viewer";
 import s from "./portal.module.css";
 export function Portfolio({rows,urls}:{rows:{id:string;image_path:string;caption:string|null}[];urls:Map<string,string>}){return <div className={s.portfolio}>{rows.map(r=><figure key={r.id}>{urls.get(thumbnailPath(r.image_path))&&<img src={urls.get(thumbnailPath(r.image_path))} alt={r.caption||"Portfólio do profissional"} width={640} height={480} loading="lazy"/>}{r.caption&&<figcaption>{r.caption}</figcaption>}</figure>)}</div>;}
 export function PartnerList({partners,urls,search={},profileBase="/cliente/profissionais"}:{partners:Provider[];urls:Map<string,string>;search?:Search;profileBase?:string}){return <section className={s.card}><h2>Parceiros</h2>{partners.length?partners.map(p=><Link className={s.partner} key={p.id} href={`${profileBase}/${p.id}${(text(search,"city")||text(search,"event_date"))?`?${new URLSearchParams({city:text(search,"city"),state:text(search,"state"),event_date:text(search,"event_date"),available:text(search,"available"),budget:text(search,"budget")})}`:""}`}>{p.avatar_path&&urls.get(thumbnailPath(p.avatar_path))&&<img src={urls.get(thumbnailPath(p.avatar_path))} alt="" loading="lazy"/>}<div>{p.company_name}<small>{p.city}, {p.state}</small></div></Link>):<p className={s.muted}>Nenhum parceiro publicado.</p>}</section>;}
@@ -59,7 +59,8 @@ const hours = openingHoursSummary(p.opening_hours);
 const regions = (areas || []).map(a => `${a.city}, ${a.state}`);
 const peer = !client && own && own.id !== id ? own : null;
 const hasContacts = !!(p.public_phone && p.phone) || !!presentation.public_address || !!presentation.commercial_email || !!presentation.website;
-const gallery = (portfolio || []).map(r => ({ id: r.id, src: urls.get(thumbnailPath(r.image_path)) || null, caption: r.caption }));
+// Only signed thumbnails are issued here, so the viewer enlarges the 640 px variant.
+const gallery = (portfolio || []).flatMap(r => { const thumb = urls.get(thumbnailPath(r.image_path)); return thumb ? [{ full: thumb, thumb, caption: r.caption || undefined }] : []; });
 const whatsappAction = whatsapp && <a className="outline-button" href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp<span className="sr-only"> (abre em nova aba)</span></a>;
 return <div className={s.profilePage}>
   {isOwnProfile && <p role="status" className={s.previewBanner}>Prévia do seu perfil. As ações de contato ficam disponíveis para clientes conforme a publicação.</p>}
@@ -122,7 +123,7 @@ return <div className={s.profilePage}>
       </section>
       <section className={s.card} aria-labelledby="perfil-portfolio">
         <h2 id="perfil-portfolio">Portfólio</h2>
-        {gallery.length ? <PortfolioGallery items={gallery} label={`Portfólio de ${name}`}/> : <p className={s.muted}>Nenhuma imagem publicada.</p>}
+        {gallery.length ? <PortfolioViewer photos={gallery}/> : <p className={s.muted}>Nenhuma imagem publicada.</p>}
         <PortalPager total={count||0} search={search} path={`${base}/${id}`}/>
       </section>
       {trust.review_count > 0 ? <section className={s.card} aria-label="Avaliações">

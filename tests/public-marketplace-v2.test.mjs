@@ -94,6 +94,8 @@ test('shareable URLs retain all filters/order/page; malformed filters never sile
   const href = searchParams.publicSearchHref(query, 3), url = new URL(href, 'https://fixture.test');
   for (const [key, value] of Object.entries({ q: 'Ana Silva', category: 'photographer', city: 'Cândido Mota', state: 'SP', sort: 'price_asc', page: '3' })) assert.equal(url.searchParams.get(key), value);
   assert.equal(new URL(searchParams.publicSearchHref(query, 1), url).searchParams.has('page'), false);
+  assert.equal(searchParams.publicSearchParams({ categoria: 'bartender' }).query.category, 'bartender', 'Portuguese alias');
+  assert.equal(searchParams.publicSearchParams({ category: 'dj', categoria: 'bartender' }).query.category, 'dj');
   for (const invalid of [{ q: ['Ana', 'Other'] }, { state: 'ZZ' }, { page: '-1' }, { page: '1e2' }, { q: 'x'.repeat(151) }, { sort: 'unknown' }]) assert.ok(searchParams.publicSearchParams(invalid).error);
 });
 test('enhanced search falls back only for an absent RPC, and never drops an unsupported ordering', async () => {

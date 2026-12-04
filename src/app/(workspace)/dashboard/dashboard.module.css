@@ -37,3 +37,6 @@
 .nextTaskEmpty strong{font-size:15px;font-weight:600}
 .nextTaskEmpty p{margin:0}
 @media(prefers-reduced-motion:reduce){.nextTask{transition:none}}
+/* Members see no finance card or receivables: three indicators and one column. */
+@media(min-width:1101px){.indicators:not(:has(>a:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.solo.solo{grid-template-columns:minmax(0,1fr)}

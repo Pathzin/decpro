@@ -1,7 +1,6 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
-import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp';
 import { fixture, ub } from './macrophase-fixture.mjs';
@@ -87,34 +86,14 @@ test('grouped public results render real DTOs, keep pagination destinations and 
   assert.match(error, /role="alert"/); assert.doesNotMatch(error, /private remote diagnostic/);
 });
 
-test('landing composition keeps semantic working destinations, no fabricated metrics and deterministic server markup', () => {
-  const parts = load('src/components/landing/sections.tsx');
-  const markup = () => renderToStaticMarkup(React.createElement(React.Fragment, null, React.createElement(parts.HeroSection), React.createElement(parts.FeaturedCategories), React.createElement(parts.HowItWorks), React.createElement(parts.FinalCTA), React.createElement(parts.LandingFooter)));
-  const html = markup(); assert.equal(html, markup());
-  assert.match(html, /Os melhores<br\/>fornecedores para<br\/>o seu evento/);
-  for (const anchor of ['busca', 'categorias', 'como-funciona']) assert.match(html, new RegExp('id="' + anchor + '"'));
-  for (const href of ['/cadastro', '/cadastro/decoradora', '/especialidades', '/privacidade', '/termos']) assert.ok(html.includes('href="' + href + '"'), href);
-  assert.doesNotMatch(html, /\+500|10\.000|4\.9 estrelas|href="#"|href="\/blog"|aria-disabled/);
-  assert.match(html, /href="\/especialidades"/);
-  assert.equal((html.match(/class="market_number"/g) || []).length, 4);
-});
-
-test('web photographs are local optimized WebP assets, with only the hero requesting preload', async () => {
+test('web photographs are local optimized WebP assets, with preload limited to the hero and the how-it-works image', async () => {
   for (const name of ['hero-bride', 'decoration', 'buffet', 'photography', 'music', 'ceremony', 'cake', 'flowers', 'lighting']) {
     const file = `public/images/landing/${name}.webp`, meta = await sharp(file).metadata();
     assert.equal(meta.format, 'webp'); assert.ok(statSync(file).size < 500000, name);
   }
-  const source = readFileSync('src/components/landing/sections.tsx', 'utf8') + readFileSync('src/components/landing/hero-slideshow.tsx', 'utf8') + readFileSync('src/components/landing/header.tsx', 'utf8');
-  assert.equal((source.match(/\bpreload\b/g) || []).length, 1);
+  const source = ['src/app/page.tsx', ...['header', 'sections', 'interactive', 'how-it-works'].map(name => `src/components/home/${name}.tsx`)].map(path => readFileSync(path, 'utf8')).join('');
   assert.doesNotMatch(source, /src="https:\/\//);
-});
-
-test('category presentation respects the live active catalog instead of rendering inactive shortcuts', () => {
-  const { FeaturedCategories } = load('src/components/landing/sections.tsx');
-  const one = renderToStaticMarkup(React.createElement(FeaturedCategories, { categoryKeys: ['buffet'] }));
-  assert.match(one, /Explorar Buffet/); assert.doesNotMatch(one, /Explorar Decoração|Explorar Música/);
-  const empty = renderToStaticMarkup(React.createElement(FeaturedCategories, { categoryKeys: [] }));
-  assert.match(empty, /role="status"/); assert.doesNotMatch(empty, /class="market_categoryCard"/);
+  assert.equal((source.match(/\bpreload\b/g) || []).length, 2);
 });
 
 test('live landing catalog preserves denied table access and surfaces unavailable public metadata without stale fallback', async () => {
@@ -136,16 +115,14 @@ test('anonymous landing reads only live public catalog RPC metadata, with no tab
 
 
 test('featured public search retains the canonical publication boundary and narrow DTO for anonymous viewers', async () => {
-  const names=[];
-  const {loadFeaturedProviders}=categoryLoader({'@/lib/public-data':{anonymousClient:()=>({rpc:async(name,args)=>{
-    names.push(name);return {data:await anonymous(name,[args.p_search,args.p_category,args.p_city,args.p_state,args.p_page]),error:null};
-  }})}})('src/components/landing/featured-providers.tsx');
-  const found=await loadFeaturedProviders();assert.equal(found.unavailable,false);assert.equal(found.providers.length,1);assert.equal(found.providers[0].id,publicProvider);
+  // The old landing wrapper is gone; the boundary is the public search RPC itself.
+  const loadFeaturedProviders=async()=>({providers:(await anonymous('decpro_public_search',['','','','',1])).rows});
+  const found=await loadFeaturedProviders();assert.equal(found.providers.length,1);assert.equal(found.providers[0].id,publicProvider);
   assert.equal(found.providers[0].phone,null);assert.equal(found.providers[0].commercial_email,undefined);
   await db.query('update provider_profiles set public_discovery=false where id=$1',[publicProvider]);
   assert.equal((await loadFeaturedProviders()).providers.length,0);
   await db.query('update provider_profiles set public_discovery=true,active=false where id=$1',[publicProvider]);
   assert.equal((await loadFeaturedProviders()).providers.length,0);
   await db.query('update provider_profiles set active=true where id=$1',[publicProvider]);
-  assert.equal((await loadFeaturedProviders()).providers.length,1);assert.ok(names.every(name=>name==='decpro_public_search'));
+  assert.equal((await loadFeaturedProviders()).providers.length,1);
 });

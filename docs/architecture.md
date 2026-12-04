@@ -18,6 +18,14 @@ As páginas e ações autenticam a sessão e verificam relações com contas, or
 
 Server Components são o padrão. Componentes cliente atendem formulários, chat, navegação e outras interações. Dados privados não entram em cache compartilhado. Guardas administrativos, cookies e autenticação existentes permanecem separados dos helpers de apresentação.
 
+## Painel por tipo de fornecedor
+
+A categoria do fornecedor tem duas leituras. As capacidades (`src/lib/category-capabilities.ts`, gravadas em `provider_category_capabilities`) dizem o que a categoria pode usar. O arquétipo (`src/lib/panel-archetypes.ts`) diz o que o painel mostra: cada uma das 21 categorias pertence a um de oito arquétipos, e cada arquétipo lista os módulos visíveis.
+
+`getNavigationForRole` em `src/lib/portal-navigation.ts` exige a capacidade e o módulo de cada item. Os layouts e o `WorkspaceFrame` só consomem essa função. Dentro do evento, `eventos/[id]` usa os mesmos módulos para a aba de decoração.
+
+Esconder um módulo não é autorização. As rotas e guardas continuam iguais, e os dados privados do cliente seguem `client_contracts.share_planning` no banco. Sem compartilhamento, o planejamento mostra ao fornecedor um estado vazio, sem dados.
+
 ## Dados financeiros e mensagens
 
 `decpro_client_expenses` reúne propostas aceitas e registros financeiros históricos, sem duplicação. A lista paginada e o resumo utilizam essa mesma leitura. Não há criação automática de pagamento ou contrato no aceite.
